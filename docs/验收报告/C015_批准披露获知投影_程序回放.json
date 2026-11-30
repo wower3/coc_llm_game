@@ -1,0 +1,113 @@
+{
+  "verification": "C015_read_only_committed_C013_snapshot_replay",
+  "source_report_sha256": "926263e419b9be1ef2845b3ca60d013580cf1d864671184c66da8b0eb7aa47ec",
+  "source_bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a",
+  "thinking_modes_from_old_sources": [
+    "disabled",
+    "provider_default"
+  ],
+  "new_model_calls": 0,
+  "new_database_calls": 0,
+  "actual_delivery": false,
+  "new_scenario_confirmation": false,
+  "physical_knowledge_backfill": false,
+  "semantic_model_pass": false,
+  "samples": [
+    {
+      "sample_id": "provider_default_journey_progress_claim_at_opening",
+      "source_evidence_sha256": {
+        "provider_default_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "39f3b88b2be141adea796b73c4d7a9f722fba12dd0c683a8422596b0a602f0a0"
+      },
+      "status": "projected",
+      "approved_receipts": 1,
+      "explicit_knowledge_rows": 0,
+      "projected_disclosures": 1,
+      "projected_total": 1,
+      "category_counts": {
+        "context_reply": 1
+      },
+      "visible_item_counts": [
+        1
+      ],
+      "projected_text_sha256": [
+        "84a1ab069091b80a9ec3ea12e32d2fc39b0f076c19dfede470cab91bb2510681"
+      ],
+      "projection_digest": "f17d3bdd252a93586ba1574ff41e75f88420d46cddc020071ea6fa851060f932",
+      "exact_approved_text": true,
+      "deterministic_rebuild": true,
+      "snapshot_unchanged": true,
+      "actual_model_calls": 0
+    },
+    {
+      "sample_id": "disabled_journey_progress_claim_at_opening",
+      "source_evidence_sha256": {
+        "disabled_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "2bb27a503b2cc6d79421dc29ae744837e1fd3f0db0e5da833fa9d51b6c04264c"
+      },
+      "status": "projected",
+      "approved_receipts": 1,
+      "explicit_knowledge_rows": 0,
+      "projected_disclosures": 1,
+      "projected_total": 1,
+      "category_counts": {
+        "context_reply": 1
+      },
+      "visible_item_counts": [
+        1
+      ],
+      "projected_text_sha256": [
+        "727d2c259d54f91856b686c5359c887fcb6a69e7233e899bc751fd3a0a5bd2cd"
+      ],
+      "projection_digest": "7a5ba24081ca787c76f42150ea792058701838f4f8cd0d214501446f1894da86",
+      "exact_approved_text": true,
+      "deterministic_rebuild": true,
+      "snapshot_unchanged": true,
+      "actual_model_calls": 0
+    },
+    {
+      "sample_id": "disabled_journey_alternative_approach",
+      "source_evidence_sha256": {
+        "disabled_journey_alternative_approach_courteous_approach_evidence.json": "8b04f38031fe63baea1e5238f82d2e49327616a451281722b350490a8cdabd41"
+      },
+      "status": "projected",
+      "approved_receipts": 1,
+      "explicit_knowledge_rows": 0,
+      "projected_disclosures": 1,
+      "projected_total": 1,
+      "category_counts": {
+        "mixed": 1
+      },
+      "visible_item_counts": [
+        1
+      ],
+      "projected_text_sha256": [
+        "7912176eaa90bc5f9e6e139b530b0f2247b5876f8e4698cb86a97c874cd75745"
+      ],
+      "projection_digest": "f858990bde063893da4b095aee09071f962964c9fa9e0591a4a90b50a352c648",
+      "exact_approved_text": true,
+      "deterministic_rebuild": true,
+      "snapshot_unchanged": true,
+      "actual_model_calls": 0
+    },
+    {
+      "sample_id": "provider_default_journey_alternative_approach",
+      "source_evidence_sha256": {
+        "provider_default_journey_alternative_approach_courteous_approach_evidence.json": "f96d93597ee7f4581b8494947b3d108ba2125a01fa52e10f51d10abcf8050a3d"
+      },
+      "status": "no_committed_disclosure",
+      "approved_receipts": 0,
+      "explicit_knowledge_rows": 0,
+      "projected_disclosures": 0,
+      "projected_total": 0,
+      "category_counts": {},
+      "visible_item_counts": [
+        0
+      ],
+      "projected_text_sha256": [],
+      "projection_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact_approved_text": null,
+      "deterministic_rebuild": true,
+      "snapshot_unchanged": true,
+      "actual_model_calls": 0
+    }
+  ]
+}

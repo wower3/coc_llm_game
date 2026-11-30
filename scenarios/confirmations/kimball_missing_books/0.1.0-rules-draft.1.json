@@ -1,0 +1,19 @@
+{
+  "schema_version": "rule-opening-confirmation-1",
+  "confirmation_id": "confirm-kimball-rules-opening-20261107",
+  "scenario_id": "kimball_missing_books",
+  "base_version": "0.1.0-draft.1",
+  "base_content_sha256": "d90add98751dd7e764f9e2869144effdc102f78e1b6117fe54da75c514c6d73d",
+  "review_version": "0.1.0-rules-draft.1",
+  "proposal_sha256": "4a33ef076ea1e229de2d620deb8f0bc1842f9474096bb999c3c3dc05ea6ec90c",
+  "review_sha256": "c3af958c7b8879291325b22940a2615d9793cc6efd7aad7cae5f9ae37e30bb6d",
+  "scope": "opening_and_integration",
+  "reviewer_reference": "project-owner-in-current-chat",
+  "confirmed_on": "2026-11-07",
+  "evidence": {
+    "kind": "user_message",
+    "text": "开始吧",
+    "context": "直接回复对《金博尔失踪与失窃案》0.1.0-rules-draft.1 的确认问题：你确认按这版规则进入实际开局配置和联动验收吗？",
+    "review_request_reference": "e005d-full-rule-review-0.1.0-rules-draft.1"
+  }
+}

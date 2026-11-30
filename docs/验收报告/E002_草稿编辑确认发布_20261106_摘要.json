@@ -1,0 +1,82 @@
+{
+  "schema_version": "e002-authoring-1",
+  "date": "2026-11-06",
+  "task": "E-002",
+  "change": "CHG-077",
+  "status": "complete_component_scope",
+  "validation": {
+    "related": {
+      "run": 64,
+      "seconds": 4.962,
+      "passed": true
+    },
+    "default": {
+      "discovered": 877,
+      "executed": 798,
+      "skipped": 79,
+      "seconds": 66.8,
+      "passed": true
+    },
+    "isolated_mysql_runs": [
+      {
+        "run": 3,
+        "seconds": 2.625,
+        "passed": true,
+        "owned_cleanup_zero": true,
+        "legacy_schema_and_logical_data_unchanged": true
+      },
+      {
+        "run": 3,
+        "seconds": 2.14,
+        "passed": true,
+        "owned_cleanup_zero": true,
+        "legacy_schema_and_logical_data_unchanged": true
+      }
+    ],
+    "python_syntax_files": 328
+  },
+  "source_hashes": {
+    ".gitignore": "57c786bacc2bd20369cb32a8ab65e0324ee807cb96958ca9cdcd037d5ae3e875",
+    "src_test/domain/scenario/authoring.py": "d68abca62599a1da34eb57d2dbfaa7fded65bc563773ecc1e620f7a5d8da04fc",
+    "src_test/domain/scenario/releases.py": "523233957528dc23001a541bf342194e153f41d55039b6e12691da2d2fd1e5cd",
+    "src_test/service/authoring_service.py": "bcab6e1f5703b36ec62b16ab5e3ca1c9945e380413ad02cb94d93d721fd83a6e",
+    "src_test/service/scenario_service.py": "59865f92aaa47e308351539f2b214ad9a19752db4b25b571d81f086d0b28a410",
+    "src_test/infrastructure/database/authoring_repository.py": "e119cb9ca76a21ac02dfeb25d3547fec279e51975ad811fc061e5d305efcaf13",
+    "src_test/infrastructure/database/migrations.py": "bf36961613a5fe2fde7793c69be1007d30865e071e0645f68ee6178aec0969c6",
+    "src_test/infrastructure/database/namespace.py": "26b2466405c5e2eb82814af6b2ed13771c3d39e5bca24c2ccef5e6cc0a83db14",
+    "src_test/infrastructure/database/unit_of_work.py": "a500e67570b0e56a8a5551131a61e7643c8bc608a3a56e2f91c08e7451f7eadf",
+    "src_test/adapter/runtime_services.py": "8e172c5c45f47910276f74f3f126f9a74b3c42be53a2a23018b7e4952f847df9",
+    "src_test/adapter/api/scenario_authoring.py": "44269927cdefcefb79243991fef01d293566c8d67944ddf66e68a12f62c9732b",
+    "src_test/adapter/api/runtime_app.py": "215a814c20ae47e34796a05457d2335b91f4e2408b9cc6280850e2bc9dfe6a9d",
+    "tests/fakes_runtime.py": "6b7043bb7a5951e6272bd573a709d1212b6f244bb16755c2e56f838349e69a8c",
+    "tests/fakes_authoring.py": "23915e396e5ab2eba859c3250e462cdb2d519d4fd65005a7d947f8836e749e0f",
+    "tests/authoring_fixtures.py": "3a2542426458115ff644dd3f07bc69a5658c484564c2706005e1c1395828040b",
+    "tests/test_authoring_service.py": "542da45cb03560416e471b443792fa5f9eccff0fc29b5fe1e19e64f171c9245d",
+    "tests/test_authoring_api.py": "1f3ea5d47a586ea5f8dc421aa24aa6139a99b08f6362bcbb13d46aa28a39bce3",
+    "tests/test_mysql_authoring.py": "55ee1bb5e26dbfae1e6798701eb5c4c9c2886be3d31d9acf974c74eb9452d021",
+    "tests/test_mysql_context.py": "0a73662affd9d9cd651a3ccf58bae5dcbb911abb13d4d61fe6bd4793b9d85e1b",
+    "tests/test_mysql_memory.py": "eac7118f530b3d430d6357169408f365b8890de4fbd7e0fbc209f1da383a45c4",
+    "tests/test_mysql_director.py": "adf8070427b1061afaa82128fac378beb6c2cf732b139cb62fd6a3f6d47809ea",
+    "tests/test_mysql_settlement.py": "10410eb506f5d1ea2de12a97d19f878ad9ade20b0008ca5aa091f5ff3691a696",
+    "tests/test_mysql_releases.py": "47c858dc1cd87f0a5860bf8bb22981b1820231e17be7662bfeae0d1cff06e4a3"
+  },
+  "private_evidence_hashes": {
+    ".local/test_results/e002_sql_20261106.json": "f11cfcc6208014cd457973e557377cfdc673fab4ef25fa911c0b0908d6faa371",
+    ".local/test_results/e002_sql_20261106_run2.json": "89c040ba60fdefbe779ab8c39fbb3b445730c410e657b3192c5497f959d34e31"
+  },
+  "live_model_calls": 0,
+  "formal_database_migrated": false,
+  "new_real_scenario_confirmations": 0,
+  "frontend_restarted": false,
+  "next_task": "E-003",
+  "other_unaccepted": [
+    "D-006",
+    "M3",
+    "M4"
+  ],
+  "excluded": [
+    "authoring_UI",
+    "full_scenario_content_approval",
+    "natural_model_gameplay_acceptance"
+  ]
+}

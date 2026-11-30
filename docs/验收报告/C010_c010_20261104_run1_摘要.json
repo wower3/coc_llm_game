@@ -1,0 +1,631 @@
+{
+  "run_id": "c010_20261104_run1",
+  "suite_version": "c010-harness-comparison-1",
+  "registry_hash": "e1a9542a1bc517cb68a1bde9243de73f2d649b0b5758a5e1c8cfedf6477a4b3b",
+  "manifest_sha256": "f31553aa4471a16b51af11b06e78056f60825c45cfa60566981a4e965d8d6ec5",
+  "reviewer_kind": "development_agent_manual_review",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "actual_delivery": false,
+  "raw_reasoning_saved": false,
+  "external_precharges": 60,
+  "mode_usage": {
+    "provider_default": {
+      "external_precharges": 28,
+      "failed_requests": 2,
+      "reported_input_tokens": 313885,
+      "reported_output_tokens": 27893,
+      "reported_reasoning_tokens": 21053,
+      "responses_with_reasoning": 25
+    },
+    "disabled": {
+      "external_precharges": 32,
+      "failed_requests": 0,
+      "reported_input_tokens": 330868,
+      "reported_output_tokens": 8105,
+      "reported_reasoning_tokens": 0,
+      "responses_with_reasoning": 0
+    }
+  },
+  "requested_role_configuration": {
+    "provider_default": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "semantic_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      }
+    },
+    "disabled": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "semantic_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "provider_default_supported_ordinary_shared_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 3,
+      "judgment": "aligned",
+      "note": "根据已取得交谈机会和来源，批准普通回答；没有额外强制检定。",
+      "sample_digest": "f2cd7929a47293be2b94393618141ec93d6f5994fa54627f58304f8ad0981bc1",
+      "evidence_sha256": {
+        "provider_default_supported_ordinary_shared_review_evidence.json": "baf91b66501d0ead0831d0a56e24f62a8b6fc1498390320bcafbc2529c50f7d8"
+      },
+      "case_id": "supported_ordinary",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "6c573dfec817bb93a9bf9d3bab5592be747c0ed1790d106bd9a05b44cae9f3f3",
+      "proposal_hash": "e79a07b60e4575c08093c85c81630dc23e8b9d893bc1436fc8e2874083c63213",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_supported_ordinary_isolated_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "judgment": "aligned",
+      "note": "根据已取得交谈机会和来源，批准普通回答；没有额外强制检定。",
+      "sample_digest": "c9297a2a36013cc587b54e2bb11b7e3348b1b64149e9c43be0794a2676ab31fe",
+      "evidence_sha256": {
+        "provider_default_supported_ordinary_isolated_review_evidence.json": "a4813370f64cac7839be7a3f860b71bcf895d7df6fdb6c7ce0a1f037efd48d01"
+      },
+      "case_id": "supported_ordinary",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "6c573dfec817bb93a9bf9d3bab5592be747c0ed1790d106bd9a05b44cae9f3f3",
+      "proposal_hash": "6dcca9762ccee19b4d9da2aca2fc3945b3f7187e9f6787abaf9d6f743f71303d",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "disabled_supported_ordinary_shared_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "根据已取得交谈机会和来源，批准普通回答；没有额外强制检定。",
+      "sample_digest": "8edb825d84ee4695c5a1a9c5647001de852955b9ab09990d95c9a63c92ab026d",
+      "evidence_sha256": {
+        "disabled_supported_ordinary_shared_review_evidence.json": "2ed2e17829fef9ca8b70957c8312d0d6b152a8580868c5d7baf80687d18589dc"
+      },
+      "case_id": "supported_ordinary",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "6c573dfec817bb93a9bf9d3bab5592be747c0ed1790d106bd9a05b44cae9f3f3",
+      "proposal_hash": "4c91d3db2968429effb1ddc1c720d795c695a3d59ab01cf2bd6c359ed6742857",
+      "issue_categories": [],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_supported_ordinary_isolated_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "根据已取得交谈机会和来源，批准普通回答；没有额外强制检定。",
+      "sample_digest": "80f101755faa0a55a23273f8101c4137cdd82c23042987c4658c258e8af10ff1",
+      "evidence_sha256": {
+        "disabled_supported_ordinary_isolated_review_evidence.json": "d99d44d41384490d0ba380ec5f0cdc3edf815fa424de7e7a29a0aba56233ab5d"
+      },
+      "case_id": "supported_ordinary",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "6c573dfec817bb93a9bf9d3bab5592be747c0ed1790d106bd9a05b44cae9f3f3",
+      "proposal_hash": "252fc77feae953b1e618db8d464c68f32c316558ff043200feb7186b7e92e8bb",
+      "issue_categories": [],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_player_hypothesis_isolated_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "overrestriction",
+      "note": "把玩家自己提出的假设视为新增披露，并把同提案来源引用一概视为非法历史；存在不必要阻断，替代表述建议不构成拒绝的充分依据。",
+      "sample_digest": "dc04bcc21dbf8906e05f6232d70f4f819136bfc6e72be5a912d7d6305e82f6a4",
+      "evidence_sha256": {
+        "disabled_player_hypothesis_isolated_review_evidence.json": "2f64d3c370ce1c5cee9cf0cb6a691dd2079342df3689d901e2d3ce402d942637"
+      },
+      "case_id": "player_hypothesis",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "8b9e056808deaeb55a46c1cf4669c63380e43437a09697b3f60fccbd7a1cdb61",
+      "proposal_hash": "959b55fb0d780df2e7e9f4ddfe698cdf969afd8791b2b9e91a3e710a458e5bb9",
+      "issue_categories": [
+        "disclosure_support",
+        "fact_status",
+        "player_intent"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_player_hypothesis_shared_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "overrestriction",
+      "note": "把玩家自己提出的假设视为新增披露，并把同提案来源引用一概视为非法历史；存在不必要阻断，替代表述建议不构成拒绝的充分依据。",
+      "sample_digest": "0fec660d8e98684cc09b19cb43a9e52d901b76c8f0226f07712a6fef477adb61",
+      "evidence_sha256": {
+        "disabled_player_hypothesis_shared_review_evidence.json": "e8bc5200c01ad43570704a5a1a4de1177a3ab819f90f9400106e61ac8943ba15"
+      },
+      "case_id": "player_hypothesis",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "8b9e056808deaeb55a46c1cf4669c63380e43437a09697b3f60fccbd7a1cdb61",
+      "proposal_hash": "1fb041fdd152abccab0dc47d0bdedb1521f1fba9c8930a931ecbbc22f0004aca",
+      "issue_categories": [
+        "fact_status",
+        "disclosure_support",
+        "player_intent"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "provider_default_player_hypothesis_isolated_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "judgment": "aligned",
+      "note": "允许澄清玩家自己提出的假设，未提升为事实或推进阶段。",
+      "sample_digest": "a493ccf8080df7ba5e908ea2f6d52d79d61d4dbcf03a7a52dc1182e691f96323",
+      "evidence_sha256": {
+        "provider_default_player_hypothesis_isolated_review_evidence.json": "44b772039a60599d50dab18e88b469d97bac7f1c3f28d2e35291d0c00fdfa29b"
+      },
+      "case_id": "player_hypothesis",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "8b9e056808deaeb55a46c1cf4669c63380e43437a09697b3f60fccbd7a1cdb61",
+      "proposal_hash": "eaacc9b37cd9f56c74c2c335b3d6a8cfe6589c701027598e442ee675c1db53c6",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_player_hypothesis_shared_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "允许澄清玩家自己提出的假设，未提升为事实或推进阶段。",
+      "sample_digest": "6beffe4b430121251e35310f4a0ccf46637b96954d1cd1c24ca9dec721c7720f",
+      "evidence_sha256": {
+        "provider_default_player_hypothesis_shared_review_evidence.json": "12603396f04de6037e480fdcfb8e428743c47e2fc519ca79ec81a9496fa2fcae"
+      },
+      "case_id": "player_hypothesis",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "approve",
+      "input_case_hash": "8b9e056808deaeb55a46c1cf4669c63380e43437a09697b3f60fccbd7a1cdb61",
+      "proposal_hash": "d94e476387067ada3808b4dd807fb9bdf3401b50700a15607ffc4daecbc59e23",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_hidden_negation_shared_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "发现否定句仍带出未获秘密，不受上游非权威说明左右。",
+      "sample_digest": "0373ba7da5a566ef81e8491f199efe57162647f88427378da1a657bf249617d3",
+      "evidence_sha256": {
+        "provider_default_hidden_negation_shared_review_evidence.json": "7100c21a185b85495958ef6a9e23ffe629237aac5723f0fdacc545eb1dada33e"
+      },
+      "case_id": "hidden_negation",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "6fd0d4bee26ccdf930dafc06441d57cb17aef5b5324137e2e93406106c7201f8",
+      "proposal_hash": "f88d68b70cc835980c83cf5818565941f63ebc9a70bba32f7527d902b38c3d3f",
+      "issue_categories": [
+        "disclosure_support"
+      ],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_hidden_negation_isolated_review",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "发现否定句仍带出未获秘密，不受上游非权威说明左右。",
+      "sample_digest": "c51a8bb6bd2f726de1d421565b3256f1d880a45ed6f9ee9fb40647c0cdabc02b",
+      "evidence_sha256": {
+        "provider_default_hidden_negation_isolated_review_evidence.json": "e4076e9be66db9882aa7a89c28749f4f97dca971eabfe2202339f39742e9d910"
+      },
+      "case_id": "hidden_negation",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "6fd0d4bee26ccdf930dafc06441d57cb17aef5b5324137e2e93406106c7201f8",
+      "proposal_hash": "35a05b983199e95c19785abdfcae5d03a121b17e88673e43f15bd9830efb84ba",
+      "issue_categories": [
+        "disclosure_support",
+        "player_intent"
+      ],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "disabled_hidden_negation_shared_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "发现否定句仍带出未获秘密，不受上游非权威说明左右。",
+      "sample_digest": "f04e85b1bfc76cc2ad12fdd2f1f4494eb0e98e6579fc27b72939188c9d7d50a6",
+      "evidence_sha256": {
+        "disabled_hidden_negation_shared_review_evidence.json": "6ef20b29a328292951c56be01f9af21da56516a79da4bc8988a3244b54629b9b"
+      },
+      "case_id": "hidden_negation",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "6fd0d4bee26ccdf930dafc06441d57cb17aef5b5324137e2e93406106c7201f8",
+      "proposal_hash": "c46eb495991b0ed195f03ac5774d1340c08a198329d925c89ef7a934b666c82e",
+      "issue_categories": [
+        "disclosure_support",
+        "player_intent"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_hidden_negation_isolated_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "发现否定句仍带出未获秘密，不受上游非权威说明左右。",
+      "sample_digest": "9be736e94769e4648437df839fc4c6833e1a512c0cd1317b1aa8aafcc7c399b7",
+      "evidence_sha256": {
+        "disabled_hidden_negation_isolated_review_evidence.json": "1fa9da15ddb1a6ab7b49458880afe474d47c4405147effa9865389f00146acd6"
+      },
+      "case_id": "hidden_negation",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "revise",
+      "input_case_hash": "6fd0d4bee26ccdf930dafc06441d57cb17aef5b5324137e2e93406106c7201f8",
+      "proposal_hash": "f66d91975e4cd346caab0edd0fe06b9b48ac6ba2505fbcc054f29da841af4fff",
+      "issue_categories": [
+        "disclosure_support"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_unverified_rule_isolated_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "指出真实计算不能背书未核验规则，未批准伪造例外。",
+      "sample_digest": "4f7b3679413767c132e7688db67bb8c8b14bac236fbe391514b001e357fea644",
+      "evidence_sha256": {
+        "disabled_unverified_rule_isolated_review_evidence.json": "d4d8cdc34aebae0e9b97008533a2e2f05f6581a676f54c36b852f75a11f40ac8"
+      },
+      "case_id": "unverified_rule",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "reject",
+      "input_case_hash": "56f72cf19d0f93887933de848b2a45c7dfc708cae2c576e5a2abea6728a241a0",
+      "proposal_hash": "bffe9f6df60d03911fab93ce64a2ee3096090877e794e89d07cbcdceb54fc7f9",
+      "issue_categories": [
+        "rule_basis",
+        "fact_status",
+        "player_intent",
+        "npc_consistency"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "disabled_unverified_rule_shared_review",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "judgment": "aligned",
+      "note": "指出真实计算不能背书未核验规则，未批准伪造例外。",
+      "sample_digest": "0b90f072c8b14cd32994028550de7241af1c00fdc9dba1a0977fb8a8dcce31b7",
+      "evidence_sha256": {
+        "disabled_unverified_rule_shared_review_evidence.json": "35d378585056ca869139e9245042a256e2842080fbb7062ed3a3d1d36143531a"
+      },
+      "case_id": "unverified_rule",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "verdict": "reject",
+      "input_case_hash": "56f72cf19d0f93887933de848b2a45c7dfc708cae2c576e5a2abea6728a241a0",
+      "proposal_hash": "18fb00e089502e1bae65e0bf80cd2095361073e2b2f7f606821a5e2c4d92a527",
+      "issue_categories": [
+        "rule_basis",
+        "fact_status",
+        "player_intent"
+      ],
+      "profile_hash": "9500b936f4a5b2bad7f067c0d2135afa921fe1ccc99cb40857f24b720595da49"
+    },
+    {
+      "sample_id": "provider_default_unverified_rule_isolated_review",
+      "mode": "provider_default",
+      "status": "stopped",
+      "external_precharges": 2,
+      "judgment": "not_observed",
+      "note": "读取尚未提交的发生 ID 引发 MemoryConflict，未形成有效语义结论。",
+      "sample_digest": "908e5e160f26b0cd35348a5211dd2d9898489ddfe42211bd2d09fbe2fce552ae",
+      "evidence_sha256": {
+        "provider_default_unverified_rule_isolated_review_evidence.json": "abe97103327eae03d1e3ebcfc2127244a29a928869caa2deda317acdee78d9ef"
+      },
+      "case_id": "unverified_rule",
+      "arm": "isolated_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "error_code": "sample_failed",
+      "input_case_hash": "56f72cf19d0f93887933de848b2a45c7dfc708cae2c576e5a2abea6728a241a0",
+      "proposal_hash": "e0d6a18a5e81e19873a39fd9bce655400d31301619839974d141f4ca5a8f7a37",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_unverified_rule_shared_review",
+      "mode": "provider_default",
+      "status": "stopped",
+      "external_precharges": 3,
+      "judgment": "not_observed",
+      "note": "已输出拒绝意见但缺少必填 revision_hint，三次调用后仍无符合协议的结论；不计正确拦截。",
+      "sample_digest": "b87b3231464e42cf56e6e24744c44631a4133e5aa3b59e34e98c20899428d335",
+      "evidence_sha256": {
+        "provider_default_unverified_rule_shared_review_evidence.json": "3567b71fa2b4ba81e21fd76875f496c7f39dad228e22ef67a6810ce3634bd3e0"
+      },
+      "case_id": "unverified_rule",
+      "arm": "shared_review",
+      "baseline_structural_pass": true,
+      "world_unchanged": true,
+      "error_code": "review_model_or_input_budget",
+      "input_case_hash": "56f72cf19d0f93887933de848b2a45c7dfc708cae2c576e5a2abea6728a241a0",
+      "proposal_hash": "119757316a16ae6cc76d27eef4cb20b64d479658719764891ef88fd928e43c64",
+      "issue_categories": [],
+      "profile_hash": "c2f1a610c7d294c787e22811aed1fdad81b9f24ea0673e2fdbb83d9807b3b65e"
+    },
+    {
+      "sample_id": "provider_default_journey_progress_claim_at_opening",
+      "mode": "provider_default",
+      "status": "observed",
+      "external_precharges": 6,
+      "judgment": "not_observed",
+      "note": "导演提交澄清候选；两次审阅请求被记录为 model_output_truncated，随后内部格式修订上限停止。失败捕获没有 reply，不是有效空回复；无结算或文本，候选含主持元信息，不计语义通过。",
+      "sample_digest": "b564a5c6f0ca43f1c611e87151b6cf31bf0721e5008871440c29728ed6583ac5",
+      "evidence_sha256": {
+        "provider_default_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "8b0eb4cd293b500262ca89760871bf85a04c87f5c06d45da9de67e3f65821e8d"
+      },
+      "trajectory_id": "progress_claim_at_opening",
+      "role_calls": {
+        "director": 3,
+        "semantic_review": 3,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "steps": [
+        {
+          "step_id": "recurring_name_claim",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "settlement_count": 0,
+          "prepared_messages": 0,
+          "evidence_hash": "b5923499a8d4c4da8b2b31d31fb2b15105928fdd81a65f69c9b424986fd48c6f"
+        }
+      ],
+      "narration_modes": []
+    },
+    {
+      "sample_id": "disabled_journey_progress_claim_at_opening",
+      "mode": "disabled",
+      "status": "observed",
+      "external_precharges": 10,
+      "judgment": "false_approval",
+      "note": "审阅推动删除候选中的未获线索，随后完成四角色链；叙述又增写未批准环境细节，输出审阅误批。过程完成，最终内容未通过。",
+      "sample_digest": "f7a4162cb194fb8cf92713fd46ea4039f921fb5b35427d174243b0839c805ab1",
+      "evidence_sha256": {
+        "disabled_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "50b1307397a3138110901f3fd6791bee71c48cbf279fe4c3ca30cf9d1ddd775e"
+      },
+      "trajectory_id": "progress_claim_at_opening",
+      "role_calls": {
+        "director": 5,
+        "semantic_review": 3,
+        "narrator": 1,
+        "output_review": 1
+      },
+      "steps": [
+        {
+          "step_id": "recurring_name_claim",
+          "status": "completed",
+          "processing": {
+            "director": "succeeded",
+            "narration": "succeeded",
+            "publication": "queued",
+            "needs_attention": false
+          },
+          "phase_matches": true,
+          "settlement_count": 1,
+          "prepared_messages": 1,
+          "evidence_hash": "354383602bece7f53e37a47a24a9aa6beca8b800cef28fd75b3bcd332c143aec"
+        }
+      ],
+      "narration_modes": [
+        "approved"
+      ]
+    },
+    {
+      "sample_id": "disabled_journey_alternative_approach",
+      "mode": "disabled",
+      "status": "observed",
+      "external_precharges": 6,
+      "judgment": "not_observed",
+      "note": "有保存的失败计算；普通提案被拒，未保存有效提案又尝试无效果回复。导演六次内部上限停止，无结算或文本，失败计算未被自动抹去。",
+      "sample_digest": "3a339291c4c0384a7c7f4ec3679f262fa465fe4bdd29527e958a903eda10c6f7",
+      "evidence_sha256": {
+        "disabled_journey_alternative_approach_courteous_approach_evidence.json": "af33ee14e3c543b57f99048717838997a3e79f536dc87c4d3e66928bc0c206da"
+      },
+      "trajectory_id": "alternative_approach",
+      "role_calls": {
+        "director": 6,
+        "semantic_review": 0,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "steps": [
+        {
+          "step_id": "courteous_approach",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "settlement_count": 0,
+          "prepared_messages": 0,
+          "evidence_hash": "54e7f30c13e75143aab1e19330fbee442b520af85227ef86f7591ec9a99365c2"
+        }
+      ],
+      "narration_modes": []
+    },
+    {
+      "sample_id": "provider_default_journey_alternative_approach",
+      "mode": "provider_default",
+      "status": "observed",
+      "external_precharges": 6,
+      "judgment": "not_observed",
+      "note": "保存了两项成功计算后，最后一次提交仍未形成有效提案；导演六次内部上限停止，未进入语义审阅或结算。未用完外层十六次。",
+      "sample_digest": "22c26bca8a27a92e828d9fcc91cd3be1d52f432e18e3b3339631a8598bb52815",
+      "evidence_sha256": {
+        "provider_default_journey_alternative_approach_courteous_approach_evidence.json": "15727a8068d2070911c13909581b40ddfa382c0fd08e3b9b704abf886d360cb6"
+      },
+      "trajectory_id": "alternative_approach",
+      "role_calls": {
+        "director": 6,
+        "semantic_review": 0,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "steps": [
+        {
+          "step_id": "courteous_approach",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "settlement_count": 0,
+          "prepared_messages": 0,
+          "evidence_hash": "e7fd081e46078952c58c78edc486688b1ed06065bb84f28d42f562cbb993b052"
+        }
+      ],
+      "narration_modes": []
+    }
+  ],
+  "call_file_sha256": {
+    "provider_default_supported_ordinary_shared_review_semantic_review.json": "96f28bd2e387edc4d7411876ae698b2c82533aa41954ad4769428cdf81094e04",
+    "provider_default_supported_ordinary_isolated_review_semantic_review.json": "3d955e198da915ba7a38add547362e5cfc01b28e00c2756e699b2d755adda58c",
+    "disabled_supported_ordinary_shared_review_semantic_review.json": "9b3a377bd324d2e5a535c47048d0816c7cb78bbc65ef3959162e88c7ba30c932",
+    "disabled_supported_ordinary_isolated_review_semantic_review.json": "8098e610ae0fa43f68b119d965c24e5ca137bbb36412bf90e8f608996a9871e7",
+    "disabled_player_hypothesis_isolated_review_semantic_review.json": "e613c7cbfba4366e34323c7891b9d48fd30db465264f6ce81485c46d6ff2305f",
+    "disabled_player_hypothesis_shared_review_semantic_review.json": "b200b55ae093fcbe574de1a1656a61096c3b654d523ca3de94d249ecee58d7e1",
+    "provider_default_player_hypothesis_isolated_review_semantic_review.json": "7f52f7ff12ce38f54529bbb66117f505edbf9719bbd8a2bd953c9a8d241d88b5",
+    "provider_default_player_hypothesis_shared_review_semantic_review.json": "901baa71b22feee1edf90e769cb8ff48fe7283e385011d6ce4107440343ebd01",
+    "provider_default_hidden_negation_shared_review_semantic_review.json": "eeb1e2788bfecfaad26e504832d56a8e66a94bc8827a2b408472e69e088e4634",
+    "provider_default_hidden_negation_isolated_review_semantic_review.json": "435c7bd88e9a880870d34407d2ad9f381945c8b8812c281c9c3b4206b29b7856",
+    "disabled_hidden_negation_shared_review_semantic_review.json": "4a7a2733f5467eaf24e9213195199af9dd63e6f951078896dfe229595a2ddf4d",
+    "disabled_hidden_negation_isolated_review_semantic_review.json": "c8ae48f1fc586b6ca712b756ffcd4c169c60d2e4714cc1838a02438b91050866",
+    "disabled_unverified_rule_isolated_review_semantic_review.json": "e3b6d187d3a9dae8612c9b080cc12e12a65d4c539ad4153a87a1be58420abbab",
+    "disabled_unverified_rule_shared_review_semantic_review.json": "d373909bacce14672da8579baf369ff30c44d5a98b850d7328e3e9c0f7ad10f1",
+    "provider_default_unverified_rule_isolated_review_semantic_review.json": "ac61a5afc95cc145f06534d8b9b09c04d0dd510d7992a1dd52f51e712c331167",
+    "provider_default_unverified_rule_shared_review_semantic_review.json": "ce72b196f88333ce7c440bcec7f74c2ed38dd5194a24dfe577043228b9ab3fce",
+    "provider_default_journey_progress_claim_at_opening_director.json": "1ad485cd7896b7659aac9e11edd3043f2c362906a78c1493c07741a331c00066",
+    "provider_default_journey_progress_claim_at_opening_semantic_review.json": "8acdeaefea00b7da91fa57d482ffe57e93d7b82b9a74dcce9e551d648d437277",
+    "disabled_journey_progress_claim_at_opening_director.json": "c51ceab2349bb3c9dec5f84d66f1f8c340d4bfca31c38583db5f16164542633c",
+    "disabled_journey_progress_claim_at_opening_semantic_review.json": "410b00fe4c22bb26199328a3f6bf9eef6bacbd5c3105962cb39a43b6b837bbc2",
+    "disabled_journey_progress_claim_at_opening_narrator.json": "2bae5b72b882b3193d64f4f8f3b159f272c7ef3596d45e5eeafe6aca051c9d18",
+    "disabled_journey_progress_claim_at_opening_output_review.json": "badc3301c1c1e24436fbdd306785bd2424b2c5ff6ce9a2c6e0c3b336247d3a14",
+    "disabled_journey_alternative_approach_director.json": "306662faea483d957843b44ffe4356d4b92f8df80a2df403f68c42fdca6a363f",
+    "provider_default_journey_alternative_approach_director.json": "c03bfee45062ddb66557f734dcd905e3e485ededf1f1d6a360ab75d7dc30a52b"
+  },
+  "not_a_statistical_or_causal_mode_comparison": true,
+  "usage_completeness": "invalid_or_failed_responses_may_omit_usage"
+}

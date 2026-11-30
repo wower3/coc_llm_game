@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>追书人 · 三种结构图对照</title>
+<style>
+:root{--paper:#f5f2ea;--card:#fffdf7;--ink:#222f2c;--muted:#58625c;--line:#d8d3c6;--green:#254639;--green-lite:#e4eee7;--purple:#454477;--purple-lite:#ececf7;--amber:#70461f;--amber-lite:#fff1d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC","SimSun",serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.hero{background:#233b33;color:#fbf7ec;padding:25px max(clamp(16px,4vw,48px),calc((100vw - 1530px)/2));border-bottom:3px solid #b39365}
+.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.2}
+.hero p{color:#dbe4db;margin-top:7px}
+main{width:min(100%,1530px);margin:auto;padding:19px clamp(14px,3vw,32px) 24px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+.intro p{color:var(--muted)}
+.legend{display:flex;gap:5px 12px;align-items:center;flex-wrap:wrap;font-size:12px}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend span::before{content:"";width:9px;height:9px;border-radius:2px;background:#7f9a8b}
+.legend .lg-condition::before{background:#9d9ac8}
+.legend .lg-issue::before{background:#c69850}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.option{background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 8px 27px #3c382b13;min-width:0;display:flex;flex-direction:column}
+.option>header{padding:13px 13px 10px;border-bottom:1px solid #e6dfd0}
+.option h2{font-size:23px;line-height:1.25}
+.option>header p{font-size:13px;color:var(--muted);margin-top:5px}
+.diagram{padding:11px 10px;min-height:345px;font-size:12px}
+.phase,.room,.condition,.issue,.event{padding:4px 6px;border-radius:5px;line-height:1.4}
+.phase{background:var(--green);color:#fff;font-weight:650}
+.room{background:var(--green-lite);color:#284a3b}
+.condition{background:var(--purple-lite);color:var(--purple)}
+.issue{background:var(--amber-lite);color:var(--amber)}
+.event{background:#f1eee5;border:1px solid #ded8cc;display:flex;align-items:center;justify-content:center}
+.bypass{padding:3px 6px;border:1px dashed #a58462;border-radius:5px;color:#684f38}
+.option>footer{padding:9px 13px;border-top:1px solid #e6dfd0;margin-top:auto;font-size:12px;color:var(--muted)}
+.tree{display:grid;justify-items:center;gap:3px}
+.tree>.phase{min-width:90px;text-align:center}
+.tree>.condition{max-width:90%;text-align:center}
+.vertical-arrow{height:14px;line-height:13px;color:var(--green);font-weight:700}
+.branch-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 9px;position:relative}
+.branch-grid::before,.branch-grid::after{content:"";position:absolute;left:24%;right:24%;border:1px solid #819588;height:6px;pointer-events:none}
+.branch-grid::before{top:2px;border-bottom:0}
+.branch-grid::after{bottom:1px;border-top:0}
+.branch-line{display:grid;align-content:start;justify-items:start;gap:4px;background:#f7f5ed;border:1px solid var(--line);border-radius:6px;padding:6px}
+.branch-line .room{width:100%}
+.branch-line b{color:#284539}
+.line-arrow{color:var(--green);font-weight:700}
+.lanes{display:grid;gap:5px}
+.lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.lane>*{min-width:0;text-align:center;overflow-wrap:anywhere}
+.lane header{grid-column:1/-1;color:var(--muted);text-align:left;font-weight:650}
+.lane .phase{padding:4px 2px}
+.lane .room{display:flex;align-items:center;justify-content:center;border:1px solid #c1d4c8;position:relative}
+.lane .room:not(:last-child)::after{content:"›";position:absolute;right:-5px;color:var(--green);background:var(--card);z-index:1}
+.lane .empty{border-bottom:1px dashed #b7a17b;align-self:center}
+.lane-notes{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.layer{display:grid;gap:8px}
+.level-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.level-top button{border:1px solid #9eb6a7;background:var(--green-lite);color:var(--green);padding:7px 2px;border-radius:5px;font-size:12px}
+.level-top button[aria-pressed=true]{background:var(--green);color:#fff;font-weight:650}
+.layer-details{border:1px solid #dbd5c5;border-radius:6px;padding:8px;background:#f7f5ec}
+.layer-details h3{font-size:14px;margin:0 0 7px}
+.layer-details p{margin:3px 0 6px}
+.layer-details ul{margin:3px 0 8px;padding-left:17px}
+.layer-details li+li{margin-top:5px}
+.layer-details .condition,.layer-details .issue,.layer-details .bypass{display:block;margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:980px){.compare{grid-template-columns:1fr}.option .diagram{min-height:0}.option{max-width:640px;width:100%;margin:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><h1>《追书人》结构图样式对照</h1><p>用同一组阶段、房间和分支，对比三种读法。</p></header>
+<main>
+  <div class="intro">
+    <p>取墓碑与夜间监视两条路线作示例，两条都可提前未解结案。</p>
+    <div class="legend" aria-label="图例"><span>房间或所在场景</span><span class="lg-condition">转换条件</span><span class="lg-issue">规则待确认</span></div>
+  </div>
+  <div class="compare">
+    <section class="option" id="option-a" aria-labelledby="title-a">
+      <header><h2 id="title-a">A · 分支流程图</h2><p>沿箭头从上往下看，先看到哪里分岔、哪里会合。</p></header>
+      <div class="diagram tree">
+        <div class="phase">自由调查</div>
+        <div class="vertical-arrow" aria-hidden="true">↓</div>
+        <div class="condition">已有线索支持具体行动，玩家开始行动</div>
+        <div class="phase">聚焦行动</div>
+        <div class="branch-grid">
+          <div class="branch-line">
+            <b>查墓碑、搜隧道</b>
+            <div class="room">公墓入口 <span class="line-arrow">→</span> 碑旁</div>
+            <div class="condition">实际到碑旁并查看，成功才见足迹</div>
+            <div class="room">陵墓门外 <span class="line-arrow">→</span> 地下隧道</div>
+            <div class="condition">通路可用，并实际下去</div>
+          </div>
+          <div class="branch-line">
+            <b>夜间监视</b>
+            <div class="room">金博尔宅或公墓</div>
+            <div class="condition">实际设岗，按当晚检定结果主持</div>
+            <div class="issue">待确认 · 夜间边界</div>
+          </div>
+        </div>
+        <div class="condition">实际遇见对方</div>
+        <div class="phase">实际接触</div>
+        <div class="vertical-arrow" aria-hidden="true">↓</div>
+        <div class="phase">尾声与结算</div>
+        <div class="bypass">自由调查或聚焦行动 ···→ 也可未解结案</div>
+      </div>
+      <footer>适合通读主线和分岔。分支越多，图越容易变长。</footer>
+    </section>
+
+    <section class="option" id="option-b" aria-labelledby="title-b">
+      <header><h2 id="title-b">B · 阶段泳道图</h2><p>阶段横着看，路线分行看，便于比较各自经过哪些房间。</p></header>
+      <div class="diagram lanes">
+        <div class="lane" aria-label="阶段">
+          <div class="phase">自由调查</div><div class="phase">聚焦行动</div><div class="phase">实际接触</div><div class="phase">尾声</div>
+        </div>
+        <div class="lane">
+          <header>墓碑与隧道路线</header>
+          <div class="room">公墓入口</div><div class="room">碑旁<br>陵墓<br>地下隧道</div><div class="room">隧道相遇</div><div class="event">按结果结案</div>
+        </div>
+        <div class="lane-notes"><span class="condition">碑旁成功才见足迹</span><span class="condition">通路可用且实际下去</span></div>
+        <div class="lane">
+          <header>夜间监视路线</header>
+          <div class="room">宅邸或公墓</div><div class="event">原地设岗</div><div class="event">监视后相遇</div><div class="event">按结果结案</div>
+        </div>
+        <div class="lane-notes"><span class="condition">当晚实际设岗</span><span class="issue">待确认 · 夜间边界</span></div>
+        <div class="lane">
+          <header>提前收束</header>
+          <div class="room">任意调查地</div><div class="empty" aria-hidden="true"></div><div class="empty" aria-hidden="true"></div><div class="bypass">未解结案</div>
+        </div>
+        <div class="lane-notes"><span class="condition">进入聚焦须有依据并开始行动</span><span class="condition">实际遇见才进入接触</span></div>
+      </div>
+      <footer>适合核对同一阶段的不同路线和场景。读一条路线需要横向浏览。</footer>
+    </section>
+
+    <section class="option" id="option-c" aria-labelledby="title-c">
+      <header><h2 id="title-c">C · 分层总览图</h2><p>上层一直显示四个阶段。点阶段，在下层展开房间、分支和条件。</p></header>
+      <div class="diagram layer" id="layer">
+        <div class="level-top" id="layer-controls" aria-label="展开阶段">
+          <button type="button" data-stage="free" aria-controls="stage-free" aria-pressed="false">自由调查</button>
+          <button type="button" data-stage="focus" aria-controls="stage-focus" aria-pressed="true">聚焦行动</button>
+          <button type="button" data-stage="contact" aria-controls="stage-contact" aria-pressed="false">实际接触</button>
+          <button type="button" data-stage="end" aria-controls="stage-end" aria-pressed="false">尾声结算</button>
+        </div>
+        <div class="layer-details" id="stage-free" hidden>
+          <h3>自由调查 · 从金博尔宅出发</h3>
+          <p>邻居、公墓、图书馆、警方、报社、书房可以任选和重访。</p>
+          <span class="condition">本局线索能支持具体行动且玩家开始行动时，可聚焦。</span>
+          <span class="bypass">调查证据有限，也可结束并保留谜团。</span>
+        </div>
+        <div class="layer-details" id="stage-focus">
+          <h3>聚焦行动 · 两条示例路线</h3>
+          <ul>
+            <li><strong>查墓碑</strong>　公墓入口 → 碑旁 → 陵墓 → 地下隧道。</li>
+            <li><strong>设岗监视</strong>　金博尔宅或公墓 → 当晚实际设岗并做幸运检定。</li>
+          </ul>
+          <span class="condition">碑旁搜索成功才见足迹。通路可用并发现隧道后，是否下去由玩家选择。</span>
+          <span class="issue">待确认 · 夜间起止与最后一晚如何绑定</span>
+        </div>
+        <div class="layer-details" id="stage-contact" hidden>
+          <h3>实际接触 · 两条路径共用对白</h3>
+          <p>在隧道返回途中相遇，或监视后跟上并接触。根据实际见面经过处理交谈。</p>
+          <span class="condition">实际遇见且交谈发生后，才能获得这次谈话中的真相。</span>
+          <span class="issue">待确认 · 不同场景再次目击时的理智结算</span>
+        </div>
+        <div class="layer-details" id="stage-end" hidden>
+          <h3>尾声 · 按本局结果处理</h3>
+          <p>可回宅邸报告，也可能从疗养院的后续进入尾声。玩家也可以未解结案。</p>
+          <span class="condition">结案后根据实际资格处理报酬和其它结局效果。</span>
+        </div>
+      </div>
+      <footer>适合先扫全局，再审一个阶段。一次展开一组条件，跨阶段比较时需要切换。</footer>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const controls=document.getElementById("layer-controls");
+const stages=[...controls.querySelectorAll("button[data-stage]")];
+controls.addEventListener("click",event=>{
+  const picked=event.target.closest("button[data-stage]");
+  if(!picked)return;
+  for(const choice of stages){
+    const active=choice===picked;
+    choice.setAttribute("aria-pressed",String(active));
+    document.getElementById(choice.getAttribute("aria-controls")).hidden=!active;
+  }
+});
+</script>
+</body>
+</html>

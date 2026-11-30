@@ -1,0 +1,223 @@
+{
+  "schema_version": "e005b-verification-summary-1",
+  "date": "2026-11-07",
+  "task_id": "E-005b",
+  "status": "component_complete_parent_in_progress",
+  "room_rules_version_unchanged": "coc7-basic-1",
+  "program_checks": {
+    "new": 32,
+    "new_seconds": 1.172,
+    "related_earlier": 172,
+    "related_seconds": 14.161,
+    "final_discovered": 928,
+    "final_executed": 846,
+    "final_skipped": 82,
+    "final_seconds": 74.429,
+    "prior_seconds": 83.5
+  },
+  "mysql": {
+    "version": "5.7.24",
+    "local_isolated": true,
+    "tests_per_run": 3,
+    "passed_runs": 2,
+    "seconds": [
+      1.716,
+      1.382
+    ],
+    "owned_remaining": 0,
+    "legacy_tables_unchanged": true,
+    "all_table_names_unchanged": true
+  },
+  "static": {
+    "python_files": 340,
+    "documents": 6,
+    "links": 262,
+    "tasks": 62,
+    "task_statuses": {
+      "已完成": 49,
+      "已取消": 1,
+      "进行中": 2,
+      "未开始": 10
+    },
+    "logs": 257,
+    "changes": 81,
+    "validations": 148,
+    "dependencies": "acyclic",
+    "legacy_gameplay_exact_hash": "a2da3874695c60130ad747b7b001ad641aa71358b557f32c00a23f162837a968"
+  },
+  "baseline_content_version": "0.1.0-draft.1",
+  "baseline_confirmed_sources": 13,
+  "full_publication_blockers_remaining": 4,
+  "published": false,
+  "provider_model_calls": 0,
+  "full_gameplay_acceptance": false,
+  "old_model_precharges_preserved": 25,
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "226911c8ab4526904c4820aa4118987aabd426e244e82002ffd4bdf5004e2906"
+    },
+    {
+      "path": "docs/项目施工文档.md",
+      "sha256": "cb842515229ec68938f289713de01ead4c3939c7fc7c622cbeeaea5481aa9239"
+    },
+    {
+      "path": "docs/方案B_Agent导演中心修订.md",
+      "sha256": "8328a70c8b57d28a1f2d86b0d59e1e16068bef689fbddacc8549523e23141860"
+    },
+    {
+      "path": "docs/E005_模组规则施工说明.md",
+      "sha256": "d8754eb2bd3482d5f37f5d87567770551a3f9479ff9bc20d22616766ea3a50e8"
+    },
+    {
+      "path": "docs/E005b_时间资源状态与机会施工说明.md",
+      "sha256": "55e24b6ace28b0b1ae0bcbe8e2178692b5fb9e6c36da773137e0fa25c83b91ac"
+    },
+    {
+      "path": "docs/验收报告/E005b_时间资源状态与机会验收_20261107.md",
+      "sha256": "b8a49042d21067fbb6f03868a58b45115c0c5f03e144c9a3b9a2eade9c69eebc"
+    },
+    {
+      "path": "src_test/domain/game/capabilities.py",
+      "sha256": "35f21c1625f270f6983b45ea37af5e977f238ce037b11f14ff1704ea4c9b4a35"
+    },
+    {
+      "path": "src_test/domain/game/checks.py",
+      "sha256": "b1a3f31dd8f7b39ef5b2b7959c1c5609870f3ec67b604eb05da00d13a163aab8"
+    },
+    {
+      "path": "src_test/domain/game/context.py",
+      "sha256": "dbaaadc745cad645eee36d99f11abbd118e2751a2c966bbdb7aadcaaab1c3577"
+    },
+    {
+      "path": "src_test/domain/game/director_actions.py",
+      "sha256": "1fd02e572694cbeb9790da4b5c6e35b8fa0732f2724179ed5fa49ae4dfd6392f"
+    },
+    {
+      "path": "src_test/domain/game/opening.py",
+      "sha256": "f29924fe44d430d6590c4a64bddaeae0186c9837a2e2adf999b339de0e910ba0"
+    },
+    {
+      "path": "src_test/domain/game/review.py",
+      "sha256": "4f54ba1b1511959c81c535b103aded7fcb09780e5bc442e447f3e1afbaf77c90"
+    },
+    {
+      "path": "src_test/domain/game/settlement.py",
+      "sha256": "29eae53bab33929c1865be74a2fedda53ef814be7a55c1b9fef4dbfbb9bb56a9"
+    },
+    {
+      "path": "src_test/domain/game/storage.py",
+      "sha256": "01fc537a766a04a0810e91fe2a00f543c3f973b737ae59e50715a73d9f30df86"
+    },
+    {
+      "path": "src_test/domain/game/gameplay.py",
+      "sha256": "a2da3874695c60130ad747b7b001ad641aa71358b557f32c00a23f162837a968"
+    },
+    {
+      "path": "src_test/service/check_service.py",
+      "sha256": "86b3159b91e04114da9da747f564fcd9ebba280abb3f3ce5ab0c6598abaff334"
+    },
+    {
+      "path": "src_test/service/gameplay_service.py",
+      "sha256": "0a51abd06fd3f1de34fc156686500cc1b589996026582dc974d4bafaa47107fe"
+    },
+    {
+      "path": "src_test/service/opening_service.py",
+      "sha256": "281f9bbd44b1f82b9106eff616ce0f596b450a8db9d0146890364eece8038533"
+    },
+    {
+      "path": "src_test/service/opportunity_service.py",
+      "sha256": "0f0d859e7a939507075120827d5bed0802e4329b2252a0a0c545904b93ff7f34"
+    },
+    {
+      "path": "src_test/service/room_state_service.py",
+      "sha256": "4c755b83a7a3ca1c44d8c852d44ef7598a77a51682fca1678191fe4d1b51506b"
+    },
+    {
+      "path": "src_test/service/runtime_history.py",
+      "sha256": "34ce88d0a47334dd93c2625847383e1fcfc424fbd99c3cdd811d4d088f14ee07"
+    },
+    {
+      "path": "src_test/service/settlement_service.py",
+      "sha256": "d71f4d4dec637f3cfe33164fd008b5f7ee7a83b0435eff9e2d99cef7a7a32660"
+    },
+    {
+      "path": "src_test/service/harness/context_manager.py",
+      "sha256": "03289ee469bcaa533bb19427a36354da4eb89e371eba75c3c8a65425230543d1"
+    },
+    {
+      "path": "src_test/service/harness/director_actions.py",
+      "sha256": "10dd940027d6ddb91890389b74f2a8ac525f598d2167abe6d3eafed0fdb3195b"
+    },
+    {
+      "path": "src_test/service/harness/prompts/director_actions.md",
+      "sha256": "5730bdef6f079e18370a56fc15709fe5a00ab6c0305cc731228c536553dfce41"
+    },
+    {
+      "path": "tests/gameplay_capability_fixtures.py",
+      "sha256": "e1b575d0926a39bf7a61a268c3793e43713d8a80a597276698b37884dbb41379"
+    },
+    {
+      "path": "tests/test_gameplay_capabilities.py",
+      "sha256": "fa7080aefa538a3974458a258b5603590459e885cf8d95719f909925f70becab"
+    },
+    {
+      "path": "tests/test_gameplay_harness.py",
+      "sha256": "0794d1e7f3069678b3dc7b924adf931d32221927a496df3a64ea30458b155688"
+    },
+    {
+      "path": "tests/test_mysql_gameplay.py",
+      "sha256": "b21b5c9c22a6ea234aa3e972b886d21c7e634f783481e7bde1a27c3867b19835"
+    },
+    {
+      "path": "scenarios/confirmations/kimball_missing_books/0.1.0-draft.1.json",
+      "sha256": "f871e083d760bfcec565298b41ef1e8ad4c0358cc824496ec5622690c6700f14"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/material.json",
+      "sha256": "523334de578911d98af0f1cf2969c1a3474f2432dc54c92a550de8d9d17e63a9"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/review_manifest.json",
+      "sha256": "37bd18d39cc31061a4bb9755522731775161bbe40ee0479b7cfe843d787916ef"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/rule_gaps.json",
+      "sha256": "924e8d2e8e4f62e1e2ba50668af3bc5600753c2c2dc3d0403b805b3b2c838b0e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/scenario.json",
+      "sha256": "a151379432b77dc97a4670975c2da7a1b1a9ae62418c80f2a8c6d4709e51d41e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/source_coverage.json",
+      "sha256": "6a3327d43aeab0422739944c7bde53ab08d16aadacce6092d545a3bc8f8b7756"
+    }
+  ],
+  "private_evidence": [
+    {
+      "path": ".local/test_results/e005b/default_unittest.txt",
+      "sha256": "b88b26cc9258a7c26d91baeddc978ad6747f52e2167e6b2ea7ac0dce58605fe9"
+    },
+    {
+      "path": ".local/test_results/e005b/default_unittest_run1.txt",
+      "sha256": "f4fb3e114c5b2307938f7f4a7771075ae5bacb63ecd6107bbfa141ac7f48ff81"
+    },
+    {
+      "path": ".local/test_results/e005b/related_unittest.txt",
+      "sha256": "6100e1d59dce07606a319b579d998f184d8de438ddebd57ec1954e91973ab287"
+    },
+    {
+      "path": ".local/test_results/e005b/mysql_summary.json",
+      "sha256": "76c46ffe9d11b18bbfdd694d644eeb27e3d6e65033a06ef0bbb93d9f76753ff4"
+    },
+    {
+      "path": ".local/test_results/e005b/mysql_summary_run1.json",
+      "sha256": "76c46ffe9d11b18bbfdd694d644eeb27e3d6e65033a06ef0bbb93d9f76753ff4"
+    },
+    {
+      "path": ".local/test_results/e005b/baseline.json",
+      "sha256": "45d78d89b23104cdb45f370289b99b7bb9003b60932d89ccbbaf27af8c26e882"
+    }
+  ]
+}

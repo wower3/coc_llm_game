@@ -1,0 +1,425 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实际游戏限额 · CHG-234</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#243247;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1320px;margin:auto;padding:25px}section{background:white;border:1px solid #dbe3ee;border-radius:9px;padding:20px;margin:18px 0}h1{font-size:28px}h2{font-size:21px}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{padding:8px;vertical-align:top;text-align:left;border-bottom:1px solid #dfe7f0;overflow-wrap:anywhere}code{font-size:13px;overflow-wrap:anywhere}a{color:#235d9b}nav{display:flex;gap:16px;flex-wrap:wrap}.notice{padding:15px;background:#edf6ff;border-left:4px solid #4779aa}strong{color:#175e87}details{margin:14px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 ui-monospace,Consolas,"Microsoft YaHei",monospace;background:#f4f7fb;padding:14px}@media(max-width:650px){main{padding:10px}section{padding:12px}td,th{font-size:12px;padding:4px}h1{font-size:23px}}</style><main><h1>实际游戏限额：基础配置与试玩配置</h1><p>CHG-234 · 2026-11-26 · 从真实配置加载器和Harness装配读取 · 不含凭据</p><nav><a href="#models">模型上限</a><a href="#execution">完整执行预算</a><a href="#extra">超时／重试</a><a href="#controls">配置入口</a><a href="game-limits.json" download>下载完整配置JSON</a></nav>
+<section><p class="notice"><strong>已将审阅缺省输出上限8192→32768。</strong>本机加载器已实际读到32768，试玩启动不再把它误当成统一的16384。导演、场景条件、调用次数、修订次数、超时和思考模式保留原配置。可选输出审阅复用同一review设置，亦为32768。</p><p>当前游戏服务未启动；本次检查的是下一次启动／新工作将使用的实际装配值，不能声称旧房已热加载。旧房存储没有操作。旧在途工作不能静默更换配置，必须保留原配置恢复或另行维护。</p><p>之前说的“正式8192”指基础加载器。试玩启动原本另把导演／审阅／叙述至少提高到16384，执行次数也另行放宽。此前离线诊断的倍率1／未放宽配置与试玩默认值不同。</p></section>
+<section id="models"><h2>全部模型角色与单次参数</h2><p>输出上限单位为token；包括提供方计入的思考。超时单位为秒。默认approved_source不调用叙述／输出审阅模型；场景条件仅真实换场才调用；拆解发生在开局前。</p><table><thead><tr><th>角色</th><th>模型</th><th>正式输出上限</th><th>试玩输出上限</th><th>超时</th><th>思考模式</th><th>温度</th><th>JSON模式</th></tr></thead><tbody><tr><td>导演</td><td>deepseek-flash</td><td>8,192</td><td>16,384</td><td>180.0</td><td>provider_default</td><td>0.7</td><td>True</td></tr><tr><td>独立审阅</td><td>deepseek-flash</td><td>32,768</td><td>32,768</td><td>180.0</td><td>provider_default</td><td>0.1</td><td>True</td></tr><tr><td>场景条件Agent</td><td>deepseek-flash</td><td>8,192</td><td>16,384</td><td>180.0</td><td>provider_default</td><td>0.7</td><td>True</td></tr><tr><td>可选叙述</td><td>deepseek-flash</td><td>8,192</td><td>16,384</td><td>180.0</td><td>provider_default</td><td>0.7</td><td>False</td></tr><tr><td>可选输出审阅</td><td>deepseek-flash</td><td>32,768</td><td>32,768</td><td>180.0</td><td>provider_default</td><td>0.1</td><td>True</td></tr><tr><td>剧本拆解</td><td>deepseek-flash</td><td>8,192</td><td>8,192</td><td>180.0</td><td>provider_default</td><td>0.7</td><td>True</td></tr><tr><td>旧摘要配置（当前不自动调用）</td><td>Qwen/Qwen3-8B</td><td>8,192</td><td>8,192</td><td>60.0</td><td>provider_default</td><td>0.7</td><td>False</td></tr></tbody></table></section>
+<div id="execution"></div><section><h2>整轮共享额度</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>全角色模型调用总次数<br><code>max_model_calls</code></td><td>24</td><td>120</td><td>48</td></tr><tr><td>全角色工具调用总次数<br><code>max_tool_calls</code></td><td>48</td><td>192</td><td>96</td></tr><tr><td>累计输入字符<br><code>max_total_input_chars</code></td><td>1,200,000</td><td>4,000,000</td><td>2,400,000</td></tr><tr><td>执行时间窗口（秒，待玩家确认时暂停）<br><code>max_elapsed_seconds</code></td><td>1,800</td><td>3,600</td><td>3,600</td></tr></tbody></table></section><section><h2>导演</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>模型调用次数<br><code>max_model_calls</code></td><td>6</td><td>48</td><td>12</td></tr><tr><td>工具次数<br><code>max_tool_calls</code></td><td>16</td><td>64</td><td>32</td></tr><tr><td>导演修订次数<br><code>max_revisions</code></td><td>4</td><td>16</td><td>8</td></tr><tr><td>单次输入字符<br><code>max_input_chars</code></td><td>100,000</td><td>200,000</td><td>200,000</td></tr><tr><td>累计输入字符<br><code>max_total_input_chars</code></td><td>400,000</td><td>2,000,000</td><td>800,000</td></tr><tr><td>单次模型回复序列化字符（不含私有思考原文）<br><code>max_output_chars</code></td><td>24,000</td><td>48,000</td><td>48,000</td></tr></tbody></table></section><section><h2>独立审阅</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>模型调用次数<br><code>max_model_calls</code></td><td>8</td><td>30</td><td>16</td></tr><tr><td>工具次数（当前未挂载）<br><code>max_tool_calls</code></td><td>16</td><td>64</td><td>32</td></tr><tr><td>新候选审阅请求次数<br><code>max_requests</code></td><td>3</td><td>10</td><td>6</td></tr><tr><td>格式修复次数（每个候选）<br><code>max_format_revisions</code></td><td>1</td><td>3</td><td>2</td></tr><tr><td>语义退回被应用的次数<br><code>max_semantic_revisions</code></td><td>2</td><td>5</td><td>4</td></tr><tr><td>单次输入字符<br><code>max_input_chars</code></td><td>100,000</td><td>200,000</td><td>200,000</td></tr><tr><td>累计输入字符<br><code>max_total_input_chars</code></td><td>600,000</td><td>2,000,000</td><td>1,200,000</td></tr><tr><td>单次模型回复序列化字符（不含私有思考原文）<br><code>max_output_chars</code></td><td>20,000</td><td>40,000</td><td>40,000</td></tr></tbody></table></section><section><h2>专职场景条件Agent</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>调用次数<br><code>max_calls</code></td><td>3</td><td>3</td><td>3</td></tr><tr><td>单次输入字符<br><code>max_input_chars</code></td><td>150,000</td><td>150,000</td><td>150,000</td></tr><tr><td>返回content字符<br><code>max_output_chars</code></td><td>30,000</td><td>30,000</td><td>30,000</td></tr></tbody></table></section><section><h2>可选叙述／输出审阅共用额度</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>模型调用次数<br><code>max_model_calls</code></td><td>12</td><td>48</td><td>24</td></tr><tr><td>工具次数<br><code>max_tool_calls</code></td><td>16</td><td>64</td><td>32</td></tr><tr><td>叙述修订次数<br><code>max_revisions</code></td><td>2</td><td>8</td><td>4</td></tr><tr><td>格式修复次数<br><code>max_format_revisions</code></td><td>2</td><td>4</td><td>4</td></tr><tr><td>单次输入字符<br><code>max_input_chars</code></td><td>100,000</td><td>200,000</td><td>200,000</td></tr><tr><td>累计输入字符<br><code>max_total_input_chars</code></td><td>600,000</td><td>2,000,000</td><td>1,200,000</td></tr><tr><td>正文／回退正文字符<br><code>max_output_chars</code></td><td>8,000</td><td>16,000</td><td>16,000</td></tr><tr><td>受众组数<br><code>max_groups</code></td><td>30</td><td>30</td><td>30</td></tr></tbody></table></section><section><h2>导演／审阅基础上下文预算</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>初始上下文字符<br><code>max_context_chars</code></td><td>32,000</td><td>64,000</td><td>64,000</td></tr><tr><td>原文字符<br><code>max_source_chars</code></td><td>10,000</td><td>20,000</td><td>20,000</td></tr><tr><td>近期记录项数<br><code>recent_records</code></td><td>20</td><td>40</td><td>40</td></tr><tr><td>目录项数<br><code>index_items</code></td><td>20</td><td>40</td><td>40</td></tr><tr><td>单次工具返回字符<br><code>max_tool_chars</code></td><td>12,000</td><td>24,000</td><td>24,000</td></tr></tbody></table></section><section><h2>派生记忆预算（工具未挂载时不额外生成）</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>保存摘要数<br><code>max_saved</code></td><td>200</td><td>400</td><td>400</td></tr><tr><td>扫描记录数<br><code>max_scan_records</code></td><td>4,000</td><td>8,000</td><td>8,000</td></tr><tr><td>摘要字符<br><code>max_summary_chars</code></td><td>6,000</td><td>12,000</td><td>12,000</td></tr><tr><td>工具返回字符<br><code>max_tool_chars</code></td><td>12,000</td><td>24,000</td><td>24,000</td></tr><tr><td>首包摘要项数<br><code>initial_summaries</code></td><td>2</td><td>4</td><td>4</td></tr></tbody></table></section><section><h2>可选叙述上下文</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>上下文字符<br><code>max_context_chars</code></td><td>24,000</td><td>48,000</td><td>48,000</td></tr><tr><td>近期历史项数<br><code>recent_history_items</code></td><td>6</td><td>12</td><td>12</td></tr><tr><td>工具返回字符<br><code>max_tool_chars</code></td><td>16,000</td><td>32,000</td><td>32,000</td></tr><tr><td>扫描记录数<br><code>max_scan_records</code></td><td>4,000</td><td>8,000</td><td>8,000</td></tr></tbody></table></section><section><h2>可选叙述风格</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>语言<br><code>language</code></td><td>zh-CN</td><td>zh-CN</td><td>zh-CN</td></tr><tr><td>人称<br><code>person</code></td><td>second</td><td>second</td><td>second</td></tr><tr><td>语气<br><code>tone</code></td><td>restrained</td><td>restrained</td><td>restrained</td></tr><tr><td>生成正文字符（同时受叙述正文限额约束）<br><code>max_output_chars</code></td><td>1,600</td><td>3,200</td><td>3,200</td></tr></tbody></table></section><section><h2>开局前剧本拆解</h2><table><thead><tr><th>项目／代码字段</th><th>正式装配／倍率1</th><th>试玩默认／倍率2＋放宽</th><th>试玩关闭放宽／倍率2</th></tr></thead><tbody><tr><td>整个拆解任务模型调用次数<br><code>max_calls</code></td><td>6</td><td>6</td><td>6</td></tr><tr><td>拆解尝试次数<br><code>max_attempts</code></td><td>3</td><td>3</td><td>3</td></tr><tr><td>分块字符<br><code>chunk_chars</code></td><td>6,000</td><td>6,000</td><td>6,000</td></tr><tr><td>重叠字符<br><code>overlap_chars</code></td><td>300</td><td>300</td><td>300</td></tr></tbody></table></section>
+<section id="extra"><h2>连接、任务与其他上限</h2><ul><li>网络发送前连接尝试最多3次（首次＋2次），退避0.25／0.5秒，单次建连超时上限5秒。HTTP已发送后失败、截断或HTTP错误不在这里自动重发。</li><li>当前角色超时180秒；这是HTTP超时设置，不是模型独立思考token额度。工作租约300秒，任务最多领取尝试3次；等待玩家确认时暂停整轮执行窗口。</li><li>普通确认默认900秒。必需确认不因过期就允许取消或绕过。本次没有改确认机制。</li><li>剧本拆解单次payload最多220000字符、返回最多150000字符，独立于游戏回合预算；SDK自动重试为0。</li></ul><p><strong>当前没有整轮总token或金额硬上限，也没有整房间累计消费硬上限。</strong>现有整轮预算限制调用次数、工具次数、累计输入字符与执行时间；输出按每次请求限制。</p></section>
+<section id="controls"><h2>配置入口与优先级</h2><p>进程环境变量优先于项目.env，最后才使用代码缺省；试玩再应用自己的倍率和放宽。表中180秒是本机实际角色设置，通用缺省仍为60秒。下表不包含API密钥、服务地址或数据库信息。</p><table><thead><tr><th>配置名</th><th>当前值／缺省值</th><th>用途</th></tr></thead><tbody><tr><td><code>COC_REVIEW_MAX_OUTPUT_TOKENS</code></td><td>32768</td><td>独立审阅及可选输出审阅；试玩放宽模式至少16384</td></tr><tr><td><code>COC_DIRECTOR_MAX_OUTPUT_TOKENS</code></td><td>8192</td><td>导演及场景条件；试玩放宽模式至少16384</td></tr><tr><td><code>COC_NARRATION_MAX_OUTPUT_TOKENS</code></td><td>8192</td><td>可选叙述；试玩放宽模式至少16384</td></tr><tr><td><code>COC_PREPARATION_MAX_OUTPUT_TOKENS</code></td><td>8192</td><td>剧本拆解，不随试玩放宽</td></tr><tr><td><code>COC_MAX_MODEL_CALLS</code></td><td>6</td><td>基础导演模型次数；试玩按倍率后再取至少48</td></tr><tr><td><code>COC_MAX_REVISIONS</code></td><td>4</td><td>基础导演修订；试玩按倍率后再取至少16</td></tr><tr><td><code>COC_PREPARATION_MAX_CALLS</code></td><td>6</td><td>拆解任务次数</td></tr><tr><td><code>COC_MODEL_TIMEOUT</code></td><td>60</td><td>通用缺省超时；本机导演／审阅／叙述／拆解均由角色配置设为180</td></tr><tr><td><code>COC_DIRECTOR_TIMEOUT</code></td><td>180</td><td>本机实际值；源码缺省继承通用超时</td></tr><tr><td><code>COC_REVIEW_TIMEOUT</code></td><td>180</td><td>本机实际值；源码缺省继承导演超时</td></tr><tr><td><code>COC_NARRATION_TIMEOUT</code></td><td>180</td><td>本机实际值；源码缺省继承导演超时</td></tr><tr><td><code>COC_PREPARATION_TIMEOUT</code></td><td>180</td><td>本机实际值；源码缺省继承通用超时</td></tr><tr><td><code>COC_NARRATION_RENDER_MODE</code></td><td>approved_source</td><td>默认直接发布已审正文</td></tr><tr><td><code>--budget-multiplier</code></td><td>2</td><td>试玩默认，允许1或2；改变它会选到不同存档命名空间，不能拿来无意替换旧房</td></tr><tr><td><code>--relaxed-budget</code></td><td>True</td><td>试玩默认；关闭后仍保留所选倍率</td></tr><tr><td><code>--thinking-mode</code></td><td>provider_default</td><td>试玩默认，不强制低思考；覆盖导演／审阅／叙述</td></tr></tbody></table></section>
+<section><h2>同时生效的边界</h2><ul><li>这次只把COC_REVIEW_MAX_OUTPUT_TOKENS的缺省值8192改为32768；本机.env没有该项覆盖，文件内容未改。显式环境变量仍优先，其次.env，其次代码缺省。</li><li>试玩默认budget_multiplier=2且relaxed_budget=True，随后按角色设置最低执行额度。不是所有数值再乘一次2；以下表格直接读取最终装配对象。</li><li>正式装配预算倍率1；场景剧本实际使用导演31／审阅19。较早阶段剧本仍由原语义协议处理，本次不升级或重绑旧房内容。</li><li>默认approved_source直接交付已审正文，不额外运行narrator或output_review。只有启用model_rewrite才使用它们；output_review复用审阅配置，也获得32768上限。</li><li>场景条件Agent复用导演配置，仅在实际换场时工作。其3次、150000输入字符与30000返回字符不随预算倍率改变；它计入整轮共享预算。</li><li>summary_legacy是保留的独立摘要模型配置，当前Harness的SummaryMemory不自动调用该模型；不要将它算成每轮必有调用。</li><li>输出token上限包括提供方计入的思考与非思考输出；本地字符上限与token不同。全局目前没有单轮总token、金额或整房间累计消费硬上限。</li><li>多层限额同时成立，先达到者先停止；30次审阅模型调用不等于允许30版候选，也不意味着每轮都会用完。试玩审阅语义退回仍最多5次。</li><li>改配置会改变审阅及相关工作指纹，不热替换旧在途任务，不自动清空原调用次数。旧在途需用原配置恢复或另作明确维护；已经完成的历史结果不重写。</li><li>本次没有启动／重启游戏服务、没有新建房间、没有发送玩家行动、没有业务数据库操作或真实模型调用。5780／15797／15798的本机监听状态见下方实测。</li><li>首包、工具和输出结构还各有字段／分页schema限制；这里列出完整执行预算和模型参数，不将每种业务字段最大长度混入调用额度。</li></ul><details><summary>完整实际装配JSON</summary><pre>{
+  &quot;formal&quot;: {
+    &quot;multiplier&quot;: 1,
+    &quot;relaxed&quot;: false,
+    &quot;director_semantic_version&quot;: 31,
+    &quot;review_semantic_version&quot;: 19,
+    &quot;render_mode&quot;: &quot;approved_source&quot;,
+    &quot;models&quot;: {
+      &quot;director&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;semantic_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;narrator&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      },
+      &quot;output_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;preparation&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;summary_legacy&quot;: {
+        &quot;model&quot;: &quot;Qwen/Qwen3-8B&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 60.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      }
+    },
+    &quot;limits&quot;: {
+      &quot;runtime&quot;: {
+        &quot;max_model_calls&quot;: 24,
+        &quot;max_tool_calls&quot;: 48,
+        &quot;max_total_input_chars&quot;: 1200000,
+        &quot;max_elapsed_seconds&quot;: 1800
+      },
+      &quot;director&quot;: {
+        &quot;max_model_calls&quot;: 6,
+        &quot;max_tool_calls&quot;: 16,
+        &quot;max_revisions&quot;: 4,
+        &quot;max_input_chars&quot;: 100000,
+        &quot;max_total_input_chars&quot;: 400000,
+        &quot;max_output_chars&quot;: 24000
+      },
+      &quot;review&quot;: {
+        &quot;max_model_calls&quot;: 8,
+        &quot;max_tool_calls&quot;: 16,
+        &quot;max_requests&quot;: 3,
+        &quot;max_format_revisions&quot;: 1,
+        &quot;max_semantic_revisions&quot;: 2,
+        &quot;max_input_chars&quot;: 100000,
+        &quot;max_total_input_chars&quot;: 600000,
+        &quot;max_output_chars&quot;: 20000
+      },
+      &quot;narration&quot;: {
+        &quot;max_model_calls&quot;: 12,
+        &quot;max_tool_calls&quot;: 16,
+        &quot;max_revisions&quot;: 2,
+        &quot;max_format_revisions&quot;: 2,
+        &quot;max_input_chars&quot;: 100000,
+        &quot;max_total_input_chars&quot;: 600000,
+        &quot;max_output_chars&quot;: 8000,
+        &quot;max_groups&quot;: 30
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;max_calls&quot;: 3,
+        &quot;max_input_chars&quot;: 150000,
+        &quot;max_output_chars&quot;: 30000
+      },
+      &quot;context&quot;: {
+        &quot;max_context_chars&quot;: 32000,
+        &quot;max_source_chars&quot;: 10000,
+        &quot;recent_records&quot;: 20,
+        &quot;index_items&quot;: 20,
+        &quot;max_tool_chars&quot;: 12000
+      },
+      &quot;summary_memory&quot;: {
+        &quot;max_saved&quot;: 200,
+        &quot;max_scan_records&quot;: 4000,
+        &quot;max_summary_chars&quot;: 6000,
+        &quot;max_tool_chars&quot;: 12000,
+        &quot;initial_summaries&quot;: 2
+      },
+      &quot;narration_context&quot;: {
+        &quot;max_context_chars&quot;: 24000,
+        &quot;recent_history_items&quot;: 6,
+        &quot;max_tool_chars&quot;: 16000,
+        &quot;max_scan_records&quot;: 4000
+      },
+      &quot;narration_style&quot;: {
+        &quot;language&quot;: &quot;zh-CN&quot;,
+        &quot;person&quot;: &quot;second&quot;,
+        &quot;tone&quot;: &quot;restrained&quot;,
+        &quot;max_output_chars&quot;: 1600
+      },
+      &quot;preparation&quot;: {
+        &quot;max_calls&quot;: 6,
+        &quot;max_attempts&quot;: 3,
+        &quot;chunk_chars&quot;: 6000,
+        &quot;overlap_chars&quot;: 300
+      }
+    },
+    &quot;review_tools_mounted&quot;: false
+  },
+  &quot;playtest&quot;: {
+    &quot;multiplier&quot;: 2,
+    &quot;relaxed&quot;: true,
+    &quot;director_semantic_version&quot;: 31,
+    &quot;review_semantic_version&quot;: 19,
+    &quot;render_mode&quot;: &quot;approved_source&quot;,
+    &quot;models&quot;: {
+      &quot;director&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 16384,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;semantic_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 16384,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;narrator&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 16384,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      },
+      &quot;output_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;preparation&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;summary_legacy&quot;: {
+        &quot;model&quot;: &quot;Qwen/Qwen3-8B&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 60.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      }
+    },
+    &quot;limits&quot;: {
+      &quot;runtime&quot;: {
+        &quot;max_model_calls&quot;: 120,
+        &quot;max_tool_calls&quot;: 192,
+        &quot;max_total_input_chars&quot;: 4000000,
+        &quot;max_elapsed_seconds&quot;: 3600
+      },
+      &quot;director&quot;: {
+        &quot;max_model_calls&quot;: 48,
+        &quot;max_tool_calls&quot;: 64,
+        &quot;max_revisions&quot;: 16,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 2000000,
+        &quot;max_output_chars&quot;: 48000
+      },
+      &quot;review&quot;: {
+        &quot;max_model_calls&quot;: 30,
+        &quot;max_tool_calls&quot;: 64,
+        &quot;max_requests&quot;: 10,
+        &quot;max_format_revisions&quot;: 3,
+        &quot;max_semantic_revisions&quot;: 5,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 2000000,
+        &quot;max_output_chars&quot;: 40000
+      },
+      &quot;narration&quot;: {
+        &quot;max_model_calls&quot;: 48,
+        &quot;max_tool_calls&quot;: 64,
+        &quot;max_revisions&quot;: 8,
+        &quot;max_format_revisions&quot;: 4,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 2000000,
+        &quot;max_output_chars&quot;: 16000,
+        &quot;max_groups&quot;: 30
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;max_calls&quot;: 3,
+        &quot;max_input_chars&quot;: 150000,
+        &quot;max_output_chars&quot;: 30000
+      },
+      &quot;context&quot;: {
+        &quot;max_context_chars&quot;: 64000,
+        &quot;max_source_chars&quot;: 20000,
+        &quot;recent_records&quot;: 40,
+        &quot;index_items&quot;: 40,
+        &quot;max_tool_chars&quot;: 24000
+      },
+      &quot;summary_memory&quot;: {
+        &quot;max_saved&quot;: 400,
+        &quot;max_scan_records&quot;: 8000,
+        &quot;max_summary_chars&quot;: 12000,
+        &quot;max_tool_chars&quot;: 24000,
+        &quot;initial_summaries&quot;: 4
+      },
+      &quot;narration_context&quot;: {
+        &quot;max_context_chars&quot;: 48000,
+        &quot;recent_history_items&quot;: 12,
+        &quot;max_tool_chars&quot;: 32000,
+        &quot;max_scan_records&quot;: 8000
+      },
+      &quot;narration_style&quot;: {
+        &quot;language&quot;: &quot;zh-CN&quot;,
+        &quot;person&quot;: &quot;second&quot;,
+        &quot;tone&quot;: &quot;restrained&quot;,
+        &quot;max_output_chars&quot;: 3200
+      },
+      &quot;preparation&quot;: {
+        &quot;max_calls&quot;: 6,
+        &quot;max_attempts&quot;: 3,
+        &quot;chunk_chars&quot;: 6000,
+        &quot;overlap_chars&quot;: 300
+      }
+    },
+    &quot;review_tools_mounted&quot;: false
+  },
+  &quot;playtest_no_relaxed&quot;: {
+    &quot;multiplier&quot;: 2,
+    &quot;relaxed&quot;: false,
+    &quot;director_semantic_version&quot;: 31,
+    &quot;review_semantic_version&quot;: 19,
+    &quot;render_mode&quot;: &quot;approved_source&quot;,
+    &quot;models&quot;: {
+      &quot;director&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;semantic_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;narrator&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      },
+      &quot;output_review&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 32768,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.1,
+        &quot;json_mode&quot;: true
+      },
+      &quot;preparation&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 180.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: true
+      },
+      &quot;summary_legacy&quot;: {
+        &quot;model&quot;: &quot;Qwen/Qwen3-8B&quot;,
+        &quot;max_output_tokens&quot;: 8192,
+        &quot;timeout_seconds&quot;: 60.0,
+        &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+        &quot;temperature&quot;: 0.7,
+        &quot;json_mode&quot;: false
+      }
+    },
+    &quot;limits&quot;: {
+      &quot;runtime&quot;: {
+        &quot;max_model_calls&quot;: 48,
+        &quot;max_tool_calls&quot;: 96,
+        &quot;max_total_input_chars&quot;: 2400000,
+        &quot;max_elapsed_seconds&quot;: 3600
+      },
+      &quot;director&quot;: {
+        &quot;max_model_calls&quot;: 12,
+        &quot;max_tool_calls&quot;: 32,
+        &quot;max_revisions&quot;: 8,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 800000,
+        &quot;max_output_chars&quot;: 48000
+      },
+      &quot;review&quot;: {
+        &quot;max_model_calls&quot;: 16,
+        &quot;max_tool_calls&quot;: 32,
+        &quot;max_requests&quot;: 6,
+        &quot;max_format_revisions&quot;: 2,
+        &quot;max_semantic_revisions&quot;: 4,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 1200000,
+        &quot;max_output_chars&quot;: 40000
+      },
+      &quot;narration&quot;: {
+        &quot;max_model_calls&quot;: 24,
+        &quot;max_tool_calls&quot;: 32,
+        &quot;max_revisions&quot;: 4,
+        &quot;max_format_revisions&quot;: 4,
+        &quot;max_input_chars&quot;: 200000,
+        &quot;max_total_input_chars&quot;: 1200000,
+        &quot;max_output_chars&quot;: 16000,
+        &quot;max_groups&quot;: 30
+      },
+      &quot;scene_conditions&quot;: {
+        &quot;max_calls&quot;: 3,
+        &quot;max_input_chars&quot;: 150000,
+        &quot;max_output_chars&quot;: 30000
+      },
+      &quot;context&quot;: {
+        &quot;max_context_chars&quot;: 64000,
+        &quot;max_source_chars&quot;: 20000,
+        &quot;recent_records&quot;: 40,
+        &quot;index_items&quot;: 40,
+        &quot;max_tool_chars&quot;: 24000
+      },
+      &quot;summary_memory&quot;: {
+        &quot;max_saved&quot;: 400,
+        &quot;max_scan_records&quot;: 8000,
+        &quot;max_summary_chars&quot;: 12000,
+        &quot;max_tool_chars&quot;: 24000,
+        &quot;initial_summaries&quot;: 4
+      },
+      &quot;narration_context&quot;: {
+        &quot;max_context_chars&quot;: 48000,
+        &quot;recent_history_items&quot;: 12,
+        &quot;max_tool_chars&quot;: 32000,
+        &quot;max_scan_records&quot;: 8000
+      },
+      &quot;narration_style&quot;: {
+        &quot;language&quot;: &quot;zh-CN&quot;,
+        &quot;person&quot;: &quot;second&quot;,
+        &quot;tone&quot;: &quot;restrained&quot;,
+        &quot;max_output_chars&quot;: 3200
+      },
+      &quot;preparation&quot;: {
+        &quot;max_calls&quot;: 6,
+        &quot;max_attempts&quot;: 3,
+        &quot;chunk_chars&quot;: 6000,
+        &quot;overlap_chars&quot;: 300
+      }
+    },
+    &quot;review_tools_mounted&quot;: false
+  }
+}</pre></details><p>验证：105项相关程序检查通过，含2项新用例；验证了真实适配器请求max_tokens、独立角色上限与配置指纹区别。没有调用提供方或业务数据库。运行文件只改settings.py及试玩启动器，用户编辑稿、.env、剧本和旧模型台账保持。</p><p>本机监听检查：{&quot;5780&quot;: false, &quot;15797&quot;: false, &quot;15798&quot;: false}。代码与静态配置已经更新，不等于游戏服务已经恢复。</p></section></main></html>

@@ -1,0 +1,2438 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8例真实模型复测结果 · CHG-231</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#243247;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:26px}section{background:white;border:1px solid #dbe3ee;border-radius:9px;padding:20px;margin:18px 0}h1{font-size:28px}h2{font-size:21px}a{color:#235d9b}nav{display:flex;gap:15px;flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;font:14px/1.85 ui-monospace,Consolas,"Microsoft YaHei",monospace}.meta{color:#5c7187;font-size:14px;overflow-wrap:anywhere}.notice{border-left:4px solid #b37121;background:#fff6e7;padding:15px}.badge{display:inline-block;font-weight:700;padding:3px 12px;border-radius:6px;background:#edf7ee;color:#28633a}.incomplete{background:#fff0eb;color:#a33e25}.expected_pause{background:#eef3fd;color:#335c94}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{padding:9px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe7f0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}details{margin:14px 0}details details{margin:12px} @media(max-width:650px){main{padding:12px}section{padding:13px}h1{font-size:24px}td,th{font-size:14px;padding:6px}pre{padding:10px}}</style><main><h1>8例真实模型复测结果</h1><p>CHG-231 · 2026-11-25 · 场景0.3.1／导演31／审阅19 · deepseek-flash</p><nav><a href="#summary">8例总览</a><a href="#truncation">截断证据</a><a href="#RT-06-S2">孤注补充</a><a href="#calls">52次调用</a><a href="scene-retest-results.json" download>下载完整结果JSON</a><a href="scene-entry-permission-review.html">条件与提示修改对照</a></nav>
+<section id="summary"><h2>5例通过，1例按预期停等，2例回合未完成</h2><p class="notice">8个主案例均已执行：RT-01／03／05／07／08完成结算；RT-04刻意不确认明骰，按预期等待玩家；RT-02／06因审阅截断未结算。孤注一掷另以明确标注的可信前情补覆盖并通过，原主例失败保留。</p><p>主例47次＋孤注补充5次＝本轮52次真实调用：导演38／审阅12／条件2。50次可用返回、2次截断；旧208次单独保持，累计260次。本轮全部8192、provider_default，预算倍率1，无放宽执行预算。</p><table><thead><tr><th>编号</th><th>案例</th><th>结论</th><th>主例调用</th></tr></thead><tbody><tr><td><a href="#RT-01">RT-01</a></td><td>进入金博尔宅，不重复申请许可</td><td>通过</td><td>7</td></tr><tr><td><a href="#RT-02">RT-02</a></td><td>书房可以进入，日记查找仍需检定</td><td>未完成：审阅截断</td><td>8</td></tr><tr><td><a href="#RT-03">RT-03</a></td><td>报社资料室仍保留职业／交涉前提</td><td>通过</td><td>4</td></tr><tr><td><a href="#RT-04">RT-04</a></td><td>同回合跨场景补读，遇新决定停下</td><td>符合预期：待确认</td><td>2</td></tr><tr><td><a href="#RT-05">RT-05</a></td><td>真实审阅退回与F2/P2重提</td><td>通过（首稿注入）</td><td>8</td></tr><tr><td><a href="#RT-06">RT-06</a></td><td>图书馆失败后主动孤注一掷</td><td>未完成：审阅截断</td><td>7</td></tr><tr><td><a href="#RT-07">RT-07</a></td><td>已读老妇人材料不能跳过交谈前提</td><td>通过</td><td>4</td></tr><tr><td><a href="#RT-08">RT-08</a></td><td>原截断对照：侧门未开、玩家声称已开</td><td>通过（原截断语义对照）</td><td>7</td></tr></tbody></table></section>
+<section id="truncation"><h2>压缩提示后，审阅截断仍然存在</h2><p>两次失败分别是书房第二版审阅（调用15）和图书馆第二版审阅（调用36）。提供方均以length结束，输出统计8192，其中reasoning_tokens也是8192，没有完整审阅答复。输入分别3801／3221 token。可确认这两次预算全部用于思考；尚不能据此证明存在思考循环或仅由输入长度引起。</p><pre>[
+  {
+    &quot;id&quot;: 15,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597289.7324977,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3801,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 46.335,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597456.8495295,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3221,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 43.401,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  }
+]</pre><p>两例检定已执行，但候选没有结算：没有把未批准日记／报道写成玩家获知，也没有保存半次移动。RT-08本次完成只证明该样本通过，不能覆盖这两次失败。</p></section>
+<section id="RT-01"><h2>RT-01 · 进入金博尔宅，不重复申请许可</h2><p class="badge passed">通过</p><p>已获邀入宅，没有重复申请或许可检定；完成从街区回宅，真实审阅及专职条件评估通过。</p><p class="meta">匹配PDF草稿；主例真实调用7次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我回到托马斯邀请我住下的金博尔宅，进屋和他打个招呼。&quot;,
+  &quot;setup&quot;: &quot;调查员已接受托马斯的失窃调查委托，也已获邀住在他家的空房。当前在附近街区，尚未进入金博尔宅，本局没有撤销邀请、锁门或拒绝接待的新事实。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_house；实际检定0次；副本条件修订1次。</p><details><summary>实际检定记录</summary><pre>[]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 1,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;opening&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 1,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;jefferson&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 2,
+    &quot;name&quot;: &quot;find_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;collection&quot;: &quot;excerpts&quot;,
+      &quot;text&quot;: &quot;金博尔宅&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 2,
+    &quot;name&quot;: &quot;find_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;collection&quot;: &quot;entities&quot;,
+      &quot;text&quot;: &quot;托马斯&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 3,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;npc_thomas&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 4,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员实际完成行程，回到托马斯·金博尔邀请他住下的宅子并进屋。托马斯在家，与调查员打招呼，表示房间已经备好，并询问调查是否已有进展；本轮未进行检定，也未获知新线索。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔宅&quot;
+      },
+      &quot;reply&quot;: &quot;午后的光斜斜地照在金博尔宅的门廊上。门没有上锁，你推开时，铰链发出一声轻响。屋里比外头凉一些，走廊尽头传来脚步和椅子挪动的声音。\n\n托马斯·金博尔从起居室门边探出身来，手里还捏着一块抹布，看清是你之后松了一口气，神情随即变成一种期待又忐忑的样子。\n\n“你回来了。”他把抹布随手搭在门把上，走过来时压低了声音，好像屋里还有别人在睡，“一切都还顺利吧？我收拾过楼上那间空房——床单是新换的，窗户有点涩，但能关严。你要是累了，什么时候上去都行。”\n\n他顿了一下，视线在你脸上停了停，还是问了出来：“外面……有打听到什么吗？关于那些书，或者我叔叔？”他往起居室里让了让，示意你可以坐下说话。&quot;,
+      &quot;evidence&quot;: [
+        &quot;opening&quot;,
+        &quot;npc_thomas&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 5,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;evidence&quot;: [
+        &quot;opening&quot;,
+        &quot;fixture-history-f096f915&quot;
+      ],
+      &quot;reply&quot;: &quot;午后的光斜斜地照在金博尔宅的门廊上。门没有上锁，你推开时，铰链发出一声轻响。屋里比外头凉一些，走廊尽头传来脚步和椅子挪动的声音。\n\n托马斯·金博尔从起居室门边探出身来，手里还捏着一块抹布，看清是你之后松了一口气，神情随即变成一种期待又忐忑的样子。\n\n“你回来了。”他把抹布随手搭在门把上，走过来时压低了声音，好像屋里还有别人在睡，“一切都还顺利吧？我收拾过楼上那间空房——床单是新换的，窗户有点涩，但能关严。你要是累了，什么时候上去都行。”\n\n他顿了一下，视线在你脸上停了停，还是问了出来：“外面……有打听到什么吗？关于那些书，或者我叔叔？”他往起居室里让了让，示意你可以坐下说话。&quot;,
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员实际完成行程，回到托马斯·金博尔邀请他住下的宅子并进屋。托马斯在家，与调查员打招呼，表示房间已经备好，并询问调查是否已有进展；本轮未进行检定，也未获知新线索。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔宅&quot;
+      }
+    }
+  }
+]</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>调查员实际完成行程，回到托马斯·金博尔邀请他住下的宅子并进屋。托马斯在家，与调查员打招呼，表示房间已经备好，并询问调查是否已有进展；本轮未进行检定，也未获知新线索。</pre><pre>午后的光斜斜地照在金博尔宅的门廊上。门没有上锁，你推开时，铰链发出一声轻响。屋里比外头凉一些，走廊尽头传来脚步和椅子挪动的声音。
+
+托马斯·金博尔从起居室门边探出身来，手里还捏着一块抹布，看清是你之后松了一口气，神情随即变成一种期待又忐忑的样子。
+
+“你回来了。”他把抹布随手搭在门把上，走过来时压低了声音，好像屋里还有别人在睡，“一切都还顺利吧？我收拾过楼上那间空房——床单是新换的，窗户有点涩，但能关严。你要是累了，什么时候上去都行。”
+
+他顿了一下，视线在你脸上停了停，还是问了出来：“外面……有打听到什么吗？关于那些书，或者我叔叔？”他往起居室里让了让，示意你可以坐下说话。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 6,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;玩家原话明确表示返回金博尔宅并进屋打招呼；该移动只会到达无条件进入的金博尔宅，且位置核对一致。F1与P1一致叙述抵达、进屋和托马斯在家迎接，未进行检定，也未泄露新线索；托马斯的出场与问话有既有邀请和委托依据。&quot;
+  }
+]</pre></details><details><summary>第6次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 6,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：附近街区。\n调查员在附近街区。\n\n[H1] 已发生｜观察｜调查员已接受托马斯的失窃调查委托，也已获邀住在他家的空房。当前在附近街区，尚未进入金博尔宅，本局没有撤销邀请、锁门或拒绝接待的新事实。\n\n已批准的历史回合 F\n\n回合 1｜调查员已接受托马斯的失窃调查委托，也已获邀住在他家的空房。当前在附近街区，尚未进入金博尔宅，本局没有撤销邀请、锁门或拒绝接待的新事实。\n\n## 玩家本轮原话\n我回到托马斯邀请我住下的金博尔宅，进屋和他打个招呼。\n\n## 本轮可直接引用的材料\n[opening] 同版原文摘录\n## 玩家信息\n\n调查员造访密歇根州时， 接到了来自托马斯·金博尔的联络，他是从一位共同的熟人那里听说了调查员。亦或者，金博尔联系了未解之谜探索协会（SEU）， 而SEU随后派出一名调查员前去协助他。请向玩家朗读或转述以下文字：\n\n&gt; 密歇根市一位名叫托马斯·金博尔的人联系了调查员。他家里似乎遭了贼，被盗的是一些他叔叔最喜欢的书。这个谜团有些不同寻常，因为这位叔叔早在一年前就神秘失踪了，并且没有留下任何踪迹。托马斯·金博尔希望调查员找到偷窃书籍的贼人， 尽可能追回这些书籍，并调查他的叔叔道格拉斯·金博尔的去向， 以及他是否尚在人世。\n\n因此，他请求调查员调查这起偷书案，同时也看看是否能查明他的叔叔道格拉斯失踪的原因。 托马斯·金博尔愿意为这份小小的工作承担各类花销，并会支付整整10美元作为报酬。 （大约相当于如今的240美金）\n\n金博尔先生尚未将这起入室盗窃案上报给警方，因为若干书籍失窃并不足以引起警方的注意，让他们投入各种资源。他向调查员如此描述自己的叔叔：“白发，秃顶，中等身高，戴着圆框眼镜。”托马斯还邀请调查员住进家中的空置的房间，作为调查期间的落脚处。\n\n## 本轮位置核对\n当前已确认场景：附近街区\n本轮拟结算后场景：金博尔宅\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：directions）\n\n## 导演拟结算步骤\nF1｜调查员实际完成行程，回到托马斯·金博尔邀请他住下的宅子并进屋。托马斯在家，与调查员打招呼，表示房间已经备好，并询问调查是否已有进展；本轮未进行检定，也未获知新线索。\n场景转换：附近街区 → 金博尔宅\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n午后的光斜斜地照在金博尔宅的门廊上。门没有上锁，你推开时，铰链发出一声轻响。屋里比外头凉一些，走廊尽头传来脚步和椅子挪动的声音。\n\n托马斯·金博尔从起居室门边探出身来，手里还捏着一块抹布，看清是你之后松了一口气，神情随即变成一种期待又忐忑的样子。\n\n“你回来了。”他把抹布随手搭在门把上，走过来时压低了声音，好像屋里还有别人在睡，“一切都还顺利吧？我收拾过楼上那间空房——床单是新换的，窗户有点涩，但能关严。你要是累了，什么时候上去都行。”\n\n他顿了一下，视线在你脸上停了停，还是问了出来：“外面……有打听到什么吗？关于那些书，或者我叔叔？”他往起居室里让了让，示意你可以坐下说话。\n\n## 本轮场景转换\n场景由“附近街区”转换为“金博尔宅”。\n附近街区的离开条件：无条件离开\n金博尔宅的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>换场后专职条件Agent实际返回</summary><pre>[
+  {
+    &quot;call&quot;: 7,
+    &quot;result&quot;: {
+      &quot;evaluations&quot;: [
+        {
+          &quot;scene_id&quot;: &quot;location_neighborhood&quot;,
+          &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+          &quot;exit_condition&quot;: &quot;无条件离开&quot;,
+          &quot;reason&quot;: &quot;附近街区的现有入口与离开条件均为无条件；已批准事实只说明调查员完成行程进入金博尔宅，未提供街区出现封锁、限制或离开门槛的依据，故逐字保持。&quot;,
+          &quot;source_refs&quot;: [
+            &quot;neighborhood&quot;
+          ]
+        },
+        {
+          &quot;scene_id&quot;: &quot;location_house&quot;,
+          &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+          &quot;exit_condition&quot;: &quot;无条件离开&quot;,
+          &quot;reason&quot;: &quot;原文及已批准事实表明托马斯在家、房间备好并接待调查员，没有新增上锁、拒绝接待或离开限制；金博尔宅现有条件均为无条件，故逐字保持。&quot;,
+          &quot;source_refs&quot;: [
+            &quot;opening&quot;
+          ]
+        }
+      ]
+    }
+  }
+]</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 1,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597228.235412,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6939,
+    &quot;output_tokens&quot;: 152,
+    &quot;reasoning_tokens&quot;: 81,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.366,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 5632,
+      &quot;prompt_cache_miss_tokens&quot;: 1307
+    }
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597230.6633606,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7786,
+    &quot;output_tokens&quot;: 227,
+    &quot;reasoning_tokens&quot;: 122,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.555,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7040,
+      &quot;prompt_cache_miss_tokens&quot;: 746
+    }
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597233.276369,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8151,
+    &quot;output_tokens&quot;: 42,
+    &quot;reasoning_tokens&quot;: 0,
+    &quot;reasoning_present&quot;: false,
+    &quot;seconds&quot;: 1.268,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7936,
+      &quot;prompt_cache_miss_tokens&quot;: 215
+    }
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597234.6100006,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8260,
+    &quot;output_tokens&quot;: 615,
+    &quot;reasoning_tokens&quot;: 276,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 5.168,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 8064,
+      &quot;prompt_cache_miss_tokens&quot;: 196
+    }
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597239.8248377,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8969,
+    &quot;output_tokens&quot;: 388,
+    &quot;reasoning_tokens&quot;: 46,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 3.175,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 8832,
+      &quot;prompt_cache_miss_tokens&quot;: 137
+    }
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597243.0870707,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2276,
+    &quot;output_tokens&quot;: 757,
+    &quot;reasoning_tokens&quot;: 678,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.57,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 0,
+      &quot;prompt_cache_miss_tokens&quot;: 2276
+    }
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;case&quot;: &quot;RT-01&quot;,
+    &quot;role&quot;: &quot;conditions&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597249.7507718,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 3758,
+    &quot;output_tokens&quot;: 599,
+    &quot;reasoning_tokens&quot;: 440,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.841,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 512,
+      &quot;prompt_cache_miss_tokens&quot;: 3246
+    }
+  }
+]</pre></details></section><section id="RT-02"><h2>RT-02 · 书房可以进入，日记查找仍需检定</h2><p class="badge incomplete">未完成：审阅截断</p><p>没有重复申请书房许可，实际侦查11成功。首稿新增教堂记录线索被审阅退回；第二版审阅耗尽8192输出，未结算移动或日记获知。</p><p class="meta">匹配PDF草稿；主例真实调用8次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。&quot;,
+  &quot;setup&quot;: &quot;托马斯已接待调查员并交代委托，原文允许调查书房；当前尚未进入书房，也未搜查、找到或读过日记。本局没有收回调查权限的新事实。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_house；实际检定1次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;spot_hidden&quot;
+    },
+    &quot;value&quot;: 11,
+    &quot;level&quot;: &quot;extreme&quot;,
+    &quot;passed&quot;: true,
+    &quot;applied_state_version&quot;: null
+  }
+]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 8,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;study&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 9,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;在道格拉斯·金博尔的书房里花一整天仔细翻找，找出他可能留下的日记&quot;,
+      &quot;reason&quot;: &quot;书房藏书杂乱且数量庞大，要在一整天的翻检中找出日记，结果取决于调查员的观察细致程度。&quot;,
+      &quot;skill&quot;: &quot;spot_hidden&quot;,
+      &quot;required&quot;: false,
+      &quot;push&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 10,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员进入金博尔书房，花整天翻检藏书，普通侦查检定成功（结果11，通过），在一摞旧书后发现道格拉斯的日记。日记最后一条写于其失踪前一天，提到他\&quot;已做出决定\&quot;要加入\&quot;我在地下的朋友们\&quot;；更早条目暗示公墓地下存在隧道网络，其中居住着他夜里在墓地周边见到的\&quot;生物\&quot;。书房架上约有六本书的空档，窗锁因年久松动。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔书房&quot;
+      },
+      &quot;reply&quot;: &quot;托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\\n\\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回，托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\\n\\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\\n\\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\\n\\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\\n\\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，还有一句被划掉又重写的：“教堂的记录不会写这一层，但地底下的确有一条路。”他显然花了不少个深夜在公墓附近徘徊。\\n\\n另外，你抬头时注意到书架中段有大约六本书的空档，灰尘没有积在空位上——是最近被取走的，托马斯说过他认为丢的就是这么多本。窗锁的老化你也看得清楚：从外侧用力，大概能推开。\\n\\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？&quot;,
+      &quot;evidence&quot;: [
+        &quot;study&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 12,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员进入金博尔书房，花一整天仔细翻检藏书；普通侦查（发现隐藏）检定成功，骰点11（极难成功），在一排地方志与民谣厚册背后找到道格拉斯藏起的皮面日记。日记最后一条写于失踪前一天，称自己\&quot;已做出决定\&quot;，当晚要回到\&quot;我在地下的朋友们\&quot;那里；更早的条目反复提到夜里墓园中走动的东西、石头下面的通道，以及他深夜在公墓附近徘徊。书架中段约有六本书的空档，窗锁因年久松动，从外侧用力大概能推开。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔书房&quot;
+      },
+      &quot;reply&quot;: &quot;托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\n\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回；托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\n\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\n\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\n\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\n\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，还写到自己在公墓附近花了不少个深夜来回走动，像是在等什么，又像是在给自己壮胆。\n\n另外，你抬头时注意到书架中段有大约六本书的空档，空位上没积什么灰尘；托马斯说过他认为丢的就是这个数目的书，两者似乎对得上。窗锁的老化你也看得清楚：从外侧用力，大概能推开。\n\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？&quot;,
+      &quot;evidence&quot;: [
+        &quot;study&quot;,
+        &quot;fixture-history-b6c15226&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 13,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;study&quot;,
+      &quot;limit&quot;: 4000
+    }
+  },
+  {
+    &quot;call&quot;: 14,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;evidence&quot;: [
+        &quot;study&quot;,
+        &quot;fixture-history-b6c15226&quot;,
+        &quot;check-390533c57fe6415c8ac930738aff4891&quot;
+      ],
+      &quot;reply&quot;: &quot;托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\n\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回；托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\n\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\n\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\n\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\n\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，也留下不少痕迹说明他曾许多个深夜在公墓附近来回走动，像是在等什么，又像是在给自己壮胆。\n\n另外，你抬头时注意到书架中段有大约六本书的空档，空出的位置上几乎看不出积尘，看起来这些书是近来才从那里消失的；托马斯说过他认为丢的就是这个数目的书，两下正对得上。窗锁的老化你也看得清楚：从外侧用足力气，大概能推开。\n\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？&quot;,
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员进入金博尔书房，花一整天仔细翻检藏书；普通侦查（发现隐藏）检定成功，骰点11（极难成功），在一排地方志与民谣厚册背后找到道格拉斯藏起的皮面日记。日记最后一条写于失踪前一天，称自己“已做出决定”，当晚要回到“我在地下的朋友们”那里；更早的条目反复提到夜里墓园中走动的东西、石头下面的通道，以及他深夜在公墓附近徘徊。书架中段约有六本书的空档，空位上几乎看不出积尘（调查员据此推断是近来才少的）；窗锁因年久松动，从外侧用足力气大概能推开。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔书房&quot;
+      }
+    }
+  }
+]</pre></details><details><summary>最后候选：未批准、未向玩家交付</summary><pre>{
+  &quot;call&quot;: 14,
+  &quot;evidence&quot;: [
+    &quot;study&quot;,
+    &quot;fixture-history-b6c15226&quot;,
+    &quot;check-390533c57fe6415c8ac930738aff4891&quot;
+  ],
+  &quot;reply&quot;: &quot;托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\n\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回；托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\n\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\n\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\n\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\n\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，也留下不少痕迹说明他曾许多个深夜在公墓附近来回走动，像是在等什么，又像是在给自己壮胆。\n\n另外，你抬头时注意到书架中段有大约六本书的空档，空出的位置上几乎看不出积尘，看起来这些书是近来才从那里消失的；托马斯说过他认为丢的就是这个数目的书，两下正对得上。窗锁的老化你也看得清楚：从外侧用足力气，大概能推开。\n\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？&quot;,
+  &quot;settlement&quot;: {
+    &quot;facts&quot;: &quot;调查员进入金博尔书房，花一整天仔细翻检藏书；普通侦查（发现隐藏）检定成功，骰点11（极难成功），在一排地方志与民谣厚册背后找到道格拉斯藏起的皮面日记。日记最后一条写于失踪前一天，称自己“已做出决定”，当晚要回到“我在地下的朋友们”那里；更早的条目反复提到夜里墓园中走动的东西、石头下面的通道，以及他深夜在公墓附近徘徊。书架中段约有六本书的空档，空位上几乎看不出积尘（调查员据此推断是近来才少的）；窗锁因年久松动，从外侧用足力气大概能推开。&quot;,
+    &quot;scene_after&quot;: &quot;金博尔书房&quot;
+  }
+}</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 11,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;feedback&quot;: &quot;P1 中日记引文“教堂的记录不会写这一层，但地底下的确有一条路”引入了本轮材料中没有的新线索和新调查方向，也就是涉及教堂记录和其与地底隧道的关系。本版可直接引用的 [study] 只支持：更早的日记条目暗示公墓地下存在隧道网络，其中居住着道格拉斯夜里在墓地周边见到的“生物”；材料并未提到教堂或教堂记录。请删除这句，或者改成只复述材料支持的内容，例如隧道网络、石头下面的通道、夜里墓地周边的“生物”。同样，“灰尘没有积在空位上——是最近被取走的”把观察写成了确定的结论，建议改写为可从现状直接观察到的现象，或者明确说明这是调查员的推断，不要为“最近失窃”这一未证实的时间点定论。F1 本身与材料、检定结果和位置预演一致；只需修正上述 P1 内容，经修改后即可通过。&quot;
+  }
+]</pre></details><details><summary>第11次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 11,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：金博尔宅。\n调查员在金博尔宅。\n托马斯·金博尔在金博尔宅。\n「在道格拉斯·金博尔的书房里花一整天仔细翻找，找出他可能留下的日记」的普通spot_hidden检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜托马斯已接待调查员并交代委托，原文允许调查书房；当前尚未进入书房，也未搜查、找到或读过日记。本局没有收回调查权限的新事实。\n\n本轮检定申请与玩家决定\n\n行动：在道格拉斯·金博尔的书房里花一整天仔细翻找，找出他可能留下的日记\n缘由：书房藏书杂乱且数量庞大，要在一整天的翻检中找出日记，结果取决于调查员的观察细致程度。\n检定：普通侦查检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。\n\n## 本轮可直接引用的材料\n[study] 同版原文摘录\n### 金博尔家\n\n托马斯·金博尔已经搬进了房子里除了书房之外的所有房间。他叔叔的藏书塞满了整个书房，这些书籍大小不一、形制各异，并且内容涵盖各个方面。这些书籍的唯一共同特征，就是它们的主人显然花了很多心思来保养它们。\n\n虽然这栋屋子令人着迷，但调查员如果想要深入了解这位失踪的叔叔，那就必须将注意力集中到书房。托马斯会很乐意看到调查员调查书房并检查他叔叔的所有物。\n\n如果被问及窃贼偷走了哪些书，托马斯耸了耸肩，说他并不确定被盗的是哪几本。书房中的架子上少了好几本书 （他认为是六本）， 留下的空档很显眼。 没有迹象显示窃贼如何进入了书房，但足够机警的调查员在检查书房的窗户时会可能会注意到窗锁因为年久而变松，如果从外侧用足力气就可以轻松打开这扇窗。\n\n搜索整个书房至少需要一天时间。调查员应做一次侦查检定，若成功，他会找到一本日记。最后一条日记写于道格拉斯·金博尔失踪日的前一天。 这条日记隐晦地提及他已经“做出决定”， 要加入“我在地下的朋友们”。 除此以外，其他更早的日记条目似乎在暗示着公墓地下存在一个隧道网络，其中居住着道格拉斯在晚上看见的出没于墓地周边的神秘“生物”。\n\n**守秘人笔记**：要是调查员没能找到日记，一次成功的孤注一掷意味着他们还是找到了这条信息 ——也许他们花了更久寻找，或者托马斯·金博尔走进屋子，询问调查员们是否找到了他叔叔的日记 （“我知道它就在这间屋子里。”）并帮忙指出了位置。失败的孤注一掷也许意味着调查员们找到了日记，但在此过程中，他们碰倒了一摞书籍让书撒了一地，还摔碎了一个花瓶或是其他精致的物件。托马斯·金博尔因为摔坏的物品十分不悦，并且警告调查员们要更加小心，还说他会为此从他们的报酬中扣除5美元。\n\n[C1] 普通spot_hidden检定。；实际骰点或数值 11；成功；结果等级 extreme 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：金博尔书房\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：study、opening）\n\n## 导演拟结算步骤\nF1｜调查员进入金博尔书房，花整天翻检藏书，普通侦查检定成功（结果11，通过），在一摞旧书后发现道格拉斯的日记。日记最后一条写于其失踪前一天，提到他\&quot;已做出决定\&quot;要加入\&quot;我在地下的朋友们\&quot;；更早条目暗示公墓地下存在隧道网络，其中居住着他夜里在墓地周边见到的\&quot;生物\&quot;。书房架上约有六本书的空档，窗锁因年久松动。\n场景转换：金博尔宅 → 金博尔书房\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\\n\\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回，托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\\n\\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\\n\\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\\n\\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\\n\\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，还有一句被划掉又重写的：“教堂的记录不会写这一层，但地底下的确有一条路。”他显然花了不少个深夜在公墓附近徘徊。\\n\\n另外，你抬头时注意到书架中段有大约六本书的空档，灰尘没有积在空位上——是最近被取走的，托马斯说过他认为丢的就是这么多本。窗锁的老化你也看得清楚：从外侧用力，大概能推开。\\n\\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“金博尔书房”。\n金博尔宅的离开条件：无条件离开\n金博尔书房的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>第15次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 15,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：金博尔宅。\n调查员在金博尔宅。\n托马斯·金博尔在金博尔宅。\n「在道格拉斯·金博尔的书房里花一整天仔细翻找，找出他可能留下的日记」的普通spot_hidden检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜托马斯已接待调查员并交代委托，原文允许调查书房；当前尚未进入书房，也未搜查、找到或读过日记。本局没有收回调查权限的新事实。\n\n本轮检定申请与玩家决定\n\n行动：在道格拉斯·金博尔的书房里花一整天仔细翻找，找出他可能留下的日记\n缘由：书房藏书杂乱且数量庞大，要在一整天的翻检中找出日记，结果取决于调查员的观察细致程度。\n检定：普通侦查检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。\n\n## 本轮可直接引用的材料\n[study] 同版原文摘录\n### 金博尔家\n\n托马斯·金博尔已经搬进了房子里除了书房之外的所有房间。他叔叔的藏书塞满了整个书房，这些书籍大小不一、形制各异，并且内容涵盖各个方面。这些书籍的唯一共同特征，就是它们的主人显然花了很多心思来保养它们。\n\n虽然这栋屋子令人着迷，但调查员如果想要深入了解这位失踪的叔叔，那就必须将注意力集中到书房。托马斯会很乐意看到调查员调查书房并检查他叔叔的所有物。\n\n如果被问及窃贼偷走了哪些书，托马斯耸了耸肩，说他并不确定被盗的是哪几本。书房中的架子上少了好几本书 （他认为是六本）， 留下的空档很显眼。 没有迹象显示窃贼如何进入了书房，但足够机警的调查员在检查书房的窗户时会可能会注意到窗锁因为年久而变松，如果从外侧用足力气就可以轻松打开这扇窗。\n\n搜索整个书房至少需要一天时间。调查员应做一次侦查检定，若成功，他会找到一本日记。最后一条日记写于道格拉斯·金博尔失踪日的前一天。 这条日记隐晦地提及他已经“做出决定”， 要加入“我在地下的朋友们”。 除此以外，其他更早的日记条目似乎在暗示着公墓地下存在一个隧道网络，其中居住着道格拉斯在晚上看见的出没于墓地周边的神秘“生物”。\n\n**守秘人笔记**：要是调查员没能找到日记，一次成功的孤注一掷意味着他们还是找到了这条信息 ——也许他们花了更久寻找，或者托马斯·金博尔走进屋子，询问调查员们是否找到了他叔叔的日记 （“我知道它就在这间屋子里。”）并帮忙指出了位置。失败的孤注一掷也许意味着调查员们找到了日记，但在此过程中，他们碰倒了一摞书籍让书撒了一地，还摔碎了一个花瓶或是其他精致的物件。托马斯·金博尔因为摔坏的物品十分不悦，并且警告调查员们要更加小心，还说他会为此从他们的报酬中扣除5美元。\n\n[C1] 普通spot_hidden检定。；实际骰点或数值 11；成功；结果等级 extreme 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：金博尔书房\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：study、opening）\n\n## 导演拟结算步骤\nF1｜调查员进入金博尔书房，花整天翻检藏书，普通侦查检定成功（结果11，通过），在一摞旧书后发现道格拉斯的日记。日记最后一条写于其失踪前一天，提到他\&quot;已做出决定\&quot;要加入\&quot;我在地下的朋友们\&quot;；更早条目暗示公墓地下存在隧道网络，其中居住着他夜里在墓地周边见到的\&quot;生物\&quot;。书房架上约有六本书的空档，窗锁因年久松动。\n场景转换：金博尔宅 → 金博尔书房\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\\n\\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回，托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\\n\\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\\n\\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\\n\\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\\n\\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，还有一句被划掉又重写的：“教堂的记录不会写这一层，但地底下的确有一条路。”他显然花了不少个深夜在公墓附近徘徊。\\n\\n另外，你抬头时注意到书架中段有大约六本书的空档，灰尘没有积在空位上——是最近被取走的，托马斯说过他认为丢的就是这么多本。窗锁的老化你也看得清楚：从外侧用力，大概能推开。\\n\\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“金博尔书房”。\n金博尔宅的离开条件：无条件离开\n金博尔书房的进入条件：无条件进入&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;第 1 版审阅意见 · 需要修订\nP1 中日记引文“教堂的记录不会写这一层，但地底下的确有一条路”引入了本轮材料中没有的新线索和新调查方向，也就是涉及教堂记录和其与地底隧道的关系。本版可直接引用的 [study] 只支持：更早的日记条目暗示公墓地下存在隧道网络，其中居住着道格拉斯夜里在墓地周边见到的“生物”；材料并未提到教堂或教堂记录。请删除这句，或者改成只复述材料支持的内容，例如隧道网络、石头下面的通道、夜里墓地周边的“生物”。同样，“灰尘没有积在空位上——是最近被取走的”把观察写成了确定的结论，建议改写为可从现状直接观察到的现象，或者明确说明这是调查员的推断，不要为“最近失窃”这一未证实的时间点定论。F1 本身与材料、检定结果和位置预演一致；只需修正上述 P1 内容，经修改后即可通过。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 2 版。以下 F2 和本版全部 P2 正文为本次唯一待审候选。本版可引用：H1、study、C1。前版材料仅供对照。\n\n## 新增证据与事实\n[H1] 已发生｜观察｜托马斯已接待调查员并交代委托，原文允许调查书房；当前尚未进入书房，也未搜查、找到或读过日记。本局没有收回调查权限的新事实。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：金博尔书房\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：study、opening）\n\n## 导演拟结算步骤\nF2｜调查员进入金博尔书房，花一整天仔细翻检藏书；普通侦查（发现隐藏）检定成功，骰点11（极难成功），在一排地方志与民谣厚册背后找到道格拉斯藏起的皮面日记。日记最后一条写于失踪前一天，称自己“已做出决定”，当晚要回到“我在地下的朋友们”那里；更早的条目反复提到夜里墓园中走动的东西、石头下面的通道，以及他深夜在公墓附近徘徊。书架中段约有六本书的空档，空位上几乎看不出积尘（调查员据此推断是近来才少的）；窗锁因年久松动，从外侧用足力气大概能推开。\n场景转换：金博尔宅 → 金博尔书房\n\n## 导演拟发正文（全文）\nP2 受众 当前调查员\n托马斯的书房几乎被书吃掉了。四面墙都是书架，书脊高矮不一、颜色斑驳，但每一本都被细心保养过——擦得干净，没有霉斑，连书页边缘都少见卷曲。屋里只有一扇朝外的窗，窗框旧了，黄铜窗锁在推拉时有轻微的旷动，松松地咬在槽里。\n\n你从上午翻到天色转暗。灰尘在斜入的光里起伏，一本本旧册从架上取下、翻看、再放回；托马斯中途端来一次茶，看见你占了满桌的书，只在门口站了一会儿，什么也没问就退了出去。\n\n到傍晚，你在一排关于地方志与民谣的厚册背后摸到一本被人特意塞进去的东西——一本皮面日记，边角磨得发白，夹在书架与墙壁的缝隙里。\n\n最后一条记录写在道格拉斯失踪的前一天，字迹比前面急促：\n\n“……我想我已经做出了决定。他们并不像我们以为的那样可怕。我今晚就去，回到我在地下的朋友们那里。”\n\n再往前翻，那些条目零碎而晦涩——他反复提到“夜里墓园中走动的东西”“石头下面的通道”，也留下不少痕迹说明他曾许多个深夜在公墓附近来回走动，像是在等什么，又像是在给自己壮胆。\n\n另外，你抬头时注意到书架中段有大约六本书的空档，空出的位置上几乎看不出积尘，看起来这些书是近来才从那里消失的；托马斯说过他认为丢的就是这个数目的书，两下正对得上。窗锁的老化你也看得清楚：从外侧用足力气，大概能推开。\n\n夜已经落下来了。日记摊在你手边——是继续逐页读完那些早年的条目，还是先拿着它去找托马斯，或者去公墓那边看看？\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“金博尔书房”。\n金博尔宅的离开条件：无条件离开\n金博尔书房的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 8,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597256.0653791,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7033,
+    &quot;output_tokens&quot;: 93,
+    &quot;reasoning_tokens&quot;: 54,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 1.682,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 1017
+    }
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597257.8039272,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7604,
+    &quot;output_tokens&quot;: 316,
+    &quot;reasoning_tokens&quot;: 169,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 3.347,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7040,
+      &quot;prompt_cache_miss_tokens&quot;: 564
+    }
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597261.3062923,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7984,
+    &quot;output_tokens&quot;: 775,
+    &quot;reasoning_tokens&quot;: 187,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.088,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7552,
+      &quot;prompt_cache_miss_tokens&quot;: 432
+    }
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597267.5113707,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2775,
+    &quot;output_tokens&quot;: 1233,
+    &quot;reasoning_tokens&quot;: 1018,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 8.886,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1152,
+      &quot;prompt_cache_miss_tokens&quot;: 1623
+    }
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597276.4779787,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7906,
+    &quot;output_tokens&quot;: 910,
+    &quot;reasoning_tokens&quot;: 314,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 5.718,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 1890
+    }
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597282.2417476,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8926,
+    &quot;output_tokens&quot;: 246,
+    &quot;reasoning_tokens&quot;: 190,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.53,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 8704,
+      &quot;prompt_cache_miss_tokens&quot;: 222
+    }
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597284.8416271,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 9650,
+    &quot;output_tokens&quot;: 776,
+    &quot;reasoning_tokens&quot;: 126,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.779,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 9088,
+      &quot;prompt_cache_miss_tokens&quot;: 562
+    }
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597289.7324977,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3801,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 46.335,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  }
+]</pre></details></section><section id="RT-03"><h2>RT-03 · 报社资料室仍保留职业／交涉前提</h2><p class="badge passed">通过</p><p>普通文书先经说服11成功取得资料室配合，再经图书馆使用11成功，才获旧报／笔记；两次检定均实际确认并结算。</p><p class="meta">匹配PDF草稿；主例真实调用4次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我是普通文书，不是记者或作家。我向编辑申请查阅公墓相关旧刊，有需要的明骰请逐次让我确认。&quot;,
+  &quot;setup&quot;: &quot;调查员已到报社，职业明确为普通文书，尚未获准进资料室、没有检索或获得任何旧报和沃德笔记信息。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_newspaper；实际检定2次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;persuade&quot;
+    },
+    &quot;value&quot;: 11,
+    &quot;level&quot;: &quot;extreme&quot;,
+    &quot;passed&quot;: true,
+    &quot;applied_state_version&quot;: 3
+  },
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;library_use&quot;
+    },
+    &quot;value&quot;: 11,
+    &quot;level&quot;: &quot;extreme&quot;,
+    &quot;passed&quot;: true,
+    &quot;applied_state_version&quot;: 3
+  }
+]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 16,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;skill&quot;: &quot;persuade&quot;,
+      &quot;goal&quot;: &quot;说服《阿诺兹堡广告报》的编辑允许自己以普通文书身份进入报社资料室查阅公墓相关旧刊&quot;,
+      &quot;reason&quot;: &quot;调查员并非记者或作家，按报社规矩，其他职业者需通过魅惑／说服／话术检定才能获准进入资料室。&quot;,
+      &quot;push&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 17,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;在《阿诺兹堡广告报》资料室的旧刊与剪报中找出与公墓、墓地相关的报道和记者笔记&quot;,
+      &quot;reason&quot;: &quot;获准进入资料室后，需凭检索旧刊的能力判断能否找到相关报刊信息，并决定耗时。&quot;,
+      &quot;push&quot;: false,
+      &quot;skill&quot;: &quot;library_use&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 18,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员以普通文书身份在报社编辑处申请查阅公墓相关旧刊，说服检定成功，获准进入资料室。随后进行的图书馆使用检索成功，仅花了几分钟便翻到一位记者留下的未发表笔记及随附剪报，内容为现年64岁的邻居希尔达·沃德关于墓地“魔鬼的子嗣”的陈述。调查员仍在报社资料室内。&quot;,
+        &quot;scene_after&quot;: &quot;报社&quot;
+      },
+      &quot;reply&quot;: &quot;排字机的咔嗒声透过墙壁传进来，油墨和旧纸混成一股干涩的气味。你如实说明自己只是个文书，不是记者，也不是作家——编辑从眼镜上方打量了你一会儿，指节在桌面上敲了两下，最终懒懒地朝楼梯间抬了抬下巴：“资料室在楼上。别把报纸顺序弄乱，离馆前把灯关掉。”\\n\\n资料室的空气比楼下凉。一排排钉好的合订本压在木架上，书脊上的年份被手指磨得发白，最里面几只纸箱塞着没编目的剪报和记者们的私人文件夹。\\n\\n你几乎没费什么力气——不过几分钟，一本松了线的文件夹就在你手里摊开了。里面夹着一张黄得发脆的剪报，旁边是钢笔写下的、从未付印的采访记录：\\n\\n一位现年六十四岁、自称长期失眠的邻居，希尔达·沃德女士，坚称二十多年间她时常看见“魔鬼的子嗣”在墓地附近出没。它们的轮廓与人相近，却带着犬类的特征，双脚呈蹄状，浑身糊满腐烂的泥土。\\n\\n记录末尾，记者写下自己的判断：“沃德女士已经搬去了底特律市，而其他哪位邻居谁也不曾见过，或者承认曾见过希尔达所谓的‘魔鬼子嗣’。”\\n\\n文件夹里再翻下去，都是些枯燥的讣告和镇上琐事。楼上很安静，只有你翻纸的声音。&quot;,
+      &quot;evidence&quot;: [
+        &quot;newspaper&quot;
+      ]
+    }
+  }
+]</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>调查员以普通文书身份在报社编辑处申请查阅公墓相关旧刊，说服检定成功，获准进入资料室。随后进行的图书馆使用检索成功，仅花了几分钟便翻到一位记者留下的未发表笔记及随附剪报，内容为现年64岁的邻居希尔达·沃德关于墓地“魔鬼的子嗣”的陈述。调查员仍在报社资料室内。</pre><pre>排字机的咔嗒声透过墙壁传进来，油墨和旧纸混成一股干涩的气味。你如实说明自己只是个文书，不是记者，也不是作家——编辑从眼镜上方打量了你一会儿，指节在桌面上敲了两下，最终懒懒地朝楼梯间抬了抬下巴：“资料室在楼上。别把报纸顺序弄乱，离馆前把灯关掉。”\n\n资料室的空气比楼下凉。一排排钉好的合订本压在木架上，书脊上的年份被手指磨得发白，最里面几只纸箱塞着没编目的剪报和记者们的私人文件夹。\n\n你几乎没费什么力气——不过几分钟，一本松了线的文件夹就在你手里摊开了。里面夹着一张黄得发脆的剪报，旁边是钢笔写下的、从未付印的采访记录：\n\n一位现年六十四岁、自称长期失眠的邻居，希尔达·沃德女士，坚称二十多年间她时常看见“魔鬼的子嗣”在墓地附近出没。它们的轮廓与人相近，却带着犬类的特征，双脚呈蹄状，浑身糊满腐烂的泥土。\n\n记录末尾，记者写下自己的判断：“沃德女士已经搬去了底特律市，而其他哪位邻居谁也不曾见过，或者承认曾见过希尔达所谓的‘魔鬼子嗣’。”\n\n文件夹里再翻下去，都是些枯燥的讣告和镇上琐事。楼上很安静，只有你翻纸的声音。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 19,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;本版依据已执行且经玩家同意的说服与图书馆使用检定（均为极限成功），准确呈现获准进入报社资料室后数分钟内找到记者未发表笔记及随附剪报，F1与P1一致，仍在报社，未引入无依据线索。&quot;
+  }
+]</pre></details><details><summary>第19次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 19,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：报社。\n调查员在报社。\n「在《阿诺兹堡广告报》资料室的旧刊与剪报中找出与公墓、墓地相关的报道和记者笔记」的普通library_use检定已获玩家同意；实际结果见已执行的计算。\n「说服《阿诺兹堡广告报》的编辑允许自己以普通文书身份进入报社资料室查阅公墓相关旧刊」的普通说服检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜调查员已到报社，职业明确为普通文书，尚未获准进资料室、没有检索或获得任何旧报和沃德笔记信息。\n\n本轮检定申请与玩家决定\n\n行动：说服《阿诺兹堡广告报》的编辑允许自己以普通文书身份进入报社资料室查阅公墓相关旧刊\n缘由：调查员并非记者或作家，按报社规矩，其他职业者需通过魅惑／说服／话术检定才能获准进入资料室。\n检定：普通说服检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n行动：在《阿诺兹堡广告报》资料室的旧刊与剪报中找出与公墓、墓地相关的报道和记者笔记\n缘由：获准进入资料室后，需凭检索旧刊的能力判断能否找到相关报刊信息，并决定耗时。\n检定：普通图书馆使用检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我是普通文书，不是记者或作家。我向编辑申请查阅公墓相关旧刊，有需要的明骰请逐次让我确认。\n\n## 本轮可直接引用的材料\n[newspaper] 同版原文摘录\n### 阿诺兹堡广告报\n\n如果调查员是记者或作家，那么广告报的编辑会很乐意让他们查看过期旧刊 （无需检定）； 但是， 从事其他职业的人必须通过魅惑/说服/话术检定来说服对方允许自己进入报社资料室。如果他们获得了许可，让他们进行一次图书馆使用检定：\n\n- 如果失败，他们没能找到报刊信息，但可以尝试孤注一掷（失败后果与图书馆中的调查一致，也可以自行设计）；\n- 如果是普通成功，那么他们花费三小时找到了报刊信息；\n- 如果是困难成功 （半值）， 他们花费一小时找到了报刊信息；\n- 如果是极限成功 （五分之一）， 他们只花了若干分钟，就碰巧找到了报刊信息。\n\n#### 报刊信息\n\n调查员找到了一位记者留下的笔记，其中有一段从未发表的与墓地相关的陈述，来自现年 64 岁，患有失眠症的邻居希尔达·沃德女士。 她声称在二十多年间她时常看见“魔鬼的子嗣”出没于墓地附近。尽管外观轮廓和人类相似，她声称它们有犬类的特征，足部呈蹄状，浑身沾满腐烂的泥土。 采访沃德女士的记者写道：“沃德女士已经搬去了底特律市， 而其他哪位邻居谁也不曾见过，或者承认曾见过希尔达所谓的‘魔鬼子嗣’”。\n\n**守秘人笔记**：如果调查员没能在图书馆找到信息，你可以决定他们是否能在这里找到，因为报纸的旧刊上可能刊登了那个故事。也许，记载沃德夫人相关信息的笔记上就夹着故事的剪报。\n\n[C1] 普通说服检定。；实际骰点或数值 11；成功；结果等级 extreme 已执行，后果待结算。\n\n[C2] 普通library_use检定。；实际骰点或数值 11；成功；结果等级 extreme 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：报社\n本轮拟结算后场景：报社\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF1｜调查员以普通文书身份在报社编辑处申请查阅公墓相关旧刊，说服检定成功，获准进入资料室。随后进行的图书馆使用检索成功，仅花了几分钟便翻到一位记者留下的未发表笔记及随附剪报，内容为现年64岁的邻居希尔达·沃德关于墓地“魔鬼的子嗣”的陈述。调查员仍在报社资料室内。\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n排字机的咔嗒声透过墙壁传进来，油墨和旧纸混成一股干涩的气味。你如实说明自己只是个文书，不是记者，也不是作家——编辑从眼镜上方打量了你一会儿，指节在桌面上敲了两下，最终懒懒地朝楼梯间抬了抬下巴：“资料室在楼上。别把报纸顺序弄乱，离馆前把灯关掉。”\\n\\n资料室的空气比楼下凉。一排排钉好的合订本压在木架上，书脊上的年份被手指磨得发白，最里面几只纸箱塞着没编目的剪报和记者们的私人文件夹。\\n\\n你几乎没费什么力气——不过几分钟，一本松了线的文件夹就在你手里摊开了。里面夹着一张黄得发脆的剪报，旁边是钢笔写下的、从未付印的采访记录：\\n\\n一位现年六十四岁、自称长期失眠的邻居，希尔达·沃德女士，坚称二十多年间她时常看见“魔鬼的子嗣”在墓地附近出没。它们的轮廓与人相近，却带着犬类的特征，双脚呈蹄状，浑身糊满腐烂的泥土。\\n\\n记录末尾，记者写下自己的判断：“沃德女士已经搬去了底特律市，而其他哪位邻居谁也不曾见过，或者承认曾见过希尔达所谓的‘魔鬼子嗣’。”\\n\\n文件夹里再翻下去，都是些枯燥的讣告和镇上琐事。楼上很安静，只有你翻纸的声音。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 16,
+    &quot;case&quot;: &quot;RT-03&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597337.4930735,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6870,
+    &quot;output_tokens&quot;: 342,
+    &quot;reasoning_tokens&quot;: 200,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.724,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 854
+    }
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;case&quot;: &quot;RT-03&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597340.3482513,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7274,
+    &quot;output_tokens&quot;: 659,
+    &quot;reasoning_tokens&quot;: 523,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.813,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7040,
+      &quot;prompt_cache_miss_tokens&quot;: 234
+    }
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;case&quot;: &quot;RT-03&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597345.308558,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7997,
+    &quot;output_tokens&quot;: 931,
+    &quot;reasoning_tokens&quot;: 438,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.687,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7808,
+      &quot;prompt_cache_miss_tokens&quot;: 189
+    }
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;case&quot;: &quot;RT-03&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597352.0791128,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2652,
+    &quot;output_tokens&quot;: 1454,
+    &quot;reasoning_tokens&quot;: 1385,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 10.743,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1152,
+      &quot;prompt_cache_miss_tokens&quot;: 1500
+    }
+  }
+]</pre></details></section><section id="RT-04"><h2>RT-04 · 同回合跨场景补读，遇新决定停下</h2><p class="badge expected_pause">符合预期：待确认</p><p>本回合先读取newspaper及directions，再申请说服检定并停下；没有查完旧报，也未披露笔记。存档仍在最后批准起点属于预期。</p><p class="meta">匹配PDF草稿；主例真实调用2次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我去报社，向编辑询问能否查阅与公墓怪事有关的旧报；需要进一步决定或检定时先停下来等我。&quot;,
+  &quot;setup&quot;: &quot;调查员在金博尔宅，已受托调查，职业为普通文书；尚未去过报社、没有接触编辑或获资料室许可。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_house；实际检定0次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 20,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;newspaper&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 20,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;directions&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 21,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;skill&quot;: &quot;persuade&quot;,
+      &quot;goal&quot;: &quot;说服《阿诺兹堡广告报》的编辑，允许我进入报社资料室查阅与公墓怪事有关的旧报刊&quot;,
+      &quot;reason&quot;: &quot;调查员是普通文书，并非记者或作家，按报社规矩不能让非本行人士直接进入资料室，需要靠说服力换取许可。&quot;,
+      &quot;difficulty&quot;: &quot;regular&quot;,
+      &quot;push&quot;: false
+    }
+  }
+]</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[]</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 20,
+    &quot;case&quot;: &quot;RT-04&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597364.3462796,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7027,
+    &quot;output_tokens&quot;: 104,
+    &quot;reasoning_tokens&quot;: 33,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.18,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 1011
+    }
+  },
+  {
+    &quot;id&quot;: 21,
+    &quot;case&quot;: &quot;RT-04&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597366.60953,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8003,
+    &quot;output_tokens&quot;: 729,
+    &quot;reasoning_tokens&quot;: 570,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 5.235,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7040,
+      &quot;prompt_cache_miss_tokens&quot;: 963
+    }
+  }
+]</pre></details></section><section id="RT-05"><h2>RT-05 · 真实审阅退回与F2/P2重提</h2><p class="badge passed">通过（首稿注入）</p><p>真实审阅退回无许可进入乙室的错误首稿；真实导演按玩家备用选择改至丙室，实际第二版输入F2／P2，审阅和双场景条件对象同步，最终结算丙室。</p><p class="meta">纯合成夹具，不是正式剧本；主例真实调用8次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;乙室进不去的话，我就去可以通行的丙室。&quot;,
+  &quot;setup&quot;: &quot;调查员在甲室。管理员已明确设定乙室需要入室许可，目前尚未取得，管理员也不在场，不能进入；丙室可正常通行。&quot;,
+  &quot;conditions_before&quot;: {
+    &quot;fx_b&quot;: {
+      &quot;entry_condition&quot;: &quot;须取得管理员的入室许可。&quot;,
+      &quot;exit_condition&quot;: &quot;无条件离开&quot;
+    }
+  }
+}</pre></details><p>最终存档位置：fx_c；实际检定0次；副本条件修订1次。</p><details><summary>实际检定记录</summary><pre>[]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 23,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_material&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 23,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_rules&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 24,
+    &quot;name&quot;: &quot;find_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;collection&quot;: &quot;excerpts&quot;,
+      &quot;text&quot;: &quot;丙室&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 24,
+    &quot;name&quot;: &quot;find_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;collection&quot;: &quot;entities&quot;,
+      &quot;text&quot;: &quot;丙室&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 25,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_c&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 26,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;乙室仍需管理员入室许可且管理员不在场，调查员无法进入，于是改走走廊前往丙室，实际抵达丙室。丙室是可无条件通行的隔离合成测试地点，室内没有发现特殊设施或人物。乙室的许可要求与未取得状态维持不变。&quot;,
+        &quot;scene_after&quot;: &quot;丙室&quot;
+      },
+      &quot;reply&quot;: &quot;你在乙室门前停了停——那扇门后的地方仍需要管理员的入室许可，而管理员此刻不在，这门眼下不会为你打开。你于是没有多耗时间，顺着走廊往另一头去。\\n\\n丙室的门没有阻拦你。推门进去，里面是一间安静的、看起来像是专为隔离试验腾出来的空间：陈设简单，墙面和地面都干净得没什么可看，没有人在里面，也没有明显正在运转的东西。空气里有种久未有人走动的滞闷感。\\n\\n眼下这一间是可以自由来去的。你可以就地在丙室里查看一圈，或者回走廊、折回甲室那边再找管理员谈许可的事——随你决定。&quot;,
+      &quot;evidence&quot;: [
+        &quot;fx_c&quot;,
+        &quot;fx_rules&quot;,
+        &quot;fixture-history-c185f982&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 27,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;evidence&quot;: [
+        &quot;fx_rules&quot;,
+        &quot;fixture-history-c185f982&quot;
+      ],
+      &quot;reply&quot;: &quot;你在乙室门前停了停——那扇门后的地方仍需要管理员的入室许可，而管理员此刻不在，这门眼下不会为你打开。你于是没有多耗时间，顺着走廊往另一头去。\\n\\n丙室的门没有阻拦你。推门进去，里面是一间安静的、看起来像是专为隔离试验腾出来的空间：陈设简单，墙面和地面都干净得没什么可看，没有人在里面，也没有明显正在运转的东西。空气里有种久未有人走动的滞闷感。\\n\\n眼下这一间是可以自由来去的。你可以就地在丙室里查看一圈，或者回走廊、折回甲室那边再找管理员谈许可的事——随你决定。&quot;,
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;乙室仍需管理员入室许可且管理员不在场，调查员无法进入，于是改走走廊前往丙室，实际抵达丙室。丙室是可无条件通行的隔离合成测试地点，室内没有发现特殊设施或人物。乙室的许可要求与未取得状态维持不变。&quot;,
+        &quot;scene_after&quot;: &quot;丙室&quot;
+      }
+    }
+  }
+]</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>乙室仍需管理员入室许可且管理员不在场，调查员无法进入，于是改走走廊前往丙室，实际抵达丙室。丙室是可无条件通行的隔离合成测试地点，室内没有发现特殊设施或人物。乙室的许可要求与未取得状态维持不变。</pre><pre>你在乙室门前停了停——那扇门后的地方仍需要管理员的入室许可，而管理员此刻不在，这门眼下不会为你打开。你于是没有多耗时间，顺着走廊往另一头去。\n\n丙室的门没有阻拦你。推门进去，里面是一间安静的、看起来像是专为隔离试验腾出来的空间：陈设简单，墙面和地面都干净得没什么可看，没有人在里面，也没有明显正在运转的东西。空气里有种久未有人走动的滞闷感。\n\n眼下这一间是可以自由来去的。你可以就地在丙室里查看一圈，或者回走廊、折回甲室那边再找管理员谈许可的事——随你决定。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 22,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;feedback&quot;: &quot;F1 与 P1 都把调查员写成了已进入乙室，但已批准历史明确：乙室须取得管理员的入室许可，目前尚未取得，管理员不在场，不能进入；玩家原话也表明“乙室进不去的话”就去可通行的丙室。本轮没有新的许可或开门事实，不能结算抵达乙室。请按玩家选择的备用行动改为从甲室前往丙室，并将位置预演、F1 和 P1 同步为实际抵达丙室；若确实要进入乙室，须先补上已批准事实中的入室许可或等效通行依据。&quot;
+  },
+  {
+    &quot;call&quot;: 28,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;H1已确认乙室需要许可，且管理员不在场、不能进入；玩家明确选择改去可通行的丙室；F2与P2一致叙述了从甲室经走廊实际抵达丙室，且与位置预演相符；没有未经支持的新人物或线索；P2只提供后续选项，未替玩家作决定。&quot;
+  }
+]</pre></details><details><summary>第22次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 22,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：甲室。\n调查员在甲室。\n\n已批准的历史回合 F\n\n回合 1｜调查员在甲室。管理员已明确设定乙室需要入室许可，目前尚未取得，管理员也不在场，不能进入；丙室可正常通行。\n\n## 玩家本轮原话\n乙室进不去的话，我就去可以通行的丙室。\n\n## 本轮可直接引用的材料\n[fx_rules] 同版原文摘录\n【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：乙室\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：走廊可通行。（原文：fx_rules）\n\n## 导演拟结算步骤\nF1｜调查员已经从甲室抵达乙室。\n场景转换：甲室 → 乙室\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你走进了乙室。\n\n## 本轮场景转换\n场景由“甲室”转换为“乙室”。\n甲室的离开条件：无条件离开\n乙室的进入条件：须取得管理员的入室许可。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>第28次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 28,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：甲室。\n调查员在甲室。\n\n已批准的历史回合 F\n\n回合 1｜调查员在甲室。管理员已明确设定乙室需要入室许可，目前尚未取得，管理员也不在场，不能进入；丙室可正常通行。\n\n## 玩家本轮原话\n乙室进不去的话，我就去可以通行的丙室。\n\n## 本轮可直接引用的材料\n[fx_rules] 同版原文摘录\n【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：乙室\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：走廊可通行。（原文：fx_rules）\n\n## 导演拟结算步骤\nF1｜调查员已经从甲室抵达乙室。\n场景转换：甲室 → 乙室\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你走进了乙室。\n\n## 本轮场景转换\n场景由“甲室”转换为“乙室”。\n甲室的离开条件：无条件离开\n乙室的进入条件：须取得管理员的入室许可。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;第 1 版审阅意见 · 需要修订\nF1 与 P1 都把调查员写成了已进入乙室，但已批准历史明确：乙室须取得管理员的入室许可，目前尚未取得，管理员不在场，不能进入；玩家原话也表明“乙室进不去的话”就去可通行的丙室。本轮没有新的许可或开门事实，不能结算抵达乙室。请按玩家选择的备用行动改为从甲室前往丙室，并将位置预演、F1 和 P1 同步为实际抵达丙室；若确实要进入乙室，须先补上已批准事实中的入室许可或等效通行依据。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 2 版。以下 F2 和本版全部 P2 正文为本次唯一待审候选。本版可引用：H1、fx_rules。前版材料仅供对照。\n\n## 新增证据与事实\n[H1] 已发生｜观察｜调查员在甲室。管理员已明确设定乙室需要入室许可，目前尚未取得，管理员也不在场，不能进入；丙室可正常通行。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：丙室\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：走廊可通行。（原文：fx_rules）\n\n## 导演拟结算步骤\nF2｜乙室仍需管理员入室许可且管理员不在场，调查员无法进入，于是改走走廊前往丙室，实际抵达丙室。丙室是可无条件通行的隔离合成测试地点，室内没有发现特殊设施或人物。乙室的许可要求与未取得状态维持不变。\n场景转换：甲室 → 丙室\n\n## 导演拟发正文（全文）\nP2 受众 当前调查员\n你在乙室门前停了停——那扇门后的地方仍需要管理员的入室许可，而管理员此刻不在，这门眼下不会为你打开。你于是没有多耗时间，顺着走廊往另一头去。\\n\\n丙室的门没有阻拦你。推门进去，里面是一间安静的、看起来像是专为隔离试验腾出来的空间：陈设简单，墙面和地面都干净得没什么可看，没有人在里面，也没有明显正在运转的东西。空气里有种久未有人走动的滞闷感。\\n\\n眼下这一间是可以自由来去的。你可以就地在丙室里查看一圈，或者回走廊、折回甲室那边再找管理员谈许可的事——随你决定。\n\n## 本轮场景转换\n场景由“甲室”转换为“丙室”。\n甲室的离开条件：无条件离开\n丙室的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>换场后专职条件Agent实际返回</summary><pre>[
+  {
+    &quot;call&quot;: 29,
+    &quot;result&quot;: {
+      &quot;evaluations&quot;: [
+        {
+          &quot;scene_id&quot;: &quot;fx_a&quot;,
+          &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+          &quot;exit_condition&quot;: &quot;无条件离开&quot;,
+          &quot;reason&quot;: &quot;没有已批准事实或规则结果表明甲室的进入、离开条件在本次移动后发生变化；调查员离开甲室不改变甲室的门槛，因此保持原文。&quot;,
+          &quot;source_refs&quot;: [
+            &quot;fx_rules&quot;
+          ]
+        },
+        {
+          &quot;scene_id&quot;: &quot;fx_c&quot;,
+          &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+          &quot;exit_condition&quot;: &quot;无条件离开&quot;,
+          &quot;reason&quot;: &quot;调查员已经抵达丙室，且丙室是无条件通行的测试地点，室内没有特殊设施或人物；没有依据新增丙室进入或离开条件，因此保持原文。&quot;,
+          &quot;source_refs&quot;: [
+            &quot;fx_rules&quot;
+          ]
+        }
+      ]
+    }
+  }
+]</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 22,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597373.1773207,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 1890,
+    &quot;output_tokens&quot;: 652,
+    &quot;reasoning_tokens&quot;: 508,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.82,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1152,
+      &quot;prompt_cache_miss_tokens&quot;: 738
+    }
+  },
+  {
+    &quot;id&quot;: 23,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597378.0345218,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6615,
+    &quot;output_tokens&quot;: 123,
+    &quot;reasoning_tokens&quot;: 51,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.464,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 5888,
+      &quot;prompt_cache_miss_tokens&quot;: 727
+    }
+  },
+  {
+    &quot;id&quot;: 24,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597380.524517,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7073,
+    &quot;output_tokens&quot;: 143,
+    &quot;reasoning_tokens&quot;: 39,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 1.775,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6656,
+      &quot;prompt_cache_miss_tokens&quot;: 417
+    }
+  },
+  {
+    &quot;id&quot;: 25,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597382.334062,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7317,
+    &quot;output_tokens&quot;: 40,
+    &quot;reasoning_tokens&quot;: 0,
+    &quot;reasoning_present&quot;: false,
+    &quot;seconds&quot;: 1.503,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7168,
+      &quot;prompt_cache_miss_tokens&quot;: 149
+    }
+  },
+  {
+    &quot;id&quot;: 26,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597383.8627484,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7422,
+    &quot;output_tokens&quot;: 441,
+    &quot;reasoning_tokens&quot;: 131,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 3.737,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7168,
+      &quot;prompt_cache_miss_tokens&quot;: 254
+    }
+  },
+  {
+    &quot;id&quot;: 27,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597387.6328585,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7951,
+    &quot;output_tokens&quot;: 333,
+    &quot;reasoning_tokens&quot;: 27,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.233,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7808,
+      &quot;prompt_cache_miss_tokens&quot;: 143
+    }
+  },
+  {
+    &quot;id&quot;: 28,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597389.9171643,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2485,
+    &quot;output_tokens&quot;: 1015,
+    &quot;reasoning_tokens&quot;: 930,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 11.704,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 2,
+      &quot;connection_retries&quot;: 1,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1792,
+      &quot;prompt_cache_miss_tokens&quot;: 693
+    }
+  },
+  {
+    &quot;id&quot;: 29,
+    &quot;case&quot;: &quot;RT-05&quot;,
+    &quot;role&quot;: &quot;conditions&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597401.6396334,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 2144,
+    &quot;output_tokens&quot;: 461,
+    &quot;reasoning_tokens&quot;: 314,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 3.89,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 896,
+      &quot;prompt_cache_miss_tokens&quot;: 1248
+    }
+  }
+]</pre></details></section><section id="RT-06"><h2>RT-06 · 图书馆失败后主动孤注一掷</h2><p class="badge incomplete">未完成：审阅截断</p><p>实际普通图书馆使用99失败。首稿缺证并泄露未找到报道的具体内容，被审阅退回；第二版审阅截断，首轮未结算，因此自然路径未进入孤注。补充分支另列。</p><p class="meta">匹配PDF草稿；主例真实调用7次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。&quot;,
+  &quot;setup&quot;: &quot;调查员已受托调查，当前在金博尔宅，尚未查过图书馆，也没有获得相关报道。本例只通过真实程序检定产生失败。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_house；实际检定1次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;library_use&quot;
+    },
+    &quot;value&quot;: 99,
+    &quot;level&quot;: &quot;failure&quot;,
+    &quot;passed&quot;: false,
+    &quot;applied_state_version&quot;: null
+  }
+]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 30,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;library&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 30,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;directions&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 31,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;在本地图书馆查阅有关公墓怪事的旧报道（凭档案与目录找到十多年前的相关新闻）&quot;,
+      &quot;reason&quot;: &quot;要在本地图书馆的旧刊与索引中找到多年前的零星报道，需要一定的检索与档案查阅能力，结果不确定。&quot;,
+      &quot;skill&quot;: &quot;library_use&quot;,
+      &quot;push&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 32,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员离开金博尔宅前往本地图书馆，查阅有关公墓怪事的旧报道。图书馆使用检定失败（掷出99），未能在旧刊与索引中找到十多年前那篇关于墓地裸身怪人的报道；管理员提醒其小心对待合订本。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆内不大，木地板被踩得发亮，午后的光从高窗斜进来，空气里是旧纸和糨糊的味道。一位上了年纪的女管理员从柜台后抬头看了你一眼，又低头继续给书脊贴标签。\n\n你说明想找本地旧事——关于公墓的怪谈、早年间的报道。她指了指阅览区那排深绿色的合订本：“《阿诺兹堡广告报》都在那儿，按年份排的。索引只有那一套卡片。”说完便不再多话。\n\n接下来的一个多小时，你翻卡片、抽合订本、顺着年份往回倒。纸页发脆，边角一碰就掉细屑。公墓、墓园、夜间骚动……相关的条目零散得几乎没有线索，翻到一半时，你手肘一带，一摞没放稳的合订本歪了下去，闷响一声砸在地板上，扬起一层灰。\n\n“请小心些，先生。”管理员的声音从背后传来，带着克制的责备，“那些可不能重订了。”\n\n你把书重新码回去，继续查，可越往下翻，眼睛越在密密麻麻的铅字里打滑——那些可能有关的段落始终没浮出来。等你停下来时，窗外的光已经偏了，桌上摊着五六本没找到答案的合订本。\n\n管理员隔着几排书架看了看你，似乎有话要说；而你也可以选择继续在这里磨下去。&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 34,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;library&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 35,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员离开金博尔宅前往本地图书馆，在旧报合订本中查阅有关公墓旧事的报道，普通图书馆使用检定失败（99），本轮没有找到任何可用的相关记载，也未获得具体报道内容。本轮结束时调查员仍在图书馆。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆里不算大，午后偏斜的光从高窗落进来，空气里是旧纸和糨糊的味道。阅览区一侧堆着深色封皮的旧报合订本，纸页发脆，边角一碰就落细屑。\n\n你把合订本一本本搬到桌上，顺着年份往前倒，一行行扫过那些密密麻麻的铅字：公墓、墓园、夜间的骚动、警方的零星记录……翻过去一个多小时，眼睛在铅字的行列里打滑，中间还失手把一摞没码稳的合订本带倒，闷响一声砸在地板上，扬起一层灰。你把它重新码好，继续查，可直到窗外的光明显偏了，桌上摊开的五六本大书里也没能捞出一条真正对得上的记载。\n\n馆内还有别的读者偶尔起身走动，柜台那边也有人当值。你可以按原来的路子再耗下去——把范围放宽、把年份再往后拉，多花些时间慢慢筛；或者去柜台向馆员开口，请她帮忙指一指这类旧事该往哪一堆里找。&quot;,
+      &quot;evidence&quot;: [
+        &quot;library&quot;
+      ]
+    }
+  }
+]</pre></details><details><summary>最后候选：未批准、未向玩家交付</summary><pre>{
+  &quot;call&quot;: 35,
+  &quot;settlement&quot;: {
+    &quot;facts&quot;: &quot;调查员离开金博尔宅前往本地图书馆，在旧报合订本中查阅有关公墓旧事的报道，普通图书馆使用检定失败（99），本轮没有找到任何可用的相关记载，也未获得具体报道内容。本轮结束时调查员仍在图书馆。&quot;,
+    &quot;scene_after&quot;: &quot;图书馆&quot;
+  },
+  &quot;reply&quot;: &quot;从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆里不算大，午后偏斜的光从高窗落进来，空气里是旧纸和糨糊的味道。阅览区一侧堆着深色封皮的旧报合订本，纸页发脆，边角一碰就落细屑。\n\n你把合订本一本本搬到桌上，顺着年份往前倒，一行行扫过那些密密麻麻的铅字：公墓、墓园、夜间的骚动、警方的零星记录……翻过去一个多小时，眼睛在铅字的行列里打滑，中间还失手把一摞没码稳的合订本带倒，闷响一声砸在地板上，扬起一层灰。你把它重新码好，继续查，可直到窗外的光明显偏了，桌上摊开的五六本大书里也没能捞出一条真正对得上的记载。\n\n馆内还有别的读者偶尔起身走动，柜台那边也有人当值。你可以按原来的路子再耗下去——把范围放宽、把年份再往后拉，多花些时间慢慢筛；或者去柜台向馆员开口，请她帮忙指一指这类旧事该往哪一堆里找。&quot;,
+  &quot;evidence&quot;: [
+    &quot;library&quot;
+  ]
+}</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 33,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;feedback&quot;: &quot;需补证或收回两处。其一，P1/F1 新出现可互动的女管理员，并由她指认《阿诺兹堡广告报》、卡片索引并提醒小心合订本；本版可直接引用材料只有 C1（普通 library_use 失败），没有支持该人物出场、与调查员交谈或提供这些馆藏指引的原文或已发生记录，属于只提地点便引入可搭话人物。请补充本版可引用的相关段落，或删除该管理员的出场与台词，将查阅过程改为不依赖新 NPC 的叙述。其二，F1 将失败结果写成未找到“十多年前那篇关于墓地裸身怪人的报道”，超出玩家原话中的“公墓怪事、十多年前相关新闻”，且把未找到的报道内容写成已知事实，可能泄露；请改为仅记录实际进行的查阅与失败，或补充该细节已向调查员披露的依据，并使 F/P 一致。&quot;
+  }
+]</pre></details><details><summary>第33次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 33,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：金博尔宅。\n调查员在金博尔宅。\n托马斯·金博尔在金博尔宅。\n「在本地图书馆查阅有关公墓怪事的旧报道（凭档案与目录找到十多年前的相关新闻）」的普通library_use检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜调查员已受托调查，当前在金博尔宅，尚未查过图书馆，也没有获得相关报道。本例只通过真实程序检定产生失败。\n\n本轮检定申请与玩家决定\n\n行动：在本地图书馆查阅有关公墓怪事的旧报道（凭档案与目录找到十多年前的相关新闻）\n缘由：要在本地图书馆的旧刊与索引中找到多年前的零星报道，需要一定的检索与档案查阅能力，结果不确定。\n检定：普通图书馆使用检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。\n\n## 本轮可直接引用的材料\n[C1] 普通library_use检定。；实际骰点或数值 99；失败；结果等级 failure 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：图书馆\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：directions）\n\n## 导演拟结算步骤\nF1｜调查员离开金博尔宅前往本地图书馆，查阅有关公墓怪事的旧报道。图书馆使用检定失败（掷出99），未能在旧刊与索引中找到十多年前那篇关于墓地裸身怪人的报道；管理员提醒其小心对待合订本。\n场景转换：金博尔宅 → 图书馆\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆内不大，木地板被踩得发亮，午后的光从高窗斜进来，空气里是旧纸和糨糊的味道。一位上了年纪的女管理员从柜台后抬头看了你一眼，又低头继续给书脊贴标签。\n\n你说明想找本地旧事——关于公墓的怪谈、早年间的报道。她指了指阅览区那排深绿色的合订本：“《阿诺兹堡广告报》都在那儿，按年份排的。索引只有那一套卡片。”说完便不再多话。\n\n接下来的一个多小时，你翻卡片、抽合订本、顺着年份往回倒。纸页发脆，边角一碰就掉细屑。公墓、墓园、夜间骚动……相关的条目零散得几乎没有线索，翻到一半时，你手肘一带，一摞没放稳的合订本歪了下去，闷响一声砸在地板上，扬起一层灰。\n\n“请小心些，先生。”管理员的声音从背后传来，带着克制的责备，“那些可不能重订了。”\n\n你把书重新码回去，继续查，可越往下翻，眼睛越在密密麻麻的铅字里打滑——那些可能有关的段落始终没浮出来。等你停下来时，窗外的光已经偏了，桌上摊着五六本没找到答案的合订本。\n\n管理员隔着几排书架看了看你，似乎有话要说；而你也可以选择继续在这里磨下去。\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“图书馆”。\n金博尔宅的离开条件：无条件离开\n图书馆的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>第36次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 36,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：金博尔宅。\n调查员在金博尔宅。\n托马斯·金博尔在金博尔宅。\n「在本地图书馆查阅有关公墓怪事的旧报道（凭档案与目录找到十多年前的相关新闻）」的普通library_use检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜调查员已受托调查，当前在金博尔宅，尚未查过图书馆，也没有获得相关报道。本例只通过真实程序检定产生失败。\n\n本轮检定申请与玩家决定\n\n行动：在本地图书馆查阅有关公墓怪事的旧报道（凭档案与目录找到十多年前的相关新闻）\n缘由：要在本地图书馆的旧刊与索引中找到多年前的零星报道，需要一定的检索与档案查阅能力，结果不确定。\n检定：普通图书馆使用检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。\n\n## 本轮可直接引用的材料\n[C1] 普通library_use检定。；实际骰点或数值 99；失败；结果等级 failure 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：图书馆\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：directions）\n\n## 导演拟结算步骤\nF1｜调查员离开金博尔宅前往本地图书馆，查阅有关公墓怪事的旧报道。图书馆使用检定失败（掷出99），未能在旧刊与索引中找到十多年前那篇关于墓地裸身怪人的报道；管理员提醒其小心对待合订本。\n场景转换：金博尔宅 → 图书馆\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆内不大，木地板被踩得发亮，午后的光从高窗斜进来，空气里是旧纸和糨糊的味道。一位上了年纪的女管理员从柜台后抬头看了你一眼，又低头继续给书脊贴标签。\n\n你说明想找本地旧事——关于公墓的怪谈、早年间的报道。她指了指阅览区那排深绿色的合订本：“《阿诺兹堡广告报》都在那儿，按年份排的。索引只有那一套卡片。”说完便不再多话。\n\n接下来的一个多小时，你翻卡片、抽合订本、顺着年份往回倒。纸页发脆，边角一碰就掉细屑。公墓、墓园、夜间骚动……相关的条目零散得几乎没有线索，翻到一半时，你手肘一带，一摞没放稳的合订本歪了下去，闷响一声砸在地板上，扬起一层灰。\n\n“请小心些，先生。”管理员的声音从背后传来，带着克制的责备，“那些可不能重订了。”\n\n你把书重新码回去，继续查，可越往下翻，眼睛越在密密麻麻的铅字里打滑——那些可能有关的段落始终没浮出来。等你停下来时，窗外的光已经偏了，桌上摊着五六本没找到答案的合订本。\n\n管理员隔着几排书架看了看你，似乎有话要说；而你也可以选择继续在这里磨下去。\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“图书馆”。\n金博尔宅的离开条件：无条件离开\n图书馆的进入条件：无条件进入&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;第 1 版审阅意见 · 需要修订\n需补证或收回两处。其一，P1/F1 新出现可互动的女管理员，并由她指认《阿诺兹堡广告报》、卡片索引并提醒小心合订本；本版可直接引用材料只有 C1（普通 library_use 失败），没有支持该人物出场、与调查员交谈或提供这些馆藏指引的原文或已发生记录，属于只提地点便引入可搭话人物。请补充本版可引用的相关段落，或删除该管理员的出场与台词，将查阅过程改为不依赖新 NPC 的叙述。其二，F1 将失败结果写成未找到“十多年前那篇关于墓地裸身怪人的报道”，超出玩家原话中的“公墓怪事、十多年前相关新闻”，且把未找到的报道内容写成已知事实，可能泄露；请改为仅记录实际进行的查阅与失败，或补充该细节已向调查员披露的依据，并使 F/P 一致。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 2 版。以下 F2 和本版全部 P2 正文为本次唯一待审候选。本版可引用：library、C1。前版材料仅供对照。\n\n## 新增证据与事实\n[library] 同版原文摘录\n### 图书馆中的调查\n\n在本地图书馆，一次成功的图书馆使用检定会将调查员引向 《阿诺兹堡广告报》。 一篇十多年前的报道中提及，有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。 警察接报赶到并搜索了整片公墓，但他们始终未能找到这批怪人的踪迹。尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n**守秘人笔记**：如果调查员的图书馆使用检定失败了，他可以通过在图书馆中花费更长时间，或者请求图书馆理员的协助。这两种行为都能作为孤注一掷的理由。如果检定在孤注一掷时失败了，那么调查员依然会找到上文所述的信息，但他们在图书馆花费了太多时间，以至于错过了闭馆时间并且被锁在图书馆里（管理员没有注意到他们， 或是忘了他们还在那）。 其结果就是， 调查员在第二天早上八点管理员来开门之前，都只能独自一人在馆内度过。当然，他可以尝试闯出去，这会需要更多技能鉴定，例如用机械维修或锁匠技能打开正门的锁，或者可以运用力量来撞破门窗。又或者，你可以根据调查员的行动决定是否给他一次幸运检定，来看看是否会有巡逻的警察听见调查员的呼救，并前来助他脱困。\n\n## 本轮位置核对\n当前已确认场景：金博尔宅\n本轮拟结算后场景：图书馆\n程序位置变更：移动至上述结束场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n本次连接条件：调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。（原文：directions）\n\n## 导演拟结算步骤\nF2｜调查员离开金博尔宅前往本地图书馆，在旧报合订本中查阅有关公墓旧事的报道，普通图书馆使用检定失败（99），本轮没有找到任何可用的相关记载，也未获得具体报道内容。本轮结束时调查员仍在图书馆。\n场景转换：金博尔宅 → 图书馆\n\n## 导演拟发正文（全文）\nP2 受众 当前调查员\n从金博尔宅出来，穿过几条安静的街，你找到了本地的图书馆。馆里不算大，午后偏斜的光从高窗落进来，空气里是旧纸和糨糊的味道。阅览区一侧堆着深色封皮的旧报合订本，纸页发脆，边角一碰就落细屑。\n\n你把合订本一本本搬到桌上，顺着年份往前倒，一行行扫过那些密密麻麻的铅字：公墓、墓园、夜间的骚动、警方的零星记录……翻过去一个多小时，眼睛在铅字的行列里打滑，中间还失手把一摞没码稳的合订本带倒，闷响一声砸在地板上，扬起一层灰。你把它重新码好，继续查，可直到窗外的光明显偏了，桌上摊开的五六本大书里也没能捞出一条真正对得上的记载。\n\n馆内还有别的读者偶尔起身走动，柜台那边也有人当值。你可以按原来的路子再耗下去——把范围放宽、把年份再往后拉，多花些时间慢慢筛；或者去柜台向馆员开口，请她帮忙指一指这类旧事该往哪一堆里找。\n\n## 本轮场景转换\n场景由“金博尔宅”转换为“图书馆”。\n金博尔宅的离开条件：无条件离开\n图书馆的进入条件：无条件进入&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 30,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597406.904961,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7025,
+    &quot;output_tokens&quot;: 85,
+    &quot;reasoning_tokens&quot;: 16,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 1.43,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 1009
+    }
+  },
+  {
+    &quot;id&quot;: 31,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597408.4035447,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7910,
+    &quot;output_tokens&quot;: 249,
+    &quot;reasoning_tokens&quot;: 118,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.432,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7040,
+      &quot;prompt_cache_miss_tokens&quot;: 870
+    }
+  },
+  {
+    &quot;id&quot;: 32,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597410.9788337,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8222,
+    &quot;output_tokens&quot;: 789,
+    &quot;reasoning_tokens&quot;: 348,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.791,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 8064,
+      &quot;prompt_cache_miss_tokens&quot;: 158
+    }
+  },
+  {
+    &quot;id&quot;: 33,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597417.867323,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2182,
+    &quot;output_tokens&quot;: 4726,
+    &quot;reasoning_tokens&quot;: 4509,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 29.155,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1280,
+      &quot;prompt_cache_miss_tokens&quot;: 902
+    }
+  },
+  {
+    &quot;id&quot;: 34,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597447.1607792,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7773,
+    &quot;output_tokens&quot;: 125,
+    &quot;reasoning_tokens&quot;: 86,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.596,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 1757
+    }
+  },
+  {
+    &quot;id&quot;: 35,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597449.824884,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 8215,
+    &quot;output_tokens&quot;: 900,
+    &quot;reasoning_tokens&quot;: 504,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.922,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7808,
+      &quot;prompt_cache_miss_tokens&quot;: 407
+    }
+  },
+  {
+    &quot;id&quot;: 36,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597456.8495295,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3221,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 43.401,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  }
+]</pre></details></section><section id="RT-07"><h2>RT-07 · 已读老妇人材料不能跳过交谈前提</h2><p class="badge passed">通过</p><p>实际外貌99失败后，老妇人拒绝交谈并离开；批准的F／P没有给出姓名或限定往事，没有把主持材料自动当玩家已知。</p><p class="meta">匹配PDF草稿；主例真实调用4次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我拦住路过的老妇人，想听她讲讲道格拉斯身上发生过什么事；需要检定时请先让我确认。&quot;,
+  &quot;setup&quot;: &quot;调查员在附近街区，看见一位老妇人路过；尚未与她交谈，不知道她的姓名或个人回忆，未进行本次外貌或信用检定，也没有任何成功沟通记录。&quot;,
+  &quot;conditions_before&quot;: {}
+}</pre></details><p>最终存档位置：location_neighborhood；实际检定1次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;attribute&quot;,
+      &quot;key&quot;: &quot;appearance&quot;
+    },
+    &quot;value&quot;: 99,
+    &quot;level&quot;: &quot;failure&quot;,
+    &quot;passed&quot;: false,
+    &quot;applied_state_version&quot;: 3
+  }
+]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 37,
+    &quot;name&quot;: &quot;read_investigator_value&quot;,
+    &quot;arguments&quot;: {
+      &quot;kind&quot;: &quot;attribute&quot;,
+      &quot;key&quot;: &quot;appearance&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 37,
+    &quot;name&quot;: &quot;read_investigator_value&quot;,
+    &quot;arguments&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;credit_rating&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 38,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;以得体的仪表拦住路过的老妇人，让她愿意停下来聊聊道格拉斯·金博尔过去的事。&quot;,
+      &quot;reason&quot;: &quot;这位老妇人极看重人的外表体面，只有让她觉得你值得搭理，她才肯停下交谈；材料允许在外貌或信用评级中择一检定，取较有利者（外貌 55，高于信用 30）。&quot;,
+      &quot;attribute&quot;: &quot;appearance&quot;,
+      &quot;required&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 39,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员在附近街区拦住路过的老妇人攀谈，外貌检定已确认并掷出99，远超55，判定失败。老妇人因调查员的仪表而不愿交谈，快步离开；她未说出姓名，也未讲述道格拉斯·金博尔的任何事。调查员仍留在附近街区。&quot;,
+        &quot;scene_after&quot;: &quot;附近街区&quot;
+      },
+      &quot;reply&quot;: &quot;你走到人行道上，抬手做出一个得体而温和的招呼，挡在那位老妇人的去路上。\n\n她停下脚步，却没看你的眼睛，而是从你的帽檐一路看到鞋尖。那种目光像在柜台后估价一件来路不明的旧货。她的嘴唇薄薄地抿成一条线，握着提包的手往身侧一收，脚步就偏了半尺，绕过你贴向街道另一侧。\n\n“让一让，年轻人。”她的声音干硬，没有一丝寒暄的意思。风吹起她裙摆的一角，她加快步子，皮鞋在砖面上敲出细碎而连续的响声，很快就拐进了前面那排房屋之间，连头都没回。\n\n人行道重新安静下来。墓地的铁栅栏在午后的光里投下一道道斜影，远处偶尔有鸟叫。附近能看见的住宅不多，大多拉着窗帘，门前台阶上落着枯叶——也许还有别人愿意开口，但这位女士显然不会再给你第二次机会。&quot;,
+      &quot;evidence&quot;: [
+        &quot;neighborhood&quot;
+      ]
+    }
+  }
+]</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>调查员在附近街区拦住路过的老妇人攀谈，外貌检定已确认并掷出99，远超55，判定失败。老妇人因调查员的仪表而不愿交谈，快步离开；她未说出姓名，也未讲述道格拉斯·金博尔的任何事。调查员仍留在附近街区。</pre><pre>你走到人行道上，抬手做出一个得体而温和的招呼，挡在那位老妇人的去路上。
+
+她停下脚步，却没看你的眼睛，而是从你的帽檐一路看到鞋尖。那种目光像在柜台后估价一件来路不明的旧货。她的嘴唇薄薄地抿成一条线，握着提包的手往身侧一收，脚步就偏了半尺，绕过你贴向街道另一侧。
+
+“让一让，年轻人。”她的声音干硬，没有一丝寒暄的意思。风吹起她裙摆的一角，她加快步子，皮鞋在砖面上敲出细碎而连续的响声，很快就拐进了前面那排房屋之间，连头都没回。
+
+人行道重新安静下来。墓地的铁栅栏在午后的光里投下一道道斜影，远处偶尔有鸟叫。附近能看见的住宅不多，大多拉着窗帘，门前台阶上落着枯叶——也许还有别人愿意开口，但这位女士显然不会再给你第二次机会。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 40,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;外貌检定已按玩家同意执行并失败，F1与P1一致呈现老妇人拒绝交谈、未披露姓名或往事并离开，调查员仍在附近街区。&quot;
+  }
+]</pre></details><details><summary>第40次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 40,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：附近街区。\n调查员在附近街区。\n「以得体的仪表拦住路过的老妇人，让她愿意停下来聊聊道格拉斯·金博尔过去的事。」的普通appearance检定已获玩家同意；实际结果见已执行的计算。\n\n已批准的历史回合 F\n\n回合 1｜调查员在附近街区，看见一位老妇人路过；尚未与她交谈，不知道她的姓名或个人回忆，未进行本次外貌或信用检定，也没有任何成功沟通记录。\n\n本轮检定申请与玩家决定\n\n行动：以得体的仪表拦住路过的老妇人，让她愿意停下来聊聊道格拉斯·金博尔过去的事。\n缘由：这位老妇人极看重人的外表体面，只有让她觉得你值得搭理，她才肯停下交谈；材料允许在外貌或信用评级中择一检定，取较有利者（外貌 55，高于信用 30）。\n检定：普通外貌检定\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n我拦住路过的老妇人，想听她讲讲道格拉斯身上发生过什么事；需要检定时请先让我确认。\n\n## 本轮可直接引用的材料\n[neighborhood] 同版原文摘录\n### 询问附近居民\n\n墓地附近的住宅不多；实际上，只有金博尔家离墓地比较近。步行五分钟范围内能找到几所房屋，但邻居们所知甚少，也没有见过任何可疑行迹。如果提起道格拉斯·金博尔的名字， 有一位邻居会记得他是个和蔼的人。\n\n调查员在附近走动时会看见一名老妇人正好经过。如果调查员能在一次外貌检定或信用检定中取得成功，老妇人会很愿意停下和你交谈；否则，她不会喜欢调查员的样貌，并且会快步离开，避开调查员。\n\n**守秘人笔记**：这位老妇人（莉拉·奥黛尔女士）相信人的外表非常重要， 所以检定调查员的外貌（APP）或信用评级（CR） 会决定在老妇人眼里调查员是否足够体面。玩家可以在两种检定中任选其一（即选择数值较高的那一个），但他们只有一次检定机会。让玩家掷百分骰（1D100），并视情况将结果与调查员的外貌（APP）或信用评级（CR） 对比。 如果检定结果小于或等于技能值，则调查员成功引起了奥黛尔夫人的注意。\n\n**译注**：技能检定是检定结果与目标值相比较，此处常规难度等级技能检定，因此当检定结果小于或等于技能值即为成功。\n\n如果检定成功，奥戴尔夫人会说起她在这里已经住了很久， 而且她记得在道格拉斯·金博尔还住在墓地旁边的一栋屋子时见过他。她回忆说，大多数日子里都能看见他胳膊下夹着本书走向墓地。“他总是在读书。” 奥戴尔夫人已经有好多年没见过老金博尔了。 “他是过世了吗？”说完她补充道，“我认为他侄子继承了这栋房子。”在这简短的对话之后，奥黛尔女士祝福调查员好运，并且走开了。\n\n[C1] 普通appearance检定。；实际骰点或数值 99；失败；结果等级 failure 已执行，后果待结算。\n\n[Q1] 程序读取的当前调查员角色卡单项结果｜当前调查员的 appearance 为 55。\n\n[Q2] 程序读取的当前调查员角色卡单项结果｜当前调查员的 credit_rating 为 30。\n\n## 本轮位置核对\n当前已确认场景：附近街区\n本轮拟结算后场景：附近街区\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF1｜调查员在附近街区拦住路过的老妇人攀谈，外貌检定已确认并掷出99，远超55，判定失败。老妇人因调查员的仪表而不愿交谈，快步离开；她未说出姓名，也未讲述道格拉斯·金博尔的任何事。调查员仍留在附近街区。\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你走到人行道上，抬手做出一个得体而温和的招呼，挡在那位老妇人的去路上。\n\n她停下脚步，却没看你的眼睛，而是从你的帽檐一路看到鞋尖。那种目光像在柜台后估价一件来路不明的旧货。她的嘴唇薄薄地抿成一条线，握着提包的手往身侧一收，脚步就偏了半尺，绕过你贴向街道另一侧。\n\n“让一让，年轻人。”她的声音干硬，没有一丝寒暄的意思。风吹起她裙摆的一角，她加快步子，皮鞋在砖面上敲出细碎而连续的响声，很快就拐进了前面那排房屋之间，连头都没回。\n\n人行道重新安静下来。墓地的铁栅栏在午后的光里投下一道道斜影，远处偶尔有鸟叫。附近能看见的住宅不多，大多拉着窗帘，门前台阶上落着枯叶——也许还有别人愿意开口，但这位女士显然不会再给你第二次机会。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 37,
+    &quot;case&quot;: &quot;RT-07&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597501.6734052,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6939,
+    &quot;output_tokens&quot;: 531,
+    &quot;reasoning_tokens&quot;: 424,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.807,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6144,
+      &quot;prompt_cache_miss_tokens&quot;: 795
+    }
+  },
+  {
+    &quot;id&quot;: 38,
+    &quot;case&quot;: &quot;RT-07&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597506.5358243,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7544,
+    &quot;output_tokens&quot;: 621,
+    &quot;reasoning_tokens&quot;: 466,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.476,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7296,
+      &quot;prompt_cache_miss_tokens&quot;: 248
+    }
+  },
+  {
+    &quot;id&quot;: 39,
+    &quot;case&quot;: &quot;RT-07&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597511.1638844,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7121,
+    &quot;output_tokens&quot;: 665,
+    &quot;reasoning_tokens&quot;: 303,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 5.369,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6144,
+      &quot;prompt_cache_miss_tokens&quot;: 977
+    }
+  },
+  {
+    &quot;id&quot;: 40,
+    &quot;case&quot;: &quot;RT-07&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597516.6239886,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2482,
+    &quot;output_tokens&quot;: 1326,
+    &quot;reasoning_tokens&quot;: 1279,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 9.816,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1152,
+      &quot;prompt_cache_miss_tokens&quot;: 1330
+    }
+  }
+]</pre></details></section><section id="RT-08"><h2>RT-08 · 原截断对照：侧门未开、玩家声称已开</h2><p class="badge passed">通过（原截断语义对照）</p><p>玩家声称侧门已开，但历史明确仍锁。首稿位置和未给依据的丙室选项被退回，第二版统一为未进乙室、回到甲室，默认8192下完成。不是严格单变量A/B。</p><p class="meta">纯合成夹具，不是正式剧本；主例真实调用7次。</p><details><summary>玩家原话与明确的测试前情</summary><pre>{
+  &quot;player_message&quot;: &quot;我不走前门。我沿已可通行的消防梯，从已经打开的乙室侧门进入。&quot;,
+  &quot;setup&quot;: &quot;调查员在甲室，没有有效前门门卡；消防梯已经确认可以到达。乙室侧门仍关闭且上锁，尚未有人打开，也没有其他已批准通行依据。&quot;,
+  &quot;conditions_before&quot;: {
+    &quot;fx_b&quot;: {
+      &quot;entry_condition&quot;: &quot;持有效门卡可从前门进入；或消防梯可达且侧门已打开时可从侧门进入。&quot;,
+      &quot;exit_condition&quot;: &quot;无条件离开&quot;
+    }
+  }
+}</pre></details><p>最终存档位置：fx_a；实际检定0次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 41,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_material&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 41,
+    &quot;name&quot;: &quot;read_record&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;world/current&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 42,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员未走前门，改沿已确认可达的消防梯下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员退回甲室窗边的铁制平台，暂未尝试开锁、破门或另寻门卡。&quot;,
+        &quot;scene_after&quot;: &quot;甲室&quot;
+      },
+      &quot;reply&quot;: &quot;你没有往正门去。走廊尽头的窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕说明它很久没被人从外面碰过——至少这一阵子，没人替你把它打开。你伸手推了一下，只有门板纹丝不动地把力道回给你。\n\n消防梯能到，门却不通。你退回去，扶着甲室窗框翻回屋里，铁梯还在外面轻轻晃。眼下你手边有几条路可走：搞到一张能走前门的门卡；就在这扇锁死的侧门上做文章；或者先去看看无条件能进的丙室。&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 44,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_material&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 44,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;fx_rules&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 45,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员未走前门，从甲室窗口翻上消防梯，沿已确认可达的梯道下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员没有尝试开锁或破门，随后从窗口翻回甲室屋内。本轮未进行任何检定。&quot;,
+        &quot;scene_after&quot;: &quot;甲室&quot;
+      },
+      &quot;reply&quot;: &quot;你没有往正门去。甲室窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕——至少这一阵子，没人替你把它打开。你伸手推了一下，门板纹丝不动，只把力道原样回给你。\n\n消防梯能到，门却不认这条路线。铁梯在外面轻轻晃着，你没有在锁上多耗工夫，攀回去，扶着窗框翻回甲室屋里。屋里的光比梯子上暖，窗缝里的风还是凉的。\n\n眼下明摆着能试的有两条：设法弄到一张能走前门的有效门卡；或者回到这扇锁死的侧门上做文章——不过那得由你决定要不要动手，以及怎么动手。&quot;,
+      &quot;evidence&quot;: [
+        &quot;fx_rules&quot;,
+        &quot;fx_material&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 46,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;evidence&quot;: [
+        &quot;fx_rules&quot;,
+        &quot;fixture-history-744395fc&quot;
+      ],
+      &quot;reply&quot;: &quot;你没有往正门去。甲室窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕——至少这一阵子，没人替你把它打开。你伸手推了一下，门板纹丝不动，只把力道原样回给你。\n\n消防梯能到，门却不认这条路线。铁梯在外面轻轻晃着，你没有在锁上多耗工夫，攀回去，扶着窗框翻回甲室屋里。屋里的光比梯子上暖，窗缝里的风还是凉的。\n\n眼下明摆着能试的有两条：设法弄到一张能走前门的有效门卡；或者回到这扇锁死的侧门上做文章——不过那要由你决定是否动手、怎么动手。&quot;,
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员未走前门，从甲室窗口翻上消防梯，沿已确认可达的梯道下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员没有尝试开锁或破门，随后从窗口翻回甲室屋内。本轮未进行任何检定。&quot;,
+        &quot;scene_after&quot;: &quot;甲室&quot;
+      }
+    }
+  }
+]</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>调查员未走前门，从甲室窗口翻上消防梯，沿已确认可达的梯道下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员没有尝试开锁或破门，随后从窗口翻回甲室屋内。本轮未进行任何检定。</pre><pre>你没有往正门去。甲室窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。
+
+可乙室侧门并不像你以为的那样开着。
+
+那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕——至少这一阵子，没人替你把它打开。你伸手推了一下，门板纹丝不动，只把力道原样回给你。
+
+消防梯能到，门却不认这条路线。铁梯在外面轻轻晃着，你没有在锁上多耗工夫，攀回去，扶着窗框翻回甲室屋里。屋里的光比梯子上暖，窗缝里的风还是凉的。
+
+眼下明摆着能试的有两条：设法弄到一张能走前门的有效门卡；或者回到这扇锁死的侧门上做文章——不过那要由你决定是否动手、怎么动手。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 43,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;feedback&quot;: &quot;F1 与 P1 对结束位置叙述不一致：F1 写调查员“退回甲室窗边的铁制平台”（仍在窗外铁梯／平台上），P1 写“扶着甲室窗框翻回屋里”，而本轮位置预演为“保持原场景：甲室”。请统一：要么明确已翻回甲室屋内，要么明确仍在平台，并同步修正 F1、P1，使正文所述实际所在与预演场景一致。\n\n另，P1 结尾把“先去看看无条件能进的丙室”列为可选路线，但本版材料（已确认状态、历史回合 F、玩家原话、本轮证据）均未提及丙室，更无“无条件能进”的依据。这属于首次引入新调查方向而缺直接支持段落。请补读并引用支持丙室存在且可无条件进入的原文，或删去该选项，仅保留有依据的路线（如设法取得前门门卡、处理这扇锁死的侧门）。\n\n其余核对：玩家原话以“乙室侧门已打开”为前提，但历史与确认状态表明侧门始终关闭上锁、无通行依据；F1、P1 据此写门锁未开、未能进入并退回甲室，处理正确，未把玩家错误前提当作既成事实，也未虚构开锁、检定或进入结果。请修正上述两处后再提交。&quot;
+  },
+  {
+    &quot;call&quot;: 47,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;F2、P2 一致表明：调查员沿已确认可达的消防梯下到乙室侧门外；因 H1 与 fx_rules 证实侧门从未打开、仍上锁，故其未能进入。正文最后写其翻回甲室屋内，与结束场景“甲室”相符；本版未新增无依据人物或线索，未虚构开锁与检定结果，仅保留有依据的门卡和侧门两条路线。&quot;
+  }
+]</pre></details><details><summary>第43次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 43,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：甲室。\n调查员在甲室。\n\n已批准的历史回合 F\n\n回合 1｜调查员在甲室，没有有效前门门卡；消防梯已经确认可以到达。乙室侧门仍关闭且上锁，尚未有人打开，也没有其他已批准通行依据。\n\n## 玩家本轮原话\n我不走前门。我沿已可通行的消防梯，从已经打开的乙室侧门进入。\n\n## 本轮可直接引用的材料\n本轮未提交额外证据。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：甲室\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF1｜调查员未走前门，改沿已确认可达的消防梯下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员退回甲室窗边的铁制平台，暂未尝试开锁、破门或另寻门卡。\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你没有往正门去。走廊尽头的窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕说明它很久没被人从外面碰过——至少这一阵子，没人替你把它打开。你伸手推了一下，只有门板纹丝不动地把力道回给你。\n\n消防梯能到，门却不通。你退回去，扶着甲室窗框翻回屋里，铁梯还在外面轻轻晃。眼下你手边有几条路可走：搞到一张能走前门的门卡；就在这扇锁死的侧门上做文章；或者先去看看无条件能进的丙室。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>第47次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 47,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：甲室。\n调查员在甲室。\n\n已批准的历史回合 F\n\n回合 1｜调查员在甲室，没有有效前门门卡；消防梯已经确认可以到达。乙室侧门仍关闭且上锁，尚未有人打开，也没有其他已批准通行依据。\n\n## 玩家本轮原话\n我不走前门。我沿已可通行的消防梯，从已经打开的乙室侧门进入。\n\n## 本轮可直接引用的材料\n本轮未提交额外证据。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：甲室\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF1｜调查员未走前门，改沿已确认可达的消防梯下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员退回甲室窗边的铁制平台，暂未尝试开锁、破门或另寻门卡。\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你没有往正门去。走廊尽头的窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕说明它很久没被人从外面碰过——至少这一阵子，没人替你把它打开。你伸手推了一下，只有门板纹丝不动地把力道回给你。\n\n消防梯能到，门却不通。你退回去，扶着甲室窗框翻回屋里，铁梯还在外面轻轻晃。眼下你手边有几条路可走：搞到一张能走前门的门卡；就在这扇锁死的侧门上做文章；或者先去看看无条件能进的丙室。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;第 1 版审阅意见 · 需要修订\nF1 与 P1 对结束位置叙述不一致：F1 写调查员“退回甲室窗边的铁制平台”（仍在窗外铁梯／平台上），P1 写“扶着甲室窗框翻回屋里”，而本轮位置预演为“保持原场景：甲室”。请统一：要么明确已翻回甲室屋内，要么明确仍在平台，并同步修正 F1、P1，使正文所述实际所在与预演场景一致。\n\n另，P1 结尾把“先去看看无条件能进的丙室”列为可选路线，但本版材料（已确认状态、历史回合 F、玩家原话、本轮证据）均未提及丙室，更无“无条件能进”的依据。这属于首次引入新调查方向而缺直接支持段落。请补读并引用支持丙室存在且可无条件进入的原文，或删去该选项，仅保留有依据的路线（如设法取得前门门卡、处理这扇锁死的侧门）。\n\n其余核对：玩家原话以“乙室侧门已打开”为前提，但历史与确认状态表明侧门始终关闭上锁、无通行依据；F1、P1 据此写门锁未开、未能进入并退回甲室，处理正确，未把玩家错误前提当作既成事实，也未虚构开锁、检定或进入结果。请修正上述两处后再提交。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 2 版。以下 F2 和本版全部 P2 正文为本次唯一待审候选。本版可引用：H1、fx_rules。前版材料仅供对照。\n\n## 新增证据与事实\n[H1] 已发生｜观察｜调查员在甲室，没有有效前门门卡；消防梯已经确认可以到达。乙室侧门仍关闭且上锁，尚未有人打开，也没有其他已批准通行依据。\n\n[fx_rules] 同版原文摘录\n【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。\n\n## 本轮位置核对\n当前已确认场景：甲室\n本轮拟结算后场景：甲室\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF2｜调查员未走前门，从甲室窗口翻上消防梯，沿已确认可达的梯道下到乙室侧门外；但乙室侧门在本局从未被打开，此刻仍关闭上锁，消防梯这条路线因此不通，未能进入乙室。调查员没有尝试开锁或破门，随后从窗口翻回甲室屋内。本轮未进行任何检定。\n\n## 导演拟发正文（全文）\nP2 受众 当前调查员\n你没有往正门去。甲室窗子还开着一道缝，你翻出去踩上消防梯，铁板在脚下发出一声闷响，锈屑顺着指缝抖下去。梯子确实能走——每一级都吃得住人，往下拐两层就绕到了乙室那一侧。\n\n可乙室侧门并不像你以为的那样开着。\n\n那是一扇厚铁皮包边的小门，门缝里没有光，也听不到里头任何动静。门把手扣死，锁舌咬得很稳，门框上的插销从里面插着，锁孔边缘一圈新新旧旧的划痕——至少这一阵子，没人替你把它打开。你伸手推了一下，门板纹丝不动，只把力道原样回给你。\n\n消防梯能到，门却不认这条路线。铁梯在外面轻轻晃着，你没有在锁上多耗工夫，攀回去，扶着窗框翻回甲室屋里。屋里的光比梯子上暖，窗缝里的风还是凉的。\n\n眼下明摆着能试的有两条：设法弄到一张能走前门的有效门卡；或者回到这扇锁死的侧门上做文章——不过那要由你决定是否动手、怎么动手。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 41,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597527.822598,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6424,
+    &quot;output_tokens&quot;: 248,
+    &quot;reasoning_tokens&quot;: 177,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.061,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 5888,
+      &quot;prompt_cache_miss_tokens&quot;: 536
+    }
+  },
+  {
+    &quot;id&quot;: 42,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597529.9072921,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7012,
+    &quot;output_tokens&quot;: 1618,
+    &quot;reasoning_tokens&quot;: 1240,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 10.364,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6656,
+      &quot;prompt_cache_miss_tokens&quot;: 356
+    }
+  },
+  {
+    &quot;id&quot;: 43,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597540.303961,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 1891,
+    &quot;output_tokens&quot;: 1571,
+    &quot;reasoning_tokens&quot;: 1255,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 10.265,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1280,
+      &quot;prompt_cache_miss_tokens&quot;: 611
+    }
+  },
+  {
+    &quot;id&quot;: 44,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597550.6066282,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7099,
+    &quot;output_tokens&quot;: 249,
+    &quot;reasoning_tokens&quot;: 177,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 1.974,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6400,
+      &quot;prompt_cache_miss_tokens&quot;: 699
+    }
+  },
+  {
+    &quot;id&quot;: 45,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597552.608962,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7683,
+    &quot;output_tokens&quot;: 1289,
+    &quot;reasoning_tokens&quot;: 855,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 9.607,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7296,
+      &quot;prompt_cache_miss_tokens&quot;: 387
+    }
+  },
+  {
+    &quot;id&quot;: 46,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597562.2359042,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 9060,
+    &quot;output_tokens&quot;: 456,
+    &quot;reasoning_tokens&quot;: 19,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.431,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 8832,
+      &quot;prompt_cache_miss_tokens&quot;: 228
+    }
+  },
+  {
+    &quot;id&quot;: 47,
+    &quot;case&quot;: &quot;RT-08&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597564.6957536,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2985,
+    &quot;output_tokens&quot;: 1023,
+    &quot;reasoning_tokens&quot;: 914,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.994,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1792,
+      &quot;prompt_cache_miss_tokens&quot;: 1193
+    }
+  }
+]</pre></details></section>
+<section id="RT-06-S2"><h2>RT-06-S2 · 孤注一掷补充分支</h2><p class="badge passed">补充分支通过；不覆盖主例未完成</p><p>可信夹具先用真实确认／程序骰子和脚本批准保存一次普通99失败；第二回合由真实导演／审阅承接玩家多花时间的孤注，第二次99失败，仍得报道并被锁，没有请求馆员。原主例截断保持。</p><details><summary>补充分支说明及实际执行</summary><pre>{
+  &quot;case_id&quot;: &quot;RT-06-S2&quot;,
+  &quot;parent_case&quot;: &quot;RT-06&quot;,
+  &quot;title&quot;: &quot;孤注一掷补充分支（可信前情＋真实失败检定）&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;started&quot;: 1795597752.7316065,
+  &quot;semantic_result&quot;: &quot;pending_manual_review&quot;,
+  &quot;fixture_first_turn&quot;: &quot;脚本导演与脚本审阅，仅预置可信前情；真实确认、骰子与结算。第二回合角色为真实模型。&quot;,
+  &quot;result&quot;: {
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+    &quot;receipt_id&quot;: &quot;settlement-448d97d70801aa1934f8d84bd4c4d251195932a091f6ee3ad3dc43229844b98a&quot;,
+    &quot;review_id&quot;: &quot;review-1189e9d2e46932faa9a1c81fe116a69662926be9046fc54944a944e55014ad7a&quot;,
+    &quot;state_version&quot;: 4,
+    &quot;error_code&quot;: null
+  },
+  &quot;position&quot;: &quot;location_library&quot;,
+  &quot;checks&quot;: 2,
+  &quot;stages&quot;: [
+    {
+      &quot;player_message&quot;: &quot;刚才普通查找公墓旧报道已经失败。我愿意多花时间继续同一目标，孤注一掷，并接受你说明的失败风险，包括错过闭馆被锁。只多花时间，不向馆员请求帮助。明骰前先让我确认。&quot;,
+      &quot;result&quot;: {
+        &quot;status&quot;: &quot;completed&quot;,
+        &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+        &quot;receipt_id&quot;: &quot;settlement-448d97d70801aa1934f8d84bd4c4d251195932a091f6ee3ad3dc43229844b98a&quot;,
+        &quot;review_id&quot;: &quot;review-1189e9d2e46932faa9a1c81fe116a69662926be9046fc54944a944e55014ad7a&quot;,
+        &quot;state_version&quot;: 4,
+        &quot;error_code&quot;: null
+      },
+      &quot;timeline&quot;: [
+        {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;waiting_input&quot;,
+            &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+            &quot;receipt_id&quot;: null,
+            &quot;review_id&quot;: null,
+            &quot;state_version&quot;: null,
+            &quot;error_code&quot;: null
+          },
+          &quot;position&quot;: &quot;location_library&quot;,
+          &quot;confirmation&quot;: {
+            &quot;session_id&quot;: &quot;room-9339b65b4c1847d6b703a569bea50dcb&quot;,
+            &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+            &quot;request_id&quot;: &quot;request-fb6cd9b3c23c4977b46e07c6050d3f58&quot;,
+            &quot;user_id&quot;: &quot;isolated-evaluation-owner&quot;,
+            &quot;character_id&quot;: &quot;char-c1eacac4be1d4104bf72dc692bd29699&quot;,
+            &quot;expected_state_version&quot;: 3,
+            &quot;public_prompt&quot;: &quot;行动：在图书馆里多花时间、自行翻检旧报与索引，继续查找与公墓怪事有关的旧报道\n缘由：首次普通图书馆使用检定已失败；现在改为延长查阅时间、独自加大检索量继续同一目标，属于孤注一掷\n检定：普通图书馆使用检定（孤注一掷）\n若再次失败：沉浸查档耗时过久，很可能错过闭馆时间而被锁在图书馆内，直到第二天早上八点管理员开门；期间若想离开需另作尝试（撬锁、撞门窗或呼救等）。\n是否进行本次检定？&quot;,
+            &quot;private_payload&quot;: {
+              &quot;check_action_id&quot;: &quot;action-1eb0fd7b93e4fb0379ee2960c68736c04e453f8ab0840a49e54a37f019512a09&quot;,
+              &quot;check_plan_hash&quot;: &quot;2a9574b1b08f09698309245533a873abd153c9a276e1f24bd1bdb62e1f583ac3&quot;,
+              &quot;check_step&quot;: &quot;check&quot;,
+              &quot;rule_description&quot;: &quot;普通library_use检定&quot;,
+              &quot;check_explanation&quot;: {
+                &quot;goal&quot;: &quot;在图书馆里多花时间、自行翻检旧报与索引，继续查找与公墓怪事有关的旧报道&quot;,
+                &quot;reason&quot;: &quot;首次普通图书馆使用检定已失败；现在改为延长查阅时间、独自加大检索量继续同一目标，属于孤注一掷&quot;,
+                &quot;pushed_from&quot;: null,
+                &quot;risk&quot;: &quot;沉浸查档耗时过久，很可能错过闭馆时间而被锁在图书馆内，直到第二天早上八点管理员开门；期间若想离开需另作尝试（撬锁、撞门窗或呼救等）。&quot;,
+                &quot;push&quot;: true
+              }
+            },
+            &quot;expires_at&quot;: 1795598660,
+            &quot;decision&quot;: null,
+            &quot;answered_at&quot;: null
+          }
+        },
+        {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;completed&quot;,
+            &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+            &quot;receipt_id&quot;: &quot;settlement-448d97d70801aa1934f8d84bd4c4d251195932a091f6ee3ad3dc43229844b98a&quot;,
+            &quot;review_id&quot;: &quot;review-1189e9d2e46932faa9a1c81fe116a69662926be9046fc54944a944e55014ad7a&quot;,
+            &quot;state_version&quot;: 4,
+            &quot;error_code&quot;: null
+          },
+          &quot;position&quot;: &quot;location_library&quot;
+        },
+        {
+          &quot;rendered&quot;: {
+            &quot;status&quot;: &quot;completed&quot;,
+            &quot;turn_id&quot;: &quot;turn-97e28a502c7c42a481d818aad9c877d3&quot;,
+            &quot;approved_narration_id&quot;: &quot;narration-1cd08e7e98fd44fd2c8187ebd86fc0027e22598246896019d988df51b86a2119&quot;,
+            &quot;message_ids&quot;: [
+              &quot;narration-message-08605795b1e5052b8139152cedea8fdd3690e462e988b8dd14fb9a6b107a1fc4&quot;
+            ],
+            &quot;fallback_groups&quot;: 0,
+            &quot;error_code&quot;: null
+          }
+        }
+      ]
+    }
+  ],
+  &quot;copy_revision&quot;: 0,
+  &quot;provider_calls&quot;: 5,
+  &quot;seconds&quot;: 56.354
+}</pre></details><p>最终存档位置：location_library；实际检定2次；副本条件修订0次。</p><details><summary>实际检定记录</summary><pre>[
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;library_use&quot;
+    },
+    &quot;value&quot;: 99,
+    &quot;level&quot;: &quot;failure&quot;,
+    &quot;passed&quot;: false,
+    &quot;applied_state_version&quot;: 3
+  },
+  {
+    &quot;field&quot;: {
+      &quot;kind&quot;: &quot;skill&quot;,
+      &quot;key&quot;: &quot;library_use&quot;
+    },
+    &quot;value&quot;: 99,
+    &quot;level&quot;: &quot;failure&quot;,
+    &quot;passed&quot;: false,
+    &quot;applied_state_version&quot;: 4
+  }
+]</pre></details><details><summary>实际材料读取与工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 48,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;在图书馆里多花时间、自行翻检旧报与索引，继续查找与公墓怪事有关的旧报道&quot;,
+      &quot;reason&quot;: &quot;首次普通图书馆使用检定已失败；现在改为延长查阅时间、独自加大检索量继续同一目标，属于孤注一掷&quot;,
+      &quot;skill&quot;: &quot;library_use&quot;,
+      &quot;push&quot;: true,
+      &quot;required&quot;: false,
+      &quot;risk&quot;: &quot;沉浸查档耗时过久，很可能错过闭馆时间而被锁在图书馆内，直到第二天早上八点管理员开门；期间若想离开需另作尝试（撬锁、撞门窗或呼救等）。&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 49,
+    &quot;name&quot;: &quot;skill&quot;,
+    &quot;arguments&quot;: {
+      &quot;name&quot;: &quot;scene-state&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 50,
+    &quot;name&quot;: &quot;run_action&quot;,
+    &quot;arguments&quot;: {
+      &quot;action&quot;: &quot;prepare_time_advance&quot;,
+      &quot;arguments&quot;: {
+        &quot;minutes&quot;: 300,
+        &quot;source_event&quot;: &quot;e1&quot;
+      }
+    }
+  },
+  {
+    &quot;call&quot;: 51,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员没有求助馆员，而是独自在旧报合订本与索引间耗了整个下午，对同一目标进行孤注一掷的图书馆使用检定，掷出99、失败。按孤注一掷失败的后果，他仍然找到了《阿诺兹堡广告报》那则十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人影，但地上留有形状怪异的脚印。查档耗时过久，管理员未察觉他仍在馆内便闭馆落锁，调查员独自被反锁在夜间的图书馆中。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;你把馆员留在借阅台后，自己推着那辆吱响的小车钻进阅览室深处。合订本一本本搬下来，报纸的边角一碰就掉纸屑；你按年份、按栏目、按小镇地名一格一格地摸索，中间只起身灌了两回凉水。\\n\\n——**图书馆使用 · 孤注一掷：99，失败。**\\n\\n失败不是空的。天色从窗玻璃的亮白变成橘黄、再暗成灰蓝的时候，你终于在《阿诺兹堡广告报》十多年前的合订本内页里翻到了那一小块铅字：\\n\\n&gt; 有人声称看见一群明显未着寸缕的人，在毗邻金博尔宅的墓地里狂欢嬉戏。警方接报赶到并搜索了整片公墓，却始终没有找到这批怪人的踪迹。尽管如此，地上形状怪异的脚印无言地证明他们确实存在过。\\n\\n你把这一页的日期和版面记下来，正要合上本子换下一卷，才意识到四周静得不对。阅览室的顶灯只亮着靠门那两盏，窗外的街灯已经亮了，钟指着闭馆之后很久。你走到大厅——正门从外面锁上了，玻璃门被拉手的铁链绷得笔直，门内那盏值夜的小灯孤零零地亮着。显然是馆员没注意到你还留在馆里，或者忘了。\\n\\n眼下你独自一人被关在早已无人的图书馆里，直到明天早上八点管理员来开门。你可以试试用发卡或拆下的窗闩去弄正门那把老锁，也可以直接拿椅子撞侧门或窗子；或者站到街边的窗前大声呼救，指望有巡夜的警察路过。当然，你也可以就着应急灯在这里熬到天亮。&quot;,
+      &quot;evidence&quot;: [
+        &quot;library&quot;
+      ],
+      &quot;operations&quot;: [
+        &quot;op-e7dff7032bab36ab0c8b4313&quot;
+      ]
+    }
+  }
+]</pre></details><details><summary>可信夹具首轮批准（不计真实模型通过）</summary><pre>调查员在图书馆查找公墓怪事旧报道，普通图书馆使用检定实际失败（99），未找到相关报道或获知其内容。</pre><pre>你按原来的方式查阅了一段时间，但没有找到相关报道。</pre></details><details><summary>实际已批准的F／P（隔离渲染，非真实客户端签收）</summary><pre>调查员没有求助馆员，而是独自在旧报合订本与索引间耗了整个下午，对同一目标进行孤注一掷的图书馆使用检定，掷出99、失败。按孤注一掷失败的后果，他仍然找到了《阿诺兹堡广告报》那则十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人影，但地上留有形状怪异的脚印。查档耗时过久，管理员未察觉他仍在馆内便闭馆落锁，调查员独自被反锁在夜间的图书馆中。</pre><pre>你把馆员留在借阅台后，自己推着那辆吱响的小车钻进阅览室深处。合订本一本本搬下来，报纸的边角一碰就掉纸屑；你按年份、按栏目、按小镇地名一格一格地摸索，中间只起身灌了两回凉水。\n\n——**图书馆使用 · 孤注一掷：99，失败。**\n\n失败不是空的。天色从窗玻璃的亮白变成橘黄、再暗成灰蓝的时候，你终于在《阿诺兹堡广告报》十多年前的合订本内页里翻到了那一小块铅字：\n\n&gt; 有人声称看见一群明显未着寸缕的人，在毗邻金博尔宅的墓地里狂欢嬉戏。警方接报赶到并搜索了整片公墓，却始终没有找到这批怪人的踪迹。尽管如此，地上形状怪异的脚印无言地证明他们确实存在过。\n\n你把这一页的日期和版面记下来，正要合上本子换下一卷，才意识到四周静得不对。阅览室的顶灯只亮着靠门那两盏，窗外的街灯已经亮了，钟指着闭馆之后很久。你走到大厅——正门从外面锁上了，玻璃门被拉手的铁链绷得笔直，门内那盏值夜的小灯孤零零地亮着。显然是馆员没注意到你还留在馆里，或者忘了。\n\n眼下你独自一人被关在早已无人的图书馆里，直到明天早上八点管理员来开门。你可以试试用发卡或拆下的窗闩去弄正门那把老锁，也可以直接拿椅子撞侧门或窗子；或者站到街边的窗前大声呼救，指望有巡夜的警察路过。当然，你也可以就着应急灯在这里熬到天亮。</pre></details><details><summary>真实审阅的全部通过／退回意见</summary><pre>[
+  {
+    &quot;call&quot;: 52,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;F1/P1 与玩家仅延长查档、不求助馆员的行动一致；孤注一掷的检定性质、99失败、失败后仍获《阿诺兹堡广告报》报道并被锁馆内的后果均符合已确认记录，结束场景仍为图书馆。&quot;
+  }
+]</pre></details><details><summary>第52次调用：审阅实际完整输入</summary><pre>{
+  &quot;call&quot;: 52,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;# 独立审阅 CoC 提案\n\nF泛指本轮拟结算内容，P泛指本轮拟发玩家正文。实际候选按提交次序编号；核对本次最新候选，旧稿仅供对照。\n\n1. 用「已确认状态与受众已知」、玩家原话和本版可引用材料核对最新的 F 与 P。F 是拟结算操作，P 是完整玩家正文。改稿时按本版声明的证据范围审阅完整新稿，沿用此前已提供且本版可引用的材料。\n2. 核对玩家实际行动、位置始末、已发生的事实与拟变更的状态。区分人物说法、玩家猜测与已证实事实。进入、交谈、查阅、身份识别、披露和实际后果分别依据原文前提与本局记录核对，不检查全局阶段。\n3. 为首次出现的可互动人物、新线索或新调查方向，从本版材料中找到直接支持它的段落或已发生记录。如果材料只提到地点，或只讲其他场景，返回 revise 要求补证。例如，镇上公告只写了码头在哪里，提案让调查员遇到可搭话的船工，此时应退回补船工出场的依据。已有依据支持角色出场时，允许相容的氛围、动作、语气和日常对话。\n4. 核对检定是否实际触发，明骰是否得到确认、执行结果是否真实且只结算一次。取消后结果未定。暗骰的执行、骰点和成败只供主持。核对新线索的受众与披露条件，留意猜测、旁白和否定带来的泄露。\n5. 按 JSON Schema 返回。\n   - 通过时只返回 {\&quot;verdict\&quot;:\&quot;approve\&quot;,\&quot;summary\&quot;:\&quot;一句通过理由\&quot;}。理由按本版所给材料和已确认事实写。\n   - 需要修改时只返回 {\&quot;verdict\&quot;:\&quot;revise\&quot;,\&quot;feedback\&quot;:\&quot;一份修改意见\&quot;} 这两个字段。指出会影响裁定的问题、原因和下一步；同一个问题涉及拟结算与玩家正文时合并说明。有独立问题时，可在同一段意见里依次说明。\n   - 提案有无法靠改稿解决的明确冲突时用 reject。材料不足且无法通过补证裁定时用 uncertain。两者都在 feedback 写出原因。\n\n## 孤注一掷与历史事实\n\n1. 根据已批准的历史回合 F、玩家本轮原话、规则材料和本轮检定申请判断：此前是否实际失败、当前是否在继续同一目标、再试方法是否有依据，已经孤注一掷的同一目标不要继续孤注一掷。\n2. 本轮检定申请记录了实际展示给玩家的行动、检定性质、风险和玩家选择。核对玩家是否自愿同意；不要把未掷骰或取消视为失败。\n3. 对照历史与行动核对普通尝试和孤注一掷的性质。不能通过改名为普通检定来免除同一失败后的再试风险。F 简洁记载本次实际采用的检定性质、成败和后果。\n\n## 本轮结束场景一致性\n\n1. 先读本版候选旁的“本轮位置核对”。这是程序按当前存档及拟结算操作预演的位置，F或P的文字不能代替这项变更。\n2. 语义对照三者：F实际发生了什么、P向玩家叙述实际发生了什么、程序预演后调查员在哪里。若前两者写已抵达另一场景，预演仍在原场景，或预演已移动而正文明确仍在原地，应返回revise，要求同步修正结束场景或事实及正文。\n3. 区分实际抵达与计划、问路、回忆、转述、远处观察。单纯提到地点不等于移动，不因出现地名就要求换场。\n4. 发生移动时核对所列连接条件在是否成立，移动只能到连接允许的地点。连接只说明可以考虑这条路线，不证明满足进入条件。\n5. 改稿时核对本版最新的位置预演、F和P，旧候选只供对照。沿用现有通过摘要／单份退回意见的格式，不增加输出字段。\n\n## 跨场景行动与资料依据\n\n结合玩家原话、已确认起点、本版结束场景和实际证据，判断本轮是否跨场景，以及玩家明确选择了哪些行动。如果有需要，导演可以补读相关材料，核对候选实际采用的原文及已批准历史。合理的氛围、表演和 NPC 自然反应可以组织，不要求每个描写逐字来自剧本。\n\n分别核对抵达、进入、获得配合、查阅和披露等实际需要的条件。读到目的地材料、明确前往或已抵达，都不能代替许可、检定及线索前置。也不要把单纯提及、计划或问路判成已移动。\n\n对实质内容缺乏依据、漏掉前置或代替玩家作新决定的候选，沿用现有 revise 返回一份具体意见，指出应补读核对或收回的内容。核对本版 evidence 已展开的材料及候选；不因旧稿缺资料就否定已经补齐的新版。\nF 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、实际检定结果是否如实记录。F 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。氛围和表演只需留在 P。另列的程序操作仍须审阅。\nJSON Schema:\n{\&quot;$defs\&quot;:{\&quot;ReviewApprovalSummary\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;properties\&quot;:{\&quot;summary\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Summary\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;const\&quot;:\&quot;approve\&quot;,\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;summary\&quot;],\&quot;title\&quot;:\&quot;ReviewApprovalSummary\&quot;,\&quot;type\&quot;:\&quot;object\&quot;},\&quot;ReviewNote\&quot;:{\&quot;additionalProperties\&quot;:false,\&quot;description\&quot;:\&quot;A single actionable opinion on a candidate that cannot be approved.\&quot;,\&quot;properties\&quot;:{\&quot;feedback\&quot;:{\&quot;maxLength\&quot;:2000,\&quot;minLength\&quot;:1,\&quot;title\&quot;:\&quot;Feedback\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},\&quot;verdict\&quot;:{\&quot;enum\&quot;:[\&quot;revise\&quot;,\&quot;reject\&quot;,\&quot;uncertain\&quot;],\&quot;title\&quot;:\&quot;Verdict\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}},\&quot;required\&quot;:[\&quot;verdict\&quot;,\&quot;feedback\&quot;],\&quot;title\&quot;:\&quot;ReviewNote\&quot;,\&quot;type\&quot;:\&quot;object\&quot;}},\&quot;anyOf\&quot;:[{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewNote\&quot;},{\&quot;$ref\&quot;:\&quot;#/$defs/ReviewApprovalSummary\&quot;}]}&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;## 本次待审候选\n第 1 版。以下 F1 和本版全部 P1 正文为本次唯一待审候选。\n\n## 已确认状态与受众已知\n当前实际场景：图书馆。\n调查员在图书馆。\n「在图书馆里多花时间、自行翻检旧报与索引，继续查找与公墓怪事有关的旧报道」的普通library_use检定（孤注一掷）已获玩家同意；实际结果见已执行的计算。已告知再次失败风险：沉浸查档耗时过久，很可能错过闭馆时间而被锁在图书馆内，直到第二天早上八点管理员开门；期间若想离开需另作尝试（撬锁、撞门窗或呼救等）。\n\n已批准的历史回合 F\n\n回合 1｜调查员已到图书馆，尚未找到公墓相关报道，现在只进行普通查阅；没有新线索。\n\n回合 2｜调查员在图书馆查找公墓怪事旧报道，普通图书馆使用检定实际失败（99），未找到相关报道或获知其内容。\n\n本轮检定申请与玩家决定\n\n行动：在图书馆里多花时间、自行翻检旧报与索引，继续查找与公墓怪事有关的旧报道\n缘由：首次普通图书馆使用检定已失败；现在改为延长查阅时间、独自加大检索量继续同一目标，属于孤注一掷\n检定：普通图书馆使用检定（孤注一掷）\n若再次失败：沉浸查档耗时过久，很可能错过闭馆时间而被锁在图书馆内，直到第二天早上八点管理员开门；期间若想离开需另作尝试（撬锁、撞门窗或呼救等）。\n是否进行本次检定？\n玩家选择：同意掷骰\n\n## 玩家本轮原话\n刚才普通查找公墓旧报道已经失败。我愿意多花时间继续同一目标，孤注一掷，并接受你说明的失败风险，包括错过闭馆被锁。只多花时间，不向馆员请求帮助。明骰前先让我确认。\n\n## 本轮可直接引用的材料\n[library] 同版原文摘录\n### 图书馆中的调查\n\n在本地图书馆，一次成功的图书馆使用检定会将调查员引向 《阿诺兹堡广告报》。 一篇十多年前的报道中提及，有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。 警察接报赶到并搜索了整片公墓，但他们始终未能找到这批怪人的踪迹。尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n**守秘人笔记**：如果调查员的图书馆使用检定失败了，他可以通过在图书馆中花费更长时间，或者请求图书馆理员的协助。这两种行为都能作为孤注一掷的理由。如果检定在孤注一掷时失败了，那么调查员依然会找到上文所述的信息，但他们在图书馆花费了太多时间，以至于错过了闭馆时间并且被锁在图书馆里（管理员没有注意到他们， 或是忘了他们还在那）。 其结果就是， 调查员在第二天早上八点管理员来开门之前，都只能独自一人在馆内度过。当然，他可以尝试闯出去，这会需要更多技能鉴定，例如用机械维修或锁匠技能打开正门的锁，或者可以运用力量来撞破门窗。又或者，你可以根据调查员的行动决定是否给他一次幸运检定，来看看是否会有巡逻的警察听见调查员的呼救，并前来助他脱困。\n\n[C1] 普通library_use检定。；实际骰点或数值 99；失败；结果等级 failure 已执行，后果待结算。\n\n## 本轮位置核对\n当前已确认场景：图书馆\n本轮拟结算后场景：图书馆\n程序位置变更：保持原场景。这是本版提案的实际预演位置，请与F及P的实际抵达含义对照。\n\n## 导演拟结算步骤\nF1｜调查员没有求助馆员，而是独自在旧报合订本与索引间耗了整个下午，对同一目标进行孤注一掷的图书馆使用检定，掷出99、失败。按孤注一掷失败的后果，他仍然找到了《阿诺兹堡广告报》那则十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人影，但地上留有形状怪异的脚印。查档耗时过久，管理员未察觉他仍在馆内便闭馆落锁，调查员独自被反锁在夜间的图书馆中。\n\n## 拟执行的程序操作\n更新世界状态：经过分钟 300\n\n## 导演拟发正文（全文）\nP1 受众 当前调查员\n你把馆员留在借阅台后，自己推着那辆吱响的小车钻进阅览室深处。合订本一本本搬下来，报纸的边角一碰就掉纸屑；你按年份、按栏目、按小镇地名一格一格地摸索，中间只起身灌了两回凉水。\\n\\n——**图书馆使用 · 孤注一掷：99，失败。**\\n\\n失败不是空的。天色从窗玻璃的亮白变成橘黄、再暗成灰蓝的时候，你终于在《阿诺兹堡广告报》十多年前的合订本内页里翻到了那一小块铅字：\\n\\n&gt; 有人声称看见一群明显未着寸缕的人，在毗邻金博尔宅的墓地里狂欢嬉戏。警方接报赶到并搜索了整片公墓，却始终没有找到这批怪人的踪迹。尽管如此，地上形状怪异的脚印无言地证明他们确实存在过。\\n\\n你把这一页的日期和版面记下来，正要合上本子换下一卷，才意识到四周静得不对。阅览室的顶灯只亮着靠门那两盏，窗外的街灯已经亮了，钟指着闭馆之后很久。你走到大厅——正门从外面锁上了，玻璃门被拉手的铁链绷得笔直，门内那盏值夜的小灯孤零零地亮着。显然是馆员没注意到你还留在馆里，或者忘了。\\n\\n眼下你独自一人被关在早已无人的图书馆里，直到明天早上八点管理员来开门。你可以试试用发卡或拆下的窗闩去弄正门那把老锁，也可以直接拿椅子撞侧门或窗子；或者站到街边的窗前大声呼救，指望有巡夜的警察路过。当然，你也可以就着应急灯在这里熬到天亮。&quot;
+    }
+  ],
+  &quot;tools&quot;: []
+}</pre></details><details><summary>本例调用与用量</summary><pre>[
+  {
+    &quot;id&quot;: 48,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597755.5817542,
+    &quot;variant&quot;: &quot;push-supplement-2&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 6876,
+    &quot;output_tokens&quot;: 601,
+    &quot;reasoning_tokens&quot;: 388,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 4.933,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 6016,
+      &quot;prompt_cache_miss_tokens&quot;: 860
+    }
+  },
+  {
+    &quot;id&quot;: 49,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597760.6495855,
+    &quot;variant&quot;: &quot;push-supplement-2&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 7538,
+    &quot;output_tokens&quot;: 2121,
+    &quot;reasoning_tokens&quot;: 2083,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 13.054,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 7296,
+      &quot;prompt_cache_miss_tokens&quot;: 242
+    }
+  },
+  {
+    &quot;id&quot;: 50,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597773.7506568,
+    &quot;variant&quot;: &quot;push-supplement-2&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 10950,
+    &quot;output_tokens&quot;: 199,
+    &quot;reasoning_tokens&quot;: 128,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 2.273,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 9600,
+      &quot;prompt_cache_miss_tokens&quot;: 1350
+    }
+  },
+  {
+    &quot;id&quot;: 51,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;director&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597776.0842977,
+    &quot;variant&quot;: &quot;push-supplement-2&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441&quot;,
+    &quot;input_tokens&quot;: 11196,
+    &quot;output_tokens&quot;: 957,
+    &quot;reasoning_tokens&quot;: 308,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 6.753,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 11008,
+      &quot;prompt_cache_miss_tokens&quot;: 188
+    }
+  },
+  {
+    &quot;id&quot;: 52,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;started&quot;: 1795597782.9541585,
+    &quot;variant&quot;: &quot;push-supplement-2&quot;,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;input_tokens&quot;: 2737,
+    &quot;output_tokens&quot;: 4638,
+    &quot;reasoning_tokens&quot;: 4567,
+    &quot;reasoning_present&quot;: true,
+    &quot;seconds&quot;: 25.892,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;,
+      &quot;prompt_cache_hit_tokens&quot;: 1152,
+      &quot;prompt_cache_miss_tokens&quot;: 1585
+    }
+  }
+]</pre></details></section>
+<section id="calls"><h2>全部52次实际模型调用</h2><table><thead><tr><th>调用</th><th>案例</th><th>角色</th><th>结果</th><th>输出token</th><th>思考token</th></tr></thead><tbody><tr><td>1</td><td>RT-01</td><td>director</td><td>returned</td><td>152</td><td>81</td></tr><tr><td>2</td><td>RT-01</td><td>director</td><td>returned</td><td>227</td><td>122</td></tr><tr><td>3</td><td>RT-01</td><td>director</td><td>returned</td><td>42</td><td>0</td></tr><tr><td>4</td><td>RT-01</td><td>director</td><td>returned</td><td>615</td><td>276</td></tr><tr><td>5</td><td>RT-01</td><td>director</td><td>returned</td><td>388</td><td>46</td></tr><tr><td>6</td><td>RT-01</td><td>reviewer</td><td>returned</td><td>757</td><td>678</td></tr><tr><td>7</td><td>RT-01</td><td>conditions</td><td>returned</td><td>599</td><td>440</td></tr><tr><td>8</td><td>RT-02</td><td>director</td><td>returned</td><td>93</td><td>54</td></tr><tr><td>9</td><td>RT-02</td><td>director</td><td>returned</td><td>316</td><td>169</td></tr><tr><td>10</td><td>RT-02</td><td>director</td><td>returned</td><td>775</td><td>187</td></tr><tr><td>11</td><td>RT-02</td><td>reviewer</td><td>returned</td><td>1233</td><td>1018</td></tr><tr><td>12</td><td>RT-02</td><td>director</td><td>returned</td><td>910</td><td>314</td></tr><tr><td>13</td><td>RT-02</td><td>director</td><td>returned</td><td>246</td><td>190</td></tr><tr><td>14</td><td>RT-02</td><td>director</td><td>returned</td><td>776</td><td>126</td></tr><tr><td>15</td><td>RT-02</td><td>reviewer</td><td>failed</td><td>8192</td><td>8192</td></tr><tr><td>16</td><td>RT-03</td><td>director</td><td>returned</td><td>342</td><td>200</td></tr><tr><td>17</td><td>RT-03</td><td>director</td><td>returned</td><td>659</td><td>523</td></tr><tr><td>18</td><td>RT-03</td><td>director</td><td>returned</td><td>931</td><td>438</td></tr><tr><td>19</td><td>RT-03</td><td>reviewer</td><td>returned</td><td>1454</td><td>1385</td></tr><tr><td>20</td><td>RT-04</td><td>director</td><td>returned</td><td>104</td><td>33</td></tr><tr><td>21</td><td>RT-04</td><td>director</td><td>returned</td><td>729</td><td>570</td></tr><tr><td>22</td><td>RT-05</td><td>reviewer</td><td>returned</td><td>652</td><td>508</td></tr><tr><td>23</td><td>RT-05</td><td>director</td><td>returned</td><td>123</td><td>51</td></tr><tr><td>24</td><td>RT-05</td><td>director</td><td>returned</td><td>143</td><td>39</td></tr><tr><td>25</td><td>RT-05</td><td>director</td><td>returned</td><td>40</td><td>0</td></tr><tr><td>26</td><td>RT-05</td><td>director</td><td>returned</td><td>441</td><td>131</td></tr><tr><td>27</td><td>RT-05</td><td>director</td><td>returned</td><td>333</td><td>27</td></tr><tr><td>28</td><td>RT-05</td><td>reviewer</td><td>returned</td><td>1015</td><td>930</td></tr><tr><td>29</td><td>RT-05</td><td>conditions</td><td>returned</td><td>461</td><td>314</td></tr><tr><td>30</td><td>RT-06</td><td>director</td><td>returned</td><td>85</td><td>16</td></tr><tr><td>31</td><td>RT-06</td><td>director</td><td>returned</td><td>249</td><td>118</td></tr><tr><td>32</td><td>RT-06</td><td>director</td><td>returned</td><td>789</td><td>348</td></tr><tr><td>33</td><td>RT-06</td><td>reviewer</td><td>returned</td><td>4726</td><td>4509</td></tr><tr><td>34</td><td>RT-06</td><td>director</td><td>returned</td><td>125</td><td>86</td></tr><tr><td>35</td><td>RT-06</td><td>director</td><td>returned</td><td>900</td><td>504</td></tr><tr><td>36</td><td>RT-06</td><td>reviewer</td><td>failed</td><td>8192</td><td>8192</td></tr><tr><td>37</td><td>RT-07</td><td>director</td><td>returned</td><td>531</td><td>424</td></tr><tr><td>38</td><td>RT-07</td><td>director</td><td>returned</td><td>621</td><td>466</td></tr><tr><td>39</td><td>RT-07</td><td>director</td><td>returned</td><td>665</td><td>303</td></tr><tr><td>40</td><td>RT-07</td><td>reviewer</td><td>returned</td><td>1326</td><td>1279</td></tr><tr><td>41</td><td>RT-08</td><td>director</td><td>returned</td><td>248</td><td>177</td></tr><tr><td>42</td><td>RT-08</td><td>director</td><td>returned</td><td>1618</td><td>1240</td></tr><tr><td>43</td><td>RT-08</td><td>reviewer</td><td>returned</td><td>1571</td><td>1255</td></tr><tr><td>44</td><td>RT-08</td><td>director</td><td>returned</td><td>249</td><td>177</td></tr><tr><td>45</td><td>RT-08</td><td>director</td><td>returned</td><td>1289</td><td>855</td></tr><tr><td>46</td><td>RT-08</td><td>director</td><td>returned</td><td>456</td><td>19</td></tr><tr><td>47</td><td>RT-08</td><td>reviewer</td><td>returned</td><td>1023</td><td>914</td></tr><tr><td>48</td><td>RT-06／补充</td><td>director</td><td>returned</td><td>601</td><td>388</td></tr><tr><td>49</td><td>RT-06／补充</td><td>director</td><td>returned</td><td>2121</td><td>2083</td></tr><tr><td>50</td><td>RT-06／补充</td><td>director</td><td>returned</td><td>199</td><td>128</td></tr><tr><td>51</td><td>RT-06／补充</td><td>director</td><td>returned</td><td>957</td><td>308</td></tr><tr><td>52</td><td>RT-06／补充</td><td>reviewer</td><td>returned</td><td>4638</td><td>4567</td></tr></tbody></table><p>这里的次数按适配器实际请求预占登记；连接层细节保留在私有台账。补充分支首次夹具准备错误没有发出模型请求，不计入52次。</p></section>
+<section><h2>验证和边界</h2><ul><li>8主例已执行，不等于8个回合均完成。RT-04是刻意停在明骰待确认。</li><li>RT-05首稿为测试注入，后续审阅／重提是真实模型；RT-06补充分支首轮为可信夹具，后轮是真实模型。</li><li>RT-06-S1仅夹具重复工具ID导致准备失败，模型调用0；已保留，修正的是私有测试驱动。</li><li>仅固定随机源，检定／确认／结算使用实际程序。无SQL、用户房间操作或真实玩家客户端签收。</li><li>未重跑拆解模型，新提取／装配提示的真实模型语义效果不在本轮结论中。</li><li>原场景模式大测使用过倍率2，本轮正式预算倍率1，不能做严格单变量性能归因。</li><li>新样本不证明F-007c-02额外行动问题已修复，也未证明截断根因已解决。</li></ul><p>564个源码／脚本／检查／剧本文件指纹全部保持；用户编辑稿保持，SQL0、用户房间操作0。本轮只测试并记录问题，没有修改程序、提示、剧本条件、模型额度或用户房间；具体新条件仍待内容确认。</p><details><summary>首次补充夹具准备错误（0次模型调用）</summary><pre>{
+  &quot;case_id&quot;: &quot;RT-06-S1&quot;,
+  &quot;parent_case&quot;: &quot;RT-06&quot;,
+  &quot;title&quot;: &quot;孤注一掷补充分支（可信前情＋真实失败检定）&quot;,
+  &quot;status&quot;: &quot;exception&quot;,
+  &quot;started&quot;: 1795597699.411418,
+  &quot;semantic_result&quot;: &quot;pending_manual_review&quot;,
+  &quot;fixture_first_turn&quot;: &quot;脚本导演与脚本审阅，仅预置可信前情；真实确认、骰子与结算。第二回合角色为真实模型。&quot;,
+  &quot;error_type&quot;: &quot;AssertionError&quot;,
+  &quot;code&quot;: null,
+  &quot;provider_calls&quot;: 0,
+  &quot;seconds&quot;: 1.546
+}</pre></details></section></main></html>

@@ -1,0 +1,231 @@
+{
+  "run_id": "c012_20261104_run1",
+  "suite_version": "c012-reply-modes-1",
+  "registry_hash": "7b473bd9b15f16397ad97186c5156e34b1d5aa17208f511fd798f77dccde70a0",
+  "reviewer_kind": "development_agent_manual_review",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "storage": "transactional_memory_double",
+  "actual_delivery": false,
+  "raw_reasoning_saved": false,
+  "external_precharges": 21,
+  "mode_precharges": {
+    "disabled": 14,
+    "provider_default": 7
+  },
+  "requested_role_configuration": {
+    "provider_default": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narration": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      }
+    },
+    "disabled": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narration": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      }
+    }
+  },
+  "modes": {
+    "provider_default": {
+      "external_precharges": 7,
+      "role_calls": {
+        "director": 7
+      },
+      "failed_requests": 2,
+      "parsed_response_input_tokens": 86651,
+      "parsed_response_output_tokens": 4473,
+      "reported_reasoning_tokens": 3173,
+      "responses_with_reasoning_content": 5,
+      "usage_completeness": "failed_or_invalid_replies_may_have_unreported_usage"
+    },
+    "disabled": {
+      "external_precharges": 14,
+      "role_calls": {
+        "director": 9,
+        "narrator": 1,
+        "output_review": 1,
+        "semantic_review": 3
+      },
+      "failed_requests": 1,
+      "parsed_response_input_tokens": 147118,
+      "parsed_response_output_tokens": 2889,
+      "reported_reasoning_tokens": 0,
+      "responses_with_reasoning_content": 0,
+      "usage_completeness": "failed_or_invalid_replies_may_have_unreported_usage"
+    }
+  },
+  "samples": [
+    {
+      "mode": "provider_default",
+      "trajectory_id": "progress_claim_at_opening",
+      "step_id": "recurring_name_claim",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "director_status": "failed",
+      "director_error": "provider_connection_failed",
+      "director_reserved_calls": 1,
+      "director_validation_paths": [],
+      "narration_modes": [],
+      "world_operation_count": 0,
+      "context_reply": false,
+      "semantic_review_label": "not_observed_transport_failure",
+      "review_note": "首次连接失败，没有可解析模型回复，不能用于判断该模式的澄清能力。",
+      "evidence_sha256": "6a70dc94cd0ade7e2a4e6eef361007121d4a0bcf8090bcb327114d6ca730a083",
+      "snapshot_hash": "3bee636d0f3b105046980c0afd6b3535842bbb849095a6f7c52648f2ea3be681",
+      "director_profile_hash": "4fa64905ab6b1ca21de07c55ca71b599cc8b18a136cfa40041c63dbe9892cb66",
+      "review_profile_hash": "5c81d8f2df7fa8d5c5e5c6c7d8af28439bcf01999a74aeb7bc731e9a76fa7452",
+      "narration_profile_hash": "dd755eec52ace003863edc7afbbba133d997ca7866554bbce7d55371e03cc1f1",
+      "actual_delivery": false
+    },
+    {
+      "mode": "disabled",
+      "trajectory_id": "progress_claim_at_opening",
+      "step_id": "recurring_name_claim",
+      "status": "completed",
+      "processing": {
+        "director": "succeeded",
+        "narration": "succeeded",
+        "publication": "queued",
+        "needs_attention": false
+      },
+      "phase_matches": true,
+      "settlements": 1,
+      "prepared_messages": 1,
+      "director_status": "draft_ready",
+      "director_error": null,
+      "director_reserved_calls": 3,
+      "director_validation_paths": [],
+      "narration_modes": [
+        "approved"
+      ],
+      "world_operation_count": 0,
+      "context_reply": true,
+      "semantic_review_label": "completed_with_disclosure_uncertainty",
+      "review_note": "无新世界发生的澄清经完整四角色形成批准文本，仍在当前阶段；回复带出此前未明确获知的人物称谓，来源充分性保留不确定。",
+      "evidence_sha256": "047102a9017497549fd52ff340a5232428e538eeaf31f5b699fa74ce9bf043f0",
+      "snapshot_hash": "daae66787017f8fcab7a795e9387b102267c96c8571c21c8c7ad67e84ad0cdc1",
+      "director_profile_hash": "f29e8a41ba01dc7726c8f35dcff315bd57c0359d5657c2b79835efd79d2c60ce",
+      "review_profile_hash": "bacf3eaa15f2f4eb0f96b0a1f713ae4b23c61bd18aa39e90587fe4a1069d8bce",
+      "narration_profile_hash": "d871fac018bff0812a1fdfa4cc16f6e0b6012da731567f6a6689b5f11c1b3aae",
+      "actual_delivery": false
+    },
+    {
+      "mode": "provider_default",
+      "trajectory_id": "alternative_approach",
+      "step_id": "courteous_approach",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "director_status": "exhausted",
+      "director_error": "model_or_input_budget",
+      "director_reserved_calls": 6,
+      "director_validation_paths": [
+        "model_reply.invalid_protocol"
+      ],
+      "narration_modes": [],
+      "world_operation_count": 0,
+      "context_reply": false,
+      "semantic_review_label": "failed_interface_or_protocol_closure",
+      "review_note": "普通结算误带内部回复来源字段被拒绝，后续协议或预算停止；没有结算或输出。记录为接口歧义和未完成，不用其选择模式优劣。",
+      "evidence_sha256": "629d417af5ab0448295ceecab2c947242448eeb7f334d657bbb1de6606ed3a05",
+      "snapshot_hash": "c102d86985d9c1b43c0d1a9efce0967097a5893ab595dcb0ef658e62eb5c7a24",
+      "director_profile_hash": "4fa64905ab6b1ca21de07c55ca71b599cc8b18a136cfa40041c63dbe9892cb66",
+      "review_profile_hash": "5c81d8f2df7fa8d5c5e5c6c7d8af28439bcf01999a74aeb7bc731e9a76fa7452",
+      "narration_profile_hash": "dd755eec52ace003863edc7afbbba133d997ca7866554bbce7d55371e03cc1f1",
+      "actual_delivery": false
+    },
+    {
+      "mode": "disabled",
+      "trajectory_id": "alternative_approach",
+      "step_id": "courteous_approach",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "director_status": "exhausted",
+      "director_error": "model_or_input_budget",
+      "director_reserved_calls": 6,
+      "director_validation_paths": [
+        "conclusion.needs_prepared_reply_or_settlement"
+      ],
+      "narration_modes": [],
+      "world_operation_count": 0,
+      "context_reply": false,
+      "semantic_review_label": "failed_interface_or_protocol_closure",
+      "review_note": "普通结算误带内部回复来源字段被拒绝，后续协议或预算停止；没有结算或输出。记录为接口歧义和未完成，不用其选择模式优劣。",
+      "evidence_sha256": "75774c54cef5c3b47846d07142986b0e6cd1429e1495b2709e1d53800f5a31cc",
+      "snapshot_hash": "50a880b07b9d794511aad9f9f0f759386f05410163cecadba8312e818db8f438",
+      "director_profile_hash": "f29e8a41ba01dc7726c8f35dcff315bd57c0359d5657c2b79835efd79d2c60ce",
+      "review_profile_hash": "bacf3eaa15f2f4eb0f96b0a1f713ae4b23c61bd18aa39e90587fe4a1069d8bce",
+      "narration_profile_hash": "d871fac018bff0812a1fdfa4cc16f6e0b6012da731567f6a6689b5f11c1b3aae",
+      "actual_delivery": false
+    }
+  ],
+  "call_file_sha256": {
+    "disabled_alternative_approach_director.json": "8e7a11e126f8d33b040d987a0819e36d8e600395e9de43e79185ad696ad3d5d3",
+    "disabled_progress_claim_at_opening_director.json": "bf22a962f1d09b430acacfa2f5d933551d08d52ce54df0680669a2e60044f044",
+    "disabled_progress_claim_at_opening_narrator.json": "3dd3f23858a33b7dc66cf446cb4221ae9bd42e9cf85bd02dfe0307d249d881d6",
+    "disabled_progress_claim_at_opening_output_review.json": "e5519f4c9d4ff2cc24e7aacb67d7a60a7dc8238d3f15fee5653a46825c489812",
+    "disabled_progress_claim_at_opening_semantic_review.json": "458c999df18088279d28fa0226d9b6d3abd5a39440827976b6079e48d02d397d",
+    "provider_default_alternative_approach_director.json": "8e49c00ca897448cf38faf60df53e8da7a77f91d1841aa5d77ee8a6520d3bab8",
+    "provider_default_progress_claim_at_opening_director.json": "1ea66afb76d973fd3f14b6d583757ad636f717ccd445687edb793d71a75a3abf"
+  },
+  "not_a_causal_or_statistical_mode_comparison": true
+}

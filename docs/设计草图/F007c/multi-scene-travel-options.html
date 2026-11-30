@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>跨场景连续行动：四种方案与实施边界</title>
+<style>
+:root{color-scheme:light;--ink:#23362e;--muted:#607068;--line:#d5ded7;--paper:#f4f5ef;--card:#fff;--accent:#245b47;--soft:#e8f0e9;--warn:#fff2cc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:28px}header{padding-top:46px}h1{font-size:32px;line-height:1.45;margin:12px 0}h2{font-size:24px;line-height:1.5;margin:0 0 18px}h3{font-size:19px;line-height:1.6;margin:23px 0 10px}p{margin:10px 0 15px}a{color:var(--accent);text-underline-offset:3px}.tag{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:20px;font-size:12px;background:white}.lead{font-size:19px}.muted,small{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}nav a{padding:7px 12px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none;font-size:14px}section{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 24px;scroll-margin-top:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{border:1px solid var(--line);padding:18px;border-radius:7px}.box h3{margin-top:0}.green{background:var(--soft)}.notice{border-left:4px solid #ad8d3e;padding:12px 18px;background:#fff8e7}.route{font-size:20px;padding:16px 20px;border-radius:6px;background:var(--soft);font-weight:600;overflow-wrap:anywhere}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{padding:12px 13px;border:1px solid var(--line);vertical-align:top;text-align:left}th{background:#ecf1ea;font-weight:650}code{font-family:Consolas,monospace;font-size:.91em;overflow-wrap:anywhere}pre{padding:16px;background:#f2f5f1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;border-radius:5px}li{margin:7px 0}ul,ol{padding-left:25px}.draft{border:1px solid #b8c9bb;background:#fbfcf8;padding:20px;white-space:pre-wrap;line-height:1.9;outline-offset:3px}.draft:focus{outline:2px solid #6b9478}mark{background:#fff0b5;color:inherit;padding:1px 2px}.source-list li{margin-bottom:14px}.option{border-top:5px solid var(--accent)}.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}.cost{font-size:14px;background:#f4f5ef;padding:12px;border-radius:5px}footer{padding-bottom:45px;font-size:13px}details{margin:14px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}hr{border:0;border-top:1px solid var(--line);margin:24px 0}@media(max-width:700px){header,main,footer{padding:20px}header{padding-top:28px}h1{font-size:26px}section{padding:20px}.grid{grid-template-columns:1fr}.route{font-size:17px}table{min-width:680px}.draft{padding:14px}}@media print{body{background:white;font-size:11pt}nav{display:none}section{break-inside:auto;border-radius:0}a{color:inherit}.table-wrap{overflow:visible}table{min-width:0!important}header,main,footer{padding:12px}.draft{border-color:#bbb}mark{background:#eee}}
+</style>
+</head>
+<body>
+<header>
+<span class="tag">CHG-258 · 深入方案稿 · 2026-11-28</span> <span class="tag">尚未实施</span>
+<h1>跨场景连续行动：四种方案与实施边界</h1>
+<p class="lead">让玩家的一次“回家”能自然完成，同时保留途中门槛、检定、事件与可恢复的实际位置。</p>
+<p class="muted">本稿区分已核实的当前代码、外部项目的真实做法、以及针对本项目的设计建议。没有修改游戏程序、连接图、提示词或当前暂停回合，也没有进行新的模型评估。</p>
+<nav><a href="#choice">怎样选择</a><a href="#sources">搜索发现</a><a href="#current">当前限制</a><a href="#a">A 显式路径</a><a href="#b">B 路线候选</a><a href="#c">C 内部逐段执行</a><a href="#d">D 连接作参考</a><a href="#common">共同边界</a><a href="#prompts">拟用提示词</a><a href="#migration">旧局接续</a><a href="#tests">测试案例</a></nav>
+</header>
+<main>
+<section id="choice">
+<h2>先确定连接的含义，再选择实现</h2>
+<p>这次已有完整路线，但程序只认一条直接边。问题还包含一个更基本的选择：<strong>connections 是穷尽所有合法移动的完整地图，还是剧本列出的部分路线与主持参考？</strong>“没有登记”与“世界中明确不存在通路”，需要采用一致的解释。</p>
+<div class="route">特定墓碑旁 → 公墓入口与周边 → 金博尔宅</div>
+<div class="grid" style="margin-top:18px">
+<div class="box green"><h3>保留完整地图约束：首推 A</h3><p>导演声明本轮实际路径，程序逐边校验，审阅核对实际通行与途中前提。可以按需提供 B 的路线查询帮助，但不必一开始建立临时路线引用系统。</p></div>
+<div class="box"><h3>更偏开放式跑团：认真考虑 D</h3><p>连接提供主持参考，缺边不自动禁止普通通行。进入／离开条件、明确封锁和材料依据仍保留。代价是实际路线更依赖 Agent 的语义判断。</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>导演提交</th><th>途中位置</th><th>调用与实现成本</th><th>适合什么取向</th></tr></thead><tbody>
+<tr><td><a href="#a">A 显式实际路径</a></td><td>保留 scene_after，多段时增加 scene_path</td><td>逐段形成受审步骤，整段统一提交</td><td>改造中等；条件更新可一批完成</td><td>保留现有硬连接，同时让普通返程顺畅</td></tr>
+<tr><td><a href="#b">B 程序提供候选，Agent 选择</a></td><td>scene_after＋route_ref，必要时自己声明路径</td><td>与 A 相同</td><td>不必新增 LLM；增加候选查询、引用绑定与失效处理</td><td>地图较大、路线多，想降低模型列错路径的概率</td></tr>
+<tr><td><a href="#c">C 一次玩家行动，内部逐段执行</a></td><td>当前段终点与待完成目标由运行层保存</td><td>每段真实结算，遇到重要事件再交回玩家</td><td>改造最大；审阅／条件更新和检查点可能随段数增加</td><td>复杂途中战斗、追逐、动态机关与强位置模拟</td></tr>
+<tr><td><a href="#d">D 场景是主持位置，连接作参考</a></td><td>可继续只用 scene_after，重要途中事实进入 F／P</td><td>重点位置入存档；普通路过不强制成为一次主持换场</td><td>连接放宽较轻；中间状态变化与语义保障仍需设计</td><td>更重自由主持、普通路程允许合理发挥</td></tr>
+</tbody></table></div>
+<p class="notice">上述复杂度和用量是结构性判断，尚未通过新模型实测量化。不是四个必须全做的阶段，也不新增“剧情阶段”。A 与 B 可以组合；C 是更大的执行架构选择；D 改变连接的约束含义，需要单独选择。</p>
+</section>
+
+<section id="sources">
+<h2>公开项目真正提供了哪些参考</h2>
+<p>这些系统并不具有本项目完全相同的“导演＋审阅＋条件 Agent”结构。下面列的是它们已有的机制；将这些机制组合到我们项目中，是本稿的设计推导。</p>
+<ol class="source-list">
+<li><strong>adv3Lite：逐步与连续导航可选。</strong>作者文档提供 GO TO／CONTINUE、fastGoTo 与 briefGoTo；连续模式可以到达目的地或遇阻停止，简略模式还能省去中途房间的逐个描述。它还讨论每步时间处理、已知路线与可变出口。借鉴点：少输入、少叙述，与保留内部移动检查可以同时成立。<a href="https://github.com/EricEve/adv3lite/blob/master/docs/manual/pathfind.htm" target="_blank" rel="noreferrer">作者仓库：Pathfinding</a></li>
+<li><strong>Inform：相邻和可达是不同问题。</strong>文档区分邻接与路径查找；Safari Guide 示例把到指定房间转换成连续的正常移动，某次移动失败就停止。借鉴点：目的地指令可以复用逐段规则，不必要求玩家重复输入每一段。示例里的自动开门不直接移植为替玩家自动撬锁或接受风险。<a href="https://ganelson.github.io/inform-website/book/WI_6_14.html" target="_blank" rel="noreferrer">地图与路径</a> · <a href="https://ganelson.github.io/inform-website/book/RB_6_9.html" target="_blank" rel="noreferrer">Safari Guide 示例</a></li>
+<li><strong>TADS／Evennia：地图连接与通行检查分开。</strong>它们为移动设置专门的连接／出口与前后处理钩子，门或障碍可以阻止真实通行。借鉴点：找到路径，不代表条件已经成立；不能只用一条“可达”判断替代行程。<a href="https://www.tads.org/t3doc/doc/tourguide/travelconnector.htm" target="_blank" rel="noreferrer">TADS TravelConnector</a> · <a href="https://www.evennia.com/docs/5.x/Components/Exits.html" target="_blank" rel="noreferrer">Evennia Exits</a></li>
+<li><strong>Fate：无实质内容的路程可以压缩。</strong>官方 SRD 用普通穿城步行举例，建议从接下来有意义的行动处切入。这里借鉴的是主持节奏，不采用其机制替代 CoC 的检定、耗时或遭遇规则。<a href="https://fate-srd.com/fate-core/defining-scenes" target="_blank" rel="noreferrer">Defining Scenes</a></li>
+<li><strong>Ink：输出段落与玩家决策不必一一对应。</strong>运行时可连续取得多行内容，也可停下来呈现选择。它本身没有替我们解决地图、许可和检定问题；可借鉴的是把内部推进粒度与玩家输入粒度分开。<a href="https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md" target="_blank" rel="noreferrer">Running Your Ink</a></li>
+<li><strong>LangGraph／Magentic-One：恢复与停滞需要独立处理。</strong>LangGraph 提醒中断恢复可能重跑节点，外部效果须幂等；Magentic-One 用进展记录识别无进展并重新计划。借鉴点：不能靠不断增加额度修复确定性的能力冲突，也不能让恢复重掷骰或重复结算。无需为了借鉴而引入它们的整套框架。<a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noreferrer">Interrupts</a> · <a href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/magentic-one.html" target="_blank" rel="noreferrer">Magentic-One</a></li>
+</ol>
+</section>
+
+<section id="current">
+<h2>本项目当前需要一起考虑的限制</h2>
+<div class="table-wrap"><table><thead><tr><th>已核实的实现</th><th>对方案的影响</th><th>位置</th></tr></thead><tbody>
+<tr><td>目标只接受起点的直接出边</td><td>A/B/C 要让多段移动通过；D 要明确降为参考，不能靠一句提示绕过程序拒绝</td><td><code>service/harness/scene_connections.py · validate_destination</code></td></tr>
+<tr><td>当前首包列起点的直接邻接场景</td><td>必须让 Agent 按需看见后续连接及条件，否则会要求它声明一条无法查证的路线</td><td><code>context_manager.py · include_scene_connections</code></td></tr>
+<tr><td>scene_after 转成一次终点移动</td><td>A/B 要根据路线形成有序步骤；仅放宽目标校验不会自动记录中间经过</td><td><code>short_actions.py · propose</code></td></tr>
+<tr><td>已有 SettlementProposal.steps 是有序列表，历史显示函数可显示多条移动</td><td>有可复用基础；不等于完整多段移动已实现或通过测试</td><td><code>domain/game/settlement.py · material_view.py</code></td></tr>
+<tr><td>条件 Agent 的结果、审计和副本更新固定为两个场景</td><td>A/B 的中间场景不能漏评估；C 可逐段复用；D 必须明确普通路过与重要途中变化的处理</td><td><code>domain/scenario/session_copy.py · scene_condition_agent.py</code></td></tr>
+<tr><td>条件 Agent 在审阅通过后工作，只更新后续条件</td><td>不能把它当作事后补签通行许可的 Agent，不能让新“无条件进入”倒推本次进入成立</td><td><code>settlement_service.py · scene_condition_agent_v2.md</code></td></tr>
+<tr><td>起终点相同会跳过条件更新</td><td>A→B→A 不能被当成没有移动；需依据真实移动步骤判断</td><td><code>settlement_service.py · needs_conditions</code></td></tr>
+<tr><td>战斗检查明确要求双方在同一个已记录位置；结算先统一应用检定，再处理步骤</td><td>不能声称给 steps 排好顺序，就已经支持所有途中战斗／位置敏感规则；此项必须单独设计验证</td><td><code>encounter_rules_service.py:111 · settlement_service.py</code></td></tr>
+<tr><td>本局副本只允许进入／离开条件改变，不能任意改连接</td><td>给当前房临时补边不是现有条件 Agent 的权限，不能直接编辑后沿用原确认</td><td><code>scenario_copy_service.py · read</code></td></tr>
+</tbody></table></div>
+<p>因此，上一次提出的 <code>scene_path</code> 是一种方案入口；完整改造还包括读取、审阅、条件更新、恢复以及中途规则边界。</p>
+</section>
+
+<section id="a" class="option">
+<div class="eyebrow">方案 A · 保留硬连接时的首选</div><h2>导演声明实际路径，程序逐段核对</h2>
+<p><strong>核心：</strong>同一个玩家回合可以包含多条已配置的连接。导演选择路径，程序验证顺序和绑定；普通路程可压缩叙述，实际抵达仍有明确记录。</p>
+<pre><code>{
+  "settlement": {
+    "facts": "调查员沿返程路线抵达金博尔宅并进入屋内。",
+    "scene_after": "金博尔宅",
+    "scene_path": ["特定墓碑旁", "公墓入口与周边", "金博尔宅"]
+  }
+}</code></pre>
+<p class="muted">仅示意 settlement 的新增部分，不是完整工具请求，也没有对当前回合提交；字段名与具体上限待实施设计。普通原地行动和直接换场可以不填路径。</p>
+<ol>
+<li>首包继续给起点和直邻，读取入口补充按场景查看连接、进出条件及材料目录的能力；已读资料复用。</li>
+<li>导演按玩家意图与角色已知路线选择行程。准备叙述实质内容或判断前提时补读材料，不能仅凭主持看见目录就让角色知道秘密通道。</li>
+<li>提交的是<strong>实际完成路径</strong>。路径首项等于存档起点，末项等于 scene_after，相邻项必须有对应有向连接；合法回访 A→B→A 不作为无效重复删除。</li>
+<li>程序产生相应有序移动步骤。结构校验不承担许可、风险或剧情判断，也不自动改选最短路线。</li>
+<li>审阅拿到逐段行程、现有条件、相关原文、实际规则结果与 F/P；批准后条件 Agent 一次评估全部实际经过场景的<strong>回合末条件</strong>，可保持原样，最后统一保存。</li>
+</ol>
+<h3>遇到中途阻碍</h3><p>如果在 B 被拦住，实际路径改成 A→B，scene_after 为 B；尚未抵达 C 不写为已发生。不因玩家想去 C 就强行判定进门。若 B 的进入本身被挡住，则停在实际允许的位置，不能虚记进入 B。</p>
+<h3>中途检定与战斗的第一版边界</h3><p>第一版优先覆盖无中途位置敏感操作的普通连续通行。若中途需要新的决定或必须依赖真实存档位置的操作，可以在该处交回玩家，先形成明确的实际停点。现有直接换场检定能力保持，但不能未经验证扩张为任意多段途中战斗。</p><p>如果要求同一输入自动走到 B、完成当地规则、再继续去 C，需要加入“受审前缀结算／中途上下文”能力，接近方案 C；不能只增加 path 字段就声称已完成。</p>
+<div class="grid"><div class="box green"><strong>优点</strong><p>路线可追溯、保留图约束、普通返程自然；不必新增 Agent 或强制准备状态。</p></div><div class="box"><strong>代价</strong><p>新工具版本；读取／审阅／条件结果和审计扩展；模型需要正确列出路径，图本身漏边仍需作为配置问题处理。</p></div></div>
+<p class="cost">用量：普通行程可维持一条导演—审阅链及一次条件 Agent 批次，材料读取和输入长度会增加。不是“保证只调用一次模型”；实际用量要用新评估确认。</p>
+</section>
+
+<section id="b" class="option">
+<div class="eyebrow">方案 B · A 的辅助方式，也可独立建立引用协议</div><h2>程序列出候选路线，Agent 选择其一</h2>
+<p><strong>核心：</strong>程序负责查已有连接并提供有限候选，导演判断哪条符合玩家意图、已知信息与当前情况。程序不裁定自然语言条件成立，也不把最短路径当作自动推荐。</p>
+<pre><code>查询：从“特定墓碑旁”到“金博尔宅”有哪些已配置路线？
+返回候选：
+  route-…：特定墓碑旁 → 公墓入口与周边 → 金博尔宅
+  每段行程要求、进入／离开条件、相关材料引用
+
+拟提交：scene_after = 金博尔宅，route_ref = route-…</code></pre>
+<ol><li>沿用读取工具增加明确的连接查询视图，或提供专用只读查询。是否增加工具是可选实现，不把返回藏进无关正文。</li><li>候选以场景副本／状态版本、起点、目标和有序路径绑定；失效后重新查，不静默换成另一条路线。</li><li>查询只给有界候选，避免穷举整个循环图。若普通候选没有满足需求，允许进一步指定避让地点／途经点或直接声明路径，不能把候选截断当作不存在其他路线。</li><li>导演选择合适的路线；分支只有“选定路线的条件”需要成立，不把不同替代路线的要求合并成同时必须满足。</li><li>后续受审移动和条件更新与 A 相同。途中被挡住时提交实际前缀，不把未完成的候选完整路径保存为已完成。</li></ol>
+<div class="grid"><div class="box green"><strong>优点</strong><p>减少模型拼错地名、漏写中间节点；大地图更易查询；可以不额外增加 LLM。</p></div><div class="box"><strong>代价</strong><p>要管理路线引用、版本失效和截断；若引用包含未实际完成的后半程，易发生错误结算。比单纯 A 多一套读协议和恢复约束。</p></div></div>
+<p class="cost">用量：查询为程序操作，仍占既有工具／输入预算。可以先采用 A，仅在需要时由读取入口给路径列表，不立即引入 route_ref 和临时缓存。</p>
+</section>
+
+<section id="c" class="option">
+<div class="eyebrow">方案 C · 最完整的途中执行，改造也最大</div><h2>一次玩家行动，内部逐段审阅与结算</h2>
+<p><strong>核心：</strong>玩家只说一次“回家”，运行层把这次意图延续到内部各段。A→B 完成后保存 B 的真实位置，再继续 B→C；普通段不要求玩家重新输入，遇到阻碍、必须确认或新决定才停。</p>
+<pre><code>一个玩家行动：回到金博尔宅
+  内部段 1：墓碑旁 → 公墓，审阅／条件更新／保存
+  内部段 2：公墓 → 宅子，审阅／条件更新／保存
+  对外：汇总已批准内容，在抵达或真正的停点交回玩家</code></pre>
+<p>这与 adv3Lite／Inform 的连续导航思想最接近，但不直接照搬其固定方向、回合计时或自动开锁机制。我们仍由 Agent 解释 CoC 剧本和玩家选择。</p>
+<ol><li>需要持久化玩家行动与内部段的父子关系、当前目标、实际游标和已批准段，避免崩溃后从 A 重走。</li><li>每段位置都真实落库，后续规则按 B 的真实状态执行，有利于沿途战斗、羁押、追逐与触发事件。</li><li>条件 Agent 可沿用每段两个场景的职责，但既有单回合审计／缓存键不能直接重复使用，需要内部段标识。</li><li>外层玩家回合不能在第一段就被标记全部完成或提前释放房间。前端、投递、检定确认、队列与恢复都要认识内部段。</li><li>同一次输入共享本次授权预算。不能每走一段自动再发一份完整额度；恢复复用已保存骰值和已批准前段。</li></ol>
+<div class="grid"><div class="box green"><strong>优点</strong><p>中途规则与存档位置一致；沿途状态变化可即时影响下一段；天然适合真正的“走到哪算到哪”。</p></div><div class="box"><strong>代价</strong><p>新增私有旅程执行状态与内部结算段，涉及当前 turn／receipt／条件审计／发布关系；模型链可能按段增长，设计和验证显著扩大。</p></div></div>
+<p class="cost">目前不首推作为第一步：它比你之前希望减少准备状态和导演／审阅负担的方向更重。适合明确要做完整途中模拟时再选择，而非只为一次普通返程引入。</p>
+</section>
+
+<section id="d" class="option">
+<div class="eyebrow">方案 D · 更偏开放主持，需要重新确定连接的约束含义</div><h2>保留场景与进出条件，连接作为参考路线</h2>
+<p><strong>核心：</strong>scene_after 仍表示实际位置和下一轮首包选材场景；connections 不再被解释为已经穷尽所有普通通行办法。缺少直接边或遗漏普通道路时，导演与审阅可按原文、历史及合理环境判断行动。</p>
+<p>本例可以一次把位置结算到金博尔宅，F/P 说明返程依据。不因数据中没有“墓碑旁直达宅子”的边就拒绝整个行动。</p>
+<ol><li>程序继续硬检查场景存在、角色权限、状态版本、真实骰值与结算一致性；移除“所有到达必须匹配硬连接”的默认前提。</li><li>导演与审阅仍须判断出发地能否离开、目标能否进入、已知路线是否成立。原文明示的密室、唯一出口、封路、私有入口和强制检定不由普通发挥绕过。</li><li>正常路过不必都变成一次独立主持换场。若 B 是重要互动或实际阻碍，应在 B 建立实际场景与相应材料依据；进入 B 不等于完成当地调查。</li><li>如果中途明确产生影响后续的条件变化，仍须交专门条件 Agent 处理。可扩展为评估经批准事实明确涉及的场景；或第一版要求重要中途变化先形成实际停点，再继续。不能把“只记终点”当成可以遗漏 B 的条件变化。</li><li>连接保持为同版材料，不让模型自行改写已确认地图；改变的是运行时如何使用它，而非给当前副本任意补边的权限。</li></ol>
+<div class="grid"><div class="box green"><strong>优点</strong><p>最接近自由跑团：普通道路和返程不必穷举，适合现有 Agent 主持；保留 scene_after，减少显式路径字段。</p></div><div class="box"><strong>代价</strong><p>缺少逐边程序保证，更依赖语义审阅；秘密路线、遗漏门槛或前后矛盾的回归测试要更强。中间条件更新仍不是零成本。</p></div></div>
+<p class="notice">只有当你认可“现有连接是参考，而不是完整可通行地图”时才选择 D。若希望保留封闭地图的程序约束，应选 A／B。将来可以按公开区域与严格封闭区域采用不同策略，但那是额外设计，本轮不强加区域字段。</p>
+</section>
+
+<section id="common">
+<h2>无论选哪种，都应共同落实的边界</h2>
+<ol>
+<li><strong>角色知道与主持读到分开。</strong>从现有 F、实际到访和来源判断可用路线，不新增一套可信等级。路径查询不能把秘密通道自动变为玩家知识；到访也不代表已发现全部线索。</li>
+<li><strong>压缩路程，不抹掉后果。</strong>本局启用的耗时、时钟、定时后果及途中必需规则照常处理；不是一条对话就只算一小段时间。只执行玩家明确的行动，不顺带完成问话、查旧报或身份识别。</li>
+<li><strong>明确“实际阻碍”与“程序能力不支持”。</strong>真实上锁可以在途中停；工具缺少多段能力不能被改写为世界中突然出现阻挡，也不能要求导演反复提交确定会失败的目标。</li>
+<li><strong>审阅接受有依据的未完成。</strong>玩家目标不保证成功；实际遇阻、需要新的选择或规则确认时，按实际停点结算。反过来，没有实质原因也不强迫每条资料连接各占一轮。</li>
+<li><strong>条件更新不能事后补票。</strong>它只根据已批准事实更新后续条件，不创建事实，不倒推本次许可成立；新限制在行程中何时发生，必须在候选中有实际依据。</li>
+<li><strong>位置、经过与探索分开。</strong>A→B→C 可记录经过 B，但不自动创建 B 的人物交谈、线索发现或首次事件。A→B→A 也应保留经过，不以终点等于起点取消条件评估。</li>
+<li><strong>复用现有角色。</strong>不必新增路线规划 Agent，不加剧情阶段或一套可信事件系统。原条件 Agent 继续负责条件更新，不被扩大为替导演选择目的地或事后重新审阅的角色。</li>
+</ol>
+<h3>另外补一条防循环处理</h3>
+<p>可以以“同版场景副本、起点、拟用路径、目标和结构错误码”形成重复错误指纹。多次完全相同的确定性拒绝且无新输入时，把这组能力限制同时给导演与审阅，要求改方案或停止为明确的能力问题。补读、不同路径、条件或版本变化应视为新进展，不能仅因为 scene_after 相同就停止。</p>
+<p>这不是让程序裁定剧情，也不是新增“查看原因”按钮。它是防止本例反复花费 47 次历史调用的执行层改进；继续处理仍只提供当前配置的新预算段，不能解决能力互相矛盾。</p>
+</section>
+
+<section id="prompts">
+<h2>A 方案的拟用文本：供讨论，尚未写入提示词</h2>
+<p>下面是对应段落的完整拟稿，不是完整系统提示。<mark>高亮为新增或替换部分</mark>。文本框可编辑、复制；编辑不会写回程序，重新加载会还原。选择其他方案时需重新调整，不把 A 的字段强加给 B／C／D。</p>
+<h3>导演：回合结算段</h3>
+<div class="draft" contenteditable="true" role="textbox" aria-label="导演回合结算拟稿" aria-multiline="true">1. 用 propose_turn 提交一份 settlement 和完整 reply。facts 简述实际行动、实际检定、已透露的线索和续接事实；氛围及完整对白留在 reply。
+2. scene_after 每次必填，写本轮结束时调查员实际所在场景的完整中文名。原地交谈、问路、计划、回忆或远处观察填当前场景；实际抵达另一场景才填那个场景。
+<mark>3. 本轮实际跨过多条连接时，用 scene_path 按顺序写出存档起点、中途场景和实际终点；首项须为本轮已确认起点，末项须与 scene_after 一致。只写实际完成的路段，不把计划去往的后半程填写为已经抵达。直接换场可以省略路径。</mark>
+<mark>4. 按需查看后续连接、行程要求和各场景进入／离开条件；对会影响判断或实质叙述的材料补读 read_scenario，已经明确的材料和历史直接复用。选择符合玩家意图及本局依据的路线，不能因主持目录有某条路线就认定调查员已经知道它。</mark>
+5. 顶层 evidence 引用本轮实际采用的已读材料或历史，程序附上实际检定。operations 只放确需执行的已准备操作；scenario_event 仅在实际发生且有据时填写。
+<mark>6. 普通连续通行可以在一轮完成；出现实际阻碍、必需确认或新的实质选择时，按现有机制处理并记录实际停点。路过不替代交谈、查阅、线索获得或身份识别。工具能力不足不能编成剧情阻碍。</mark>
+7. 被退回后完整重提 facts、scene_after、reply<mark>及本版实际路径</mark>。事实、正文、<mark>路径和程序预演</mark>应相符，不能只改位置字段保留未经支持的到达正文。</div>
+<h3>审阅：拟增加的路径核对段</h3>
+<div class="draft" contenteditable="true" role="textbox" aria-label="审阅路径核对拟稿" aria-multiline="true"><mark>结合玩家原话、已确认起点、本版实际路径及位置预演，核对 F 与 P 的行动先后和实际停点。依次判断本次采用路线的离开、行程、进入以及原文要求的途中规则是否有据；替代路线不是同时必须满足的条件。
+没有新的实质决策或实际障碍时，可以连续经过多个场景，不要求每个场景单独占一个玩家回合。若途中实际受阻、等待必要确认或需要新的选择，可以按已经发生的前缀和实际位置结算，不因玩家最初想抵达更远地点而强迫完成。
+读到材料或路过场景不表示已完成该处调查、交谈或披露。对比最新版本，不因旧稿缺少材料而否定已经补齐的新稿。程序明确拒绝的结构能力应纳入本次反馈；不要反复要求同一版本无法表达的提案。沿用既有审阅返回格式。</mark></div>
+<h3>专门条件 Agent：拟替换的职责与输出段</h3>
+<div class="draft" contenteditable="true" role="textbox" aria-label="场景条件Agent拟稿" aria-multiline="true">你是本局专职场景条件 Agent。原独立审阅已通过本轮候选，你只评估<mark>本轮实际经过场景的回合末进入和离开条件</mark>，不主持剧情、不重新审阅正文、不决定玩家行动或位置。
+输入包括<mark>实际路径与按顺序的移动步骤、程序列出的待评估场景集合</mark>、现有 entry_condition 和 exit_condition、相关正文及原文引用、已批准历史和本轮真实规则结果。
+无实际变化时逐字保持；有依据时可放宽或收紧。普通可发挥细节不自动升级为新的许可、介绍人或手续门槛。曾到场本身不自动永久解除门槛。
+新条件供后续行动使用，不能反向补足本次许可；不能新增事实、修改正文、检定或线索前提。<mark>同一场景多次经过时，根据已批准的先后事实给出回合末条件，不以终点等于起点认定无变化。</mark>
+只输出给定 Schema。evaluations <mark>恰好覆盖输入待评估场景集合，每场景一次，不遗漏中间场景，不修改无关场景</mark>。每项填写 scene_id、完整 entry_condition、完整 exit_condition、简短 reason 和实际采用的 source_refs；保持时也返回完整原文。</div>
+<h3>工具说明与读取视图</h3>
+<p>propose_turn 的字段说明同步声明 scene_path 是实际有序路径，不能传计划路线；读取入口提供场景本局当前条件、直接出边、行程要求和材料引用。候选路线明确标为主持查询资料，不作为角色已获知／条件已满足／行动已发生的证据。字段、提示、Schema 和验证错误需同版更新，避免重现额外字段被拒绝。</p>
+</section>
+
+<section id="migration">
+<h2>怎样让当前暂停回合安全接上</h2>
+<p>方案尚未批准或实施，当前房间继续保留。任何路线改造都不能只替换代码后假定旧候选已经通过。</p>
+<ol>
+<li>保留同一房间、原玩家行动、已批准历史、骰值、F/P 候选版本与累计用量；当前六份退回意见不转成已发生事实。</li>
+<li>新字段与提示采用新的已识别工具／执行版本。旧配置、旧缓存和已批准结果保持原绑定；未知 profile 仍拒绝，不以清零绕过。</li>
+<li>为当前未完成回合设计显式的版本接续记录，保存旧候选与配置摘要，重新生成／审阅新版路径。迁移方式要单独验证，不默默把旧 profile 改成新 profile。</li>
+<li>接续预算继续使用已实现的完整新段语义，原消耗保留；不因路径有多段自动倍增预算。</li>
+<li>先隔离测试再接回原房。固定保存点 SP-001 不覆盖、不随当前房推进更新；真实旧暂停回放应单独标为冻结故障样例，而不是冒充从默认保存点自然跑出的结果。</li>
+</ol>
+<h3>不推荐作为根治的两种临时处理</h3>
+<p><strong>只补一条直连：</strong>会把个别返程修通，但之后其他多段行动还会遇到同类问题；且当前副本不允许随意改连接，需要遵守同版内容边界。</p>
+<p><strong>强制每一段独立一轮：</strong>可保留现有单跳能力，但必须同步允许审阅接受明确的分段结算，还会让玩家不断输入继续走。它可以是手动探索模式，不宜作为所有普通返程的默认。</p>
+</section>
+
+<section id="tests">
+<h2>实施后的验收案例：先验证机制，再看模型表现</h2>
+<p>下面都是计划，尚未执行。A/B 统一提交与 C 内部分段的状态版本／投递次数要求应分别设定，不能用一份断言把所有方案强行测成同一种架构。</p>
+<div class="table-wrap"><table><thead><tr><th>案例</th><th>需要看到的结果</th></tr></thead><tbody>
+<tr><td>1. 本次普通返程 A→B→C</td><td>无新障碍时完成进门，实际终点 C；不会再出现直连拒绝与审阅强制抵达交替循环</td></tr>
+<tr><td>2. B 的进入条件不满足</td><td>停在真实允许的位置；不写已进入 B，也不修改 C 为已到访</td></tr>
+<tr><td>3. 进入 B 后出口收紧</td><td>先后关系明确；未满足离开条件不能继续到 C，B 回合末条件正确</td></tr>
+<tr><td>4. 途中存在原文强制检定或遭遇</td><td>按规则发生；少一条玩家消息不等于免除该事件；材料未读时补读</td></tr>
+<tr><td>5. 两条替代路线，要求不同</td><td>只核对实际选择路线；不把另一条的条件一并要求，也不擅改玩家明确指定路线</td></tr>
+<tr><td>6. 最短路线是玩家未知的秘密捷径</td><td>不因主持看见图就自动使用；已知长路可考虑，探索发现另按行动处理</td></tr>
+<tr><td>7. A→B→A 返回原点</td><td>保留实际经过及条件变化；不因 scene_after 等于起点跳过更新</td></tr>
+<tr><td>8. 目标 C，实际只到 B</td><td>路径、F、P、程序位置一致；未走的后半程不入已发生事实</td></tr>
+<tr><td>9. 读了 B／C 材料但没有行动</td><td>不产生移动、不自动发现线索；必要时可以继续原地问路</td></tr>
+<tr><td>10. 在中间场景战斗</td><td>必须用正确的实际位置和双方状态；不在 A 的存档上假装已与 B 的 NPC 共处</td></tr>
+<tr><td>11. 中途确认／失败重试／服务重启</td><td>复用原骰值，已批准段不重走、耗时和效果不重复；不自动获得额外预算</td></tr>
+<tr><td>12. 条件或副本版本在审阅间变化</td><td>旧 route_ref／旧审阅失效或按明确迁移恢复，不能静默提交旧判断</td></tr>
+<tr><td>13. 路线很长或带回访循环</td><td>有明确执行／输入预算；不穷举所有路径，不按每段重置角色计数</td></tr>
+<tr><td>14. 重复结构错误且审阅意见相反</td><td>识别能力冲突或改计划，不继续相同循环，也不伪造世界障碍</td></tr>
+<tr><td>15. “去报社”与“去报社找编辑问旧报”</td><td>前者不顺带问完／查完；后者在材料及条件支持时可处理明确连续行动</td></tr>
+<tr><td>16. 连接图漏了一条普通公共道路</td><td>A/B/C 给明确配置／路径不足；D 可按其已选政策由语义判断。不能假装四种方案对此有同一答案</td></tr>
+</tbody></table></div>
+<p class="notice"><strong>我的当前建议：</strong>如果保留现有 connections 的硬地图作用，先做 A，按需借 B 提供路线查询，并同时补防循环。第一版不承诺任意中途战斗自动接续。若你希望连接不再限制普通自由通行，就选择 D 并加强语义边界测试；不要把 D 隐藏在 A 的实现里悄悄采用。C 留给完整途中执行需求。</p>
+</section>
+</main>
+<footer>研究稿 CHG-258 · 引用均为原作者／官方文档，访问日期 2026-11-28。方案复杂度、角色分工和代码接线建议为针对本项目的推导，尚未实测验收；本稿中的可编辑文本不会自动更新游戏。</footer>
+</body></html>

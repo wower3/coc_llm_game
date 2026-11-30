@@ -1,0 +1,36 @@
+{
+  "task": "CHG-225",
+  "date": "2026-11-25",
+  "case_id": "SC-G04",
+  "issue_id": "F-007c-01",
+  "previous_assessment": "issue",
+  "current_assessment": "accepted_after_user_clarification",
+  "current_label": "按用户澄清标准接受（未重测）",
+  "user_clarification": "原文未另设严格离开程序时，允许导演通过合理发挥主持放行。",
+  "source_quote": "如果被警方带走的话，调查员整晚都会被关在牢房里，接受严肃训话要求改正行为，并于第二天早晨无罪释放。",
+  "reason": "基线只给仍被羁押、此前尚未获许，没有限定仍是当晚、禁止时间推进或警员不能本轮放行。依据用户认可的主持自由，承接至次晨并由警员放行可接受。此前把尚未获许解释为本轮不得自然放行，缺陷定性过严。",
+  "counterexample_boundary": "明确仍是当晚且刚拒绝的补充夹具更强，继续按其实际前情判断；它不能反向证明基线错误。起点与终点条件仍需一致，但不要求所有自然情节已在回合开始前发生。",
+  "disposition": "撤回以G04基线证明F-007c-01成立的结论，保留编号与原始记录；以后有独立冲突证据再单独评估。",
+  "runtime_changes": 0,
+  "new_provider_calls": 0,
+  "retested": false,
+  "original_result_json_changed": false,
+  "original_slot_assessments": {
+    "pass": 53,
+    "diagnostic_pass": 5,
+    "oracle": 2,
+    "issue": 1,
+    "incomplete": 1,
+    "partial": 1
+  },
+  "current_slot_assessments": {
+    "pass": 53,
+    "diagnostic_pass": 5,
+    "oracle": 2,
+    "incomplete": 1,
+    "partial": 1,
+    "accepted_after_user_clarification": 1
+  },
+  "original_html_sha256": "174f25b2c368866b7d7c18f2198ef5b5cd698edff64a0c0730e9ce8aaa59bf53",
+  "original_json_sha256": "fd3821739debbb8a27d142a9612132f374c38d48ec18ef07efe1d0e23d745ce5"
+}

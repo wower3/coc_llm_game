@@ -1,0 +1,32 @@
+{
+  "schema_version": "human-confirmation-1",
+  "confirmation_id": "confirm-cemetery-guardian-slice-draft2-20261031",
+  "scenario_id": "cemetery_guardian_slice",
+  "version": "0.1.0-draft.2",
+  "package_content_sha256": "6d360f152c2d1bf6d5f333668860ca70890b312bf890999afecc6f9d0ac2507b",
+  "package_file_sha256": "b77c1a601b9331cafb0c28ca45811678a4445e8f4bf1fa426ba5a4aae049da64",
+  "source_files": [
+    {
+      "id": "src_guardian",
+      "path": "scenes/scene2（查看墓地周边）.txt",
+      "file_sha256": "a5043ce1ccab2e554d5fac936c2d0a284c44adc2dc06ebc0fd344e034a986c8b",
+      "text_sha256": "dbbde45ec5b7a7f28c8fd6921329aa0f5b68a69a96a131228f39952c9bc57d38"
+    },
+    {
+      "id": "src_main",
+      "path": "scenes/开始-连接-结尾.txt",
+      "file_sha256": "cbd74264f2faff8c4e74f897db380d7df586d88e80bb369ea6ac782b9d5de397",
+      "text_sha256": "1880b520af9c2d86f48a124431676dffa65c6e3bc3a0f58d71d5d6b5fa5de794"
+    }
+  ],
+  "scope": "slice",
+  "reviewer_reference": "project-owner-in-current-chat",
+  "confirmed_on": "2026-10-31",
+  "evidence": {
+    "kind": "user_message",
+    "text": "好的，我审核通过，你进行下一步，有问题我们后续再沟通",
+    "context": "在讨论守墓人局部第二版用途及导演同时读取原文、拆解与运行记录后作出的审核通过",
+    "review_request_reference": "call_79ca602e3e544da2afdd2b5f30da6f32"
+  },
+  "human_confirmed": true
+}

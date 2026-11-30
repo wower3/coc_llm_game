@@ -1,0 +1,94 @@
+{
+  "verification": "D006_trace_confirmed_pre_HTTP_connection_retry",
+  "date": "2026-11-06",
+  "task_status": "in_progress",
+  "adapter_profile": "standard-chat-tools-6-connect-retry",
+  "policy": {
+    "maximum_connection_attempts": 3,
+    "additional_retries": 2,
+    "backoff_seconds": [
+      0.25,
+      0.5
+    ],
+    "connect_timeout_parameter_cap_seconds": 5,
+    "retry_only": "ConnectError_or_ConnectTimeout;TCP_or_TLS_failed_trace;no_HTTP_send_started",
+    "retry_admission_window": "original_timeout_remaining_at_attempt_start;phase_timeouts_not_wall_clock_kill",
+    "permanent_certificate_SSL_DNS_retries": false,
+    "read_write_unknown_result_retries": false,
+    "HTTP_status_retries": false,
+    "explicit_proxy_selection_preserved": true,
+    "role_and_turn_budgets_reset": false
+  },
+  "program_checks": {
+    "new_connection_and_Harness_tests": {
+      "executed": 12,
+      "seconds": 5.56,
+      "passed": true
+    },
+    "related": {
+      "executed": 118,
+      "seconds": 17.156,
+      "passed": true
+    },
+    "default": {
+      "discovered": 845,
+      "executed": 769,
+      "skipped": 76,
+      "seconds": 62.846,
+      "passed": true
+    }
+  },
+  "both_thinking_modes": "protocol_and_network_fault_doubles;default_and_disabled_wire_flags_verified",
+  "state_invariants": {
+    "three_turns_per_mode": true,
+    "logical_director_calls": 6,
+    "director_connections": 12,
+    "logical_semantic_review_calls": 3,
+    "semantic_review_connections": 6,
+    "messages_per_journey": 3,
+    "settlements_per_journey": 3,
+    "confirmed_magic_cost_before": 8,
+    "confirmed_magic_cost_after": 6,
+    "confirmed_magic_check_count": 1,
+    "confirmed_cost_logical_calls": 4,
+    "confirmed_cost_connections": 8,
+    "duplicate_submit_extra_cost": 0
+  },
+  "live_HTTPS_checks": {
+    "logical_probes": 6,
+    "connection_attempts": 8,
+    "responses": 6,
+    "expected_auth_responses": 6,
+    "model_calls": 0,
+    "credentials_sent": false,
+    "global_network_settings_changed": false
+  },
+  "live_HTTPS_faults_explicit": 2,
+  "live_HTTPS_method": "GET_models_using_same_retry_function;first_successful_TLS_closed_before_HTTP_in_two_probes",
+  "private_live_evidence_sha256": "287ea693810b22adf2c5088dcf4731d88e6b9d42f19bd3069d134e1646bec902",
+  "no_new_natural_model_acceptance": true,
+  "previous_actual_model_acceptance": "not_passed;25_precharges_retained",
+  "SQL_browser_or_deployment_rechecked": false,
+  "old_previews_restarted": false,
+  "historical_evidence_rewritten": false,
+  "changes_since_historical_model_capture": [
+    "src_test/domain/game/director.py",
+    "src_test/infrastructure/llm/director_model.py",
+    "evals/vertical_slice/runner.py"
+  ],
+  "remaining": [
+    "generic_review_feedback_reproposal_closure",
+    "bounded_new_source_and_cumulative_budget_model_orders_recheck_in_both_modes",
+    "actual_SQL_browser_and_long_run_joint_deployment"
+  ],
+  "source_sha256": {
+    "src_test/infrastructure/llm/connection_retry.py": "974dc77f583cb3ccf8333600501e2dbe0ff43cb42470651afa0c112a19414db9",
+    "src_test/infrastructure/llm/director_model.py": "11aff9e16f08205eb0100ff3984d65dadf4e6963ea2b33deb1c89a4151eaeabb",
+    "src_test/domain/game/director.py": "1f1c0396092905eb4d4388d399b46df557acf7942ad84b1272297c20255e58d3",
+    "evals/vertical_slice/runner.py": "de58206022247568c6e9ac1af0f89df5f1b3dbebdfa1dfe9a1c3d1a94a7dd141",
+    "tests/model_transport_fixtures.py": "6a3af679ab24f467bd611132626f88d6d0e5a7a8ccc57918c67b851609b8c897",
+    "tests/test_model_connection_retry.py": "237ae75c6d6006cb551b1291f4538ed8797587d02c909291c2e69ce6aa551fff",
+    "tests/test_director_model.py": "ce4d14badcbc39babe87a67dca44ca39fb5a2d5920f3d6478fd51e8cd6c8e313",
+    "tests/test_investigation_orders.py": "7758288e79c6a28520393e4134a14eeffe846150a1a3929a3e015f3a319383dc"
+  }
+}

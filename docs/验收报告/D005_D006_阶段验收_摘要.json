@@ -1,0 +1,199 @@
+{
+  "schema_version": "d005-d006-stage-1",
+  "date": "2026-11-05",
+  "tasks": {
+    "D-005": "completed_applicable_scope",
+    "D-006": "in_progress_SQL_first_read_timeout"
+  },
+  "program": {
+    "discovered": 762,
+    "executed": 688,
+    "skipped": 74,
+    "seconds": 53.478,
+    "result": "passed",
+    "sql_opt_in_skipped": 65,
+    "model_opt_in_skipped": 9,
+    "new_node_effect_cases": 14,
+    "js_cases_inside_python_wrappers": true,
+    "latest_targeted": {
+      "tests": 13,
+      "seconds": 3.207,
+      "result": "passed"
+    }
+  },
+  "browser": {
+    "storage": "transactional_memory",
+    "executor_and_review": "explicit_synthetic_doubles",
+    "normal_preview": {
+      "dice": 100,
+      "sanity_before": 54,
+      "sanity_after": 52,
+      "scene_resource": "archive-interior",
+      "knowledge_after_pagination": 7,
+      "rule_filter_cards": 1,
+      "mobile_dom_viewport": [
+        390,
+        844
+      ],
+      "horizontal_overflow": false,
+      "send_visible_after_scroll": true,
+      "preference_controls_operated": true,
+      "sound_listening_verified": false,
+      "animation_timing_measured": false
+    },
+    "fault_case": {
+      "kind": "post_success_HTTP_503_not_TCP_loss",
+      "replaced": [
+        "ack",
+        "commands",
+        "confirmations"
+      ],
+      "command_posts": 1,
+      "confirmation_posts": 1,
+      "checks": 1,
+      "messages_including_seed": 2,
+      "sanity": 52,
+      "reload_signed_out_and_cleared": true,
+      "reauthenticated_same_dice_card": true,
+      "server_stopped": true,
+      "test_tab_closed": true
+    },
+    "viewport_override_reset": true,
+    "normal_previews_kept": 3
+  },
+  "actual_sql": {
+    "tests": 1,
+    "result": "failed",
+    "seconds": 202.482,
+    "stage": "enter_room_characters_GET",
+    "client_timeout_seconds": 15,
+    "error": "page_network_interrupted",
+    "new_settlement_and_reconstruction_assertions_reached": false,
+    "owned_namespace_remaining": 0,
+    "successful_sql_report_written": false,
+    "production_namespace_written": false,
+    "database_server_restart_tested": false
+  },
+  "external": {
+    "provider_calls": 0,
+    "real_model_investigation_orders_verified": false,
+    "production_deployment_verified": false
+  },
+  "source_sha256": {
+    "src_test/domain/game/presentation.py": "373e3d56e8e8d1785e8632d7a25d07ace891efc9507fe00598d7203775f7ec4c",
+    "src_test/service/presentation_service.py": "657e85e4a848975d83bd493da98b96417ab4bba7cc74e3e4465d7c14edc70fa5",
+    "src_test/adapter/api/runtime_app.py": "5e8e7942f7cfba16dee6810579309e2227cd491e2056cc8611f2c117672c64f7",
+    "src_test/adapter/runtime_services.py": "052b082a3a90195010a5fa6bf17acddd74d534f3d1e3ab99e4a51bbc0e6bdcd7",
+    "src_test/front/index.html": "71e51c45972d55b7fdc25753e6fd2de4fa90b72b1001f4bbb4adc64cd75fd101",
+    "src_test/front/effects.css": "e590090eeb2e71c1926932dfeb9a889dcab7b71e0a695983c06348aa1e56a450",
+    "src_test/front/runtime/effects.mjs": "467eb8771f046bcb15d715e1252aca10f667c435ee425f1f84c4d76898591cf3",
+    "src_test/front/runtime/effects-session.mjs": "34577562d0db78e5bd901d6a87536555cee8bdf6d7ac7f905a828e35ed65904a",
+    "src_test/front/runtime/effects-view.mjs": "d9e6d2d7b42bb6f2d64a3c222970e1a9af7050c2d02fd2162fc2a45ed7f7a4dd",
+    "src_test/front/runtime/effects-page.mjs": "55bad3de9d91355a478b1f61d5d1fba77579e19a227a566a35bf9af06fec2158",
+    "scripts/preview_frontend.py": "7995e28cbff46a7540d1d23eeb150f2c6106ac2a021979223a4c6d29efe50606",
+    "tests/presentation_fixtures.py": "742e5e8429c65fc612143939eca753df3af974b92754ce80ae24316d449ffa25",
+    "tests/test_presentation.py": "289e8e8348bd0d4f28fa9e598429cfcfae45d8e49e6f781ec7dace1fa29b195b",
+    "tests/test_effects_client.py": "8b21c96b9102eabb3c82ce9765bf6efcea861b390e232b4b2469c7670c80bdfc",
+    "tests/js/effects.test.mjs": "80dbfaf5ed7c7a270e9cb7ac62b7bd21bd7d2575226c7336af52ec0715cfe026",
+    "tests/fullchain_support.py": "d9ecd5329892381badac452eac78510a80ba5403915d5079370e32386bb9f060",
+    "tests/test_fullchain.py": "c916f825a2959fc9113edcde2ff47fbe913c6157b4e04a39156ca4e9ccd847df",
+    "tests/js/fullchain_client.mjs": "92cba48a6275edc05a20e56b3f8d41d6826742096866427679e41008d71c43cb",
+    "tests/test_mysql_fullchain.py": "618001ee4d18e093f156ff2703a9c71acfd72030070cb0220edc0a283d8c0ef8",
+    "tests/fullchain_browser_fixture.py": "810aba80f214fd78ea2206580a3d0a5ef0daa0904b7d9c3bd680471784319e61",
+    "tests/test_frontend_preview.py": "b7987ddb4e56632f12126a1bef3e8d46bfd01cba818684abced194d1ec31450c"
+  },
+  "preserved_d003_d004_source_sha256": {
+    "src_test/front/game.html": "8cbc4c4f9664f2dfc8a4271d473627b7bb51753f104e4e869c7ccc1e7611b381",
+    "src_test/front/casebook.css": "74dc52ab55bf0cd1408380715edc91162f2ae5c22226ed7b021b9297a11007bc",
+    "src_test/front/casebook.svg": "25bc879ccaf7dcdbcb0b051ba785648a62a9aa81718477252ca91e38cc0f4817",
+    "src_test/front/runtime/api.mjs": "42ef6edcb61934e0e06df8fff942e827c15e6b0189aea255f5b6323610b0d888",
+    "src_test/front/runtime/page-session.mjs": "ca5729ff29f981270a8e6738a5bbb3a0904d66e44b094abb21e82bd56acaadc2",
+    "src_test/front/runtime/page.mjs": "924169bc8059f6ed7a7b26e24f37484b64a4d872613cbc010adaf870f3a7458d",
+    "src_test/front/runtime/client.mjs": "5a9ad271f2b0092e2f1f9647976c0150079ac34ad89a0011ff91fe651cef3935",
+    "src_test/front/runtime/journal.mjs": "a63bf7534fb8f8fe0bddd79b1354fcd2a10541a90dc99b2c5dbb1ccd9c6ca75f",
+    "src_test/front/runtime/sse.mjs": "c5bc76fd83e5dc1ea3581d028eb3f1f6b1b1667f4aa588def323f63d9c5d49ef",
+    "src_test/front/dossier.css": "c4b6f77dfac6f7ba919ea05943ebc9d3c07a7aefdb4c7214a76b341d631bbc84",
+    "src_test/front/runtime/dossier-client.mjs": "c67c81b7936cbceecb3ceb5aa2070a4e43be9d2bc8deffc5f46801f548884888",
+    "src_test/front/runtime/dossier-session.mjs": "e6cc874e33e673c9a6d997629aa64069f605cbca7c5a6dc15a056002ba1b1375",
+    "src_test/front/runtime/dossier-view.mjs": "38431708651ab66ae07a9e996539d3aa3a3256dd89b8004d514ab8638c1f22c5",
+    "src_test/front/runtime/dossier-page.mjs": "0259e4a24e8523ece53afb0ad2a6f18e6d83608d4629a684b5ff39b83d3c6fd0",
+    "src_test/domain/game/dossier.py": "c4861d0f34e86cbec3c5fb6ce11e302cc22002146b51a76782be61adc50b6c19",
+    "src_test/service/dossier_service.py": "f63410a6f0d2d056aededf595fb4eed3c8d59dc3fc3ccbbd2720c47b22534cab",
+    "tests/dossier_fixtures.py": "e7265dee8eeb8855d9d4ab902cd331c557f921e885971b52704ddcf29656721c",
+    "tests/test_dossier.py": "8a5af20df730089af55f5c555f3449880e2c429e9fc0fb4c89e0f6a1328e7919",
+    "tests/test_dossier_client.py": "530bec6937b55ff34f8c77e01543ec8079a3c2249ec82dda88a118f03f097464",
+    "tests/js/dossier.test.mjs": "f83e3489e6bc681b496c411f8c6be4626a501c4a750632940f1c8eb24336c93a"
+  },
+  "images": {
+    "docs/设计草图/D005/最终交互预览.jpg": {
+      "sha256": "a506a28b6a1fc9791adb23b20a7aa742d4a9ed4d6b26ac41e6697836507bebe1",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    "docs/设计草图/D005/最终结果_手机.jpg": {
+      "sha256": "3fae1e8ca8b216bf3981859bc2ddda6d0a5f86f60af08911b5f3852ed5369596",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    "docs/设计草图/D005/检定与场景_桌面.jpg": {
+      "sha256": "aea754c12fd6f1be64e44b287f44585eeb42c0271874ce4e879390e9e53ae43b",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    "docs/设计草图/D005/检定结果_手机.jpg": {
+      "sha256": "53cb47e5f0a9bd9ba3c6824fa34d26c9b2135242f23029b59e3006a096c43d8c",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    "docs/设计草图/D005/检定结果_滚动后.jpg": {
+      "sha256": "c6c93893504e6e473726db2abc2034abaa481ef2804daff58227c39ff0f71c11",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    "docs/设计草图/D005/检定结果与设置_桌面.jpg": {
+      "sha256": "92cd3650eb0dae27ffdb0f27d7bcdee07b557ec5504480bf75f870b7fe795348",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    "docs/设计草图/D006/响应丢失后恢复.jpg": {
+      "sha256": "3a0c6381055ba6522bf603add6366780915b9c199fe8c9c0d93a4c80ccaed7ae",
+      "pixels": [
+        1280,
+        720
+      ]
+    }
+  },
+  "static": {
+    "python_syntax_files": 288,
+    "es_module_syntax_files": 20,
+    "docs_excluding_archive": 80,
+    "local_links": 504,
+    "html_unique_ids": 91,
+    "task_count": 58,
+    "task_states": {
+      "已完成": 44,
+      "已取消": 1,
+      "进行中": 1,
+      "未开始": 12
+    },
+    "dependencies_acyclic": true,
+    "contiguous_series": {
+      "LOG": 187,
+      "CHG": 50,
+      "V": 97
+    },
+    "preserved_source_count": 20
+  }
+}

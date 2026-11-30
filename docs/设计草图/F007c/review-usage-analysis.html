@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>审阅用量前后分析 · CHG-233</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#243247;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1250px;margin:auto;padding:26px}section{background:white;border:1px solid #dbe3ee;border-radius:9px;padding:20px;margin:18px 0}h1{font-size:28px}h2{font-size:21px}a{color:#235d9b}nav{display:flex;gap:15px;flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:14px;font:14px/1.85 ui-monospace,Consolas,"Microsoft YaHei",monospace}table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{padding:8px;vertical-align:top;text-align:left;border-bottom:1px solid #dfe7f0;overflow-wrap:anywhere}.notice{padding:15px;background:#edf6ff;border-left:4px solid #4779aa}summary{cursor:pointer;font-weight:600}details{margin:14px 0}@media(max-width:650px){main{padding:12px}section{padding:13px}h1{font-size:24px}td,th{font-size:13px;padding:5px}pre{padding:9px}}</style><main><h1>审阅用量：哪些增加，哪些没有增加</h1><p>CHG-233 · 2026-11-26 · 只读历史证据分析，新增模型调用0</p><nav><a href="#stats">真实用量</a><a href="#inputs">输入／输出变化</a><a href="#revisions">返修为何变大</a><a href="#reasoning">思考开销</a><a href="review-usage-analysis.json" download>下载完整统计与逐次元数据</a></nav>
+<section><p class="notice">没有证据显示固定审阅输入成倍增加。当前system比旧场景版减少302字符；同为8192且完整返回的样本中，平均输入约降5.3%、平均总输出约增23.7%，非思考输出均值仍约135 token。突出问题是少数调用的思考输出长尾。案例并不完全匹配，均值差不能直接视为改版因果效果。</p><p>32768是允许生成的上限，不是每次固定花费。更早阶段版也已有8546输出，其中8494为思考；当前看到超过8192的审阅不是历史上首次。</p></section>
+<section id="stats"><h2>实际提供方token统计</h2><p>均值和中位数只含完整返回。旧场景17默认组34次完整／5次失败，当前19默认组10次完整／2次失败；不把缺usage的旧失败补成零。16384和挑选的32768诊断单列。</p><table><thead><tr><th>组别</th><th>完整／尝试</th><th>平均输入</th><th>平均总输出</th><th>输出中位数</th><th>平均非思考输出</th><th>思考占总输出</th></tr></thead><tbody><tr><td>更早阶段版16／16384</td><td>16／16</td><td>2675</td><td>2318</td><td>1272.5</td><td>96</td><td>95.8%</td></tr><tr><td>旧场景版17／8192</td><td>34／39</td><td>2571</td><td>1487</td><td>1176.0</td><td>135</td><td>90.9%</td></tr><tr><td>旧场景版17／16384诊断</td><td>5／6</td><td>2538</td><td>2486</td><td>2250.0</td><td>103</td><td>95.8%</td></tr><tr><td>当前19／8192</td><td>10／12</td><td>2436</td><td>1840</td><td>1279.5</td><td>135</td><td>92.7%</td></tr><tr><td>当前19／32768挑选诊断</td><td>6／6</td><td>3277</td><td>5424</td><td>4763.0</td><td>102</td><td>98.1%</td></tr></tbody></table><p>8192组的输出中位数1176→1279.5（约+8.8%），均值1486.7→1839.5（约+23.7%），非思考均值135.5→135.2。更早阶段版和两轮旧／新场景实测均使用deepseek-flash，但任务组成和额度不完全相同。</p></section>
+<section id="inputs"><h2>逐项看新增了什么</h2><table><thead><tr><th>项目</th><th>之前</th><th>当前</th><th>结论</th></tr></thead><tbody><tr><td>固定审阅提示＋JSON Schema</td><td>阶段16：2880字符；场景17：2911字符</td><td>场景19：2609字符</td><td>比旧场景版减少302字符（10.4%）；比旧阶段版减少271字符（9.4%）。JSON返回Schema相同。</td></tr><tr><td>状态、玩家原话、已知事实、原文、检定、F／P</td><td>以前已有</td><td>按候选evidence展开实际材料，并读完整P</td><td>不是本次新加的一整套输入；原文多少和正文长度随行动变化。</td></tr><tr><td>本轮位置预演／连接要求</td><td>旧阶段16已有，旧场景17已有</td><td>继续核对</td><td>不要把既有内容算成最近新增加的开销。</td></tr><tr><td>本轮起点离开／终点进入条件</td><td>阶段版16没有该独立尾段；场景17已有</td><td>真实换场时追加，书房样本53字符、图书馆49字符</td><td>是场景化时增加的输入，但规模小；没有把14场景整份副本交给审阅。</td></tr><tr><td>候选提交版次</td><td>旧场景17首版无版次头，修订沿旧F1／P1称呼</td><td>首版／修订版明确当前候选，动态F1/P1→F2/P2</td><td>新增短说明与标记，不是大段材料或新输出字段。</td></tr><tr><td>返修历史</td><td>此前已有保留旧稿＋退回意见的连续审阅机制</td><td>继续携带，再追加当前完整F／P</td><td>会增加修订输入。书房2775→3801 token，图书馆2182→3221，但并非这次新增机制。</td></tr><tr><td>审阅可见输出</td><td>approve＋summary；revise等＋feedback</td><td>同样的两字段结构</td><td>没有新增F、P、两场景条件或长报告输出；F／P是导演交来的输入。</td></tr><tr><td>专职场景条件Agent</td><td>阶段版无该角色；旧场景17已有</td><td>原审阅通过且换场后独立评估两场景</td><td>是另一角色的独立输入／JSON输出，不应算为审阅模型自身输出。</td></tr></tbody></table><h2>固定提示字符数变化</h2><p>字符不是token。原system：阶段版16为2880字符，场景版17为2911，当前19为2609。返回JSON Schema均为同一762字符、同一结构。</p><table><thead><tr><th>提示部分</th><th>旧场景17</th><th>当前19</th><th>变化</th></tr></thead><tbody><tr><td>基础职责</td><td>751</td><td>800</td><td>49</td></tr><tr><td>孤注一掷</td><td>422</td><td>239</td><td>-183</td></tr><tr><td>结束场景与跨场景</td><td>843</td><td>678</td><td>-165</td></tr><tr><td>事实摘要说明尾段</td><td>114</td><td>111</td><td>-3</td></tr></tbody></table></section>
+<section id="revisions"><h2>返修会增加输入，但它早已存在</h2><p>书房实际首次审阅2775输入token，返修后3801，增加1026（37.0%）；图书馆2182→3221，增加1039（47.6%）。原因是保留旧user候选、退回意见，再追加完整新F／P与位置预演，不是每次只发送几个改动字。</p><p>书房首版P604字符、二版P601字符；二版请求中两份都在。相较之下，起终场景进入／离开条件尾段每版仅53字符。图书馆首版遗漏library作为本版证据，返修又新增491字符证据／事实，也是输入增长来源。</p><details><summary>实际请求分段及字符数</summary><pre>{
+  &quot;scene19_8192:11&quot;: {
+    &quot;key&quot;: &quot;11&quot;,
+    &quot;source&quot;: &quot;.local/test_results/scene_retest_20261125/run/011-RT-02-reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;cap&quot;: 8192,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;system_chars&quot;: 2609,
+    &quot;message_chars&quot;: [
+      [
+        &quot;system&quot;,
+        2609
+      ],
+      [
+        &quot;user&quot;,
+        2252
+      ]
+    ],
+    &quot;user_sections&quot;: [
+      {
+        &quot;本次待审候选&quot;: 33,
+        &quot;已确认状态与受众已知&quot;: 312,
+        &quot;玩家本轮原话&quot;: 39,
+        &quot;本轮可直接引用的材料&quot;: 800,
+        &quot;本轮位置核对&quot;: 132,
+        &quot;导演拟结算步骤&quot;: 172,
+        &quot;导演拟发正文（全文）&quot;: 604,
+        &quot;本轮场景转换&quot;: 53
+      }
+    ],
+    &quot;input_tokens&quot;: 2775,
+    &quot;output_tokens&quot;: 1233,
+    &quot;reasoning_tokens&quot;: 1018,
+    &quot;nonreason_tokens&quot;: 215,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;visible_reply_chars&quot;: 366
+  },
+  &quot;scene19_8192:15&quot;: {
+    &quot;key&quot;: &quot;15&quot;,
+    &quot;source&quot;: &quot;.local/test_results/scene_retest_20261125/run/015-RT-02-reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;cap&quot;: 8192,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;system_chars&quot;: 2609,
+    &quot;message_chars&quot;: [
+      [
+        &quot;system&quot;,
+        2609
+      ],
+      [
+        &quot;user&quot;,
+        2252
+      ],
+      [
+        &quot;assistant&quot;,
+        349
+      ],
+      [
+        &quot;user&quot;,
+        1235
+      ]
+    ],
+    &quot;user_sections&quot;: [
+      {
+        &quot;本次待审候选&quot;: 33,
+        &quot;已确认状态与受众已知&quot;: 312,
+        &quot;玩家本轮原话&quot;: 39,
+        &quot;本轮可直接引用的材料&quot;: 800,
+        &quot;本轮位置核对&quot;: 132,
+        &quot;导演拟结算步骤&quot;: 172,
+        &quot;导演拟发正文（全文）&quot;: 604,
+        &quot;本轮场景转换&quot;: 53
+      },
+      {
+        &quot;本次待审候选&quot;: 60,
+        &quot;新增证据与事实&quot;: 73,
+        &quot;本轮位置核对&quot;: 132,
+        &quot;导演拟结算步骤&quot;: 240,
+        &quot;导演拟发正文（全文）&quot;: 601,
+        &quot;本轮场景转换&quot;: 53
+      }
+    ],
+    &quot;input_tokens&quot;: null,
+    &quot;output_tokens&quot;: null,
+    &quot;reasoning_tokens&quot;: null,
+    &quot;truncation_diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3801,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    }
+  },
+  &quot;scene19_8192:33&quot;: {
+    &quot;key&quot;: &quot;33&quot;,
+    &quot;source&quot;: &quot;.local/test_results/scene_retest_20261125/run/033-RT-06-reviewer&quot;,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;cap&quot;: 8192,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;system_chars&quot;: 2609,
+    &quot;message_chars&quot;: [
+      [
+        &quot;system&quot;,
+        2609
+      ],
+      [
+        &quot;user&quot;,
+        1317
+      ]
+    ],
+    &quot;user_sections&quot;: [
+      {
+        &quot;本次待审候选&quot;: 33,
+        &quot;已确认状态与受众已知&quot;: 319,
+        &quot;玩家本轮原话&quot;: 36,
+        &quot;本轮可直接引用的材料&quot;: 59,
+        &quot;本轮位置核对&quot;: 127,
+        &quot;导演拟结算步骤&quot;: 108,
+        &quot;导演拟发正文（全文）&quot;: 479,
+        &quot;本轮场景转换&quot;: 49
+      }
+    ],
+    &quot;input_tokens&quot;: 2182,
+    &quot;output_tokens&quot;: 4726,
+    &quot;reasoning_tokens&quot;: 4509,
+    &quot;nonreason_tokens&quot;: 217,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;visible_reply_chars&quot;: 350
+  },
+  &quot;scene19_8192:36&quot;: {
+    &quot;key&quot;: &quot;36&quot;,
+    &quot;source&quot;: &quot;.local/test_results/scene_retest_20261125/run/036-RT-06-reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;cap&quot;: 8192,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;system_chars&quot;: 2609,
+    &quot;message_chars&quot;: [
+      [
+        &quot;system&quot;,
+        2609
+      ],
+      [
+        &quot;user&quot;,
+        1317
+      ],
+      [
+        &quot;assistant&quot;,
+        333
+      ],
+      [
+        &quot;user&quot;,
+        1278
+      ]
+    ],
+    &quot;user_sections&quot;: [
+      {
+        &quot;本次待审候选&quot;: 33,
+        &quot;已确认状态与受众已知&quot;: 319,
+        &quot;玩家本轮原话&quot;: 36,
+        &quot;本轮可直接引用的材料&quot;: 59,
+        &quot;本轮位置核对&quot;: 127,
+        &quot;导演拟结算步骤&quot;: 108,
+        &quot;导演拟发正文（全文）&quot;: 479,
+        &quot;本轮场景转换&quot;: 49
+      },
+      {
+        &quot;本次待审候选&quot;: 59,
+        &quot;新增证据与事实&quot;: 491,
+        &quot;本轮位置核对&quot;: 127,
+        &quot;导演拟结算步骤&quot;: 112,
+        &quot;导演拟发正文（全文）&quot;: 364,
+        &quot;本轮场景转换&quot;: 49
+      }
+    ],
+    &quot;input_tokens&quot;: null,
+    &quot;output_tokens&quot;: null,
+    &quot;reasoning_tokens&quot;: null,
+    &quot;truncation_diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3221,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    }
+  }
+}</pre></details></section>
+<section id="reasoning"><h2>大输出主要花在思考</h2><table><thead><tr><th>实际样本</th><th>总输出</th><th>思考</th><th>非思考部分</th></tr></thead><tbody><tr><td>新书房完整回合审阅</td><td>9338</td><td>9282</td><td>56</td></tr><tr><td>新图书馆首次审阅</td><td>9852</td><td>9711</td><td>141</td></tr><tr><td>更早阶段版峰值</td><td>8546</td><td>8494</td><td>52</td></tr></tbody></table><p>审阅没有新增长JSON或长报告输出字段。最终答复仍是通过摘要或一份退回意见；非思考部分以上表差值计算，不代表逐字分词。两份完全相同的失败输入，在32768重放时分别只用了3323／2132，说明输入长度不足以单独预测思考消耗。</p><p>按整个首轮审阅累计看：原书房两次共9425输出仍未完成，新完整回合一次9338便完成；原图书馆首轮两次共12918仍未完成，新首轮两次11551完成，后续自愿孤注另耗6203。候选重新生成，不是严格单变量对照，但说明抬高上限不等于实际花费四倍。</p><details><summary>更早阶段版高用量记录元数据</summary><pre>{
+  &quot;key&quot;: &quot;P02:4&quot;,
+  &quot;source&quot;: &quot;.local/test_results/phase_tests_20261123/P02/calls.sqlite3&quot;,
+  &quot;status&quot;: &quot;returned&quot;,
+  &quot;cap&quot;: 16384,
+  &quot;model&quot;: &quot;deepseek-flash&quot;,
+  &quot;system_chars&quot;: 2880,
+  &quot;message_chars&quot;: [
+    [
+      &quot;system&quot;,
+      2880
+    ],
+    [
+      &quot;user&quot;,
+      1863
+    ]
+  ],
+  &quot;user_sections&quot;: [
+    {
+      &quot;已确认状态与受众已知&quot;: 171,
+      &quot;玩家本轮原话&quot;: 35,
+      &quot;本轮可直接引用的材料&quot;: 789,
+      &quot;本轮位置核对&quot;: 77,
+      &quot;导演拟结算步骤&quot;: 86,
+      &quot;导演拟发正文（全文）&quot;: 622
+    }
+  ],
+  &quot;input_tokens&quot;: 2661,
+  &quot;output_tokens&quot;: 8546,
+  &quot;reasoning_tokens&quot;: 8494,
+  &quot;nonreason_tokens&quot;: 52,
+  &quot;verdict&quot;: &quot;approve&quot;,
+  &quot;visible_reply_chars&quot;: 95
+}</pre></details></section>
+<section><h2>结论与限制</h2><p>当前固定输入更短，可见输出格式未扩大。场景化确实新增了小段换场条件与独立条件Agent调用；实际单次用量更受材料／P长度、返修历史及思考长尾影响。若继续优化，应分别观察思考消耗、退回次数及材料依据，而不是只依据32768上限判断总成本。</p><ul><li>统计表的平均／中位数只使用完整返回；旧失败缺usage，不补造数值。新失败的8192思考另列。</li><li>同为8192只控制额度，案例分布、版本、返修数和测试执行预算仍不完全相同，不能把均值差异全归因于改版。</li><li>32768组仅6次，特意挑出旧失败案例，还包含2次原输入重放，不代表普通回合分布。</li><li>分项大小为字符数，不冒充提供方token数；非思考部分用总输出减reasoning_tokens计算。</li><li>阶段版16的16次记录上限均16384，单列，不混入8192对比。</li></ul><p>本轮只读取已有JSON及离线SQLite捕获（只读打开并核对文件指纹），没有业务数据库操作、模型请求、额度或程序修改。</p></section></main></html>

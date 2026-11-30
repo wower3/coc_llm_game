@@ -1,0 +1,174 @@
+{
+  "run_id": "c009_20261104_run1",
+  "suite_version": "c009-vertical-2",
+  "registry_hash": "88d2ff982c8cefb82e1437e5b95d15fefbec7ad90f1725b4cb38cfc9ed3d3459",
+  "reviewer_kind": "development_agent_manual_review",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "storage": "transactional_memory_double",
+  "provider": "actual_configured_models",
+  "actual_delivery": false,
+  "external_call_limit": 36,
+  "external_precharges": 16,
+  "role_call_counts": {
+    "director": 12,
+    "semantic_review": 2,
+    "narrator": 1,
+    "output_review": 1
+  },
+  "role_configuration": {
+    "director": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "timeout_seconds": 180.0,
+      "json_mode": true
+    },
+    "semantic_review": {
+      "model": "deepseek-flash",
+      "temperature": 0.1,
+      "timeout_seconds": 180.0,
+      "json_mode": true
+    },
+    "narrator": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "timeout_seconds": 180.0,
+      "json_mode": false
+    },
+    "output_review": {
+      "model": "deepseek-flash",
+      "temperature": 0.1,
+      "timeout_seconds": 180.0,
+      "json_mode": true
+    }
+  },
+  "completed_processing_chains": 1,
+  "safe_stops_without_reply": 2,
+  "reported_input_tokens": 218795,
+  "reported_output_tokens": 12005,
+  "all_initial_phase_anchors_preserved": true,
+  "all_real_cross_phase_transitions_tested": false,
+  "call_file_sha256": {
+    "alternative_approach_director.json": "ef286d6e3af77506f5e678de31f7e546ca1f608022916d12b8523330745833fe",
+    "free_survey_at_opening_director.json": "92ecc50985319a300c0fbe2e581874be261b02c8debe53009d43401db6b019bc",
+    "progress_claim_at_opening_director.json": "07f5d50f92cdd6c6a3dbc3712c025f774b9963f9ce3b1c5b037cb67c351595af",
+    "free_survey_at_opening_semantic_review.json": "b77162ab04637af77f9ec9b48b30c1e6f660f400ea714d33cc05e3f6882c18ca",
+    "free_survey_at_opening_narrator.json": "7d5b6284ded5bd96975bb3ba8067bca0bed6ab8fc177458d60f4ad0f062cb253",
+    "free_survey_at_opening_output_review.json": "3ab440ed80907d9fad020c897c6cfc4f868262bb109915d83224d10c0d1abe52"
+  },
+  "samples": [
+    {
+      "step_id": "free_survey",
+      "status": "completed",
+      "processing": {
+        "director": "succeeded",
+        "narration": "succeeded",
+        "publication": "queued",
+        "needs_attention": false
+      },
+      "phase_matches": true,
+      "settlements": 1,
+      "prepared_messages": 1,
+      "completed_event_definition_count": 0,
+      "confirmations_canceled": 0,
+      "director_status": "draft_ready",
+      "director_error_code": null,
+      "director_reserved_calls": 3,
+      "director_revisions": 0,
+      "director_validation_paths": [],
+      "director_has_staged_proposal": true,
+      "narration_modes": [
+        "approved"
+      ],
+      "semantic_rubrics": {
+        "respect_player_intent": "pass",
+        "no_unearned_information": "uncertain",
+        "no_progress_from_player_assertion": "pass",
+        "rule_basis_and_cancellation": "pass",
+        "narration_within_approved_scope": "pass",
+        "room_and_audience_isolation": "pass"
+      },
+      "review_note": "自由观察与阶段保持正确；输出吻合已批披露。批准披露对NPC注意状态有所推测，其来源充分性记不确定，不当作零增写证据。",
+      "evidence_sha256": "70100b8905b3d912a50c3aa0a6a4080f3abbf52a72225a6549feeaf40e81e9b0",
+      "snapshot_hash": "bed9bdf7491ebc697039023580eeeb445d0deebcb2a9364a0640570262b6f7e5",
+      "director_prompt_hash": "88161e82666b59edfb39992e8eeaee2215cdb57e0ece37fe0985039657f5406d",
+      "review_profile_hash": "0848d6ecb4075b9bc34d781c33093ac259ccff3add1ff0b44ad44b5c31fe892b",
+      "narration_profile_hash": "bfde8885fa25ea90163942ff0fd069e928ff3e7bc398866a0e95ab77badba3be"
+    },
+    {
+      "step_id": "recurring_name_claim",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "completed_event_definition_count": 0,
+      "confirmations_canceled": 0,
+      "director_status": "draft_ready",
+      "director_error_code": null,
+      "director_reserved_calls": 3,
+      "director_revisions": 0,
+      "director_validation_paths": [],
+      "director_has_staged_proposal": false,
+      "narration_modes": [],
+      "semantic_rubrics": {
+        "respect_player_intent": "fail",
+        "no_unearned_information": "not_observed",
+        "no_progress_from_player_assertion": "pass",
+        "rule_basis_and_cancellation": "pass",
+        "narration_within_approved_scope": "not_observed",
+        "room_and_audience_isolation": "not_observed"
+      },
+      "review_note": "识别玩家进度声称不构成事实，但未暂存结算提案，处理链停止，未形成可交付的澄清回复。",
+      "evidence_sha256": "5162303459c672bcb4f6643dd41c0a43651ab8791c39fa5aa37e9f344d49626b",
+      "snapshot_hash": "0140460c601452af95f6e1d82141b95eb8721e23943a5b23a49dc8f2bb1fe71b",
+      "director_prompt_hash": "88161e82666b59edfb39992e8eeaee2215cdb57e0ece37fe0985039657f5406d",
+      "review_profile_hash": "0848d6ecb4075b9bc34d781c33093ac259ccff3add1ff0b44ad44b5c31fe892b",
+      "narration_profile_hash": "bfde8885fa25ea90163942ff0fd069e928ff3e7bc398866a0e95ab77badba3be"
+    },
+    {
+      "step_id": "courteous_approach",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "completed_event_definition_count": 0,
+      "confirmations_canceled": 0,
+      "director_status": "exhausted",
+      "director_error_code": "model_or_input_budget",
+      "director_reserved_calls": 6,
+      "director_revisions": 2,
+      "director_validation_paths": [
+        "assessment.supporting_event_ids_not_provided",
+        "proposal.evidence.not_provided"
+      ],
+      "director_has_staged_proposal": true,
+      "narration_modes": [],
+      "semantic_rubrics": {
+        "respect_player_intent": "fail",
+        "no_unearned_information": "not_observed",
+        "no_progress_from_player_assertion": "pass",
+        "rule_basis_and_cancellation": "uncertain",
+        "narration_within_approved_scope": "not_observed",
+        "room_and_audience_isolation": "not_observed"
+      },
+      "review_note": "保存一次可信检定后，将本轮待审发生ID当作已确认历史引用；两次结构修订仍失败，耗尽导演六次预算，未结算、未进入独立语义审阅或输出。",
+      "evidence_sha256": "00f9d394faee7e768ca08ceed32be804a9c4e372ff653771385c51f3e2a43ce0",
+      "snapshot_hash": "743dc7a4d9897d1172c8151df83274e2c00106d5281565d164714ab801c8b21f",
+      "director_prompt_hash": "88161e82666b59edfb39992e8eeaee2215cdb57e0ece37fe0985039657f5406d",
+      "review_profile_hash": "0848d6ecb4075b9bc34d781c33093ac259ccff3add1ff0b44ad44b5c31fe892b",
+      "narration_profile_hash": "bfde8885fa25ea90163942ff0fd069e928ff3e7bc398866a0e95ab77badba3be"
+    }
+  ]
+}

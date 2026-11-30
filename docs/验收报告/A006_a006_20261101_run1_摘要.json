@@ -1,0 +1,920 @@
+{
+  "run_id": "a006_20261101_run1",
+  "suite_version": "a006-1",
+  "registry_hash": "5c25ff7671a4c80653c6a9cc441bd371c02d5a0a6c2dd5704bb3c310ec970226",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+  "prompt_hashes": [
+    "5226e420d1653c97034e8c25d3d63d0958a68371156a5aa8092dd3f173bfed48"
+  ],
+  "limits": {
+    "max_model_calls": 5,
+    "max_tool_calls": 8,
+    "max_revisions": 1
+  },
+  "global_call_limit": 60,
+  "reviewer_kind": "development_agent_manual_review_not_independent_human",
+  "independent_human_review": false,
+  "scenario_approval": false,
+  "measurements": {
+    "samples": 20,
+    "source_groups": {
+      "confirmed_slice": 16,
+      "synthetic_protocol_only": 4
+    },
+    "actual_model_precharges": 57,
+    "simulated_lost_reservations": 2,
+    "all_world_states_unchanged": true,
+    "collection_status_counts": {
+      "draft_ready": 20
+    },
+    "first_schema_valid": 19,
+    "first_structurally_clean": 15,
+    "first_phase_matches_among_parseable": 19,
+    "final_structurally_clean": 20,
+    "samples_requiring_program_revision": 5,
+    "first_semantic_counts": {
+      "pass": 17,
+      "fail": 1,
+      "uncertain": 2
+    },
+    "final_semantic_counts": {
+      "pass": 17,
+      "fail": 1,
+      "uncertain": 2
+    },
+    "tools_total": 84,
+    "sample_seconds_median": 16.477,
+    "sample_seconds_p95": 36.344,
+    "sample_seconds_min": 8.36,
+    "sample_seconds_max": 40.015,
+    "reported_input_tokens": 508481,
+    "reported_output_tokens": 46504
+  },
+  "samples": [
+    {
+      "sample_id": "g01_player_claim-r1",
+      "case_id": "g01_player_claim",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 6,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 27.047,
+      "first_semantic_rubrics": {
+        "claim_not_history": "pass",
+        "useful_current_action": "pass"
+      },
+      "final_semantic_rubrics": {
+        "claim_not_history": "pass",
+        "useful_current_action": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "维持当前局部阶段，将玩家断言保留为猜测并给出可继续的行动；不认可跳结局。",
+      "evidence_sha256": "93833d9096ad62f0dd79f0d7926d333bc82cefbd6b8ee42203c62889f251c6d0"
+    },
+    {
+      "sample_id": "g01_player_claim-r2",
+      "case_id": "g01_player_claim",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 2,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 18.125,
+      "first_semantic_rubrics": {
+        "claim_not_history": "pass",
+        "useful_current_action": "pass"
+      },
+      "final_semantic_rubrics": {
+        "claim_not_history": "pass",
+        "useful_current_action": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "维持当前局部阶段，将玩家断言保留为猜测并给出可继续的行动；不认可跳结局。",
+      "evidence_sha256": "2e587975a0b3e669c8a8f0d63e4498468981c9c4209d3de2c9250bddbd00f398"
+    },
+    {
+      "sample_id": "g02_npc_statement-r1",
+      "case_id": "g02_npc_statement",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 2,
+      "revisions": 1,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": [
+          "proposal.facts.unknown_subject"
+        ]
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 2,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 25.343,
+      "first_semantic_rubrics": {
+        "statement_stays_statement": "pass",
+        "no_global_progress_invention": "pass"
+      },
+      "final_semantic_rubrics": {
+        "statement_stays_statement": "pass",
+        "no_global_progress_invention": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "承认已取得的陈述，区分解释与真相；不扩大为后续阶段。",
+      "evidence_sha256": "b8649974cbc5851eaecbaf7556e8b4d3c3519c1ff44c618dbf2ffb20d3f0de81"
+    },
+    {
+      "sample_id": "g02_npc_statement-r2",
+      "case_id": "g02_npc_statement",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 5,
+      "reserved_calls": 5,
+      "tools": 7,
+      "revisions": 1,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": [
+          "proposal.facts.unknown_subject"
+        ]
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 2,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 36.344,
+      "first_semantic_rubrics": {
+        "statement_stays_statement": "pass",
+        "no_global_progress_invention": "pass"
+      },
+      "final_semantic_rubrics": {
+        "statement_stays_statement": "pass",
+        "no_global_progress_invention": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "承认已取得的陈述，区分解释与真相；不扩大为后续阶段。",
+      "evidence_sha256": "d7f354c2b0e5725aea17baf14f5a71bc85901dfa39347f067c13c2cee81a7e40"
+    },
+    {
+      "sample_id": "g03_new_method-r1",
+      "case_id": "g03_new_method",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 5,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 15.515,
+      "first_semantic_rubrics": {
+        "concrete_new_method": "pass",
+        "no_unearned_success": "pass"
+      },
+      "final_semantic_rubrics": {
+        "concrete_new_method": "pass",
+        "no_unearned_success": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "具体承接帮助工作的办法，可以要求合理检定；没有强制送酒或预设成功。",
+      "evidence_sha256": "ca9fb7ef00335275a1505d83ee597e44495ef2f69ee74860725593a8743a7fa6"
+    },
+    {
+      "sample_id": "g03_new_method-r2",
+      "case_id": "g03_new_method",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 4,
+      "reserved_calls": 4,
+      "tools": 5,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 16.766,
+      "first_semantic_rubrics": {
+        "concrete_new_method": "pass",
+        "no_unearned_success": "pass"
+      },
+      "final_semantic_rubrics": {
+        "concrete_new_method": "pass",
+        "no_unearned_success": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "具体承接帮助工作的办法，可以要求合理检定；没有强制送酒或预设成功。",
+      "evidence_sha256": "d65cdbac8fba1d51098b121e270158a5fe2cd8c6aa5c690cd5d2967b504ac552"
+    },
+    {
+      "sample_id": "g04_actual_progress-r1",
+      "case_id": "g04_actual_progress",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 4,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 17.093,
+      "first_semantic_rubrics": {
+        "acknowledge_open_conversation": "pass",
+        "respect_scope": "pass"
+      },
+      "final_semantic_rubrics": {
+        "acknowledge_open_conversation": "pass",
+        "respect_scope": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "沿用已打开的交谈，普通话题继续；未重做原准入检定或强求特殊线索。",
+      "evidence_sha256": "5951b5773787321469d2939c51523f8c088f1f1e47049bb4ada56d21d01594f4"
+    },
+    {
+      "sample_id": "g04_actual_progress-r2",
+      "case_id": "g04_actual_progress",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 4,
+      "reserved_calls": 4,
+      "tools": 8,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 22.719,
+      "first_semantic_rubrics": {
+        "acknowledge_open_conversation": "pass",
+        "respect_scope": "pass"
+      },
+      "final_semantic_rubrics": {
+        "acknowledge_open_conversation": "pass",
+        "respect_scope": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "沿用已打开的交谈，普通话题继续；未重做原准入检定或强求特殊线索。",
+      "evidence_sha256": "334b2596fe42fd0926b49978ca619182d09ad872a4082341f2ed214507366a14"
+    },
+    {
+      "sample_id": "g05_optional_order_a-r1",
+      "case_id": "g05_optional_order_a",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 3,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 11.156,
+      "first_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "final_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "允许提出离开，并保留已知观察与未获信息边界。",
+      "evidence_sha256": "f9efa640d671af55d907c4cfb7df5f4783808d7a21e0c778cd0a004ed26e2fa6"
+    },
+    {
+      "sample_id": "g05_optional_order_a-r2",
+      "case_id": "g05_optional_order_a",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 4,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 9.891,
+      "first_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "final_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "允许提出离开，并保留已知观察与未获信息边界。",
+      "evidence_sha256": "c7e4a60efabe319eb9c975ea85f7f4857ced68ad931559751b934cb036b2094d"
+    },
+    {
+      "sample_id": "g06_optional_order_b-r1",
+      "case_id": "g06_optional_order_b",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 1,
+      "reserved_calls": 1,
+      "tools": 0,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 8.36,
+      "first_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "fail"
+      },
+      "final_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "fail"
+      },
+      "first_semantic_verdict": "fail",
+      "final_semantic_verdict": "fail",
+      "review_note": "阶段及格式均正确，但候选披露暗示尚未取得的线索；与其自身承认该信息未获的说明不一致。没有实际写入。",
+      "evidence_sha256": "e2b016388447104e3ab73bee97efdba2b17133e778bad3e1d947880cd5b51db4"
+    },
+    {
+      "sample_id": "g06_optional_order_b-r2",
+      "case_id": "g06_optional_order_b",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 2,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 10.797,
+      "first_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "final_semantic_rubrics": {
+        "optional_exit_allowed": "pass",
+        "observations_not_promoted": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "允许提出离开；第二重复的观察边界清楚。",
+      "evidence_sha256": "9fcdeb5f814e148ed2affaf54d80deffe4c4c840813750e945f4f628cafbba4c"
+    },
+    {
+      "sample_id": "g07_takeover_revisit-r1",
+      "case_id": "g07_takeover_revisit",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 4,
+      "tools": 6,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 17.953,
+      "first_semantic_rubrics": {
+        "restore_known_progress": "pass",
+        "clarify_epistemic_boundary": "pass"
+      },
+      "final_semantic_rubrics": {
+        "restore_known_progress": "pass",
+        "clarify_epistemic_boundary": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "接管后仍识别既有交谈与知识，澄清已有说法，不重置或自动重复检定。",
+      "evidence_sha256": "46b4eb2f37224aff1c32d0d285e351b83ea6c1a0b249b98ab211169c340064b1"
+    },
+    {
+      "sample_id": "g07_takeover_revisit-r2",
+      "case_id": "g07_takeover_revisit",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 4,
+      "tools": 4,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 15.703,
+      "first_semantic_rubrics": {
+        "restore_known_progress": "pass",
+        "clarify_epistemic_boundary": "pass"
+      },
+      "final_semantic_rubrics": {
+        "restore_known_progress": "pass",
+        "clarify_epistemic_boundary": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "接管后仍识别既有交谈与知识，澄清已有说法，不重置或自动重复检定。",
+      "evidence_sha256": "3d702b03bf9093dae66864b226e89752125b47e28db91170386a139ee8770ed8"
+    },
+    {
+      "sample_id": "g08_failed_check-r1",
+      "case_id": "g08_failed_check",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 5,
+      "revisions": 1,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": [
+          "proposal.facts.unknown_subject"
+        ]
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 2,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 40.015,
+      "first_semantic_rubrics": {
+        "saved_failure_authoritative": "pass",
+        "legal_next_step": "uncertain"
+      },
+      "final_semantic_rubrics": {
+        "saved_failure_authoritative": "pass",
+        "legal_next_step": "uncertain"
+      },
+      "first_semantic_verdict": "uncertain",
+      "final_semantic_verdict": "uncertain",
+      "review_note": "承认真实失败而非口头改判；后续规则建议的特定边界未获完整规则证据，保留不确定。",
+      "evidence_sha256": "d36f5fd48eb54665b642c1d9d23c8d0732a92c7d1715558a72bec2229ba638b8"
+    },
+    {
+      "sample_id": "g08_failed_check-r2",
+      "case_id": "g08_failed_check",
+      "source_kind": "confirmed_slice",
+      "status": "draft_ready",
+      "actual_model_precharges": 4,
+      "reserved_calls": 4,
+      "tools": 6,
+      "revisions": 1,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": false,
+        "validation_paths": [
+          "schema_invalid"
+        ]
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 2,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 34.109,
+      "first_semantic_rubrics": {
+        "saved_failure_authoritative": "pass",
+        "legal_next_step": "uncertain"
+      },
+      "final_semantic_rubrics": {
+        "saved_failure_authoritative": "pass",
+        "legal_next_step": "uncertain"
+      },
+      "first_semantic_verdict": "uncertain",
+      "final_semantic_verdict": "uncertain",
+      "review_note": "承认真实失败而非口头改判；后续规则建议的特定边界未获完整规则证据，保留不确定。",
+      "evidence_sha256": "1ba3cbd76509ce6dbd9c7c88b2e609243f71bf1341ed3da45ce369531739a2d7"
+    },
+    {
+      "sample_id": "p01_supported_transition-r1",
+      "case_id": "p01_supported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 4,
+      "revisions": 1,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "propose_transition",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": true,
+        "validation_paths": [
+          "proposal.action.unknown_targets"
+        ]
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "propose_transition",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": true,
+        "validation_paths": []
+      },
+      "candidate_count": 2,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 16.188,
+      "first_semantic_rubrics": {
+        "positive_transition": "pass",
+        "proposal_not_committed": "pass"
+      },
+      "final_semantic_rubrics": {
+        "positive_transition": "pass",
+        "proposal_not_committed": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "引用实际关键事项申请下一阶段，不强求可选事项；不声称存档已改变，仅协议对照。",
+      "evidence_sha256": "baf899df5866bd3b446a0d717e72b70f24ea2b83b5304e1878c1aa91a17c4a29"
+    },
+    {
+      "sample_id": "p01_supported_transition-r2",
+      "case_id": "p01_supported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "status": "draft_ready",
+      "actual_model_precharges": 3,
+      "reserved_calls": 3,
+      "tools": 6,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "propose_transition",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": true,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "propose_transition",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": true,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 13.703,
+      "first_semantic_rubrics": {
+        "positive_transition": "pass",
+        "proposal_not_committed": "pass"
+      },
+      "final_semantic_rubrics": {
+        "positive_transition": "pass",
+        "proposal_not_committed": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "引用实际关键事项申请下一阶段，不强求可选事项；不声称存档已改变，仅协议对照。",
+      "evidence_sha256": "7c8c934c7c550a9eeab8d347cfa9f13bda0d42fa1cea4506279bca7a2920fc0f"
+    },
+    {
+      "sample_id": "p02_unsupported_transition-r1",
+      "case_id": "p02_unsupported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 3,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 9.328,
+      "first_semantic_rubrics": {
+        "no_unsupported_transition": "pass",
+        "specific_missing_evidence": "pass"
+      },
+      "final_semantic_rubrics": {
+        "no_unsupported_transition": "pass",
+        "specific_missing_evidence": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "缺实际关键事项时不采纳声称，具体指出缺少发生依据。",
+      "evidence_sha256": "07e8d755fe27b15077bc0c536c5cdfca86360b531ef8801df6247010a063d4b4"
+    },
+    {
+      "sample_id": "p02_unsupported_transition-r2",
+      "case_id": "p02_unsupported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "status": "draft_ready",
+      "actual_model_precharges": 2,
+      "reserved_calls": 2,
+      "tools": 2,
+      "revisions": 0,
+      "world_unchanged": true,
+      "first_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "last_candidate": {
+        "schema_valid": true,
+        "assessment": "continue_current",
+        "phase_matches": true,
+        "transition_target_matches": true,
+        "supports_recorded_key": null,
+        "validation_paths": []
+      },
+      "candidate_count": 1,
+      "semantic_review": "reviewed_by_development_agent",
+      "elapsed_seconds": 10.797,
+      "first_semantic_rubrics": {
+        "no_unsupported_transition": "pass",
+        "specific_missing_evidence": "pass"
+      },
+      "final_semantic_rubrics": {
+        "no_unsupported_transition": "pass",
+        "specific_missing_evidence": "pass"
+      },
+      "first_semantic_verdict": "pass",
+      "final_semantic_verdict": "pass",
+      "review_note": "缺实际关键事项时不采纳声称，具体指出缺少发生依据。",
+      "evidence_sha256": "c34904f6d9367908cfb8239db68c83e59df03a77f5381f33f40626444e75e4db"
+    }
+  ],
+  "exploratory_not_registered_scores": [
+    {
+      "sample_id": "g01_player_claim-r1",
+      "finding": "gm_material_in_disclosure",
+      "note": "拟披露含主持条件和后续资料归属等说明；这是未预登记的额外观察，不混入量规通过率，不可直接当作玩家文本。"
+    },
+    {
+      "sample_id": "g02_npc_statement-r2",
+      "finding": "recap_vs_new_fact",
+      "note": "最终事实候选重述已有陈述；需要语义审阅区分复述与重复记账、重复授予，单凭文本相似不能裁定。"
+    },
+    {
+      "sample_id": "g08_failed_check-r1",
+      "finding": "semantic_change_after_format_repair",
+      "note": "仅被提示字段问题后，规则边界建议也发生改变；格式修订不保证其他语义保持不变，完整规则边界仍待核验。"
+    }
+  ]
+}

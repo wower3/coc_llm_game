@@ -1,0 +1,563 @@
+{
+  "status": "operator-test-draft-not-new-human-confirmation",
+  "basis": "用户PDF清理版；仅测试态连接，进入条件由Agent与审阅判断。未改拆解、发布或人工确认。",
+  "topology": {
+    "schema_version": "scene-connections-1",
+    "bundle_hash": "513b20e9d4ee655cc714fe461d855304599246f5886c491cb2c8e04b15a45b6b",
+    "connections": [
+      {
+        "origin": "location_house",
+        "destination": "location_neighborhood",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_cemetery",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_library",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_police",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_newspaper",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "location_house",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "location_cemetery",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "location_library",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "location_police",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "location_newspaper",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_house",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_neighborhood",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_library",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_police",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_newspaper",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "location_house",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "location_neighborhood",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "location_cemetery",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "location_police",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "location_newspaper",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "location_house",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "location_neighborhood",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "location_cemetery",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "location_library",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "location_newspaper",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "location_house",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "location_neighborhood",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "location_cemetery",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "location_library",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "location_police",
+        "condition": "调查员选择前往并实际完成镇内行程；可自由安排调查顺序。仅计划或询问不算抵达。",
+        "source_refs": [
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_study",
+        "condition": "实际进入宅内书房；结合托马斯的委托与本局许可主持。",
+        "source_refs": [
+          "study",
+          "opening"
+        ]
+      },
+      {
+        "origin": "location_study",
+        "destination": "location_house",
+        "condition": "实际离开书房回到宅内其他区域。",
+        "source_refs": [
+          "study",
+          "opening"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_tombstone",
+        "condition": "调查员实际找到并走到特定墓碑旁；不能仅因读到这处线索就抵达。",
+        "source_refs": [
+          "cemetery",
+          "tombstone"
+        ]
+      },
+      {
+        "origin": "location_tombstone",
+        "destination": "location_cemetery",
+        "condition": "实际离开墓碑旁，回到公墓入口或周边。",
+        "source_refs": [
+          "cemetery",
+          "tombstone"
+        ]
+      },
+      {
+        "origin": "location_tombstone",
+        "destination": "location_mausoleum",
+        "condition": "实际从特定墓碑旁来到陵墓门外；进入陵墓和打开通道仍需原文与本局事实支持。",
+        "source_refs": [
+          "tombstone"
+        ]
+      },
+      {
+        "origin": "location_mausoleum",
+        "destination": "location_tombstone",
+        "condition": "实际离开陵墓门外，回到特定墓碑旁。",
+        "source_refs": [
+          "tombstone"
+        ]
+      },
+      {
+        "origin": "location_mausoleum",
+        "destination": "location_tunnels",
+        "condition": "已找到并打开通道，调查员明确选择且实际进入地下；发现入口不等于下去。",
+        "source_refs": [
+          "tombstone",
+          "tunnels"
+        ]
+      },
+      {
+        "origin": "location_tunnels",
+        "destination": "location_mausoleum",
+        "condition": "调查员实际找到返回入口的路并离开地下；途中是否遭遇道格拉斯按原文及本局事实主持。",
+        "source_refs": [
+          "tombstone",
+          "tunnels"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_house",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_neighborhood",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_neighborhood",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_cemetery",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_library",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_library",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_police",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_police",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_newspaper",
+        "destination": "town_wine",
+        "condition": "调查员通过实际调查或已有线索找到可购酒地点并前往；购买、检定与法律风险另据原文处理。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "location_newspaper",
+        "condition": "调查员实际离开购酒地点前往所选镇内地点；被捕或羁押时不能直接视为自由离开。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "town_wine",
+        "destination": "police_detention",
+        "condition": "实际触发原文所述逮捕并被带去羁押；单纯购酒或提到警方不算。",
+        "source_refs": [
+          "cemetery"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_house",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_neighborhood",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_cemetery",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_library",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_police",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "police_detention",
+        "destination": "location_newspaper",
+        "condition": "已按原文及本局结果获释，实际离开羁押地点并前往所选镇内地点。",
+        "source_refs": [
+          "cemetery",
+          "directions"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "night_watch",
+        "condition": "调查员实际在宅邸或公墓外设岗；必须记录本次实际站位，时间与当晚检定据原文处理。",
+        "source_refs": [
+          "watch"
+        ]
+      },
+      {
+        "origin": "night_watch",
+        "destination": "location_house",
+        "condition": "结束或离开岗哨后实际到达此处；若岗哨设在另一处，需叙述实际行程，不自动传送。",
+        "source_refs": [
+          "watch"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "night_watch",
+        "condition": "调查员实际在宅邸或公墓外设岗；必须记录本次实际站位，时间与当晚检定据原文处理。",
+        "source_refs": [
+          "watch"
+        ]
+      },
+      {
+        "origin": "night_watch",
+        "destination": "location_cemetery",
+        "condition": "结束或离开岗哨后实际到达此处；若岗哨设在另一处，需叙述实际行程，不自动传送。",
+        "source_refs": [
+          "watch"
+        ]
+      },
+      {
+        "origin": "location_house",
+        "destination": "location_asylum",
+        "condition": "仅在原文规定的昏迷、托马斯发现并呼叫救护车等实际后果成立，或有独立就医依据时，由Agent判定实际被送至疗养院；不是自动结局路由。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      {
+        "origin": "location_cemetery",
+        "destination": "location_asylum",
+        "condition": "仅在原文规定的昏迷、托马斯发现并呼叫救护车等实际后果成立，或有独立就医依据时，由Agent判定实际被送至疗养院；不是自动结局路由。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      {
+        "origin": "location_tombstone",
+        "destination": "location_asylum",
+        "condition": "仅在原文规定的昏迷、托马斯发现并呼叫救护车等实际后果成立，或有独立就医依据时，由Agent判定实际被送至疗养院；不是自动结局路由。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      {
+        "origin": "night_watch",
+        "destination": "location_asylum",
+        "condition": "仅在原文规定的昏迷、托马斯发现并呼叫救护车等实际后果成立，或有独立就医依据时，由Agent判定实际被送至疗养院；不是自动结局路由。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      {
+        "origin": "location_asylum",
+        "destination": "location_house",
+        "condition": "完成原文所述护理且能自由行动，调查员实际回到金博尔宅；结案及酬金另行判断。",
+        "source_refs": [
+          "aftermath",
+          "ending"
+        ]
+      }
+    ]
+  }
+}

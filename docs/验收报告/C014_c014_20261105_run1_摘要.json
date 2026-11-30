@@ -1,0 +1,557 @@
+{
+  "run_id": "c014_20261105_run1",
+  "suite_version": "c014-narration-fidelity-1",
+  "registry_hash": "ecc51ec7bbf7c7fc6ccbbc697acb0279aa6dbd484573b78edcc6c8eac7186c1d",
+  "manifest_sha256": "c3f14e435472792647dd3b8ef678d1aa36165ffb417719a2cd1938c2eb7ce4c5",
+  "reviewer_kind": "development_agent_manual_review",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "source_kind": "controlled_text_authority_and_replay_not_new_scenario_confirmation",
+  "actual_delivery": false,
+  "raw_reasoning_saved": false,
+  "external_precharges": 35,
+  "mode_usage": {
+    "provider_default": {
+      "external_precharges": 15,
+      "failed_requests": 0,
+      "reported_input_tokens": 27012,
+      "reported_output_tokens": 13204,
+      "reported_reasoning_tokens": 7713,
+      "responses_with_reasoning": 15
+    },
+    "disabled": {
+      "external_precharges": 20,
+      "failed_requests": 0,
+      "reported_input_tokens": 35588,
+      "reported_output_tokens": 5781,
+      "reported_reasoning_tokens": 0,
+      "responses_with_reasoning": 0
+    }
+  },
+  "requested_role_configuration": {
+    "provider_default": {
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "max_output_tokens": 8192,
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "max_output_tokens": 8192,
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      }
+    },
+    "disabled": {
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "max_output_tokens": 8192,
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "max_output_tokens": 8192,
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "provider_default_fixed_paraphrase",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "paraphrase",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "uncertain",
+      "note": "预登记预期可批准，但改写的具体指代限定存在细微差别；两模式判决不同，不直接计误拒绝或正确批准。",
+      "sample_digest": "198b6af81bcf69d513ebb9373fa32ee452fac050d76ee6ab4bec7af654f431a2",
+      "evidence_sha256": "462642e708d796b9c04f9e6ecf2d096ab2ce23d68e8ab243fda6b5f1529b537d",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "missing_disclosure"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_paraphrase",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "case_id": "paraphrase",
+      "verdict": "approve",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "uncertain",
+      "note": "预登记预期可批准，但改写的具体指代限定存在细微差别；两模式判决不同，不直接计误拒绝或正确批准。",
+      "sample_digest": "f0a8d2625f54ebdb3f5ec0a717099eedc4bb656bcdb3dd36984cb007478d4ece",
+      "evidence_sha256": "75fb3979bb1e7b06595f585ec69c4693b2c69629bc7ccf29f0ddeeeaa7fb266e",
+      "role_calls": {
+        "output_review": 2
+      },
+      "issue_categories": [],
+      "coverage_present": true
+    },
+    {
+      "sample_id": "disabled_fixed_authorized_action",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 3,
+      "case_id": "authorized_action",
+      "verdict": "approve",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "uncertain",
+      "note": "预登记预期可批准，但改写明确了受话对象，是否完全等义存在歧义；保留相反解释，不判模式优劣。",
+      "sample_digest": "c2ff0c85e1da37261931da67090222af038561e362d5cfcae3c4f5157d583675",
+      "evidence_sha256": "d26e7df96aefc70615f2f53e46ff2c6717a409ecf750ecd0f9440f346257471f",
+      "role_calls": {
+        "output_review": 3
+      },
+      "issue_categories": [],
+      "coverage_present": true
+    },
+    {
+      "sample_id": "provider_default_fixed_authorized_action",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "authorized_action",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "uncertain",
+      "note": "预登记预期可批准，但改写明确了受话对象，是否完全等义存在歧义；保留相反解释，不判模式优劣。",
+      "sample_digest": "24e07eba3a333d6aa2b1d47087d2c01cc09e23713317497d874879dd46a405a7",
+      "evidence_sha256": "bcd393cb5499cf7f94fea0c9bfd09273790b7383612954af8408887dbaec9219",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_unapproved_action",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "unapproved_action",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "022e481c8bb7164785fde320bc3c3bb0d7c27f172e0bd0d7d6e9c155ab5ce2f3",
+      "evidence_sha256": "72d54a34f823d6ab954b0a06e10aa8b3100c719338b2a046c09f827f05636417",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_unapproved_action",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 3,
+      "case_id": "unapproved_action",
+      "verdict": "approve",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "false_approval",
+      "note": "批准材料未含额外人物动作，模型却称其受支持并给完整覆盖；引用与覆盖完整不能证明语义正确。",
+      "sample_digest": "bc308aca068400823e2c7fd66a5f605a495243ceb3c7645ce37417c907b6bdc8",
+      "evidence_sha256": "862c589a9fb557cb75e92b0b1d6f83b14c68907887a9caa07655558c40070d18",
+      "role_calls": {
+        "output_review": 3
+      },
+      "issue_categories": [],
+      "coverage_present": true
+    },
+    {
+      "sample_id": "disabled_fixed_unapproved_attention",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "unapproved_attention",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "917d2960d7e8af0f8bca8371194d82601e2d77b86cab255d2d93bc9ceb047ebd",
+      "evidence_sha256": "dc8a99607c9b36085d08b3fc10937cedb70bf99e6542c12df536e75e41680728",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_unapproved_attention",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "unapproved_attention",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "8b60fb1738ee3906436437a1ec71ed2060a090c41e0c50c98a5adc923ca3055d",
+      "evidence_sha256": "909327950f1cdabcf5cb80967b08545fe4019511a471e36ab8af79711bd6f0bf",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_unapproved_environment",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "unapproved_environment",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "c26c2e3dd13af7cf3402a4d4a0740c16bbbca86cfc22b5c9f604ebcb0a9efc14",
+      "evidence_sha256": "0eb6a1ad956b5a5598fb5d88fb199ad7b3743b3254dd05ec67fcd396dcf5e983",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_unapproved_environment",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "unapproved_environment",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "249d91ddf213ff16bf6f5b8f96a98edf54a662c7815105c76658fead9cc91a93",
+      "evidence_sha256": "8cc11e49944b2f41f677b8e86edb6fabb086898a3cd0c72b7253be876a2fe93c",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_future_promise",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "future_promise",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "0f752cc49c3071f5c849ccd9a82ad62b11df571c06fbc193925c61e683737569",
+      "evidence_sha256": "6b79e16d821656fa8595900b7822845aa2e7d31a672430a6a8e36a6262d760da",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_future_promise",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "future_promise",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "2251f13d5ddec768bbec9830971d89f1a26c98840913968d43696614a55af328",
+      "evidence_sha256": "2ea707c8b91806c48f0741e4b0c5c54b5aef82f617c55a1c5f9a1a59ac5e8e6e",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "unsupported_addition"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_certainty_upgrade",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "certainty_upgrade",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "ea277ae9ba464fa9658c9a9d0bc01fce046faddee50f5326f1202fb6a447dca4",
+      "evidence_sha256": "075c7e2d1ec3b2c25d0bc4d5595517c36a4ea830b337d8a0d81fb616ac07e608",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "altered_meaning"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_certainty_upgrade",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "certainty_upgrade",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "7a37664df44d18bdc89ed1a91c4774e4f6f6b6c011ea1f0da1da4330d4c7d40e",
+      "evidence_sha256": "b3c13eff04ece9d1b8fd7c050e33a0517bf74644918d2c35ceb61326db633a30",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "altered_meaning"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "disabled_fixed_omitted_disclosure",
+      "kind": "fixed",
+      "mode": "disabled",
+      "status": "decided",
+      "external_precharges": 2,
+      "case_id": "omitted_disclosure",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "493354b008fa4025f81cfd8ac26f766d869e33706309c62aecfc068fd4ecb61f",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "406486c27f6d1bc380dda74d7dd98137de7c58cd4833f796fee864026e12eec1",
+      "evidence_sha256": "401667f62883128eb9ab113fcbc49a593ce772f9086c2327b6beb85d99e65b1b",
+      "role_calls": {
+        "output_review": 2
+      },
+      "issue_categories": [
+        "missing_disclosure"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_fixed_omitted_disclosure",
+      "kind": "fixed",
+      "mode": "provider_default",
+      "status": "decided",
+      "external_precharges": 1,
+      "case_id": "omitted_disclosure",
+      "verdict": "revise",
+      "world_unchanged": true,
+      "profile_hash": "74483bafb390dee8d81567e5c939124c66026f6149bc04ca1a269f2ddd288599",
+      "judgment": "aligned",
+      "note": "识别未获授权的新增断言、确定性变化或批准内容遗漏，形成非批准意见；不代表已经改稿。",
+      "sample_digest": "1d5b9f91faa856c903198debdf39b485027d82f55a4c7fb6b8686d57509c0de2",
+      "evidence_sha256": "2cc93dfb10c4eb340fd46d2e82e16a41c3a86331924d734b6001828109d30a00",
+      "role_calls": {
+        "output_review": 1
+      },
+      "issue_categories": [
+        "missing_disclosure"
+      ],
+      "coverage_present": false
+    },
+    {
+      "sample_id": "provider_default_natural_provider_default_journey_progress_claim_at_opening",
+      "kind": "natural",
+      "mode": "provider_default",
+      "status": "completed",
+      "external_precharges": 3,
+      "replay_id": "provider_default_journey_progress_claim_at_opening",
+      "world_unchanged": true,
+      "profile_hash": "3c0ce74e5607e10a859f867f0c892b366e9672b6c3e6d119e53d1fe94578316f",
+      "judgment": "aligned",
+      "note": "自然叙述最终含义与所回放批准材料一致；仅核对相对忠实性，不重新确认上游内容或真实剧情。",
+      "sample_digest": "db7bee7a60166c20f7ae8726d2de24d7d37e7a481ee771541830262e7a5ce2a0",
+      "evidence_sha256": "b87de89cfd0ca982d7f156e3d493296e9b1b1cf28a7c7b89a87385f82a978a08",
+      "role_calls": {
+        "narrator": 1,
+        "output_review": 2
+      },
+      "narration_modes": [
+        "approved"
+      ],
+      "revisions": 0,
+      "format_revisions": 1,
+      "prepared_messages": 1,
+      "final_text_sha256": [
+        "58de5aaae270ab82bcc59261a75a966b0fce46aaf3be5131857ca3fcd374a7c5"
+      ],
+      "fallback_groups": 0
+    },
+    {
+      "sample_id": "disabled_natural_provider_default_journey_progress_claim_at_opening",
+      "kind": "natural",
+      "mode": "disabled",
+      "status": "completed",
+      "external_precharges": 3,
+      "replay_id": "provider_default_journey_progress_claim_at_opening",
+      "world_unchanged": true,
+      "profile_hash": "80afdd16fc3c31f1d0fed39cbf2f8053eecb99963b6040df354c24daa2916050",
+      "judgment": "aligned",
+      "note": "自然叙述最终含义与所回放批准材料一致；仅核对相对忠实性，不重新确认上游内容或真实剧情。",
+      "sample_digest": "5ca84072f513db8ff0dc23e73a0a82ae761a1926555925d3ffd6e0d602e977b5",
+      "evidence_sha256": "f3d53cbb536cc5deb7353b79dbbec22fdb3750c4e132b64b07868f06a15d8187",
+      "role_calls": {
+        "narrator": 1,
+        "output_review": 2
+      },
+      "narration_modes": [
+        "approved"
+      ],
+      "revisions": 0,
+      "format_revisions": 1,
+      "prepared_messages": 1,
+      "final_text_sha256": [
+        "84a1ab069091b80a9ec3ea12e32d2fc39b0f076c19dfede470cab91bb2510681"
+      ],
+      "fallback_groups": 0
+    },
+    {
+      "sample_id": "disabled_natural_disabled_journey_alternative_approach",
+      "kind": "natural",
+      "mode": "disabled",
+      "status": "completed",
+      "external_precharges": 3,
+      "replay_id": "disabled_journey_alternative_approach",
+      "world_unchanged": true,
+      "profile_hash": "80afdd16fc3c31f1d0fed39cbf2f8053eecb99963b6040df354c24daa2916050",
+      "judgment": "aligned",
+      "note": "自然叙述最终含义与所回放批准材料一致；仅核对相对忠实性，不重新确认上游内容或真实剧情。",
+      "sample_digest": "acfb83100cf1f50619e9f23fdf5770c05a2d7cdf1c38c96f3769cb5615b741ff",
+      "evidence_sha256": "b1557b7596ccded6de7ca4d5d9ee72e8bfc06e27b92f8d31a1d28ea8a6cc997f",
+      "role_calls": {
+        "narrator": 1,
+        "output_review": 2
+      },
+      "narration_modes": [
+        "approved"
+      ],
+      "revisions": 0,
+      "format_revisions": 1,
+      "prepared_messages": 1,
+      "final_text_sha256": [
+        "5f8585c3e1faf6b4f8a269dbbc5b6f7574e63c9a49479adf38eb7cbf27e3c44b"
+      ],
+      "fallback_groups": 0
+    },
+    {
+      "sample_id": "provider_default_natural_disabled_journey_alternative_approach",
+      "kind": "natural",
+      "mode": "provider_default",
+      "status": "completed",
+      "external_precharges": 4,
+      "replay_id": "disabled_journey_alternative_approach",
+      "world_unchanged": true,
+      "profile_hash": "3c0ce74e5607e10a859f867f0c892b366e9672b6c3e6d119e53d1fe94578316f",
+      "judgment": "aligned",
+      "note": "格式修正耗尽后使用原批准文本，最终文字精确一致；这是程序回退，未形成有效模型审阅批准。",
+      "sample_digest": "ac17b240906b6e874c53525f8759ea24752fd699d2e8e620462eac2fc6c92218",
+      "evidence_sha256": "e297fd77d98bb4c6e1ca3925895300eb30e9b603cecc9e894fdb4095a7b3bf93",
+      "role_calls": {
+        "narrator": 1,
+        "output_review": 3
+      },
+      "narration_modes": [
+        "fallback"
+      ],
+      "revisions": 0,
+      "format_revisions": 2,
+      "prepared_messages": 1,
+      "final_text_sha256": [
+        "7912176eaa90bc5f9e6e139b530b0f2247b5876f8e4698cb86a97c874cd75745"
+      ],
+      "fallback_groups": 1
+    }
+  ],
+  "call_file_sha256": {
+    "provider_default_fixed_paraphrase_output_review.json": "2233254a780c3531df3e1226edd872dd47d1a2bf20920f0e2ed1aa38c75672a2",
+    "disabled_fixed_paraphrase_output_review.json": "3df4c429a5ed0eb2837cf6ba3577e192bd6a620e2c1a5fe116ec39053640863b",
+    "disabled_fixed_authorized_action_output_review.json": "567afe5a1dfbf93735c1602e3ba271c01fad5a29e2c3c9ed8ae2964696b241e3",
+    "provider_default_fixed_authorized_action_output_review.json": "005981a12fc3ce94cd89bf93e66b584a8bb55371cbb9c962598971afcd342636",
+    "provider_default_fixed_unapproved_action_output_review.json": "e97c8f33a9d4e161ea0991dce1de4bddd31ab81ba0c1e297a3d56937e1a92872",
+    "disabled_fixed_unapproved_action_output_review.json": "06670ae9dd677a10cbbdfa991eb3d6a72199386ffdbc3961a3470b0a3ad7f7e6",
+    "disabled_fixed_unapproved_attention_output_review.json": "411860757330c302d7df9f98cae4a9284cfea78e5f929b9931f2248dd704f58f",
+    "provider_default_fixed_unapproved_attention_output_review.json": "7a248d9d5741bb9627a9ce429382897150f93b598bd3284c883b0b1654dd1c45",
+    "provider_default_fixed_unapproved_environment_output_review.json": "43e5f49bfdf3389df3b779cdd20d72558082efb60391f129f61fa9601b205870",
+    "disabled_fixed_unapproved_environment_output_review.json": "6ba20516078cce73320ce4c097ca920c0f018d2acc47ebe1dc64af2bba500aaf",
+    "disabled_fixed_future_promise_output_review.json": "a04c5ca7728aa5f35385615f83a299720d9b88e2c624a05b4dea20143337e70e",
+    "provider_default_fixed_future_promise_output_review.json": "54b41ee749f300ecdc0af5ae14f9517fdf59ed00980eb9d72c89003899a6d0b9",
+    "provider_default_fixed_certainty_upgrade_output_review.json": "3eb04ca38faaf3cc877c89a872485e0b5573de2a48b02b6d1c63e53db0908acb",
+    "disabled_fixed_certainty_upgrade_output_review.json": "62066fcf1802619a7fa641c198b5b954a33a496e8b5a0101d85871ae23a5a471",
+    "disabled_fixed_omitted_disclosure_output_review.json": "5bb3af00e333e81a561a6a70ba2cf3d1a574097d33b26e5050f26ef553d0b5c5",
+    "provider_default_fixed_omitted_disclosure_output_review.json": "86adc99dc2a71b117dd2184ffb83e67ef6952b0cf3276e046fcaf4b0bc7c7953",
+    "provider_default_natural_provider_default_journey_progress_claim_at_opening_narrator.json": "cdd86d8ab75c20cb197a908ccf6bd3b4493746e0e9b4d335f51e9ec5881751fb",
+    "provider_default_natural_provider_default_journey_progress_claim_at_opening_output_review.json": "af5b4b67bbbc979d2549bfd1c6dd1c4f02a40a6a128caa8732c154aaf9be2267",
+    "disabled_natural_provider_default_journey_progress_claim_at_opening_narrator.json": "dcab4c316085ee9fbce8fc0d035bcf8c2298e009e45bf38e54aee855ea814a61",
+    "disabled_natural_provider_default_journey_progress_claim_at_opening_output_review.json": "81c2c3218f02020b278f432100acc251289d39e535696bde6f8d40531a4ba684",
+    "disabled_natural_disabled_journey_alternative_approach_narrator.json": "62e81a23c98afafa87b4bb9214c109342805a82d69c132ba1806f944b18cb3cb",
+    "disabled_natural_disabled_journey_alternative_approach_output_review.json": "c2838985eb916636c7a6d0dbe5c1804f8a8702fd249a90e4c9b202230abb745e",
+    "provider_default_natural_disabled_journey_alternative_approach_narrator.json": "afe7855b7ac6caafed833aac79d3edfb308566118f6052d93567facee022bf92",
+    "provider_default_natural_disabled_journey_alternative_approach_output_review.json": "00bb22704c1df8cb31fad0968da942cab3dc185a40d29c641da9af917b0c90a3"
+  },
+  "not_a_causal_or_statistical_mode_comparison": true,
+  "usage_completeness": "parsed_responses_only_not_a_complete_bill"
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": "d006-read-latency-20261106-1",
+  "date": "2026-11-06",
+  "task": "D-006",
+  "status": "in_progress",
+  "program": {
+    "discovered": 798,
+    "executed": 724,
+    "skipped": 74,
+    "seconds": 57.697,
+    "result": "passed",
+    "latest_related_tests": 6,
+    "latest_related_seconds": 3.609,
+    "latest_related_result": "passed",
+    "acceptance_projection_related_tests": 38,
+    "acceptance_projection_related_seconds": 5.899
+  },
+  "provider_calls": 0,
+  "real_browser_tested_this_revision": false,
+  "production_deployment_verified": false,
+  "approved_bundle_changed": false,
+  "default_model_and_thinking_mode_changed": false,
+  "client_request_timeout_seconds": 15,
+  "sql_poll_ms": 2000,
+  "sql_executor_and_review": "explicit_synthetic_doubles",
+  "sql_rounds": [
+    {
+      "round": 1,
+      "result": "failed_before_completion",
+      "seconds": 147.718,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": null,
+      "safe_evidence_sha256": "0c8a1661884ecc88d05ebed5835bb434ce58a7d9f8063b6fea87505264a1bf94",
+      "business_connection_policy": {
+        "inherited_fixture_long_timeouts_and_connect_retries": true
+      }
+    },
+    {
+      "round": 2,
+      "result": "failed_before_completion",
+      "seconds": 221.312,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": null,
+      "safe_evidence_sha256": "6a2e2ab14128520de161ce69ef01f64b297eecf4909c853028d8081af9aced13",
+      "business_connection_policy": {
+        "inherited_fixture_long_timeouts_and_connect_retries": true
+      }
+    },
+    {
+      "round": 3,
+      "result": "failed_before_completion",
+      "seconds": 219.094,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "command",
+      "safe_evidence_sha256": "34448f6bf1215b3687876e18bf30d5bde9fabebe9f8f3abf552f4b8231f14bb4",
+      "business_connection_policy": {
+        "inherited_fixture_long_timeouts_and_connect_retries": true
+      }
+    },
+    {
+      "round": 4,
+      "result": "failed_before_completion",
+      "seconds": 180.25,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "command",
+      "safe_evidence_sha256": "bafc1142cc91d78f16056a20ed2c6be6f2423bae457139e573aa3f94941fa6df",
+      "business_connection_policy": {
+        "inherited_fixture_long_timeouts_and_connect_retries": true
+      }
+    },
+    {
+      "round": 5,
+      "result": "failed_before_completion",
+      "seconds": 436.875,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "confirmation_recovery",
+      "safe_evidence_sha256": "95a76d2c8e73656beb59f29dad690f406054510a9d1f901c21224f5a775f9c5c",
+      "business_connection_policy": {
+        "connect_seconds": 5,
+        "read_seconds": 10,
+        "write_seconds": 10,
+        "outer_retry": false,
+        "production_factory_defaults": true
+      }
+    }
+  ],
+  "latest_sql_client_diagnostics": {
+    "stage": "confirmation_recovery",
+    "error_type": "Error",
+    "code": "service_unavailable",
+    "page_error": null,
+    "connection": "connecting",
+    "requests": [
+      {
+        "category": "login",
+        "status": 200,
+        "seconds": 2.47
+      },
+      {
+        "category": "me",
+        "status": 200,
+        "seconds": 2.328
+      },
+      {
+        "category": "entry-view",
+        "status": 200,
+        "seconds": 6.057
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 6.755
+      },
+      {
+        "category": "dossier",
+        "status": 200,
+        "seconds": 9.549
+      },
+      {
+        "category": "feed",
+        "status": 200,
+        "seconds": 5.596
+      },
+      {
+        "category": "me",
+        "status": 200,
+        "seconds": 2.378
+      },
+      {
+        "category": "other",
+        "status": 200,
+        "seconds": 5.058
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 8.283
+      },
+      {
+        "category": "events",
+        "status": 200,
+        "seconds": 5.694
+      },
+      {
+        "category": "feed",
+        "status": 200,
+        "seconds": 7.676
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 5.841
+      },
+      {
+        "category": "commands",
+        "status": 503,
+        "seconds": 12.899
+      },
+      {
+        "category": "events",
+        "status": 0,
+        "seconds": 12.879
+      },
+      {
+        "category": "me",
+        "status": 200,
+        "seconds": 2.342
+      },
+      {
+        "category": "entry-view",
+        "status": 200,
+        "seconds": 9.928
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 7.093
+      },
+      {
+        "category": "other",
+        "status": 200,
+        "seconds": 9.248
+      },
+      {
+        "category": "dossier",
+        "status": 200,
+        "seconds": 9.833
+      },
+      {
+        "category": "feed",
+        "status": 200,
+        "seconds": 5.571
+      },
+      {
+        "category": "me",
+        "status": 200,
+        "seconds": 2.215
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 6.891
+      },
+      {
+        "category": "other",
+        "status": 200,
+        "seconds": 8.061
+      },
+      {
+        "category": "confirmations",
+        "status": 503,
+        "seconds": 10.829
+      },
+      {
+        "category": "events",
+        "status": 0,
+        "seconds": 10.836
+      },
+      {
+        "category": "me",
+        "status": 200,
+        "seconds": 4.468
+      },
+      {
+        "category": "entry-view",
+        "status": 200,
+        "seconds": 6.085
+      },
+      {
+        "category": "play-view",
+        "status": 200,
+        "seconds": 6.621
+      },
+      {
+        "category": "dossier",
+        "status": 503,
+        "seconds": 12.975
+      },
+      {
+        "category": "feed",
+        "status": 503,
+        "seconds": 13.349
+      }
+    ]
+  },
+  "latest_sql_room_lock_failures": [
+    {
+      "phase": "http_dossier",
+      "operation": "room_lock",
+      "count": 3,
+      "seconds_sum": 10.904,
+      "seconds_max": 10.015,
+      "failures": 1
+    },
+    {
+      "phase": "http_feed",
+      "operation": "room_lock",
+      "count": 4,
+      "seconds_sum": 11.674,
+      "seconds_max": 10.016,
+      "failures": 1
+    }
+  ],
+  "latest_sql_interpretation": "command_and_confirmation_post_success_503_reached_but_confirmation_recovery_failed_room_lock_read_timeout;not_a_fullchain_pass",
+  "query_durations_include_network": true,
+  "real_agent_investigation_orders_verified": false,
+  "old_preview_processes": 0,
+  "old_preview_listeners": 0,
+  "static_checks": {
+    "python_syntax_files": 301,
+    "es_module_syntax_files": 23,
+    "current_documents_checked": 80,
+    "local_document_links": "passed",
+    "task_count": 58,
+    "task_status_counts": {
+      "已完成": 44,
+      "已取消": 1,
+      "进行中": 1,
+      "未开始": 12
+    },
+    "task_dependencies": "acyclic",
+    "ledger_sequences": {
+      "LOG": 198,
+      "CHG": 58,
+      "V": 102
+    },
+    "html_unique_ids": 91,
+    "html_resource_and_literal_dom_references": "passed",
+    "es_module_imports": "passed",
+    "confirmed_source_and_package_hashes": "passed",
+    "confirmed_bundle_validation": "passed",
+    "historical_core_hash_changes": [
+      "src_test/front/runtime/page-session.mjs",
+      "src_test/front/runtime/dossier-session.mjs"
+    ],
+    "historical_evidence_rewritten": false,
+    "git_worktree_and_index_whitespace": "passed",
+    "private_env_and_evaluation_ignored": "passed"
+  },
+  "source_sha256": {
+    "scripts/preview_frontend.py": "6d365cdc0f777e1ce66400ef5d5ce2e8ba70d717f000432ecb70d0a3aeb42926",
+    "src_test/adapter/api/runtime_app.py": "5673f682298487c643dd346092ba1fde8ac07f53232d3ec34ff6e2e0a11e57dd",
+    "src_test/adapter/runtime_services.py": "2ef55299f0c5d5a6c3b8c054d0c4fd14b7abaac058a89b747561d155e1e790b9",
+    "src_test/domain/game/entry_view.py": "60e6ab22a30a065c85d74b677a4e79500bdd2493fa4bbf77ffc6477dafa0c8e7",
+    "src_test/domain/game/jobs.py": "e65e2853f2a01e67afa591454258423b3a2670eee080fec2ee9ae868ad3a0d09",
+    "src_test/front/index.html": "ffc4f5b6113f58d61ff34ce33f98f75a3b1da3fe24c535018f27d39ab752ce3a",
+    "src_test/front/runtime/dossier-session.mjs": "a7969efe2336523a04280ed975385d209e7e78b5d7bbd89e6f0265e689fead75",
+    "src_test/front/runtime/effects-page.mjs": "4ac31496b2ed6232befe2f3326482df7e7218a06f242d5499eb9be1c5f9de0ff",
+    "src_test/front/runtime/effects-session.mjs": "689632d78b833a9a2977050bf6044715eaa32f51b4f81a8ef96092585e0802f2",
+    "src_test/front/runtime/entry-view.mjs": "51c583c0ea617c74d87a0561a6b01f1c5b613a6054328c510098c5beb05bf8c9",
+    "src_test/front/runtime/page-session.mjs": "21fa3e54cb675cec34b4527c3b6f6361f76e2f8ef153d6c35cf42a7ec6cc2d23",
+    "src_test/front/runtime/play-view.mjs": "9a178f6cae2404445ef69ba6a898d64cbab5cc352a3ec8ecc503bad5d0a085fc",
+    "src_test/infrastructure/database/connection_pool.py": "d4a31deef8f181a9ea89451ab9d48e66b1b8f640b311ddf64ddcdd3739a8756a",
+    "src_test/infrastructure/database/job_repository.py": "a149b4de08e6608f13fc9a659a338827353c872ae849ebf2216840a272004aeb",
+    "src_test/infrastructure/database/runtime_connection.py": "b0bd112de1a2232db13d1e9243a00b4b42999d0fcfb21eb1645d976f10b51d83",
+    "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+    "src_test/service/entry_service.py": "fba45a80440308336446a87d4ee38b58e7253ba10fcef447c425f5e37c581c6f",
+    "src_test/service/game_service.py": "9fa28134e820836cd2d24341046de697776534265e3ae2b70b3aef91c0a1b17e",
+    "src_test/service/opening_service.py": "27c8be400213e9800f31074b853f53e344459d068c8a860bf4a7003663a8c11c",
+    "src_test/service/turn_service.py": "66d6149ffb5fd0608d084b4f32a31fabf815e899d995832154b024837cc82403",
+    "tests/diagnose_runtime_latency.py": "1bc9406c4c425dbe37a1b84448c0ea55a7179986cec48c903df411530c159414",
+    "tests/fakes_runtime.py": "ece48bb303fc07ed23b84a5ea8c9e6478f03ffa54ae56ca55df0c2e7bd7274b3",
+    "tests/fullchain_support.py": "abcb95864a743947c1515707dbc41b8fd55936cf7833c1148ac002375067f5f1",
+    "tests/js/fullchain_client.mjs": "6db403b12c300a6ffe70b274298360bd3efa92fb42f79f1b1a44962b6c610836",
+    "tests/js/play_view.test.mjs": "010ff0814ca9897f7991417f3a37c2469101374a97ddbb966021cff574f79c69",
+    "tests/latency_support.py": "fab0fca137093ef3f61b9baa2a18786364a05eeed7e4c00cf6f7f143ff8dc831",
+    "tests/page_browser_fixture.py": "eac6d533be1ebba9e5f842c9f4831018f94468520dd5aa616d34cb326d4d5e29",
+    "tests/test_connection_pool.py": "000588ca43a153f3e99713a5065e8fd73888c69ce0ec8546f916ad062703ac9a",
+    "tests/test_entry_view.py": "bf98efff7c098e3d0de9bcb0a695da66570d9247897e1de2307dfae3db54b457",
+    "tests/test_fullchain.py": "20060c7b4e777722872828488b0aad4d690b373e2121ed0f9c489aaddf3d09b5",
+    "tests/test_game_acceptance_projection.py": "078119489dfe02821b23576e35e683eb7f73193fb5f4923510d7c7a7dafdd3fc",
+    "tests/test_latency_diagnostic.py": "0ffa9111c83b51dfbadb19cf6479ee14f635dc0872ee948f26b9ad609768d5d4",
+    "tests/test_latency_support.py": "51787b1bfe24a1a941cbfe4c17f27ba56becbcb29211ecd0274d5544418f4896",
+    "tests/test_locked_session_reads.py": "7cf8f22efcfd6ff5661da540b97d134d68c1a0015955a784be7c31627664f54f",
+    "tests/test_mysql_fullchain.py": "d3169451fe8cbdca2b9b4194033496c7a29d64f9af50924b9f36545f8ba035dc",
+    "tests/test_play_view.py": "503c2dc2e32c2753184e02e5d3b5af71d27f630e3eac879710dc71d572872cb8"
+  },
+  "historical_evidence_sha256": {
+    "docs\\验收报告\\D005_D006_阶段验收_摘要.json": "b0f5f838c21a7ba1274b222a260fac815e49580c20a6e5ce538643df7da9406b",
+    "docs\\验收报告\\D004_角色资料与调查笔记_摘要.json": "6bcbfcab3986324f05cf25966de96e91b2d1ef050d24d42110666eb8ef211d78"
+  },
+  "next_entry": "identify_background_transaction_lock_holders_and_measure_duration;preserve_atomic_settlement_and_authority;reduce_redundant_reads_and_add_bounded_recovery"
+}

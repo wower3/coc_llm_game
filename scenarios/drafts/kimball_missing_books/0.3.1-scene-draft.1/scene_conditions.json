@@ -1,0 +1,794 @@
+{
+  "schema_version": "scene-condition-draft-1",
+  "scenario_id": "kimball_missing_books",
+  "version": "0.3.1-scene-draft.1",
+  "status": "awaiting_human_review",
+  "source_bindings": {
+    "scenarios/drafts/kimball_missing_books/0.2.4-pdf-rooms-draft.1/materials.json": "e1dafb2966c9f16c6d6e5ff17c7c3c8feda95ec0e3bad593ab948b30e993831e",
+    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/decomposition.json": "53544dcf534714906a77faa195f5f3c501d87eba842359230c20d9dbc396099a",
+    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/scene_connections.json": "26488f624e78bc8bf98435477c83f1f49859163dd1bfe328fe41924349a31ae4",
+    "scenarios/drafts/kimball_missing_books/0.3.0-scene-draft.1/scene_conditions.json": "2c0ab14817139b27ded0ca742a22edd03ec13d6975e34290a412cb2bd83cc447"
+  },
+  "scenes": {
+    "location_house": {
+      "title": "金博尔宅",
+      "first": [
+        "opening"
+      ],
+      "directory": [
+        "study",
+        "focus_guide",
+        "watch",
+        "tunnels",
+        "tombstone",
+        "meeting"
+      ],
+      "source_refs": [
+        "opening"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_study": {
+      "title": "金博尔书房",
+      "first": [
+        "study"
+      ],
+      "directory": [
+        "focus_guide",
+        "cemetery",
+        "watch"
+      ],
+      "source_refs": [
+        "study"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_neighborhood": {
+      "title": "附近街区",
+      "first": [
+        "neighborhood"
+      ],
+      "directory": [
+        "cemetery",
+        "focus_guide"
+      ],
+      "source_refs": [
+        "neighborhood"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_cemetery": {
+      "title": "公墓入口与周边",
+      "first": [
+        "cemetery"
+      ],
+      "directory": [
+        "tombstone",
+        "watch",
+        "focus_guide",
+        "attack",
+        "aftermath"
+      ],
+      "source_refs": [
+        "cemetery"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_tombstone": {
+      "title": "特定墓碑旁",
+      "first": [
+        "tombstone"
+      ],
+      "directory": [
+        "cemetery",
+        "focus_guide",
+        "tunnels",
+        "meeting",
+        "attack",
+        "aftermath"
+      ],
+      "source_refs": [
+        "tombstone",
+        "tombstone_2"
+      ],
+      "entry_condition": "已找到或已知这处特定墓碑的位置。",
+      "exit_condition": "无条件离开"
+    },
+    "location_mausoleum": {
+      "title": "陵墓门外",
+      "first": [
+        "tombstone"
+      ],
+      "directory": [
+        "tunnels",
+        "focus_guide",
+        "meeting"
+      ],
+      "source_refs": [
+        "tombstone",
+        "tombstone_2"
+      ],
+      "entry_condition": "已找到陵墓门外的位置，且能够到达门外。",
+      "exit_condition": "无条件离开"
+    },
+    "location_tunnels": {
+      "title": "地下隧道",
+      "first": [
+        "tunnels"
+      ],
+      "directory": [
+        "tombstone",
+        "focus_guide",
+        "meeting",
+        "ghouls"
+      ],
+      "source_refs": [
+        "tunnels"
+      ],
+      "entry_condition": "已找到并打开可进入的通道，当前通路可用。",
+      "exit_condition": "具备可通行的返程道路，并能实际离开地下。"
+    },
+    "location_library": {
+      "title": "图书馆",
+      "first": [
+        "library"
+      ],
+      "directory": [
+        "newspaper"
+      ],
+      "source_refs": [
+        "library"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_police": {
+      "title": "警局",
+      "first": [
+        "police"
+      ],
+      "directory": [
+        "cemetery"
+      ],
+      "source_refs": [
+        "police"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_newspaper": {
+      "title": "报社",
+      "first": [
+        "newspaper"
+      ],
+      "directory": [
+        "library"
+      ],
+      "source_refs": [
+        "newspaper"
+      ],
+      "entry_condition": "无条件进入",
+      "exit_condition": "无条件离开"
+    },
+    "location_asylum": {
+      "title": "疗养院",
+      "first": [
+        "aftermath"
+      ],
+      "directory": [
+        "ending",
+        "attack"
+      ],
+      "source_refs": [
+        "aftermath"
+      ],
+      "entry_condition": "已有本局实际送医或独立就医依据，能够进入疗养院。",
+      "exit_condition": "能够自由行动，并满足本局实际适用的离院要求。"
+    },
+    "town_wine": {
+      "title": "镇上购酒地点",
+      "first": [
+        "cemetery"
+      ],
+      "directory": [
+        "police"
+      ],
+      "source_refs": [
+        "cemetery"
+      ],
+      "entry_condition": "已找到当前可以购酒的地点。",
+      "exit_condition": "无条件离开"
+    },
+    "police_detention": {
+      "title": "警局羁押地点",
+      "first": [
+        "cemetery"
+      ],
+      "directory": [
+        "police"
+      ],
+      "source_refs": [
+        "cemetery"
+      ],
+      "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+      "exit_condition": "已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。"
+    },
+    "night_watch": {
+      "title": "夜间监视岗",
+      "first": [
+        "watch"
+      ],
+      "directory": [
+        "study",
+        "tombstone",
+        "meeting",
+        "attack",
+        "focus_guide"
+      ],
+      "source_refs": [
+        "watch"
+      ],
+      "entry_condition": "已选定具体、可以实际到达的监视位置。",
+      "exit_condition": "无条件离开"
+    }
+  },
+  "connections": [
+    {
+      "origin": "location_house",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_study",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "study",
+        "opening"
+      ]
+    },
+    {
+      "origin": "location_study",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "study",
+        "opening"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_tombstone",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "tombstone"
+      ]
+    },
+    {
+      "origin": "location_tombstone",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "tombstone"
+      ]
+    },
+    {
+      "origin": "location_tombstone",
+      "destination": "location_mausoleum",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "tombstone"
+      ]
+    },
+    {
+      "origin": "location_mausoleum",
+      "destination": "location_tombstone",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "tombstone"
+      ]
+    },
+    {
+      "origin": "location_mausoleum",
+      "destination": "location_tunnels",
+      "travel_requirement": "调查员明确选择并实际进入地下。",
+      "source_refs": [
+        "tombstone",
+        "tunnels"
+      ]
+    },
+    {
+      "origin": "location_tunnels",
+      "destination": "location_mausoleum",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "tombstone",
+        "tunnels"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_house",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_neighborhood",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_neighborhood",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_library",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_library",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_police",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_police",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_newspaper",
+      "destination": "town_wine",
+      "travel_requirement": "调查员实际完成本次行程；出发状态和途中规则按原文与本局事实判断。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "location_newspaper",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "town_wine",
+      "destination": "police_detention",
+      "travel_requirement": "调查员实际离开购酒地点并前往目的地；被捕或羁押状态按实际结果处理。",
+      "source_refs": [
+        "cemetery"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_house",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_neighborhood",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_cemetery",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_library",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_police",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "police_detention",
+      "destination": "location_newspaper",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "cemetery",
+        "directions"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "night_watch",
+      "travel_requirement": "调查员实际到达选定监视位置并设岗，记录真实站位。",
+      "source_refs": [
+        "watch"
+      ]
+    },
+    {
+      "origin": "night_watch",
+      "destination": "location_house",
+      "travel_requirement": "调查员结束或离开岗哨后实际完成前往目的地的行程。",
+      "source_refs": [
+        "watch"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "night_watch",
+      "travel_requirement": "调查员实际到达选定监视位置并设岗，记录真实站位。",
+      "source_refs": [
+        "watch"
+      ]
+    },
+    {
+      "origin": "night_watch",
+      "destination": "location_cemetery",
+      "travel_requirement": "调查员结束或离开岗哨后实际完成前往目的地的行程。",
+      "source_refs": [
+        "watch"
+      ]
+    },
+    {
+      "origin": "location_house",
+      "destination": "location_asylum",
+      "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+      "source_refs": [
+        "aftermath"
+      ]
+    },
+    {
+      "origin": "location_cemetery",
+      "destination": "location_asylum",
+      "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+      "source_refs": [
+        "aftermath"
+      ]
+    },
+    {
+      "origin": "location_tombstone",
+      "destination": "location_asylum",
+      "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+      "source_refs": [
+        "aftermath"
+      ]
+    },
+    {
+      "origin": "night_watch",
+      "destination": "location_asylum",
+      "travel_requirement": "调查员结束或离开岗哨后实际完成前往目的地的行程。",
+      "source_refs": [
+        "aftermath"
+      ]
+    },
+    {
+      "origin": "location_asylum",
+      "destination": "location_house",
+      "travel_requirement": "实际完成前往目标的行程；地点离开门槛由起点exit_condition统一说明。",
+      "source_refs": [
+        "aftermath",
+        "ending"
+      ]
+    }
+  ]
+}

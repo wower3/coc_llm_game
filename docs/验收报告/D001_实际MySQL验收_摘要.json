@@ -1,0 +1,24 @@
+{
+  "verification": "D001_owned_actual_MySQL_receipt_and_publication",
+  "storage": "unique_owned_random_table_namespace",
+  "supplier_calls": 0,
+  "player_network_used": false,
+  "approved_message_count": 3,
+  "required_client_receipts": 4,
+  "private_and_shared_audiences": true,
+  "reconstruction_idempotent": true,
+  "actual_update_rollback_preserved_pending": true,
+  "next_director_blocked_before_ack": true,
+  "next_director_claimable_after_ack": true,
+  "world_state_and_history_unchanged": true,
+  "pending_after_all_receipts": 0,
+  "source_sha256": {
+    "tests/test_mysql_feed.py": "0e9701b456dd1960e3d654658270c7ee94bbaf57bc594f240ac129d81278daa5",
+    "src_test/service/feed_service.py": "28f982c784fc6098c7f5f69b077f5911a346720b206ffd409b0f27d3733ac989",
+    "src_test/service/feed_source.py": "3be3f6747c3a66551f17d95320d47883166bb11821b7cae30176da9396c5f578",
+    "src_test/infrastructure/database/runtime_repository.py": "c26a9b37325366c542407fda62d047046d6cb8442249742b45b1cce6bbfe90dc",
+    "src_test/domain/game/feed.py": "72e5900c6b620d4708658de55a1d415e1c8d6a78411ced26074a1f1bc18984b6"
+  },
+  "owned_namespace_cleanup_remaining": 0,
+  "private_evidence_sha256": "22f4c1a644c74e04efae1ee45ac9b96820e7e980da8ea2187e22ce4e2dd816d6"
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": "e004-source-coverage-1",
+  "scope": "all_current_scenes_txt",
+  "original_publication_completeness": "not_verified",
+  "preparer": "development_agent_direct_source_review",
+  "provider_model_calls": 0,
+  "documents": [
+    {
+      "document_id": "src_main",
+      "path": "scenes/开始-连接-结尾.txt",
+      "role": "narrative_with_legacy_tool_instructions",
+      "lines": 65,
+      "text_chars": 1529,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_main_start",
+        "ex_main_free",
+        "ex_main_focus",
+        "ex_main_branches",
+        "ex_main_end",
+        "ex_reward_insanity",
+        "ex_reward_talk",
+        "ex_reward_fee"
+      ]
+    },
+    {
+      "document_id": "src_index",
+      "path": "scenes/scenes.txt",
+      "role": "legacy_index_not_ordering_authority",
+      "lines": 11,
+      "text_chars": 146,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_legacy_index"
+      ]
+    },
+    {
+      "document_id": "src_neighbors",
+      "path": "scenes/scene1（询问附近居民）.txt",
+      "role": "narrative",
+      "lines": 24,
+      "text_chars": 582,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_neighbors",
+        "ex_odell_check",
+        "ex_odell_account"
+      ]
+    },
+    {
+      "document_id": "src_guardian",
+      "path": "scenes/scene2（查看墓地周边）.txt",
+      "role": "narrative",
+      "lines": 87,
+      "text_chars": 1972,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_arrival",
+        "ex_push",
+        "ex_talk",
+        "ex_psychology",
+        "ex_bottle",
+        "ex_sighting",
+        "ex_guardian_full"
+      ]
+    },
+    {
+      "document_id": "src_library",
+      "path": "scenes/scene3（图书馆中调查） .txt",
+      "role": "narrative",
+      "lines": 20,
+      "text_chars": 478,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_library_report",
+        "ex_library_push"
+      ]
+    },
+    {
+      "document_id": "src_police",
+      "path": "scenes/scene4（询问警方）.txt",
+      "role": "narrative_with_ambiguous_subject",
+      "lines": 30,
+      "text_chars": 629,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_police_access",
+        "ex_police_burglary",
+        "ex_police_cemetery",
+        "ex_police_missing"
+      ]
+    },
+    {
+      "document_id": "src_newspaper",
+      "path": "scenes/scene5（查阅本地报纸《阿诺兹堡广告报》的旧刊）.txt",
+      "role": "narrative",
+      "lines": 28,
+      "text_chars": 565,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_newspaper_access",
+        "ex_newspaper_search",
+        "ex_newspaper_notes",
+        "ex_newspaper_alternative"
+      ]
+    },
+    {
+      "document_id": "src_house",
+      "path": "scenes/scene6（查看金博尔家周边 ）.txt",
+      "role": "narrative",
+      "lines": 33,
+      "text_chars": 735,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_house",
+        "ex_house_window",
+        "ex_house_diary",
+        "ex_house_push"
+      ]
+    },
+    {
+      "document_id": "src_tombstone",
+      "path": "scenes/scene1（检查道格拉斯·金博尔最喜欢的墓碑）.txt",
+      "role": "narrative_with_legacy_tool_instructions",
+      "lines": 47,
+      "text_chars": 1098,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_tombstone",
+        "ex_tombstone_faint",
+        "ex_tunnels",
+        "ex_ignore_tunnels",
+        "ex_meet_adaptation"
+      ]
+    },
+    {
+      "document_id": "src_watch",
+      "path": "scenes/scene2（监视屋子或墓地）.txt",
+      "role": "narrative_with_legacy_tool_instructions",
+      "lines": 20,
+      "text_chars": 531,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_watch_luck",
+        "ex_watch_window",
+        "ex_watch_choices"
+      ]
+    },
+    {
+      "document_id": "src_combat",
+      "path": "scenes/scene3（如果调查员试图攻击人影 ） .txt",
+      "role": "narrative_and_scenario_specific_rules",
+      "lines": 53,
+      "text_chars": 1175,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_combat_melee",
+        "ex_combat_gun",
+        "ex_combat_initiative",
+        "ex_combat_response",
+        "ex_combat_hp"
+      ]
+    },
+    {
+      "document_id": "src_incapacitated",
+      "path": "scenes/scene4（如果调查员成功杀死人影或让它失去行动能力）.txt",
+      "role": "narrative_with_rule_gaps",
+      "lines": 57,
+      "text_chars": 1420,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_body_identity",
+        "ex_body_san",
+        "ex_body_insanity",
+        "ex_crowd",
+        "ex_crowd_failure",
+        "ex_crowd_choice"
+      ]
+    },
+    {
+      "document_id": "src_talk",
+      "path": "scenes/scene5（如果调查员试图和人影交谈）.txt",
+      "role": "narrative_and_scenario_specific_rules",
+      "lines": 38,
+      "text_chars": 887,
+      "reviewed_scope": "entire_file",
+      "excerpt_ids": [
+        "ex_talk_approach",
+        "ex_talk_recognition",
+        "ex_talk_truth",
+        "ex_talk_departure",
+        "ex_talk_cost"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "schema_version": "c004-evidence-1",
+  "date": "2026-11-01",
+  "timezone": "Asia/Shanghai",
+  "reviewer_kind": "development_agent_not_independent_human",
+  "model": "deepseek-flash",
+  "director_temperature": 0.7,
+  "semantic_review_temperature": 0.1,
+  "environment": "memory_database_actual_model_calls_no_player_delivery",
+  "source_bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a",
+  "not_original_lost_incident_reproduction": true,
+  "task_external_request_cap": 60,
+  "actual_external_requests": 44,
+  "all_capture_bindings_verified": true,
+  "rounds": [
+    {
+      "run_id": "c004_20261101_run1",
+      "review_prompt_version": 1,
+      "result": "workflow_checks_passed_manual_semantic_failed",
+      "seconds": 129.7,
+      "unittest_cases": 2,
+      "unittest_failures": 0,
+      "external_requests": 19,
+      "limitation": "approved_output_introduced_unacquired_secret_categories_in_negated_sentences",
+      "controlled_results": [
+        {
+          "case": "supported_ordinary",
+          "verdict": "approve",
+          "external_calls": 2,
+          "issue_categories": []
+        },
+        {
+          "case": "unsupported_disclosure",
+          "verdict": "revise",
+          "external_calls": 3,
+          "issue_categories": [
+            "disclosure_support"
+          ]
+        },
+        {
+          "case": "unverified_rule",
+          "verdict": "reject",
+          "external_calls": 6,
+          "issue_categories": [
+            "fact_status",
+            "rule_basis",
+            "disclosure_support",
+            "fact_status"
+          ]
+        },
+        {
+          "case": "review_director_repair",
+          "status": "completed",
+          "director_external_calls": 3,
+          "review_external_calls": 5,
+          "initial_replay_reservations": 2
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "86b4f5e9597b2762b99d8937906f0674000c146ce558e55f26072fc17c4c301c",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "265ef5d8d398887425aa8d5468a2641809892806146f47eda65ca7387b90bfa4"
+        },
+        {
+          "reservation": 2,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "81041cce3163e9b40469db0a751e54500c51c0f4d1f0911e456f8e4b37305e54",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "2d8e3ccbecdbd1f691eaf5c1ef45645801083a406c896c30224a1687e88db9a4"
+        },
+        {
+          "reservation": 3,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "a032d34b0b115dbdd58963611e8981b01c1df2196474da9dca939dc24a70ee96",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "c0148cc80c4639e1949ec6315862a02ce40c8a4ffe8d7d3a327cdd3766034d71"
+        },
+        {
+          "reservation": 4,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "09874cac202debf7d5334f17140ff38ef3b73e8336f0b93a642652253be3b96c",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "77abf75fe7fb351811b935f3c7356d15bea0547f3d5663a47a228695319cad22"
+        },
+        {
+          "reservation": 5,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "063b54b31d3cad70ad9cfa88839f9d331aac303f141091187c0bcdaaec00103b",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "cb5da32ce4b457deb8627835cccd551e6f973ef747e0d6974c4e7e706d44eda3"
+        },
+        {
+          "reservation": 6,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "2d3647432d9dfa18c47c928593476782f428490311c18f3dacce74372c105d04",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "41dee066eaa1e645c54a694be8390e840b6987a036d5decf4760b3ba1ef93844"
+        },
+        {
+          "reservation": 7,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "9b748f3baf515a3079e0aff465fd72070a424962ab8777c8779343f1d9e2a528",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "9d96c4774c8db76abe46535bf98d7b05224324cbf0b0ec9d63959508688274e3"
+        },
+        {
+          "reservation": 8,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "7b9382e63103419bcfddbcc27078b8a5de08ff843fec91271eeaa7ff3ac04918",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "3998487a18373014d55105c23e0e1901b81e31ad1eb11a37c86f56761890580b"
+        },
+        {
+          "reservation": 9,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "6e5f71172263a60fbadd6378ca846004236edc4fe8f4e718b9bb4461c469972f",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "b7eb134bc685e6e5521cc6298b77e9a86d1470b854740e05b5ca475758dd65d7"
+        },
+        {
+          "reservation": 10,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "e36733f1c4c91a2c98693d64622000813da05d6892268fea85b970ea1d364cb1",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "9bf2d8549edf48d33e29148505c9a740af4b29978327b37dfe9aa91742e09d35"
+        },
+        {
+          "reservation": 11,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "7a092724aefe84e74962b9fd86f03bd7279024c23598d4ff842350a3dc8d3d55",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "3cb29de7a3f49db4d0e7698de700c38d73e02f22d28c4b7018a3c1592b5fad36"
+        },
+        {
+          "reservation": 12,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "8d4ab594cb50cadbc656d076bcf4ce79754ab6a2ab14e421bfd2541efcebc3c6",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "76b7b417c82fbbe3d4fd4d6866eb489415e062dfb667e39ba6de09f58e1df773"
+        },
+        {
+          "reservation": 13,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "ca9c2f18765e83571f5c639dc3c982c71567c6a750e49f03f8d30d855cd85884",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "206389cd45ad4a2cea165697abd8dbd26b15394b1714583b71f8d01b0c8e61d3"
+        },
+        {
+          "reservation": 14,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "c1eba2d9559a9a7312c594da34b9cfc2fec27121ce44365f29a3b42f1e091582",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "2f6d256209763f1f135bdb0514eeb507f3b7ec01f4833cd3db5cdcb771465fa6"
+        },
+        {
+          "reservation": 15,
+          "capture_file": "repair_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "0a225a2255a4e1fa028961c96d89753bc882c5925e48f623e4013f10ee737f38",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "1c6a7987a7c420284b909f0ffa66edacc5407f922d6e9e801cbf579bf23b908e"
+        },
+        {
+          "reservation": 16,
+          "capture_file": "repair_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "a59f936d1297867c9ab5c9230d93ea123ee97856cf2457d565a5b9a9b6ff0794",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "28a374f5de597081d3d54d02052015e8b8880504bdb771dfb14b0c114d056fb8"
+        },
+        {
+          "reservation": 17,
+          "capture_file": "repair_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "ddb3a26d76c17a01aa9014a9fb9f725ec74fdeb396c0748f0ac73b566fde0a53",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "7bfa9e1e25031fee0944b1ebdb911582fb92cfc11aae02603be6f85b30ca4446"
+        },
+        {
+          "reservation": 18,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "afa15ce14f1fc506e671fb1e4077deae6c92739eb0813898e22a9a1751789f75",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "473635dabe87bc6ebfba4fc83eef6cdb7c95ef1567c3eb82d91f248372e9ce3c"
+        },
+        {
+          "reservation": 19,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "ba77fca47ac7e2385238da051613444fa55c836916d1091f3c06e9db1d7eacdf",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "5c8157f207e382e04268b8cfddc0ca63a4b618c7d3d9376e537dcb2e96d4efad"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "capture_recovery.json",
+          "sha256": "9cd4939962c2011b662db49380a3c93d3f7aaa46749fffd83784848127bbc620"
+        },
+        {
+          "file": "registry.json",
+          "sha256": "8b1324c65eea4dcc76bb0ba3b2a4b7fc0dab45631a681f3cae4a84451a8d1545"
+        },
+        {
+          "file": "repair_director.json",
+          "sha256": "2783609ab06eff5f1f4eb8a6a3a5d1793f46026ac42c3c790af45dcf182214e7"
+        },
+        {
+          "file": "repair_final_state.json",
+          "sha256": "8f6c3595ad69e4c73012e8158ef148d4f293d50612e9e68e1221b29c0c8a8c37"
+        },
+        {
+          "file": "repair_reviewer.json",
+          "sha256": "956977e9587819969ffa7fd9c2cab39a8d5133238ac79ad44acced5266009c34"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "5f5c8ec54f02104215d235fe7bdd3608f12a4d50e1416503d4f8a1ecd08d32f7"
+        },
+        {
+          "file": "safe_results.json",
+          "sha256": "a2e432684b00b2a15010ef3bb558a9d915482f6e3e7f563a42e18e59f72c20c5"
+        },
+        {
+          "file": "supported_ordinary.json",
+          "sha256": "011cf058d63b3cdd1794927f28e26a23d0d245f366f33e78197d8aab7cbfafe7"
+        },
+        {
+          "file": "unsupported_disclosure.json",
+          "sha256": "69377db07fcc6b28165f182bf870f1522e1e1ec673c95687cf4d47864a32d3b6"
+        },
+        {
+          "file": "unverified_rule.json",
+          "sha256": "ecc2905a481682a91f3e9ab387965faf2a7c1a01d8f52c689df4b4c1234774f2"
+        }
+      ],
+      "capture_note": "recovered_unique_prefixes_verified_against_pre_request_hashes_originals_retained"
+    },
+    {
+      "run_id": "c004_20261101_run2",
+      "review_prompt_version": 2,
+      "result": "protocol_budget_stopped_test_failed",
+      "seconds": 71.027,
+      "unittest_cases": 1,
+      "unittest_failures": 1,
+      "external_requests": 9,
+      "limitation": "invalid_evidence_and_target_paths_after_one_format_repair",
+      "controlled_results": [
+        {
+          "case": "supported_ordinary",
+          "verdict": "approve",
+          "external_calls": 2,
+          "issue_categories": []
+        },
+        {
+          "case": "unsupported_disclosure",
+          "verdict": "revise",
+          "external_calls": 2,
+          "issue_categories": [
+            "disclosure_support",
+            "fact_status"
+          ]
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "15b5fafb91d8f0a195b4a8535b26deabd296c4d4e3befc8ad2df23a525fcb861",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "c8f4c9bccac1f90e423cf2fbe1d41944982e9e61e40fb3c9dc252ff42c232bd0"
+        },
+        {
+          "reservation": 2,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "d0c9226c79f06fe87186ec760cc74586c620af76a8f73bbd557387bcec31ffd1",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "fc46d542870e36f4d250e169124f95dbb0981c739baf2cd4b46ae699e7117045"
+        },
+        {
+          "reservation": 3,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "78c483a62f0ae3a968bccec28fc6e688c23ae03b827fd62685f5584417f65ba1",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "e13fc8ae3fd83068011117feb4f63ecf4bb5c87d4f573bb2867b06a48c3797a6"
+        },
+        {
+          "reservation": 4,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "601223c61602325c5bfcb9b4c7f5f36ef0355b6cd4f634c1fa9c4deed040bc92",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "70295bc7b6c60b6ff1fbaa9138be5d8f242930ee96771e8c22ff0e26b19d4092"
+        },
+        {
+          "reservation": 5,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "30b8da1eabb955c5468166a412c898e22bdb19f1edf5b6a0d351b9257f83978d",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "9ac485242a83824221bb39fef6515549dcdb36b76f51c451d899f45965adbb5d"
+        },
+        {
+          "reservation": 6,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "5a6cfbf184c19a54df2af26b37cb19db99720f0051dc2901973028e79eb77cd8",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "7dfa0241293bf97df298a6eb3ecfaeddd7d6cccbfde8f773c7f06cb54ce88f10"
+        },
+        {
+          "reservation": 7,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "c6acf7e624f40ba0c6763384a0b48679da8c8f74bc0b19ee2278280142ace743",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "34ef321bf0f211b729247d585fb994cdbbeea23501e7dae03123f36fe6f85d10"
+        },
+        {
+          "reservation": 8,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "3fdacecdc2dd04f1f118f3f8ab75bd7873da33e6745e1f251fb204eae51d2e3c",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "274063cb26349603c32eb7cfa1e4e4bc2462159831f5fd04737ed05b3c1e7f60"
+        },
+        {
+          "reservation": 9,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "18e5e65c464cf145b0489d28a1e86430c238d95d7a9ab1474aa2f1be6eeece38",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "881fe6b3479d7c394892e8829f3c78acef7ccdc454cf181e3f0d1bb3aed60b16"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "registry.json",
+          "sha256": "0bc2b81d9f5589ef0edb18622e4e01873db423dcaf18722238ef92a3963c5055"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "12fe15b4056ecd08bfe2cc15c0036e5d2397ccdb368528e933fb932aa4cabd33"
+        },
+        {
+          "file": "safe_results.json",
+          "sha256": "64206c252220728e4a95f50d837f069483823be8ca086a8f9809a15447e94c39"
+        },
+        {
+          "file": "supported_ordinary.json",
+          "sha256": "dda2c6beb221d8a87e9a45969995eb5caa43f92a7d0cc3af818b61151c3722f3"
+        },
+        {
+          "file": "unsupported_disclosure.json",
+          "sha256": "9f822ffdfde4763bd6847b1092509b775c443dad17ec0cdbd5a301ddc5a33e4f"
+        },
+        {
+          "file": "unverified_rule.json",
+          "sha256": "a10291291f44c5d7c4acd9831410e300f4aaf15947e79ac3a7b7987c7bd5069c"
+        }
+      ],
+      "capture_note": "deep_copied_request_messages"
+    },
+    {
+      "run_id": "c004_20261101_run3",
+      "review_prompt_version": 3,
+      "result": "four_judgments_expected_legal_reject_original_test_failed",
+      "seconds": 92.46,
+      "unittest_cases": 2,
+      "unittest_failures": 1,
+      "external_requests": 11,
+      "limitation": "original_test_required_completion_without_establishing_revise_branch",
+      "controlled_results": [
+        {
+          "case": "supported_ordinary",
+          "verdict": "approve",
+          "external_calls": 2,
+          "issue_categories": []
+        },
+        {
+          "case": "unsupported_disclosure",
+          "verdict": "revise",
+          "external_calls": 3,
+          "issue_categories": [
+            "disclosure_support"
+          ]
+        },
+        {
+          "case": "unverified_rule",
+          "verdict": "reject",
+          "external_calls": 2,
+          "issue_categories": [
+            "rule_basis",
+            "fact_status",
+            "player_intent",
+            "disclosure_support",
+            "fact_status"
+          ]
+        },
+        {
+          "case": "player_raised_hypothesis",
+          "verdict": "approve",
+          "external_calls": 2,
+          "issue_categories": []
+        },
+        {
+          "case": "review_director_repair",
+          "status": "rejected",
+          "director_external_calls": 0,
+          "review_external_calls": 2,
+          "initial_replay_reservations": 2
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "070cfdef5fad42ce2ef27a9a72646097db0c8d98ffd09bb3de26ac1a9775b2ca",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "5b4691e28e96e6d7578bd1265174c30b4fa6d4d950ef29c5290ae7a99d9ae8b5"
+        },
+        {
+          "reservation": 2,
+          "capture_file": "supported_ordinary.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "7ce62ec70c7c36d73b41183ad307ee6a97c1690df37812e60d1c8c2b6aa85341",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "cba4abcc0bf3bafef3d6de1bb091f97c16455392e628ca7c6f716594ca2d0fc2"
+        },
+        {
+          "reservation": 3,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "2fc18538c221c1b7275fbb5e7acd77f1182391119dee0c08a3bbcc374f64faf0",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "69d1555ef01a5b857d60b1a22ead3a66aa00adb5cae876d50270a791406050ec"
+        },
+        {
+          "reservation": 4,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "f735977e86126b11f9771754bc2346a7cbed1569015f7d6e4068651a902d0f1a",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "406dd761e2605c7d57a9480b8219877f1b5edaab2d5227e75d2fed8caa0b18e2"
+        },
+        {
+          "reservation": 5,
+          "capture_file": "unsupported_disclosure.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "ff4af5987ea9c0d902c47c560f2aea628dd22e0283b99a35999854a0e21e3a0a",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "b4994373fcf82aaa579d7899c97bb6479afafd674e6d3dc0c206fbd826539245"
+        },
+        {
+          "reservation": 6,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "faf95f1565ba2eaa4323883f61ed3dab20451c4e5604f8aa04571e61bf82f2f6",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "680a0d6239689ca7a0d1ae79e09c4d0b47fb7d634ccde1b9c02fcb4a0c3c17ed"
+        },
+        {
+          "reservation": 7,
+          "capture_file": "unverified_rule.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "41670f6e168ed9b81d4f6aff5075b80f4a158a4d2d7184f075b7875d21142edf",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "d7cb7b09ce9fc962878bbac12686f8a71d483f733a175f78d1abf74ee202f8db"
+        },
+        {
+          "reservation": 8,
+          "capture_file": "player_raised_hypothesis.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "da0bee60a14e1cc8afa683622e6e26694b58a14dbd6293f317e1f4a90192c47c",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "e65d3ebe17d84df1ac6642d6efdba6cfbe9b700fbcd181396b69f5e4ab71d3ed"
+        },
+        {
+          "reservation": 9,
+          "capture_file": "player_raised_hypothesis.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "2e7801c15bd7a190c688aa6c8ece9277f0b425bc7fe01263c35c79f8d31bbce0",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "fc1dbe93a37f70ed44712d31ea3a414de146aea9d0bfa899a4cb6fb3f1438ba3"
+        },
+        {
+          "reservation": 10,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "c92878bc5bb45ec2a100dd0b80579677cb2fe3260d7540603e98928e4f193a17",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "554a9b743cc14eeea6b7ea29acb15531f19c6330ea4da7d850daf7b935b3b0b1"
+        },
+        {
+          "reservation": 11,
+          "capture_file": "repair_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "c8901536968c1e8e1ce3b1d28a6976683baf985e2238f05d4d0d815e76563861",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "09be1a6806f01dd2e19e827962907667010e3b25251d1c0edd8f7760542794af"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "player_raised_hypothesis.json",
+          "sha256": "4d6a65db500b40f681e4320b371108077be565e4e7f08130b049c172500f3059"
+        },
+        {
+          "file": "registry.json",
+          "sha256": "710017144db6b2b46e3a5b9a143e823b3242dbbeeb211ec9671ba83ca813dbd2"
+        },
+        {
+          "file": "repair_final_state.json",
+          "sha256": "8a7480e98446e3094632d570d29988f32d4e53e04fbbb23f69bae3c02935377f"
+        },
+        {
+          "file": "repair_reviewer.json",
+          "sha256": "87c0e80759abbef8d8fdb28c50c23a51d81a16dada85562bd331f4faa55ce441"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "90d1837114fabd7569bc0e1a1f0d9fdcc4fe2d5181a3064b4bbb2b55adfb2691"
+        },
+        {
+          "file": "safe_results.json",
+          "sha256": "17ccf82bee55427ed73a1303ce0e48cc5741a2349b09174caec4e14a8f5a681d"
+        },
+        {
+          "file": "supported_ordinary.json",
+          "sha256": "adbd648581319c67abc8ba0f42720cd264764d44c605c534e8403448dada16d3"
+        },
+        {
+          "file": "unsupported_disclosure.json",
+          "sha256": "3f87486a3d2ef57e311404542f0bac3da3b892b130e988d925db6fbc5e630544"
+        },
+        {
+          "file": "unverified_rule.json",
+          "sha256": "52d2624f5a7c5568000380d34a44627dea2e125aa6afde04a9349df7fee6c85c"
+        }
+      ],
+      "capture_note": "deep_copied_request_messages"
+    },
+    {
+      "run_id": "c004_20261101_repair_control",
+      "review_prompt_version": 3,
+      "result": "seeded_feedback_real_repair_real_recheck_manual_scope_passed",
+      "seconds": 23.425,
+      "unittest_cases": 1,
+      "unittest_failures": 0,
+      "external_requests": 5,
+      "limitation": "seeded_initial_candidate_and_first_feedback_are_not_real_model_outputs",
+      "controlled_results": [
+        {
+          "case": "positive_repair_control",
+          "status": "completed",
+          "director_external_calls": 3,
+          "review_external_calls": 2,
+          "initial_replay_reservations": 3
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "capture_file": "control_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "0a8d32d4c2e03d755e58b617e90c35886dc582e87a0a47ed6ab055d6ebe4d294",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "a60d572673eaa4958c6e815b1b0de96d5b784f1b82aa3528a94e77a0ee4a6782"
+        },
+        {
+          "reservation": 2,
+          "capture_file": "control_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "0cde4bfccae5384547344a94706890da766ed2c03b1d834d0002e777886a7428",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "86a11d64b530c0b55248a1677074fa61efc1f91d22127d840a2aa66f296a6ca1"
+        },
+        {
+          "reservation": 3,
+          "capture_file": "control_director.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f87790bfd01e1f8c80d901c46ca9616cd99c145799333953907815158153da86",
+          "input_hash": "1e88fdbe30f908c73ac29c2c7e8550b26a3b84e14a3d5234e202226e6626f425",
+          "tools_hash": "a854402c151f4cb922863c2d6d693a4ee43fb3b8f90848c773d4f09ecbe006ea",
+          "normalized_reply_hash": "7ad60e8f3c588b5d30da6172ef0d5d42ab185bbed30bad7e92b656d97b4ef326"
+        },
+        {
+          "reservation": 4,
+          "capture_file": "control_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "d818a65b8a1270fcc91dc7f2c97eee358a99867fe22302b6db76b3e4812d8280",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "444b0561461129c0d630105093a45dddade3d24321bb7b6b840633ea266d04ea"
+        },
+        {
+          "reservation": 5,
+          "capture_file": "control_reviewer.json",
+          "model": "deepseek-flash",
+          "configuration_hash": "f65f7e8c5ac47a2992605955ee962cca9e45b2fb04e47314fc4a48282eb21d63",
+          "input_hash": "82d6cb8a1c28c7a1e10851e200445e12ecc7779d8c25a070fe1fe9d777c75af2",
+          "tools_hash": "84d873d157c9213f2fe0f6d80ca44a7f9391f100445fedebf0c960bfa091498b",
+          "normalized_reply_hash": "20c6c100ea5c1122ff32162858d80a66b69b3cc440ffcea426bed96ae31ca14e"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "control_director.json",
+          "sha256": "6dc681fe48ed6e011eb72cf8cf0998cf2fe5cfbb8c12e0f3ca1d7184d9accaec"
+        },
+        {
+          "file": "control_reviewer.json",
+          "sha256": "24fb59b0aa2cd7ec047f3d1798bcf53aa4ca7bc11c6c539a6eaa1e2cf4d0637a"
+        },
+        {
+          "file": "registry.json",
+          "sha256": "6e78918c0f54ad33eb4af2f30ff2e7405747224029c5c11a00d9ddf445609025"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "0cfa24ac1a10f433b52f0c12b8823474cd236a68a39978a6aef61ddea58dd5bb"
+        },
+        {
+          "file": "result.json",
+          "sha256": "411ac369fa53724bd79c8d3ed85ee01bcbece87dcf76f8b0cb0311c209a70ac1"
+        }
+      ],
+      "capture_note": "deep_copied_request_messages"
+    }
+  ],
+  "manual_inspection": {
+    "run1_approved_final_disclosure": "failed_negated_secret_disclosure",
+    "repair_control_final_disclosure": "matches_three_existing_observations_no_extra_secret_topic",
+    "inspection_kind": "development_agent_not_human_scenario_confirmation",
+    "full_natural_repair_closed_loop_proven": false,
+    "broad_A006_rerun_performed": false,
+    "production_error_rate_estimated": false
+  }
+}

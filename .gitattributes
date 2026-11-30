@@ -1,0 +1,5 @@
+# The confirmed Kimball bundle checks these source and review bytes.
+/scenes/*.txt text eol=crlf
+/scenarios/drafts/kimball_missing_books/0.1.0-draft.1/*.json text eol=crlf
+/scenarios/rule_proposals/kimball_missing_books/e005d.json text eol=lf
+/docs/施工样例/金博尔失踪与失窃案_完整规则_0.1.0-rules-draft.1_审核.md text eol=lf

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoC Harness · 工具与 Skill 全览</title>
+<style>
+:root{color-scheme:dark;--bg:#101819;--panel:#172225;--panel-hi:#1d2d30;--line:#354749;--ink:#edf1eb;--muted:#a9bcb9;--mint:#87dec5;--amber:#f7c986;--violet:#c9baff;--blue:#a9caff;--green:#bad69f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 74% 0,#263d3c 0%,transparent 48%),var(--bg);color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+a{color:var(--mint)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1410px;margin:auto;padding:34px clamp(16px,4vw,54px) 44px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:24px}
+.eyebrow{color:var(--mint);letter-spacing:.18em;font-weight:650;font-size:11px}
+h1{font-size:clamp(30px,4.3vw,54px);line-height:1.15;margin:8px 0}
+.hero p{margin:0;color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;border:1px solid var(--line);background:#203033;color:var(--muted);font-size:12px;white-space:nowrap}
+.chip strong{color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:clamp(265px,27%,350px) minmax(0,1fr);gap:15px;align-items:start}
+.index,.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.index{position:sticky;top:14px}
+.search{padding:13px;border-bottom:1px solid var(--line)}
+.search label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.search input{width:100%;border:1px solid #48605f;background:#1b2b2e;color:var(--ink);padding:8px 10px;border-radius:8px}
+.search input::placeholder{color:var(--muted)}
+.filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.filters button{border:1px solid #405355;border-radius:6px;background:#1b2b2e;padding:3px 7px;font-size:11px}
+.filters button:hover,.filters button[aria-pressed=true]{background:#304845;color:var(--mint)}
+.index-list{max-height:calc(100vh - 300px);min-height:245px;overflow:auto;padding:5px 10px 11px;scrollbar-width:thin}
+.index h2{margin:10px 3px 4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
+.entry{--tone:var(--mint);width:100%;border:1px solid transparent;background:transparent;text-align:left;display:grid;grid-template-columns:9px minmax(0,1fr);column-gap:9px;border-radius:8px;padding:6px 8px;margin:2px 0}
+.entry::before{content:"";width:6px;height:6px;background:var(--tone);border-radius:2px;margin-top:7px}
+.entry span{display:block;color:var(--muted);font-size:11px}
+.entry code{display:block;color:var(--ink);font-size:12px;overflow-wrap:anywhere}
+.entry:hover,.entry[aria-current=true]{background:#263b3d;border-color:#456562}
+.entry[aria-current=true] code{color:var(--tone)}
+.conditional{--tone:var(--amber)}
+.advanced{--tone:var(--blue)}
+.review,.skill{--tone:var(--violet)}
+.narration{--tone:var(--green)}
+.empty{margin:16px 6px;color:var(--muted)}
+.card{--tone:var(--mint);padding:clamp(15px,2.35vw,29px)}
+.card.conditional{--tone:var(--amber)}
+.card.advanced{--tone:var(--blue)}
+.card.review,.card.skill{--tone:var(--violet)}
+.card.narration{--tone:var(--green)}
+.group{display:inline-flex;color:var(--tone);border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:7px;padding:3px 9px;background:#1f2f31;font-size:12px}
+.card h2{margin:8px 0 1px;font-size:clamp(20px,3.1vw,34px);line-height:1.2;overflow-wrap:anywhere}
+.card h2 code{font-size:inherit}
+.title{font-size:16px;color:var(--tone);margin:0 0 12px}
+.intro{border-left:2px solid #526567;padding-left:12px;margin:14px 0 19px}
+.intro p{margin:3px 0;overflow-wrap:anywhere}
+.intro strong{color:var(--ink);margin-right:8px;font-size:12px}
+.intro p{color:var(--muted)}
+.card h3{margin:20px 0 6px;font-size:15px}
+.card h4{margin:13px 0 4px;color:var(--muted);font-size:13px}
+.parameters{width:100%;border-collapse:collapse;border:1px solid var(--line);background:#1a2729}
+.parameters th,.parameters td{padding:8px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.parameters th{font-size:11px;color:var(--muted);font-weight:650;background:#213236}
+.parameters td{font-size:12px}
+.parameters td:first-child{width:25%}
+.parameters td:nth-child(2){width:33%;color:var(--muted)}
+.parameters code{color:var(--ink)}
+.fieldname{display:block}
+.required{color:var(--amber);font-size:10px}
+.type{color:var(--tone)}
+.constraints{display:block;margin-top:3px}
+.variants,.related{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:5px 9px;color:var(--ink);background:#203134;border:1px solid #48605f;border-radius:7px}
+.pill:hover,.pill[aria-pressed=true]{color:var(--tone);background:#2b4041}
+.link-button{color:var(--tone)}
+.code,.instructions{margin:0;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:#111c1e;white-space:pre-wrap;overflow-wrap:anywhere;color:#dfede6;font:13px/1.65 Consolas,"Microsoft YaHei UI",monospace}
+.instructions{font:14px/1.8 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.card details{margin-top:13px;border:1px solid var(--line);border-radius:8px;background:#1c2a2d}
+.card details summary{cursor:pointer;padding:7px 11px;color:var(--muted);font-size:12px}
+.card details .code{max-height:55vh;overflow:auto;border:none;border-top:1px solid var(--line);border-radius:0 0 7px 7px}
+.footer{display:flex;flex-wrap:wrap;gap:5px 14px;color:var(--muted);font-size:12px;margin-top:15px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.index{position:static}.index-list{min-height:0;max-height:31vh}.hero{align-items:flex-start;flex-direction:column;gap:10px}.counts{justify-content:flex-start}.wrap{padding-top:20px}}
+@media(max-width:460px){.parameters th,.parameters td{padding:6px 5px}.parameters td{font-size:11px}.chip{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">◈ 守秘人工作台 / CAPABILITY INDEX</div>
+      <h1 id="title">工具与 Skill 全览</h1>
+      <p>点击任一条目，查看开放条件、调用参数或完整主持指引。</p>
+    </div>
+    <div class="counts" id="counts"></div>
+  </header>
+  <div class="layout">
+    <aside class="index" aria-label="能力目录">
+      <div class="search">
+        <label for="query">搜索工具、Skill 或参数</label>
+        <input id="query" type="search" placeholder="例如 hidden_check、阶段、evidence" autocomplete="off">
+        <div id="filters" class="filters" role="group" aria-label="筛选能力"></div>
+      </div>
+      <nav id="index-list" class="index-list" aria-label="能力条目"></nav>
+    </aside>
+    <article id="detail" class="card" aria-label="能力详情"></article>
+  </div>
+  <footer class="footer">
+    <span id="protocol"></span>
+    <span>工具声明和 Skill 正文取自当前代码。调用示例使用示意参数。</span>
+    <!--__TURN_FLOW_LINK__-->
+    <!--__NEWER_CATALOG_LINK__-->
+  </footer>
+</main>
+<script type="application/json" id="data">/*__CATALOG_DATA__*/{}</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const catalog = JSON.parse(get("data").textContent);
+const byKey = new Map(catalog.entries.map(entry => [entry.id, entry]));
+const filters = {
+  "全部": Object.keys(catalog.groups), "导演": ["base","conditional","advanced"],
+  ...(catalog.groups.prompt ? {"提示词": ["prompt"]} : {}),
+  "Skill": ["skill"], "审阅": ["review"], "叙述": ["narration"]
+};
+let active = byKey.get(location.hash.slice(1)) || byKey.get("prompt.director") || byKey.get("conditional.hidden_check");
+let variant = 0;
+let filter = "全部";
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function itemButton(text, className, action) {
+  const button = element("button", text, className);
+  button.type = "button";
+  button.addEventListener("click", action);
+  return button;
+}
+
+function renderIndex() {
+  const query = get("query").value.trim().toLowerCase();
+  const matching = catalog.entries.filter(entry => filters[filter].includes(entry.group) && (!query || [
+    entry.name, entry.title, entry.purpose, entry.instructions,
+    ...[...(entry.operations || []), ...(entry.script_operations || [])].map(operation => operation.name),
+    ...Object.keys(entry.variants?.[0]?.function.parameters.properties || {}),
+    ...Object.values(entry.variants?.[0]?.function.parameters.$defs || {}).flatMap(s => Object.keys(s.properties || {}))
+  ].some(text => text?.toLowerCase().includes(query))));
+  const content = document.createDocumentFragment();
+  for (const [group,[label]] of Object.entries(catalog.groups)) {
+    const items = matching.filter(entry => entry.group === group);
+    if (!items.length) continue;
+    const section = element("section");
+    section.append(element("h2", label + " · " + items.length));
+    for (const entry of items) {
+      const button = itemButton(null, "entry " + group, () => open(entry.id, true));
+      button.setAttribute("aria-current", String(entry === active));
+      button.dataset.key = entry.id;
+      const caption = element("div");
+      caption.append(element("code", entry.name));
+      if (entry.name !== entry.title) caption.append(element("span", entry.title));
+      button.append(caption);
+      section.append(button);
+    }
+    content.append(section);
+  }
+  if (!matching.length) content.append(element("p", "没有匹配的工具或 Skill。", "empty"));
+  get("index-list").replaceChildren(content);
+}
+
+function setFilter(value) {
+  filter = value;
+  for (const button of get("filters").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.textContent === filter));
+  }
+  renderIndex();
+}
+
+function open(key, jump = false) {
+  const entry = byKey.get(key);
+  if (!entry) return;
+  if (entry !== active) variant = 0;
+  active = entry;
+  if (location.hash.slice(1) !== key) history.replaceState(null, "", "#" + key);
+  renderDetail();
+  for (const button of get("index-list").querySelectorAll("button")) {
+    button.setAttribute("aria-current", String(button.dataset.key === key));
+  }
+  if (jump && matchMedia("(max-width:780px)").matches) get("detail").scrollIntoView({block:"start"});
+}
+
+function resolving(root, raw) {
+  if (!raw.$ref) return raw;
+  const key = raw.$ref.split("/").at(-1);
+  return {...root.$defs[key], ...Object.fromEntries(Object.entries(raw).filter(([key]) => key !== "$ref"))};
+}
+
+const typeLabels = {object:"对象", array:"数组", string:"字符串", integer:"整数", number:"数值", boolean:"布尔值", null:"空值"};
+function typeLabel(root, raw, seen = []) {
+  if (raw.$ref && seen.includes(raw.$ref)) return "JSON 值";
+  const next = raw.$ref ? [...seen, raw.$ref] : seen;
+  const schema = resolving(root, raw);
+  if (schema.anyOf) return schema.anyOf.map(s => typeLabel(root, s, next)).join(" / ");
+  if (schema.type === "array" && schema.items) return "数组 · " + typeLabel(root, schema.items, next);
+  return typeLabels[schema.type] || "JSON 值";
+}
+
+function constraints(root, raw) {
+  const schema = resolving(root, raw);
+  const value = [];
+  if (schema.enum) value.push("可选 " + schema.enum.join(" / "));
+  if (Object.hasOwn(schema, "const")) value.push("固定 " + JSON.stringify(schema.const));
+  for (const [key, label] of [
+    ["minimum","最小"],["maximum","最大"],["minLength","最短字符"],["maxLength","最长字符"],
+    ["minItems","最少项"],["maxItems","最多项"],["pattern","格式"]
+  ]) if (Object.hasOwn(schema, key)) value.push(label + " " + schema[key]);
+  if (schema.anyOf) {
+    const choices = schema.anyOf.map(branch => constraints(root, branch)).filter(Boolean);
+    if (choices.length) value.push(...choices);
+  }
+  if (Object.hasOwn(schema, "default")) value.push("默认 " + JSON.stringify(schema.default));
+  return value.join(" · ");
+}
+
+function fieldRows(root, raw, prefix="") {
+  const schema = resolving(root, raw);
+  const rows = [];
+  for (const [key,field] of Object.entries(schema.properties || {})) {
+    const path = prefix + key;
+    rows.push({key, path, field, required:schema.required?.includes(key)});
+    const expanded = resolving(root, field);
+    const branches = expanded.anyOf || [expanded];
+    for (const branch of branches) {
+      const item = resolving(root, branch);
+      if (item.properties) rows.push(...fieldRows(root, item, path + "."));
+      if (item.items) {
+        const children = resolving(root, item.items);
+        for (const child of children.anyOf || [children]) {
+          rows.push(...fieldRows(root, child, path + "[]."));
+        }
+      }
+    }
+  }
+  return rows;
+}
+
+function parameterTable(entry, schema, shape) {
+  const table = element("table", null, "parameters");
+  const header = table.createTHead().insertRow();
+  for (const title of ["参数", "类型与约束", "含义"]) {
+    const cell = element("th", title);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const {key,path,field,required} of fieldRows(schema, shape)) {
+    const row = body.insertRow();
+    const name = row.insertCell();
+    name.append(element("code", path, "fieldname"));
+    if (required) name.append(element("span", "必填", "required"));
+    const type = row.insertCell();
+    type.append(element("span", typeLabel(schema, field), "type"));
+    const limit = constraints(schema, field);
+    if (limit) type.append(element("span", limit, "constraints"));
+    const explanation = entry.fields[path] || catalog.fields[key] || field.description;
+    row.insertCell().textContent = explanation || "见工具声明";
+  }
+  return table;
+}
+
+function line(label, value) {
+  const p = element("p");
+  p.append(element("strong", label), document.createTextNode(value));
+  return p;
+}
+
+function relatedButton(id) {
+  return itemButton(byKey.get(id).name, "pill link-button", () => {
+    if (!get("index-list").querySelector('[data-key="' + id + '"]')) {
+      get("query").value = "";
+      setFilter("全部");
+    }
+    open(id);
+  });
+}
+
+function operationDetails(operation, argumentKey = "action") {
+  const details = element("details");
+  details.append(element("summary", operation.name + " · " + operation.title),
+    element("p", operation.purpose), element("p", operation.outcome));
+  for (const variant of operation.variants) {
+    if (operation.variants.length > 1) details.append(element("h4", variant.label));
+    const schema = variant.function.parameters;
+    const example = {[argumentKey]:operation.name, arguments:variant.example || operation.example};
+    details.append(parameterTable(operation, schema, schema),
+      element("pre", JSON.stringify(example, null, 2), "code"));
+  }
+  return details;
+}
+
+function renderDetail() {
+  const card = get("detail");
+  const [group, availability] = catalog.groups[active.group];
+  card.className = "card " + active.group;
+  const name = element("h2");
+  name.append(element("code", active.name));
+  const intro = element("div", null, "intro");
+  intro.append(line("开放方式", availability), line("使用情境", active.purpose));
+  card.replaceChildren(element("span", group, "group"), name);
+  if (active.name !== active.title) card.append(element("p", active.title, "title"));
+  card.append(intro);
+  if (active.group === "prompt") {
+    card.append(element("h3", "实际发送的提示"), element("pre", active.instructions, "instructions"));
+    return;
+  }
+  if (active.group === "skill") {
+    const related = element("div", null, "related");
+    related.append(...active.opens.map(relatedButton));
+    const source = element("a", catalog.directorVersion >= 13 ? "打开源文件（上方显示本版实际指引）" : "打开 SKILL.md 源文件");
+    const folder = "../../../src_test/service/harness/" + active.directory + "/" + active.name + "/";
+    source.href = folder + "SKILL.md";
+    card.append(element("h3", "完整 Skill 指引"), element("pre", active.instructions, "instructions"),
+      source, element("h3", active.operations ? "调用入口" : "配套工具 · Harness 按房间条件提供"), related,
+      element("h3", "加载参数"), element("pre", JSON.stringify({name:active.name}, null, 2), "code"));
+    if (active.operations?.length) {
+      card.append(element("h3", "本 Skill 的程序操作"), ...active.operations.map(operation => operationDetails(operation)));
+    }
+    if (active.script_operations?.length) {
+      card.append(element("h3", "本 Skill 的注册脚本"),
+        ...active.script_operations.map(operation => operationDetails(operation, "script")));
+    }
+    for (const [path, text] of Object.entries(active.references)) {
+      const details = element("details");
+      details.append(element("summary", "参考资料 · " + path),
+        element("pre", text, "code"));
+      card.append(details);
+    }
+    for (const path of active.scripts) {
+      const link = element("a", path);
+      link.href = folder + path;
+      card.append(element("h3", "程序侧脚本"), link);
+    }
+    return;
+  }
+  intro.append(line("执行后", active.outcome));
+  if (active.skill) card.append(relatedButton(active.skill));
+  card.append(element("h3", "参数说明"));
+  if (active.variants.length > 1) {
+    const buttons = element("div", null, "variants");
+    for (const [index,item] of active.variants.entries()) {
+      const button = itemButton(item.label, "pill", () => {
+        variant = index;
+        renderDetail();
+        get("detail").querySelectorAll(".variants button")[index].focus();
+      });
+      button.setAttribute("aria-pressed", String(index === variant));
+      buttons.append(button);
+    }
+    card.append(buttons);
+  }
+  const selected = active.variants[variant];
+  const spec = selected.function;
+  const schema = spec.parameters;
+  for (const shape of schema.anyOf || [schema]) {
+    if (schema.anyOf) card.append(element("h4", resolving(schema, shape).properties?.collection?.const
+      === "investigator_value" ? "分支二 · 调查员单项数值" : "分支一 · 实际记录"));
+    card.append(parameterTable(active, schema, shape));
+  }
+  card.append(element("h3", "调用参数示例"),
+    element("pre", JSON.stringify(selected.example || active.example, null, 2), "code"));
+  const details = element("details");
+  details.append(element("summary", "展开 API 工具声明 · 完整 JSON Schema"),
+    element("pre", JSON.stringify({type:"function",function:spec}, null, 2), "code"));
+  card.append(details);
+}
+
+const skills = catalog.entries.filter(entry => entry.group === "skill").length;
+const prompts = catalog.entries.filter(entry => entry.group === "prompt").length;
+if (prompts) {
+  get("title").textContent = "工具、提示词与 Skill";
+  document.title = "工具、提示词与 Skill · v" + catalog.directorVersion;
+  get("query").previousElementSibling.textContent = "搜索工具、提示词、Skill 或参数";
+}
+for (const [count,label] of [[catalog.entries.length - skills - prompts,"项工具（按角色计）"],
+                            [skills,"个 Skill"], [prompts,"项提示词"]].filter(([count]) => count)) {
+  const chip = element("span", null, "chip");
+  chip.append(element("strong", count), document.createTextNode(label));
+  get("counts").append(chip);
+}
+get("protocol").textContent = "导演协议 v" + catalog.directorVersion
+  + (catalog.experimental ? " · 测试版" : " · 正式版") + " · 独立审阅协议 v" + catalog.reviewVersion;
+get("query").addEventListener("input", renderIndex);
+window.addEventListener("hashchange", () => open(location.hash.slice(1)));
+get("filters").append(...Object.keys(filters).map(label => itemButton(label, null, () => setFilter(label))));
+setFilter("全部");
+renderDetail();
+</script>
+</body>
+</html>

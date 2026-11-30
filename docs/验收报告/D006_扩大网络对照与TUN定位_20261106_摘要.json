@@ -1,0 +1,281 @@
+{
+  "verification": "D006_expanded_unauthed_transport_and_TUN_path_comparison",
+  "date": "2026-11-06",
+  "additional_probe_items": 150,
+  "failures": 9,
+  "failure_leaf_counts": {
+    "SSLEOFError": 8,
+    "TimeoutError": 1
+  },
+  "groups": [
+    {
+      "experiment": "http",
+      "group": "api_fresh",
+      "attempts": 12,
+      "outcomes": {
+        "response": 11,
+        "transport_failed": 1
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "http",
+      "group": "api_reuse",
+      "attempts": 12,
+      "outcomes": {
+        "response": 12
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "http",
+      "group": "deepseek_site",
+      "attempts": 4,
+      "outcomes": {
+        "response": 4
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "http",
+      "group": "python_site",
+      "attempts": 4,
+      "outcomes": {
+        "response": 3,
+        "transport_failed": 1
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "api.deepseek.com_auto",
+      "attempts": 2,
+      "outcomes": {
+        "tls_established": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "api.deepseek.com_tls12",
+      "attempts": 2,
+      "outcomes": {
+        "tls_established": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "www.deepseek.com_auto",
+      "attempts": 2,
+      "outcomes": {
+        "tls_established": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "www.deepseek.com_tls12",
+      "attempts": 2,
+      "outcomes": {
+        "transport_failed": 1,
+        "tls_established": 1
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "www.python.org_auto",
+      "attempts": 2,
+      "outcomes": {
+        "tls_established": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "www.python.org_tls12",
+      "attempts": 2,
+      "outcomes": {
+        "tls_established": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "raw_interface",
+      "group": "api_real_ip_os_route",
+      "attempts": 12,
+      "outcomes": {
+        "response": 12
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "raw_interface",
+      "group": "api_real_ip_pinned_physical",
+      "attempts": 12,
+      "outcomes": {
+        "response": 12
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_physical",
+      "attempts": 16,
+      "outcomes": {
+        "response": 15,
+        "transport_failed": 1
+      },
+      "not_valid_as_physical_control": true
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_tun",
+      "attempts": 16,
+      "outcomes": {
+        "response": 13,
+        "transport_failed": 3
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "native_dns",
+      "attempts": 16,
+      "outcomes": {
+        "response": 14,
+        "transport_failed": 2
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "preconnect_interface",
+      "group": "preconnect_physical",
+      "attempts": 16,
+      "outcomes": {
+        "response": 16
+      },
+      "not_valid_as_physical_control": false
+    },
+    {
+      "experiment": "preconnect_interface",
+      "group": "system_tun",
+      "attempts": 16,
+      "outcomes": {
+        "response": 16
+      },
+      "not_valid_as_physical_control": false
+    }
+  ],
+  "failures_metadata": [
+    {
+      "experiment": "http",
+      "group": "api_fresh",
+      "seconds": 0.172,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "http",
+      "group": "python_site",
+      "seconds": 1.219,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "tls",
+      "group": "www.deepseek.com_tls12",
+      "seconds": 5.0,
+      "leaf_type": "TimeoutError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_physical",
+      "seconds": 1.421,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_tun",
+      "seconds": 1.437,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_tun",
+      "seconds": 0.532,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "fixed_ip_tun",
+      "seconds": 1.5,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "native_dns",
+      "seconds": 3.109,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    },
+    {
+      "experiment": "matched_httpx",
+      "group": "native_dns",
+      "seconds": 2.172,
+      "leaf_type": "SSLEOFError",
+      "stage": "TLS_before_HTTP_send",
+      "valid_physical_control": false
+    }
+  ],
+  "model_calls": 0,
+  "credentials_sent": false,
+  "global_network_settings_changed": false,
+  "tls_certificate_verification": true,
+  "model_precharges_remain": 25,
+  "confirmed_facts": [
+    "native DNS uses synthetic198.18 addresses",
+    "target routes traverse active Meta Tunnel",
+    "effective explicit HTTP proxies empty",
+    "all new observed failures during TLS before HTTP send",
+    "corrected same-client same-requested-IP-SNI controls verified source interfaces;16/16 responses in each arm"
+  ],
+  "not_established": [
+    "which TUN rule or upstream node used",
+    "proxy is root cause",
+    "provider is root cause",
+    "old three model failures all same cause",
+    "network is fixed"
+  ],
+  "invalid_interface_comparison": {
+    "experiment": "matched_httpx",
+    "group": "fixed_ip_physical",
+    "items": 16,
+    "reason": "installed HTTPcore applies socket_options after create_connection; exclude as preconnect physical evidence"
+  },
+  "next_required_context": "active proxy client name and corresponding connection/log/rule evidence",
+  "evidence_sha256": {
+    "d006-transport-expanded-http-20261106-1.json": "3d2fc90112500a5992a9d8aab176a46662bd3745944de205827ca80d7e5f5113",
+    "d006-transport-expanded-tls-20261106-1.json": "92adbca2f83a4f21d6aa65c0debd20206feea82a53a569af4b9e402b5da28270",
+    "d006-transport-public-dns-20261106-1.json": "7c4f67383bfae0f0dce98740b0811df87a5571bb711c18731a5df3e535f7b971",
+    "d006-transport-interface-pairs-20261106-1.json": "1350cd46ef190f0ababb62ee7f2f51ace5f83ede56f4178b0d705ffc7e62ed17",
+    "d006-transport-matched-httpx-20261106-1.json": "3c75fdb64d7d4166c6ee39136c581e2fc41a39399dc57a98bb636894fd4a08d7",
+    "d006-transport-preconnect-interface-20261106-1.json": "5ebe64ff210cff11d93f49d69a3321cf1347e8be3c3d34ce9cddc25825c38b14",
+    "d006-transport-routes-20261106-1.json": "a6f6a2bc238a1f690e166855a6f214bed0c3326ff29c8344dcd32ef8d16e489f"
+  },
+  "installed_connect_tcp_source_sha256": "fbc01ee983545066bcfcf56be34774914d8a6377d42c5ce3d485a75d49af9d71"
+}

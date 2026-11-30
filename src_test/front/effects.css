@@ -1,0 +1,10 @@
+.effects-tools{border-bottom:1px solid var(--line);padding:10px 0;color:var(--muted);font-size:12px}.effects-tools summary{cursor:pointer}.effects-options{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-top:12px}.effects-options label{display:flex;align-items:center;gap:6px}.effects-options input{width:auto;margin:0;accent-color:#b8a36a}.effects-options p{flex-basis:100%;margin:0;font-size:11px}.effect-records{display:flex;gap:10px;flex-wrap:wrap;max-height:150px;overflow:auto;margin:0 0 16px}.effect-card{border:1px solid rgba(186,166,111,.22);background:rgba(186,166,111,.04);display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:12px;max-width:100%}.effect-value{font:28px Georgia,serif;color:#d7c694}.effect-caption,.effect-result{color:#a5af9e}.effect-note{color:#cbbd94;background:none;border:0;text-align:left;cursor:pointer;font:inherit}.scene-resource{color:#cbbd94;font-size:12px;margin-top:8px}.effects-error{font-size:12px;color:#cbbd94}.play[data-scene="archive-night"] .narrative{background:radial-gradient(ellipse at 30% 0%,rgba(77,104,113,.16),transparent 65%),#101c17}.play[data-scene="archive-interior"] .narrative{background:radial-gradient(ellipse at 55% 0%,rgba(174,132,55,.14),transparent 65%),#101c17}@media(max-width:650px){.effect-records{max-height:125px}.effect-card{padding:8px;gap:8px}.effects-tools{font-size:11px}}@media(prefers-reduced-motion:reduce){.effect-card,.scene-heading{animation:none!important;transition:none!important}}
+
+.roll-result-summary{white-space:pre-line}
+
+.effect-records-panel{margin:0 0 16px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted)}
+.effect-records-panel>summary{cursor:pointer;padding:7px 0;font-size:12px;line-height:1.8;color:#cbbd94}
+.effect-records-panel>summary::marker{color:var(--gold)}
+.effect-records-panel>summary small{margin-left:12px;color:var(--muted);font-size:10px}
+.effect-records-panel>summary:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.effect-records-panel>.effect-records{margin:12px 0 0}

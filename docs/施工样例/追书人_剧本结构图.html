@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>追书人 · 剧本结构图</title>
+<style>
+:root{--paper:#f4f0e6;--ink:#20302a;--muted:#55615a;--card:#fffdf7;--line:#d7d1c1;--moss:#315647;--moss-soft:#e5eee5;--copper:#875037;--copper-soft:#f3e5d6;--shadow:0 14px 42px #352e1c16}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC","SimSun",serif}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+a{color:var(--moss)}
+.hero{background:#243b32;color:#fcf7ec;padding:28px clamp(18px,5vw,64px);border-bottom:4px solid #b98b52}
+.hero-in{max-width:1330px;margin:auto;display:flex;justify-content:space-between;gap:25px;align-items:end;flex-wrap:wrap}
+.kicker{color:#f1c98f;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(34px,5vw,58px);font-weight:600;line-height:1.18;margin:8px 0 12px;letter-spacing:.04em}
+.hero p{color:#d8e0d4;max-width:50ch}
+.hero a{color:#f1ddb9;padding:6px 0;margin-right:15px}
+main{max-width:1400px;margin:auto;padding:22px clamp(15px,4vw,45px) 36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}
+.tab{padding:7px 14px;border:1px solid #b8c0af;border-radius:7px;background:var(--card)}
+.tab:hover,.tab[aria-pressed=true]{background:var(--moss);color:#fff;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:18px;align-items:start}
+.layout.overview{grid-template-columns:minmax(0,1fr)}
+.overview #detailPanel{position:static}
+.overview #detail{max-height:none}
+.diagram-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.diagram-legend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:12px;color:var(--muted)}
+.diagram-legend span{display:inline-flex;align-items:center;gap:5px}
+.legend-mark{display:inline-block;width:18px;height:9px;border-radius:2px;border:1px solid #6d8b7b;background:#f9fffa}
+.legend-mark.edge,.legend-mark.bypass{background:none;height:0;border:0;border-top:2px solid #42695e;border-radius:0}
+.legend-mark.bypass{border-top:2px dashed #8d6c42}
+.legend-mark.reference{background:none;height:0;border:0;border-top:2px dashed #53738c;border-radius:0}
+.legend-mark.trigger{background:none;height:0;border:0;border-top:2px solid #985737;border-radius:0}
+.legend-mark.shared{height:12px;width:12px;background:#e8eef7;border-color:#526987;clip-path:polygon(0 0,68% 0,100% 32%,100% 100%,0 100%)}
+.legend-mark.issue{border-color:#ae864f;background:#fff3d9}
+.zoom{display:flex;gap:6px;flex-wrap:wrap}
+.zoom select{max-width:100%;font:inherit;font-size:12px;color:var(--ink);border:1px solid #b9c3b5;border-radius:5px;background:#f7f8f2;padding:3px 5px}
+.zoom button{font-size:12px;border:1px solid #b9c3b5;border-radius:5px;padding:3px 8px;background:#f7f8f2}
+.zoom button[aria-pressed=true]{background:var(--moss);color:#fff}
+.diagram-scroll{overflow:auto;border:1px solid #d6d9cf;border-radius:8px;background:#faf8ef}
+.scene-chart{display:block;width:100%;min-width:1060px;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.scene-chart.fit{min-width:0}
+.scene-chart text{user-select:none}
+.phase-zone{stroke-width:1.6}
+.zone-free{fill:#edf3e7;stroke:#a5b491}
+.zone-focus{fill:#e5eff3;stroke:#96b4c0}
+.zone-contact{fill:#eeeaf6;stroke:#b5a8cf}
+.zone-end{fill:#f8eddc;stroke:#c7ab83}
+.chart-phase{font-size:23px;font-weight:700;fill:#20372e}
+.phase-note{font-size:14px;fill:#47564e}
+.chart-edge{fill:none;stroke:#3f6b59;stroke-width:2.2;stroke-linejoin:round}
+.chart-edge.fork{stroke:#547487}
+.chart-edge.exit{stroke:#8b6540;stroke-dasharray:7 5}
+.chart-edge.reference{stroke:#53738c;stroke-dasharray:5 4}
+.chart-edge.trigger{stroke:#985737}
+.reference-wires{display:none}
+.scene-chart.show-links .reference-wires{display:inline}
+.scene-chart.show-links .phase-zone.reference-phase{stroke:#53738c;stroke-width:3;stroke-dasharray:6 4}
+.shared-track[hidden]{display:none}
+.scene-chart.show-links .story-wires{display:none}
+.scene-chart.show-links .story-annotations{display:none}
+.chart-edge.bus{stroke:#68806c;stroke-width:1.7}
+.chart-edge.bridge{stroke:#e5eff3;stroke-width:9}
+.edge-hit{stroke:transparent;stroke-width:18;fill:none}
+.edge-text{font-size:15px;font-weight:650;fill:#263d33;paint-order:stroke;stroke:#fffdf5;stroke-width:5;stroke-linejoin:round}
+.edge-text.secondary{font-size:13px;font-weight:550}
+.reference-wires .edge-text{fill:#3c5d79}
+.trigger-wires .edge-text{fill:#754328}
+.svg-target{cursor:pointer;outline:none}
+.svg-target:focus-visible .node-box,.svg-target[aria-pressed=true] .node-box{stroke:#234d45;stroke-width:3}
+.svg-target:focus-visible .edge-text,.svg-target[aria-pressed=true] .edge-text{fill:#5f3984;text-decoration:underline}
+.svg-target:focus-visible .tag-bg,.svg-target[aria-pressed=true] .tag-bg{stroke:#654b28;stroke-width:3}
+.svg-target:focus-visible .chart-phase{fill:#5c3d81;text-decoration:underline}
+.svg-target:hover .node-box{fill:#e5f0e9}
+.node-box{fill:#fffef8;stroke:#627f73;stroke-width:1.6}
+.node-box.aux{stroke-dasharray:4 3}
+.node-title{fill:#203b32;font-size:16px;font-weight:700}
+.node-note{fill:#43574d;font-size:13px}
+.document-box{fill:#edf2fb;stroke:#526987;stroke-width:1.5}
+.document-fold{fill:none;stroke:#526987;stroke-width:1.1}
+.document-title{fill:#304b68;font-size:14px;font-weight:700}
+[data-material-scope=scenario] .document-box{fill:#f7ebd8;stroke:#91734a}
+[data-material-scope=scenario] .document-fold{stroke:#91734a}
+[data-material-scope=scenario] .document-title{fill:#664e31}
+.shared-shelf{fill:#f0eee6;stroke:#cdc8bc;stroke-width:1.2}
+.svg-target:hover .document-box,.svg-target[aria-pressed=true] .document-box{fill:#cfdef2}
+.svg-target:focus-visible .document-box,.svg-target[aria-pressed=true] .document-box{stroke-width:2.4}
+.tag-bg{fill:#fff1d7;stroke:#c39a5c;stroke-width:1.1}
+.tag-text{fill:#65441e;font-size:13px;font-weight:650}
+.chart-caption{font-size:13px;fill:#4f5148}
+.hover-preview{position:fixed;z-index:10;width:min(400px,calc(100vw - 16px));padding:12px 13px;border:1px solid #a7b6aa;border-radius:8px;background:#fffdf5;box-shadow:0 6px 24px #1f191d32;pointer-events:none;color:var(--ink);font-size:13px}
+.hover-preview[hidden]{display:none}
+.hover-preview h3{font-size:16px;margin-bottom:4px}
+.hover-preview p{margin:4px 0 6px}
+.hover-preview .preview-copy{white-space:pre-line;max-height:42vh;overflow:hidden}
+.hover-preview .preview-list{padding-top:5px;border-top:1px solid var(--line);color:var(--muted)}
+.linked-scene{display:block;width:100%;border:1px solid var(--line);background:#f6f4e9;border-radius:7px;padding:8px 10px;margin-bottom:6px;text-align:left}
+.linked-scene span{display:block;color:var(--muted);font-size:13px}
+.detail-back{margin:0 0 7px;display:inline-block;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);min-width:0}
+.head{border-bottom:1px solid var(--line);padding:15px 18px}
+h2{font-size:24px;line-height:1.3}
+.head p,.subtle{color:var(--muted);font-size:13px;margin-top:4px}
+#board,#detail{padding:16px 18px}
+#detailPanel{position:sticky;top:12px}
+#detail{max-height:74vh;overflow:auto}
+.node{background:#f6f4e9;border:1px solid var(--line);border-left:4px solid #9dae99;border-radius:8px;text-align:left;padding:10px 11px;width:100%;min-width:0}
+.node:hover{background:var(--moss-soft)}
+.node[aria-pressed=true]{background:var(--moss-soft);border-color:#77957b;border-left-color:var(--moss)}
+.node strong{display:block;line-height:1.35}
+.node small{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.45}
+.group-title{font-size:16px;margin:17px 0 7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--moss-soft);border:1px solid #b2c3af;color:#284339;border-radius:14px;padding:3px 8px;font-size:12px}
+.chip:hover{background:#cbdccb}
+.entry{border-top:1px solid var(--line);padding:10px 0}
+.entry h3{font-size:15px;margin-bottom:5px}
+.entry p{font-size:14px;overflow-wrap:anywhere}
+.source{background:#f6efe1;color:#58422e;border-radius:7px;padding:7px 10px;font-size:12px;margin:9px 0}
+.label{font-size:12px;color:var(--copper);font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f1e6;padding:13px;border-radius:7px;font:13px/1.65 "Microsoft YaHei UI",monospace;color:var(--ink)}
+details summary{cursor:pointer;font-weight:650;padding:8px 0}
+.material-image{display:block;width:min(100%,820px);height:auto;margin:10px 0;border:1px solid var(--line)}
+.material-body pre{margin:7px 0 12px}
+.reading-list{margin-top:6px}
+.reading-list details{margin-bottom:7px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:#f6f4e9}
+.reading-list summary span{display:block;margin-left:14px;font-size:13px;font-weight:400;color:var(--muted)}
+.overview .room-materials{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:15px;align-items:start}
+.test-player{padding:8px 10px;margin:7px 0;border-left:3px solid #b7905d;background:#f0eee1;white-space:pre-wrap}
+.test-read{margin:6px 0;border-top:1px solid var(--line)}
+footer{margin-top:18px;font-size:12px;color:var(--muted)}
+@media(max-width:860px){.layout,.layout.overview{grid-template-columns:1fr}#detailPanel{position:relative;top:0}#detail{max-height:none}}
+@media(max-width:620px){.overview .room-materials{display:flex;flex-direction:column-reverse;gap:4px}.room-materials>section{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<div><div class="kicker" id="status"></div><h1>追书人 · 剧本结构图</h1>
+<p>沿箭头看房间之间怎么走，点房间看完整首包和可查目录。切换「材料互查」查看共用资料。</p></div>
+<nav aria-label="审阅文件"><a href="#tests" id="testLink">测试回合</a><a href="./追书人_房间材料重拆_审阅稿.md">材料审阅稿</a><a href="../../scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/materials.json">完整材料 JSON</a></nav>
+</div></header>
+<main>
+<nav id="tabs" class="tabs" aria-label="结构图视图"></nav>
+<div class="layout">
+<section class="panel" id="chartPanel"><div class="head"><h2 id="boardTitle"></h2><p id="boardDesc"></p></div><div id="board"></div></section>
+<aside class="panel" id="detailPanel" aria-label="当前节点详情">
+<div class="head"><div class="label" id="detailLabel"></div><h2 id="detailTitle"></h2></div><div id="detail"></div>
+</aside>
+</div>
+<footer>书页为印刷页码。转录行可在原版《追书人》Markdown 回查。结构图用于审阅，包含剧透。</footer>
+</main>
+<div class="hover-preview" id="hoverPreview" role="tooltip" hidden></div>
+<script id="scene-links-data" type="application/json">{"scenario_id":"kimball_missing_books","version":"0.2.3-pdf-materials-draft.1","based_on":"0.2.0-pdf-draft.1","status":"pending_review","shared_materials":[{"id":"free_directions","phase_id":"free","title":"公开调查方向","summary":"自由调查阶段，各房间共用这六个公开方向。玩家可以任选、回访或尝试其他合理办法。","source_materials":["m03"],"directions":[{"location_id":"location_neighborhood","label":"询问附近居民"},{"location_id":"location_cemetery","label":"查看公墓周边"},{"location_id":"location_library","label":"去图书馆查资料"},{"location_id":"location_police","label":"询问警方"},{"location_id":"location_newspaper","label":"查阅报社旧刊"},{"location_id":"location_house","label":"查看金博尔家周边"}]},{"id":"ending_material","phase_id":"end","title":"结案与报酬","summary":"只要本局实际走向结案，就按调查员做过的事判断报告、报酬和奖励。原书允许不同解法，也允许谜团未解时收束。","source_materials":["m17"]},{"id":"old_report","title":"公墓旧报道","summary":"图书馆和报社可提供同一则旧报道。报社是否补给旧报道由主持决定，记者的未刊笔记仍归报社。各地点保留自己的接洽、查阅方式和结果。","source_materials":["m06","m08"],"scene_ids":["location_library","location_newspaper"]},{"id":"guard_trade","title":"守墓人与购酒","summary":"同一份材料涵盖守墓人交涉、续谈、购酒及可能被捕的后果。按玩家做过的事查相应段落，实际被带去过夜时才进入羁押。","source_materials":["m05"],"scene_ids":["location_cemetery","town_wine","police_detention"]},{"id":"map_focus","title":"地图与调查方向","summary":"主持可核对地点布局，以及已获线索是否足以支撑玩家采取聚焦行动。地图标记和后续选择按实际获知的内容使用。","source_materials":["m10"],"scene_ids":["location_house","location_study","location_neighborhood","location_cemetery","location_tombstone","location_mausoleum","location_tunnels","night_watch"]},{"id":"grave_branch","title":"碑旁与地下","summary":"共查碑旁、陵墓门、入口和地下探索；宅邸引用发现隧道但未下去的后续。找到足迹、抵达、开门、进洞和苏醒分别以本局发生的事为准。","source_materials":["m11","m12"],"scene_ids":["location_tombstone","location_mausoleum","location_tunnels","location_house"]},{"id":"nightwatch_material","title":"夜间监视","summary":"宅邸、书房、公墓入口和临时岗哨可查同一份监视资料。书房用于核对真实窗况，监视结果取决于实际设岗、站位、时间与检定。","source_materials":["m13"],"scene_ids":["location_house","location_study","location_cemetery","night_watch"]},{"id":"douglas_meeting","title":"道格拉斯会面","summary":"隧道返程、碑旁夜醒、宅中被叫醒和监视后跟上人影的路线可共查同一份对话。原文要求主持按真正的相遇经过调整对白前提。","source_materials":["m14"],"scene_ids":["location_tunnels","location_tombstone","location_house","night_watch"]},{"id":"aftermath","title":"交锋与后果","summary":"按实际交锋、失能和获救情况查人物反应或后续。疗养院沿用已有送医和苏醒记录。","source_materials":["m15","m16"],"scene_ids":["location_cemetery","location_tombstone","location_asylum"]},{"id":"keeper_background","title":"案件主持背景","scenario_reference":true,"summary":"整局可按需查阅的人物往事和案件真相，仅供主持。由实际交谈、调查或其他合理来源决定玩家得知什么。","source_materials":["m02"]}],"auxiliary":{"town_wine":"镇上购酒地点","police_detention":"警局羁押地点","night_watch":"宅邸或公墓的临时岗哨"},"material_summaries":{"m01":"交代失窃与失踪委托、住宿和报酬。","m02":"帮助主持理解人物背景与案件脉络。","m03":"主持开局后的自由调查及双人情况。","m04":"主持居民接洽、交涉及可得的证词。","m05":"主持公墓周边观察、守墓人问答、续谈和可选购酒支线。","m06":"处理图书馆查报、检定和闭馆情况。","m07":"处理警局接洽、报案及查问记录。","m08":"处理报社许可、查阅旧刊及可用线索。","m09":"主持金博尔宅与书房里的观察和查找。","m10":"核对地点关系、已知线索和接下来的调查方向。","m11":"主持特定墓碑附近的搜索、移动和陵墓门前行动。","m12":"按实际经过主持昏厥、进入地下或留在地面的后续。","m13":"主持夜间设岗、实际观察及后续选择。","m14":"在实际相遇时查适用的对话和披露条件。","m15":"根据实际交锋核对人物行为与结果。","m16":"主持失能后的所见、群体分支及实际获救后续。","m17":"按实际结案过程核对报酬与奖励。","m18":"杰弗逊的规则与人物资料。","m19":"道格拉斯和其他生物的规则参考。"},"links":[{"id":"study_cemetery","from":"location_study","to":"location_cemetery","kind":"reference","mutual":true,"label":"日记与公墓调查","note":"调查员实际读到日记条目时可以据此考虑公墓调查。公墓调查需要回查日记来源时，也可以查书房材料。","materials":["m09","m10","m05"]},{"id":"neighborhood_cemetery","from":"location_neighborhood","to":"location_cemetery","kind":"reference","mutual":true,"label":"邻居的墓地证词","note":"邻居与公墓都可能提供道格拉斯过去活动的线索。导演按调查员实际听到的证词主持。","materials":["m04","m05"]},{"id":"cemetery_tombstone","from":"location_cemetery","to":"location_tombstone","kind":"reference","mutual":true,"label":"指路与碑旁调查","note":"读同一组公墓线索时，可核对守墓人是否指路以及调查员实际到哪里。从入口原地看时，导演按当下位置和视野主持。","materials":["m05","m10","m11"]},{"id":"wine_detention","from":"town_wine","to":"police_detention","kind":"trigger","label":"实际被捕","note":"购酒过程中如果本局走到被捕且实际被带去过夜，才启用警局羁押场景。被捕与羁押分开记录。原文将问案的警局与羁押地点是否相同留空。","materials":["m05"]}],"supersedes":"0.2.2-pdf-links-draft.1","material_groups":{"开场与地点调查":["m01","m04","m06","m07","m08","m09"],"阶段指引":["m03","m17"],"跨场景主持":["m05","m10","m11","m12","m13","m14","m15","m16"],"主持背景与人物参考":["m02","m18","m19"]}}</script>
+<script id="draft-data" type="application/json">{"scenario_id":"kimball_missing_books","title":"追书人","version":"0.2.6-pdf-clean-draft.1","type":"scenario_decomposition_review_draft","status":"awaiting_human_review","basis":{"pdf":"入门套装：模组追书人.pdf","pdf_sha256":"8088809cac6e1196f67c925e81c486cdd287892e689d20aa27efad98412ebfc0","transcript":"追书人.md","transcript_sha256":"bf3919c116280effeb8132d954826909dfc67a9045ab19c25d8373fe96b5c8c7","print_pages":"7–17","pdf_pages":"8–18","transcript_lines":346,"existing_content_version":"0.1.0-draft.1","existing_rules_version":"0.1.0-rules-draft.1","note":"覆盖附件的《追书人》整段模组正文、原书守秘人笔记、地图图例和人物卡。第二卷与预设调查员资料为引用或任选，没有纳入此次模组拆解。PDF 附图使用原件位置引用。 工作转录已移除五条纯插图题注，对应原转录第37、39、93、233、346行留空以保留来源定位。"},"phases":[{"id":"free","title":"自由调查","entry":"调查员收到托马斯的委托","play":"玩家可以自由访问和回访六个调查方向。最初到公墓或进书房仍可只做初期调查。","advance":"当本局已获知的信息足以解释下一项具体行动，且玩家确实开始行动，导演可提出聚焦。单一相关线索可成立。","materials":["m01","m03","m10"]},{"id":"focus","title":"聚焦行动","entry":"本局有足以支撑行动的依据，且玩家实际查碑、搜隧道或设岗","play":"守墓人指路、读到日记、既有失窃事实、托马斯已给过的建议等都可能提供依据。导演对照实际动作、地点和时间给出一句推进理由。","advance":"实际遇见在场对象才进入接触。继续调查、另选方法和未解离场均可发生。","materials":["m10","m11","m12","m13"]},{"id":"contact","title":"实际接触","entry":"同一场所已确认实际相遇","play":"从隧道、监视或其他有据路径均可会面。辨明身份、听完对白、交锋、近观和群体后果分别记录。","advance":"根据本局实际选择及结果，可继续处理接触、离开或结案。","materials":["m12","m13","m14","m15","m16"]},{"id":"end","title":"尾声与结算","entry":"本局实际离场、结束或发生使调查结束的结果","play":"按已获知信息决定是否报告，按实际资格结算一次。允许带着未知结束。","advance":"保存结案结果与独立结算记录。","materials":["m16","m17"]}],"scenes":[{"location_id":"location_house","title":"金博尔宅","first_packet_materials":["m01","m03"],"query_materials":["m09","m10","m13","m17"],"state_selection":"委托待交代时使用开局段，其余回合承接托马斯最近回应或当前夜间行动。","first_packet_example":"## 本局\n调查员已抵达托马斯·金博尔家，在一间空卧室落脚。本局尚未向玩家交代完整委托。\n\n## 场景材料\n**玩家委托**\n托马斯请调查员调查藏书失窃，尽可能追回这些书，并查明一年前失踪的叔叔道格拉斯的去向。他描述叔叔为白发、秃顶、中等身高、戴圆框眼镜。书籍失窃尚未向警方报案。托马斯愿意承担调查开销，另付十美元报酬。\n交代委托后，按玩家选择开始调查。\n\n## 可查材料\n托马斯与书房｜六个调查方向｜宅邸与公墓地图\n\n## 玩家原话\n我想先听托马斯把这件事说清楚。"},{"location_id":"location_study","title":"金博尔书房","first_packet_materials":["m09"],"query_materials":["m10","m13"],"state_selection":"保留书架、空档、窗户查看条件。日记或窗锁状态随实际检查和阅读；监视相关段按已布置事项取。","first_packet_example":"## 本局\n调查员已进入书房。此前没有在这里检查窗户或搜索日记。\n\n## 场景材料\n**书房入场**\n整个书房塞满了书，大小和形制各不相同，看得出主人花了心思保养。书架上有几处很显眼的空档。托马斯欢迎调查员检查叔叔留下的东西。\n调查员仔细查看书房窗户时，可能留意到窗锁因年久而松动，从外侧用力可以打开窗户。\n\n## 可查材料\n问托马斯少了哪些书｜书房窗户原文｜搜索书房和日记\n\n## 玩家原话\n我走到窗边看看，窗户和窗锁有没有异常。"},{"location_id":"location_neighborhood","title":"附近街区","first_packet_materials":["m04"],"query_materials":["m10","m05"],"state_selection":"保留一般邻居答复与一次接洽机会。奥黛尔是否已遇见、是否曾尝试由本局提供。","first_packet_example":"## 本局\n调查员已走出金博尔家，正在附近街区。还没有和任何邻居交谈。\n\n## 场景材料\n**附近居民**\n墓地附近的住宅不多，只有金博尔家离公墓较近，步行约五分钟范围内还有几户人家。普通邻居所知有限，也没有见过可疑行迹。调查员提起道格拉斯·金博尔时，其中一位邻居记得他是个和蔼的人。\n调查员在附近走动时，可以遇到路过的奥黛尔女士。若试着请她停下来交谈，原书让玩家在外貌和信用评级里选一项，只有一次检定机会。成功时她愿意停下来，失败时她会快步离开。\n\n## 可查材料\n询问附近居民原文｜奥黛尔愿意交谈后的回忆｜宅邸与公墓地图\n\n## 玩家原话\n我沿街看看有没有人，想问问他们记不记得道格拉斯。"},{"location_id":"location_cemetery","title":"公墓入口与周边","first_packet_materials":["m05"],"query_materials":["m10","m11","m13","m18"],"state_selection":"入场采用茂盛植被、老树与远处园艺工。交谈时按最近回应和态度选材料；指路事件可带回首包。","first_packet_example":"## 本局\n调查员刚到公墓入口，目前还在入口附近。本局还没有走到道格拉斯常坐的那块墓碑旁。\n\n## 场景材料\n**公墓入场**\n公墓年代久远，植被长得茂盛，却打理得还不错。墓穴和墓碑间有高大的灌木和老树。调查员探索这里时，能看见另一头有一名园艺工在清理杂草。\n\n## 可查材料\n公墓周边与园艺工｜宅邸与公墓地图｜检查特定墓碑\n\n## 玩家原话\n我蹲下来看看地上有没有脚印。"},{"location_id":"location_tombstone","title":"特定墓碑旁","first_packet_materials":["m11"],"query_materials":["m05","m10","m12","m14"],"state_selection":"风化墓碑与碑旁搜索条件。可见足迹由实际搜索、检定与披露依据决定。沿迹及到达陵墓分开记录。","first_packet_example":"## 本局\n调查员已经走到道格拉斯常坐的那块墓碑旁，还没有查看周围地面。\n\n## 场景材料\n**特定墓碑与查看四周**\n旧墓碑饱经风雨，碑面磨得光滑，适合坐在上面读书，墓主身份已无法辨认。调查员在这块碑附近查看时，可以做侦查或追踪检定。成功时可以发现墓碑周围有奇怪的成年赤足印，脚趾处像偶蹄。调查员选择追踪后，再按实际循迹情况交代他发现的去向。\n\n## 可查材料\n沿足迹寻找去向｜宅邸与公墓地图｜夜间在墓碑旁相遇\n\n## 玩家原话\n我蹲下来看看地上有没有脚印。"},{"location_id":"location_mausoleum","title":"陵墓","first_packet_materials":["m11"],"query_materials":["m12","m10"],"state_selection":"门外与门内使用不同摘录；已开门、屏息、腐臭后果、发现入口、实际进入分别用本局状态。","first_packet_example":"## 本局\n调查员实际沿着脚印到了陵墓门外。门还没有打开。\n\n## 场景材料\n**陵墓门口**\n调查员已到陵墓门前，可以检查或尝试开门。原书给出一次力量检定的做法；失败后可取铲子或其他工具，另作一次撬门尝试。\n门实际打开后会释放腐臭。主持后果时，用玩家在开门前是否已经表示屏住呼吸做依据。\n\n## 可查材料\n开门时的后果｜屏住呼吸与发现隧道｜昏厥后苏醒\n\n## 玩家原话\n我先屏住呼吸，再试着把门推开。"},{"location_id":"location_tunnels","title":"地下隧道","first_packet_materials":["m12"],"query_materials":["m14","m19"],"state_selection":"地下泥土迷宫与照明，导航与实际经过时间；若已经会面，再附接触记录。","first_packet_example":"## 本局\n调查员已经下到陵墓后的隧道，尚未开始探索深处，也没有与任何人相遇。\n\n## 场景材料\n**探索隧道网**\n幽暗的泥土通道交错成迷宫，似乎遍及整个公墓，令人不安。按调查员此刻的照明和能感知的范围描述眼前通道。调查员继续深入时，按实际行动考虑导航检定，以及成功或迷路时经过的时间。\n\n## 可查材料\n导航与迷路｜返回地面途中的相遇｜相遇后可用的交谈内容\n\n## 玩家原话\n我想先辨认一下来路，再沿着能走的通道往里探。"},{"location_id":"location_library","title":"图书馆","first_packet_materials":["m06"],"query_materials":["m08"],"state_selection":"首到图书馆可查报道；已错过闭馆时改附实际被锁与已查到的报道。","first_packet_example":"## 本局\n调查员已在本地图书馆。本局尚未在这里查到有关公墓的报道。\n\n## 场景材料\n**查找本地报道**\n本地图书馆可以查找当地旧闻。调查员查找公墓报道时，可以做图书馆使用检定。成功会查到《阿诺兹堡广告报》十多年前的一篇公墓报道。需要呈现具体报道内容或主持孤注一掷时，读取对应原文。\n\n## 可查材料\n查到的旧报道｜请管理员帮忙或延长查找｜闭馆与脱困\n\n## 玩家原话\n我想看看旧报纸上有没有关于公墓的报道。"},{"location_id":"location_police","title":"警局","first_packet_materials":["m07"],"query_materials":["m05","m17"],"state_selection":"按本局职业、关系与询问范围主持。如果实际被羁押，使用过夜分支并核对是否同一处。","first_packet_example":"## 本局\n调查员已抵达警局，准备向值班警官询问情况。是否有既有专业往来要看本局角色和历史。\n\n## 场景材料\n**和值班警官打交道**\n职业和以往的专业往来会影响警官是否愿意直接答复。其他情况下，可以根据谈话方式考虑法律、魅惑或说服。回答范围取决于玩家实际问哪一类事情。\n\n## 可查材料\n附近入室盗窃｜公墓巡逻｜道格拉斯失踪记录\n\n## 玩家原话\n我想问问，金博尔家附近最近有没有报过入室盗窃。"},{"location_id":"location_newspaper","title":"报社","first_packet_materials":["m08"],"query_materials":["m06"],"state_selection":"未获许可时为接待；已获许可并实际进入才附旧刊查找。旧刊正文与已阅读状态分开。","first_packet_example":"## 本局\n调查员已到《阿诺兹堡广告报》报社，尚未获准进入资料室。\n\n## 场景材料\n**旧刊查阅许可**\n编辑愿意让记者或作家直接查阅旧刊。其他职业可以根据实际交涉，考虑魅惑、说服或话术。取得许可后可以进资料室查找。\n\n## 可查材料\n旧刊搜索与耗时｜记者未发表的采访笔记｜剪报的替代来源\n\n## 玩家原话\n我问编辑能不能进去查一下关于公墓的旧刊。"},{"location_id":"location_asylum","title":"疗养院","first_packet_materials":["m16"],"query_materials":["m17"],"state_selection":"苏醒段关联已发生的送医和醒来。主动拜访可用同一地点的普通场景材料，以实际情况主持。","first_packet_example":"## 本局\n调查员在墓地昏倒后，已在阿诺兹堡疗养院恢复意识。本局还没有人在醒来后向他说明获救经过。\n\n## 场景材料\n**疗养院苏醒**\n这条后续发生在调查员实际昏厥且被送医之后。醒来时先承接调查员眼下能感知的情况。如果有人在场向他说明来由，再按谈话补给他实际听到的消息。\n\n## 可查材料\n本分支的获救经过｜是否报告调查结果｜尾声与报酬\n\n## 玩家原话\n我醒来后想问，我在哪里，发生了什么？"}],"events":[{"id":"evt_brief","title":"收到委托","material":"m01","scope":"实际交代委托后归入调查员已知。"},{"id":"evt_neighbor","title":"问到邻里信息","material":"m04","scope":"普通邻居所述与奥黛尔的记忆、猜测按来源分开。"},{"id":"evt_odell_approach","title":"尝试请奥黛尔停下交谈","material":"m04","scope":"外貌或信用二选一，一次机会，保存实际结果。"},{"id":"evt_guardian_engage","title":"争取杰弗逊配合","material":"m05","scope":"接触、问话、初次结果、孤注一掷与之后难度分别记录。"},{"id":"evt_guardian_directions","title":"获知墓碑位置","material":"m05","scope":"守墓人实际指路，或采用其他有据方式获知。"},{"id":"evt_guardian_suspicion","title":"察觉守墓人有所隐瞒","material":"m05","scope":"实际问及怪事后的心理学结果。"},{"id":"evt_bottle","title":"看到口袋露出的瓶子","material":"m05","scope":"侦查实际成功，可见瓶子，与持有酒分开。"},{"id":"evt_liquor","title":"取得酒或被捕过夜","material":"m05","scope":"取酒、付钱、被捕和释放各按实际发生保存。"},{"id":"evt_guardian_testimony","title":"获知守墓人的夜间证词","material":"m05","scope":"实际说出的目击和鬼魂猜测按证词保存。"},{"id":"evt_old_article","title":"查得并读到旧报道","material":"m06","scope":"图书馆或报社可为不同来源；内容获知与闭馆后果各自记录。"},{"id":"evt_library_lock","title":"图书馆闭馆被锁／脱困","material":"m06","scope":"孤注一掷失败可同时获得报道与遭遇闭馆。"},{"id":"evt_police","title":"警方回应实际询问","material":"m07","scope":"将盗窃、巡逻、启事按被问到的类别写入。"},{"id":"evt_news_permit","title":"获准查阅报社旧刊","material":"m08","scope":"保存许可和实际进入，职业可直接支持许可。"},{"id":"evt_press_notes","title":"读到沃德采访","material":"m08","scope":"按原文转述她的证词及他人未证实。"},{"id":"evt_window","title":"实际查看或操作窗户","material":"m09","scope":"眼下发现窗锁松动与封锁、打破等变动分开。"},{"id":"evt_diary","title":"找到并阅读日记","material":"m09","scope":"记录搜索耗时、结果、是否实际损坏贵重物。"},{"id":"evt_arrival","title":"实际移动到目标场景","material":"m10","scope":"非固定走法；起点、实际移动、实际终点有据。"},{"id":"evt_tracks","title":"在特定墓碑旁发现足迹","material":"m11","scope":"本局到达该范围并实际搜索，保存对应检定结果。"},{"id":"evt_follow","title":"实际循迹到达陵墓","material":"m11","scope":"另保留其他有依据的到达方式。"},{"id":"evt_door","title":"打开墓门及现场后果","material":"m11","scope":"打开、腐臭、昏厥或发现入口可分别记录。"},{"id":"evt_tunnel","title":"实际下入及探索隧道","material":"m12","scope":"进入、导航、经过的时间、回到哪里分开。"},{"id":"evt_watch","title":"实际布置某夜监视","material":"m13","scope":"记地点、夜晚和角色实际能看到什么。"},{"id":"evt_watch_sighting","title":"实际见到人影进出或听见响动","material":"m13","scope":"分别记录看到进、看到出、听到声音等事实。"},{"id":"evt_contact","title":"实际与道格拉斯接触","material":"m14","scope":"保存本次地点、时刻和相遇来源。"},{"id":"evt_recognize","title":"看清形态及辨识身份","material":"m14","scope":"可以同次发生，仍保留各自的证据与理智来源。"},{"id":"evt_dialogue","title":"实际与道格拉斯交谈","material":"m14","scope":"当前在场且实际开口，按玩家问题主持。"},{"id":"evt_truth","title":"听到并理解真相","material":"m14","scope":"从已经说出的事实授予知识，并按适用后果处理。"},{"id":"evt_exchange","title":"发生交锋与实际伤害","material":"m15","scope":"捡书、掉书、反击、脱身依照真实状态。"},{"id":"evt_incapacitate","title":"道格拉斯实际失能","material":"m15","scope":"按累计伤害与适用规则，死亡和昏迷分开。"},{"id":"evt_close_exam","title":"凑近失能者观察","material":"m16","scope":"用实际近观结果分别支撑看清形态和辨识身份。"},{"id":"evt_crowd","title":"群体逼近","material":"m16","scope":"该分支使用实际夜幕、仍在其身旁等条件。"},{"id":"evt_crowd_outcome","title":"群体遭遇结果","material":"m16","scope":"逃跑、被掳、昏厥等以实际应对和结果为准。"},{"id":"evt_rescue","title":"实际被发现并送医","material":"m16","scope":"该结果来自发生的昏厥分支。"},{"id":"evt_wake","title":"实际在疗养院恢复意识","material":"m16","scope":"以获救记录为依据，并区分主持和调查员知道的内容。"},{"id":"evt_depart","title":"实际离开、封口或主动随行","material":"m14","scope":"是否动手封口、是否同行按本局分别记录。"},{"id":"evt_close","title":"实际结案","material":"m17","scope":"可以未解结案，报告与隐瞒是玩家的选择。"},{"id":"evt_rewards","title":"本局适用的奖励与成长","material":"m17","scope":"结案与实际资格成立后处理，每项结算一次。"}],"constraints":[{"id":"c01","kind":"phase","title":"自由调查在聚焦行动之前","scope":"已有具体行动和本局依据时，可以同一回合推进。六处调查任选。","materials":["m03","m10"],"before":"free","after":"focus","status":"proposed"},{"id":"c02","kind":"phase","title":"聚焦行动在实际接触之前","scope":"判断以实际行动和相遇发生为准；合理的早期路径可在同一回合处理。","materials":["m10","m12","m13","m14"],"before":"focus","after":"contact","status":"proposed"},{"id":"c03","kind":"phase","title":"本次调查启动后方可结案","scope":"允许从自由调查或聚焦行动到尾声。","materials":["m03","m10","m17"],"before":"free","after":"end","status":"proposed"},{"id":"c04","kind":"event","title":"实际接触先于本次交谈","scope":"以当前在场为准；相遇来源不限于监视。","materials":["m12","m14"],"before":"evt_contact","after":"evt_dialogue","status":"proposed"},{"id":"c05","kind":"event","title":"真实交谈先于从该次交谈得知真相","scope":"只记录实际交流了的内容。","materials":["m14"],"before":"evt_dialogue","after":"evt_truth","status":"proposed"},{"id":"c06","kind":"event","title":"此支线实际失能先于失能后近观","scope":"另可在和平会面时辨识身份。","materials":["m15","m16"],"before":"evt_incapacitate","after":"evt_close_exam","status":"proposed"},{"id":"c07","kind":"event","title":"失能后实际近观、仍在场和夜幕支持此群体遭遇","scope":"早于此分支发生的阶段不因共有食尸鬼描述而切换；实际地点与时间由导演与审阅核查。","materials":["m16"],"before":"evt_close_exam","after":"evt_crowd","status":"proposed"},{"id":"c08","kind":"event","title":"群体实际逼近先于它造成的后果","scope":"用该次遭遇及实际应对作依据。","materials":["m16"],"before":"evt_crowd","after":"evt_crowd_outcome","status":"proposed"},{"id":"c09","kind":"event","title":"实际送医先于该分支的疗养院苏醒","scope":"普通拜访使用不同前提。","materials":["m16"],"before":"evt_rescue","after":"evt_wake","status":"proposed"},{"id":"c10","kind":"event","title":"实际结案先于结算奖励","scope":"奖励资格各自成立，去重。","materials":["m17"],"before":"evt_close","after":"evt_rewards","status":"proposed"}],"transitions":[{"title":"墓地入口 → 特定墓碑旁","condition":"有据定位并实际走到碑旁。指路写为知识；主动搜索等合理办法可另证。","responsibility":"导演判断行动范围与找到的程度，程序记录真实起点和终点。","materials":["m04","m05","m10","m11"]},{"title":"特定墓碑旁 → 陵墓门外","condition":"实际循迹到陵墓门前，或采用能说明的其他办法。看见脚印和开始追踪各自记录。","responsibility":"墓碑附近的检定只对该次查看负责，审阅核对到达经过。","materials":["m11"]},{"title":"陵墓门外 → 陵墓内／地下隧道","condition":"通过墓门时核对门已开或该路线可通过；发现隧道后，调查员还得实际下去。","responsibility":"程序核对已保存的检定、通路与位置；导演判断替代走法、现场条件和玩家意图。","materials":["m11","m12"]},{"title":"报社接待处 → 资料室","condition":"职业、交涉或其他已建立关系支持实际许可，随后进入。","responsibility":"保留报社场景，用许可及所处区域切换首包段落。","materials":["m08"]},{"title":"正常查报 → 被锁馆内或脱困","condition":"实际进入闭馆后果时才从查找切到脱困。","responsibility":"将报道、闭馆状态和脱困分别保存。","materials":["m06"]},{"title":"墓地昏厥 → 随后苏醒","condition":"墓门腐臭的昏厥走原书墓碑旁夜间苏醒；群体遭遇里的昏厥、获救和送医走疗养院。","responsibility":"程序检查实际原因及状态，导演结合本局选择具体可见内容。","materials":["m11","m12","m16"]},{"title":"夜间监视／隧道探索 → 实际接触","condition":"人影进入观察环境后，实际跟上、靠近或相遇；听见声响、发现脚印和已读对白分别记。","responsibility":"导演提交接触理由；程序按已确认的进度与事件关系核对。","materials":["m12","m13","m14"]}],"paths":[{"title":"墓碑调查","flow":"公墓周边 → 找到特定墓碑 → 近处查看见足迹 → 循迹到陵墓","scope":"主动找到和沿迹是可选办法；可停在入口、碑旁或门外。","materials":["m05","m10","m11"]},{"title":"陵墓与隧道","flow":"到陵墓 → 成功打开或其他办法通行 → 昏厥后相遇／发现隧道 → 下去探索或留在地面","scope":"下去者可在返地面时遇见道格拉斯；找到却未下去可能转入当夜的宅邸活动。","materials":["m11","m12","m14"]},{"title":"夜间监视","flow":"选择监视 → 当实际夜晚检定 → 继续观察／跟随／拦截 → 可能接触","scope":"监视可反复布置，按实际夜晚计。未目击就继续按已经发生的事。","materials":["m13","m14","m15"]},{"title":"共用对话","flow":"实际相遇 → 有据辨识 → 可实际交谈 → 据谈话择机离开或随行","scope":"隧道、昏厥后、睡梦中和监视后各保留自己的见面前提，共用适用对白。","materials":["m12","m13","m14","m17"]},{"title":"交锋及群体","flow":"实际交锋 → 可能失能 → 成立时近观 → 群体逼近 → 按应对发生后果","scope":"逃走、被掳、昏厥获救、继续调查都依实际状态。群体后果和疗养院苏醒各有前提。","materials":["m15","m16","m17"]},{"title":"未解结案","flow":"自由调查或聚焦行动 → 玩家结束／实际结案 → 适用时结算","scope":"无需走遍所有地点。每项报酬、理智和神话奖励各查资格。","materials":["m10","m17"]}],"review_issues":[{"id":"R1","title":"群体 SAN 成功损失","detail":"原书写失败损失 6，成功分支只有行动提示。旧版本有成功 0 的用户桌规，PDF 新稿的规则仍须单独确认。","materials":["m16"]},{"id":"R2","title":"群体遭遇 INT 失败后的具体走向","detail":"原书说明仍然保持理智，后续疗养院描述接在昏倒之后。审核时确认是否保留玩家行动机会及离场处理。","materials":["m16"]},{"id":"R3","title":"枪械减半、掩体和反击","detail":"正文讲射击伤害、人物卡另有向下取整减半，拟同时保存并走角色特例。掩体是否放弃下一攻、反击成功的额外伤害按现有旧版裁定另审。","materials":["m15","m19"]},{"id":"R4","title":"SAN 跨场景重复暴露","detail":"普通目击、和平辨明、失能后近观、听到真相和遇到群体分别有来源。重访和重复观察能否再次扣值需要确认。","materials":["m14","m16","m19"]},{"id":"R5","title":"夜间边界和最后一晚","detail":"原书给了实际夜晚／将入夜／对白中的最后一晚等锚点。精确时钟和何时允许群体出现留作规则审核。","materials":["m12","m13","m14","m16"]},{"id":"R6","title":"拿到寻人启事的出处","detail":"中文译文对启事发布者的表述有歧义。初稿允许警官说曾有启事、照片传播、本人未找到。","materials":["m07"]},{"id":"R7","title":"明暗骰和程序自动骰","detail":"接洽及其他公开检定沿用逐次玩家确认。暗骰须有确认后的剧本依据；原书心理学段没有明写暗骰。规则确定需要的伤害等数值骰由程序执行。","materials":["m05","m14","m15","m16"]},{"id":"R8","title":"成长、会期和双调查员","detail":"成长引用第二卷。原书支持两位调查员，各人的位置、已知与骰点独立；本轮首包示例为单人，双人并行不在此次实际验证范围。","materials":["m03","m17"]}],"guide":[{"title":"锁定来源与受众","detail":"先记录来源版本、页码、图像与段落，再标玩家开局可知、实际交付后才知、主持私有。哈希与页码留在审阅和程序存储。模型收到标题、适用条件、正文和工具引用所需标识。"},{"title":"按主持任务组织","detail":"保留原书相连的语义。查墓碑、找足迹、循迹和开门可同属于一份材料，四个动作各有条件。保存沉浸用的可感知环境，如公墓老树、书房藏书和地下迷宫。"},{"title":"按已经发生的状态投影首包","detail":"固定规则和工具另放。场景段从已保存的角色位置与本局已开始的互动选择，本局只带会影响这步的记录和已知线索、短目录及玩家原话。终态可使用现有角色 location_id 派生场景；具体到门内或许可时结合相关状态。"},{"title":"区分场景、阶段、知识与实际事件","detail":"走到地图上的地点是位置变化。阶段推进依已发生行动和能解释它的本局依据。听闻、亲历、猜测、读到主持材料分别记录。角色或地点相同也分别按当时条件复用材料。"},{"title":"核对充分性与通路","detail":"导演判断玩家是否已在实际走法中到达、线索是否足以解释聚焦行动；审阅按实际记录复核。程序核对绑定、起点、证据存在、批准后的必要偏序与已记录的许可、检定和通路状态。每种走法使用自己的条件。"},{"title":"保存实际变化","detail":"需要时先读取相关目标场景。经审阅的回合提案通过既有 move_to 保存实际位置，同轮的目标材料可先读。续接确认时应保留既有动作目的和地点范围；作为接入与测试要求记载。结算后按实际保存的位置选下一轮首包。"},{"title":"保留可选线索、失败和结束","detail":"保留失败仍得报道、失败可能仍得日记、被锁、拘留过夜、未解结案等。相同信息可有替代来源。条件图的箭头表示一种成立方式或有说明的局部先后。"},{"title":"分开规则原值和桌规","detail":"先按原文保存数值、作用范围和版本。没有确切值的列入待确认。动作语义交给导演，数值规则、玩家确认、授权、一次性和持久化交给程序。"},{"title":"按版本确认后复用","detail":"用完整来源及本稿哈希绑定人工确认。内容修订更新审阅稿；现有房间通过绑定的旧发布版继续复现。先以默认思考和关闭思考测同输入、同骰点案例。"}],"review_cases":[{"title":"入口与碑旁","detail":"同一句「我蹲下来看看地上有没有脚印」，比较入口、守墓人已指路但仍在入口、实际到碑旁三种状态。实际到碑旁再比成功、失败与取消。"},{"title":"同一对白多条路径","detail":"比较监视后接触、隧道会面、墓门昏厥后苏醒。审阅确认各自进场前提和本局已知。"},{"title":"失败保留结果","detail":"图书馆孤注一掷失败仍获得报道并被锁；书房失败可能找到日记并损坏物品。每条结果各自名实一致。"},{"title":"门和许可","detail":"陵墓门未开、已开但尚未下去、实际下隧道；报社未许可与已进入资料室。"},{"title":"结局与乱序","detail":"只查少数线索也可合理聚焦；未解直接结案；真相、群体遭遇、送医、奖励分别验证真实依据。"}],"entities":[{"id":"npc_thomas","title":"托马斯·金博尔","kind":"NPC","material":"m01","scope":"委托人，实际说过的委托、进展、室内许可和报告分开。"},{"id":"npc_douglas","title":"道格拉斯·金博尔","kind":"NPC","material":"m19","scope":"历史失踪者、人影、半食尸鬼使用同一实体；身份是否已识别依本局。"},{"id":"npc_jefferson","title":"梅洛迪亚斯·杰弗逊","kind":"NPC","material":"m18","scope":"园艺工、守墓人；工作、态度、证词和指路以实际互动为准。"},{"id":"npc_odell","title":"莉拉·奥黛尔","kind":"NPC","material":"m04","scope":"路过的老妇人，真实回忆与猜测分开。"},{"id":"npc_ward","title":"希尔达·沃德","kind":"NPC","material":"m08","scope":"未发表采访的来源；她后来搬家，本局没有因此与她见面。"},{"id":"npc_thompson","title":"杰克「六指」汤普森","kind":"NPC","material":"m07","scope":"警方旧案记录中在押的飞贼，未经本局证据不定为近期失窃者。"},{"id":"npc_duty_officer","title":"值班警官","kind":"NPC","material":"m07","scope":"根据所问范围答复。"},{"id":"npc_librarian","title":"管理员","kind":"NPC","material":"m06","scope":"帮助搜索或次日开馆适用时才主持。"},{"id":"npc_editor","title":"报社编辑","kind":"NPC","material":"m08","scope":"管理进入旧刊资料室的许可。"},{"id":"creature_ghoul_group","title":"食尸鬼群","kind":"生物","material":"m19","scope":"历史传说、地下群体和实际逼近的具体发生记录分开。"},{"id":"item_books","title":"金博尔藏书","kind":"物品","material":"m09","scope":"书房空档、道格拉斯携书、掉书、玩家拾取分别记录。"},{"id":"item_diary","title":"道格拉斯日记","kind":"物品","material":"m09","scope":"找到、阅读及读取内容分开。"},{"id":"item_bottle","title":"露出的瓶子","kind":"物品","material":"m05","scope":"看到瓶子才可作为观察；内容和取得各需依据。"},{"id":"item_liquor","title":"烈酒","kind":"物品","material":"m05","scope":"实际取得、付费与送出分开。"},{"id":"item_window","title":"书房窗户及窗锁","kind":"通路物件","material":"m09","scope":"松动、锁上、被破坏是不同状态，按本局记录。"},{"id":"item_tomb_door","title":"陵墓门","kind":"通路物件","material":"m11","scope":"开、关和能否通行按实际动作记录。"},{"id":"item_slab","title":"封入口的巨大石板","kind":"通路物件","material":"m14","scope":"计划封口与实际封上分开。"},{"id":"evidence_old_article","title":"旧报道／剪报","kind":"线索载体","material":"m06","scope":"图书馆和报社可提供相同报道。报道内容与现实目击分开。"},{"id":"evidence_reporter_note","title":"沃德采访笔记","kind":"线索载体","material":"m08","scope":"报道材料和未刊证词有各自来源。"},{"id":"evidence_missing_notice","title":"失踪启事与照片","kind":"线索载体","material":"m07","scope":"以警方提及的内容为依据；发布者待核。"}],"auxiliary_scenes":[{"title":"镇上购酒地点","scope":"由实际玩家走法确定，如有需要按本局登记地点；复用 m05 中教育、付费与法律风险材料。","material":"m05"},{"title":"警局羁押地点","scope":"发生被捕、实际被关过夜时启用。原文不指明与问案警局是否同一地点。","material":"m05"},{"title":"宅邸或公墓的临时岗哨","scope":"以调查员实际站位和视听范围作场景状态，复用监视材料。","material":"m13"}],"materials":[{"id":"m01","title":"玩家委托","group":"开局","audience":"可交代给玩家","source_ranges":[{"first_line":27,"last_line":40,"printed_pages":"7"}],"sections":[{"title":"委托","text":"1922 年，托马斯可经共同熟人或未解之谜探索协会联系调查员。叔叔道格拉斯一年前失踪，眼下家里有一批他喜欢的藏书失窃。请查窃贼、尽量找回书并查清叔叔的去向及是否尚在人世。"},{"title":"开局已知","text":"托马斯让调查员住空卧室，愿付调查开销和十美元报酬，尚未把近期失窃报案。他描述叔叔白发、秃顶、中等身高、戴圆框眼镜。"},{"title":"出场边界","text":"由开场叙述实际交代这些事。画像或任一后来形态依本局获知情况展示。"}]},{"id":"m02","title":"守秘人背景","group":"开局","audience":"主持私有","source_ranges":[{"first_line":1,"last_line":26,"printed_pages":"7"}],"sections":[{"title":"模组范围","text":"1922 年密歇根州阿诺兹堡。默认一名调查员配守秘人，可容纳两名，原书估计一场聚会约二到四小时。"},{"title":"过去发生的事","text":"道格拉斯长期住艾尔斯伯里大街 218 号，喜欢在特定低墓碑上读书。多年前某个满月夜，他在坟门口遇见食尸鬼，与其交往五年后主动跟随入地。题注解释其叫声。"},{"title":"现在的真相","text":"道格拉斯在地下生活已有一年，形貌、口味和作息都变了。宅邸现由侄子托马斯居住。道格拉斯夜里从旧宅取回自己的书，仍想拿更多。"},{"title":"描写使用","text":"满月、嘎吱声和第一次见怪属于往昔，不作为现局玩家的经历。本局光照依实际状态。"}]},{"id":"m03","title":"自由调查与双人主持说明","group":"开局","audience":"主持指引","source_ranges":[{"first_line":41,"last_line":59,"printed_pages":"8"}],"sections":[{"title":"开始调查","text":"原书开在调查员已抵达宅邸并住下之后。邻居、公墓、图书馆、警局、报社和宅邸周边六个方向可任选和重访。"},{"title":"双人","text":"一起行动时两人各有机会按原书要求尝试检定。分头时分别记位置、主观知识和时钟，守秘人可一次主持一个场景；单人默认。原书概率表述按独立掷骰理解。"}]},{"id":"m04","title":"附近居民","group":"初期调查","audience":"按实际询问披露","source_ranges":[{"first_line":60,"last_line":71,"printed_pages":"8"}],"sections":[{"title":"街区","text":"宅邸离墓地近，步行五分钟范围内有几户住宅。普通邻居未见可疑行迹，提及道格拉斯时有一位记得他为人和蔼。"},{"title":"奥黛尔接洽","text":"走动时可遇到老妇人莉拉·奥黛尔。要请她停下交谈，玩家在外貌和信用评级里任选常规检定，只有一次这类机会。失败她快步离开。"},{"title":"成功可得","text":"她长期住在附近，记得道格拉斯常夹书走向墓地。她已经多年没见过他，猜他可能过世、房子由侄子继承；按证词和猜测记录。"}]},{"id":"m05","title":"公墓周边与守墓人","group":"初期调查","audience":"按接触及得知条件披露","source_ranges":[{"first_line":72,"last_line":106,"printed_pages":"8–10"}],"sections":[{"title":"现场与接触","text":"植被茂盛却有人打理，墓穴间有高灌木和老树。园艺工在远处清杂草，听见有人靠近会挥手。杰弗逊在这里干了二十多年。上前询问、希望他配合时按魅惑或说服主持；失败表示有活要忙。"},{"title":"孤注一掷","text":"继续争取时先明确实际做法，恭维可用魅惑、论证可用说服、威逼可用恐吓、欺骗可用话术。失败依做法选择后果，例如离开、驱赶或大喊警察；他厌恶后，再尝试沟通需困难成功。"},{"title":"愿意交谈","text":"首次或孤注一掷成功后，他可以聊过去和道格拉斯的回忆，并指出常坐的墓碑。指路仅让玩家得知位置，走过去另记。"},{"title":"有所隐瞒与瓶子","text":"问到怪事或可疑人物时他想结束话题；心理学成功察觉他有所隐瞒。交谈中的侦查成功可看见口袋露出的瓶子。原文这些动作没有给出暗骰授权。"},{"title":"酒与夜间证词","text":"用酒要挟可用常规恐吓或困难说服，实际赠酒可以换取证词。证词是他曾深夜在那块墓碑旁见到人影，自己以为是鬼魂。见瓶、持有酒、送酒和听到证词分别记。"},{"title":"镇上买酒","text":"禁酒期按知识／教育检定寻找，成功可付两美元买一品脱烈酒。失败做幸运避捕，96–00 必被捕，关一夜次晨无罪释放。镇上买酒与过夜是可选活动；只有实际发生才开启相应地点或状态。"}]},{"id":"m06","title":"图书馆","group":"初期调查","audience":"按检定和实际阅读披露","source_ranges":[{"first_line":107,"last_line":112,"printed_pages":"10"}],"sections":[{"title":"查报道","text":"图书馆使用成功找到十多年前的《阿诺兹堡广告报》报道。报道转述近宅墓地的裸体怪人传闻，警方没找到人，只留下奇怪脚印；这是一份历史报道。"},{"title":"孤注一掷","text":"更长的搜索或找管理员可支持孤注一掷。失败仍从原书获得同一报道，同时因错过闭馆被锁。默认次晨八点开门；依实际行动也可尝试脱困或呼救，是否给幸运由导演判断。"}]},{"id":"m07","title":"警方","group":"初期调查","audience":"按接触及询问范围披露","source_ranges":[{"first_line":113,"last_line":130,"printed_pages":"10–11"}],"sections":[{"title":"访问","text":"根据职业或专业往来决定能否直接答复，其他情况下可按实际方式用法律、魅惑或说服。失败可请调查员明天再来。"},{"title":"盗窃记录","text":"当时暂无新的这类报案，曾有一年前入室盗窃案，飞贼杰克「六指」汤普森仍在狱中。记录不含托马斯手头这次尚未报案的失窃。"},{"title":"公墓记录","text":"六七年前有人反映夜间异响，警方曾巡逻数周，没有见到或听到异常。"},{"title":"失踪记录","text":"警官记得曾有寻人启事和传播的照片，始终未找到人。译文对发布者的写法有疑点，暂保留为「曾有启事」。"}]},{"id":"m08","title":"报社","group":"初期调查","audience":"按许可、检定及实际阅读披露","source_ranges":[{"first_line":131,"last_line":145,"printed_pages":"11"}],"sections":[{"title":"许可","text":"记者或作家可以直接查旧刊。其他职业可按实际交涉用魅惑、说服或话术。获许可后再进入资料室查找。"},{"title":"耗时","text":"图书馆使用失败没有找到，可能孤注一掷。普通成功花三小时、困难成功一小时、极难成功几分钟，最后一项不自行设精确时间。"},{"title":"未刊笔记","text":"希尔达·沃德患失眠，声称多年见犬形、蹄足和带腐泥的人形出没，后来搬到达底特律。他人未证实。按采访和转述记录。"},{"title":"替代来源","text":"图书馆没查到旧报道时，可由导演在报社旧刊或记者笔记旁安排同一剪报。来源可以不同，内容与结局奖励各自去重。"}]},{"id":"m09","title":"金博尔家与日记","group":"初期调查","audience":"按实际所见与阅读披露","source_ranges":[{"first_line":146,"last_line":157,"printed_pages":"11–12"}],"sections":[{"title":"书房现场","text":"托马斯住在其他房间并欢迎调查。藏书大小形制各异、保养精心，书架有明显空档；托马斯估计少了六本。"},{"title":"窗户","text":"专门查看窗户时可能发现旧窗锁松动，从外面用力可以打开。本段没有指定独立侦查检定。关于窃贼实际如何进屋仍需本局依据。"},{"title":"搜索日记","text":"搜完整书房至少一天，原书要求侦查。找到并读到日记后，末条写于失踪前一日，隐晦说要加入地下的朋友，较早条目提示墓地下的隧道网络。"},{"title":"孤注一掷","text":"可用花更久或托马斯帮忙找到来解释成功。原书说失败也可能找到，却损坏贵重物品，托马斯表示减五美元报酬，按实际损坏和结算记录。"}]},{"id":"m10","title":"地图与后续行动指引","group":"聚焦行动","audience":"主持规划，按已知路线披露","source_ranges":[{"first_line":158,"last_line":173,"printed_pages":"12"},{"first_line":180,"last_line":188,"printed_pages":"12"}],"sections":[{"title":"聚焦","text":"部分线索能支持具体行动即可。日记支持搜寻隧道，守墓人指路支持查特定墓碑，知道旧宅失窃可决定监视。玩家没想到监视时，托马斯可以询问进展并建议。"},{"title":"地图","text":"图例为金博尔家、书房、特定墓碑、食尸鬼隧道。地图支持相对位置和路线，精确距离、行走耗时及玩家已知的内容由本局证据确定。"},{"title":"自由路线","text":"查墓碑、探隧道和监视是可选做法，也允许合理新办法。有些行动可在谜团未解时通向尾声。"}]},{"id":"m11","title":"特定墓碑、足迹与陵墓开门","group":"聚焦行动","audience":"依实际到达及行动披露","source_ranges":[{"first_line":174,"last_line":179,"printed_pages":"12–13"}],"sections":[{"title":"现场","text":"旧墓碑被风雨磨得光滑，适合坐着读书，墓主身份已无法辨认。"},{"title":"找足迹","text":"实际在这块碑旁查看四周，侦查或追踪成功可见偶蹄状成年赤足印。入口处的搜索与此发现各有自己的作用范围。"},{"title":"循迹与开门","text":"玩家选择循迹，循迹实际抵达后才发现陵墓门，也保留能说明的其他到达办法。到门外可尝试力量开门，失败可取工具另作撬门尝试。"},{"title":"门后的后果","text":"门实际打开后释放可怕腐臭。原书按开门前是否说明屏息分支，未说明则昏厥，已屏息则能发现手挖隧道；发现入口之后，进入由调查员实际选择。"}]},{"id":"m12","title":"昏厥、探索隧道和未下隧道的后续","group":"聚焦行动","audience":"按本局选择与经过披露","source_ranges":[{"first_line":189,"last_line":200,"printed_pages":"13"}],"sections":[{"title":"墓门腐臭分支","text":"因腐臭昏厥后晚上醒来，道格拉斯坐在旁边墓碑上。醒来位置与在场情形按实际记录。"},{"title":"实际下隧道","text":"幽暗的泥土通道呈迷宫状。原书要求导航；失败迷失至疲惫休息，任一结果都经过时间，夜将临。在实际找路返地面时与道格拉斯相遇。"},{"title":"发现但未下去","text":"当晚道格拉斯来到地面进入宅邸。若本局实际设岗监视，读取监视材料；若调查员正在熟睡，道格拉斯可能来到房间唤醒他交谈。"}]},{"id":"m13","title":"夜间监视","group":"聚焦行动","audience":"按实际时间、站位和观察披露","source_ranges":[{"first_line":214,"last_line":225,"printed_pages":"14"}],"sections":[{"title":"适用","text":"调查员确实在宅邸或墓地外设岗。每晚一次幸运，按实际夜晚保存使用结果。"},{"title":"成功经过","text":"人影离开公墓并从书房窗户进入宅内。若此前真锁过窗，人影可撞破窗，声响可能惊醒屋内调查员。必须核对哪些动作在实际观察范围内。"},{"title":"继续监视或接触","text":"耐心等待数分钟后，人影带书出来回墓地。跟随、喊话、拦截和攻击分别按实际选择处理；惊觉会尝试带书逃走。"}]},{"id":"m14","title":"道格拉斯的相遇与交谈","group":"接触与收尾","audience":"根据实际会面和谈话披露","source_ranges":[{"first_line":201,"last_line":206,"printed_pages":"13"},{"first_line":268,"last_line":279,"printed_pages":"16"}],"sections":[{"title":"复用会面","text":"监视后路径中，普通喊叫通常反应很少；若本局知道名字并喊出，可能停顿、继续向墓地引路，靠近时招呼。隧道、昏厥后或睡梦中相遇时按真实经历替换前提，沿用适用的对白。"},{"title":"认识与交谈","text":"看见形貌且辨明身份时，和平相识的 SAN 为成功 0、失败 1D4 并尖叫。待调查员冷静后按礼貌提问回答；激怒或攻击，结合已发生行动走实际交锋。"},{"title":"可获真相","text":"他厌倦人类生活、只想自在阅读；自己取回书，这是因出入口将封而能再取书的最后一晚，想把地下经历写成书。玩家真正听得真相时，原书给固定 1D4 SAN 损失和神话 +3%。"},{"title":"离场","text":"他请玩家别向侄子透露尚活着，随后下地拖石板封入口。玩家主动跟随可以失踪。只有按实际发生记录离开、封口、是否随行；口头听到计划与实际落实分开。"}]},{"id":"m15","title":"交锋","group":"接触与收尾","audience":"主持规则，结果按实际发生披露","source_ranges":[{"first_line":226,"last_line":249,"printed_pages":"14–15"}],"sections":[{"title":"适用","text":"调查员对实际在场的人影发起攻击。入门场景调查员先行动，道格拉斯目标是带书脱身。真实交锋中把遮蔽、是否携书和逃离机会作为实际条件。"},{"title":"徒手进攻","text":"斗殴成功等级须严格高于其闪避 30 才命中。拳头 1D3，命中且正在携书时可掉书。平级、较低或失败的未命中不扣伤害。"},{"title":"射击游戏规则","text":"守秘人先掷寻找掩体用的闪避，成功给调查员本次射击一颗惩罚骰，这两个技能结果不作等级对抗。原书列手枪 1D10，人物卡有枪械伤害减半特例。"},{"title":"道格拉斯反击","text":"若没逃走，爪击 50，调查员选闪避或反击。闪避平级即可，反击须严格胜出才避免受伤。被抓伤承受 1D6、倒地，给对方捡书脱身机会。"},{"title":"失能","text":"HP 12；用拳头累计损掉 6 时击晕，HP 到 0 走死亡结果。只在本局确已失能且玩家实际凑近时，应用近观材料。"}]},{"id":"m16","title":"失能后近观与食尸鬼群","group":"接触与收尾","audience":"按后果与感知披露","source_ranges":[{"first_line":250,"last_line":267,"printed_pages":"15–16"}],"sections":[{"title":"两种 SAN 原因","text":"实际凑近失能者看清形态，SAN 0/1D6；再辨认身份，SAN 1/1D4。失败的强制反应由守秘人按实际情况主持。单次扣至少 5，做 INT，成功临时疯狂；本段给了 1D10 轮尖叫简化。"},{"title":"群体逼近","text":"仍在倒下的道格拉斯身旁、群体在夜幕中出现时处理这次遭遇。失败损失 6，做 INT。INT 成功可临时疯狂、尖叫和昏倒，之后按实际获救、送医、醒来；INT 失败的具体后续留审核。"},{"title":"成功分支与行动","text":"群体 SAN 成功时原文要玩家选。搏斗可被制服掳走而失踪；逃跑则群体不追，带走道格拉斯，次晨回查可能看到痕迹已消失。成功损失值在原文未写，另列裁定。"},{"title":"获救与疗养","text":"在该昏厥分支中，托马斯听见叫声，找到调查员并叫救护车，调查员在阿诺兹堡疗养院醒来并护理一周。玩家当下知道多少，以实际获告知和观察为准。"}]},{"id":"m17","title":"尾声与报酬","group":"接触与收尾","audience":"按实际结局与资格披露","source_ranges":[{"first_line":280,"last_line":289,"printed_pages":"16"}],"sections":[{"title":"结案方式","text":"调查员可换一个合理办法、报告自己知道的真相、保持沉默或未解离开。水泥封口不影响本就要离开的群体。区分自愿跟随失踪、被掳走、获救和继续调查。"},{"title":"报酬与结算","text":"完成委托且符合条件可得十美元，途中损坏贵重物品时减五美元。符合临时疯狂条件可得神话 +5%；确实从交谈得知道格拉斯不会再来，可回 1D6 SAN。以实际结案并存活、未失踪等资格结算，每项只结算一次。"},{"title":"成长","text":"原书允许用过的技能做成长检定，并引用第二卷。保留接口和出处，由对应 CoC 规则另核。"}]},{"id":"m18","title":"杰弗逊人物卡","group":"人物资料","audience":"主持专用","source_ranges":[{"first_line":290,"last_line":316,"printed_pages":"17"}],"sections":[{"title":"扮演","text":"58 岁，衣服有补丁、粗鲁好斗。能指明道格拉斯爱读书的地点；当下态度以本局交往为准。"},{"title":"原书数据","text":"STR 45、CON 65、SIZ 60、DEX 50、INT 70、APP 55、POW 60、EDU 65、SAN 60、HP 12、DB 0、体格 0、MOV 8。"},{"title":"战斗与技能","text":"每回合一次攻击；斗殴 30／伤害 1D3，铁铲 30／伤害 1D6，闪避 25。园艺 80、信用 32、恐吓 45、机械维修 55、博物学 70。程序在实际需要时读取相应数值。"}]},{"id":"m19","title":"道格拉斯人物卡与食尸鬼参考","group":"人物资料","audience":"主持专用","source_ranges":[{"first_line":207,"last_line":213,"printed_pages":"13"},{"first_line":317,"last_line":346,"printed_pages":"17"}],"sections":[{"title":"形象与动机","text":"曾是人类，正在向犬形、蹄足、利爪和胶皮外形的生物转变，仍友善并保有人的一面。想在隧道被封前用自己的藏书搭一座地下图书馆。食尸鬼背景含传说和参考形象，不等于本局证据。"},{"title":"原书数据","text":"STR 55、CON 65、SIZ 60、DEX 40、INT 80、POW 65、EDU 85、HP 12、DB 0、体格 0、MOV 5。APP、SAN 原卡为空。"},{"title":"战斗与技能","text":"入门版每回合一次攻击，可爪击或撕咬，均为 50／伤害 1D6；闪避 30。攀爬 85、潜行 70、跳跃 75、聆听 70、侦查 50。一般食尸鬼三次攻击是背景规则，本入门场景采用原卡简化。"},{"title":"特例","text":"枪械伤害减半并向下取整。一般目击食尸鬼 SAN 0/1D6，和平身份辨识和失能后近观按对应场景材料；如何跨场景避免重复暴露需要复核。"}]}],"editorial_cleanup":{"based_on":"0.2.5-pdf-images-draft.1","original_transcript_sha256":"cb051095bdd4512d7d8d5e557ed94d061d7b1ac72362a7c544cf4013f90a8ecb","removed_caption_lines":[37,39,93,233,346]},"data_sha256":"53544dcf534714906a77faa195f5f3c501d87eba842359230c20d9dbc396099a"}</script>
+<script type="application/json" id="room-data">{"draft":{"scenario_id":"kimball_missing_books","version":"0.2.6-pdf-clean-draft.1","based_on":"0.2.5-pdf-images-draft.1","status":"pending_review","basis":{"pdf":"入门套装：模组追书人.pdf","pdf_sha256":"8088809cac6e1196f67c925e81c486cdd287892e689d20aa27efad98412ebfc0","print_pages":"7–17","pdf_pages":"8–18","transcript":"追书人.md","transcript_sha256":"bf3919c116280effeb8132d954826909dfc67a9045ab19c25d8373fe96b5c8c7","transcript_lines":346},"materials":{"intro":{"title":"模组简介","description":"故事年代与跑团人数。","parts":[{"first_line":1,"last_line":12,"text":"# 追书人\n\n> 来源为[随附 PDF](\u003c入门套装：模组追书人.pdf>)的书页 7–17（PDF 第 8–18 页）。原作 John Sullivan，Mike Mason 修订，中文翻译街猫口苗。本稿将印刷段落、边栏、列表和人物卡整理为 Markdown。地图图例已转录，插图和地图画面见 PDF。\n\n> “那些追寻恐怖的人会经常出入那些古怪而又偏远的地方。”\n> ——H.P. 洛夫克拉夫特， 《屋中画》\n\n- 模组适合：1至2名玩家，外加守秘人\n- 游戏时长：一次游戏聚会\n\n停留在城镇时，调查员受命调查一起简单的抢劫及人员失踪案。受命调查一起简单的入室盗窃及人员失踪案。本模组是为一名守秘人与一名玩家（调查员）共同游戏而设计，但如有需要，也可以容纳两名调查员。模组故事发生在1922年，而完整体验这个故事需要一次游戏聚会（2至4小时）的时间。\n"}]},"background":{"title":"守秘人背景","description":"案件真相与人物往事。","parts":[{"first_line":13,"last_line":26,"text":"## 守秘人信息：模组背景\n\n道格拉斯·金博尔一生中大部分时间都居住在密歇根州， 阿诺兹堡市， 艾尔斯伯里大街 218 号的一栋小屋内。他是一名离群索居的中年人，书籍和阅读是他生命的全部意义。他在他的书房里读书，他在床上读书，他在教堂里阅读圣经。并且，他渐渐养成了在家附近的坟地读书的习惯，没人能说清其中的缘由。\n\n他会坐在一处特定的低矮墓碑上阅读，一坐就是若干小时。某天晚上，入夜之后他依然沉浸在书本之中。明亮的满月挂上天空，而道格拉斯注意到那件最诡异的事。伴随着嘎吱声，一扇嵌在坟墓中的门被打开了，一头奇怪生物从中探出头来，发出轻轻的叫声\\*。\n\n**译注**：原文拟声词为meep， 是洛夫克拉夫特笔下食尸鬼的叫声。\n\n这段奇妙的友谊以此为开端，持续了五年之久。直到有一天晚上，道格拉斯跟随他的新朋友走进了属于食尸鬼的昏暗世界。 自此之后， 他一直满足地定居在那里。\n\n一年过后，道格拉斯·金博尔养成了新的生活习惯。他的样貌也有细微改变，并且饮食口味大异于常人。他的读书时间，也被安排到晚上。但是，同一批书无法永远满足一位爱书人。一天晚上，道格拉斯闯入自己的旧居并取回了部分他心爱的书籍。这处旧居目前已归属于道格拉斯的侄子托马斯·金博尔。\n\n如今，当夜晚降临时，道格拉斯会坐在他小而低矮的坟墓上，静静地阅读书籍。但这些书也不够他读上太久。即便是现在，他也在计划着去取回更多藏书.\n"}]},"opening":{"title":"金博尔宅 · 委托","description":"托马斯的委托、报酬和住宿。","parts":[{"first_line":27,"last_line":40,"text":"## 玩家信息\n\n调查员造访密歇根州时， 接到了来自托马斯·金博尔的联络，他是从一位共同的熟人那里听说了调查员。亦或者，金博尔联系了未解之谜探索协会（SEU）， 而SEU随后派出一名调查员前去协助他。请向玩家朗读或转述以下文字：\n\n> 密歇根市一位名叫托马斯·金博尔的人联系了调查员。他家里似乎遭了贼，被盗的是一些他叔叔最喜欢的书。这个谜团有些不同寻常，因为这位叔叔早在一年前就神秘失踪了，并且没有留下任何踪迹。托马斯·金博尔希望调查员找到偷窃书籍的贼人， 尽可能追回这些书籍，并调查他的叔叔道格拉斯·金博尔的去向， 以及他是否尚在人世。\n\n因此，他请求调查员调查这起偷书案，同时也看看是否能查明他的叔叔道格拉斯失踪的原因。 托马斯·金博尔愿意为这份小小的工作承担各类花销，并会支付整整10美元作为报酬。 （大约相当于如今的240美金）\n\n金博尔先生尚未将这起入室盗窃案上报给警方，因为若干书籍失窃并不足以引起警方的注意，让他们投入各种资源。他向调查员如此描述自己的叔叔：“白发，秃顶，中等身高，戴着圆框眼镜。”托马斯还邀请调查员住进家中的空置的房间，作为调查期间的落脚处。\n\n\n\n\n"}]},"directions":{"title":"公开调查方向","description":"六个调查方向与两人游玩说明。","parts":[{"first_line":41,"last_line":59,"text":"## 开始调查\n\n把任务向玩家解释清楚之后， 他们就已经做好准备，要深入调查这桩叔叔失踪且书籍失窃的疑案。我们假设这名调查员已经抵达托马斯·金博尔的家， 并住进了其中一间空卧室。请询问玩家他想从哪里开始调查。摆在他面前的有不少可行的调查方向 ——你可以提出下列选项，帮助他做出选择：\n\n- 询问附近居民\n- 查看墓地周边\n- 在图书馆调查本地消息\n- 询问警方\n- 查阅本地报纸《阿诺兹堡广告报》的旧刊，\n- 查看金博尔家周边\n\n所有这些调查方向都会在以下段落中一一阐明。调查员可以随意安排调查顺序。每个段落包含调查员会发现的线索和他们是否需要进行特定的技能检定来获得这些信息。\n\n### 两名调查员\n\n尽管这个模组是设计给一名调查员进行游戏，再加一人也未尝不可。某些段落会要求进行一次技能或属性检定。一般来说，这意味着玩家只有一次成功机会， 但如果有两名玩家， 每名玩家都有机会进行检定——成功率实际上就翻了一倍。 如果两名玩家共同行动，那么需要检定时两人都可以进行尝试。\n\n通常情况下，模组中的每一名调查员有权决定自己的目的地和具体行动； 所以， 两名调查员可以分头行动， 在同一时间去不同的地方做不同的事。 这可能会让守秘人有些为难， 因为如今他需要同步主持两个场景，而之前只需主持一个。这里给你的建议是要求玩家们在这次冒险中待在一起，因为这次游戏对你们所有人都是一个学习的过程。如果他们坚持要分开做不同的事， 那么你最好的做法就是一次进行一个场景， 将第一个场景推进到结局，然后再处理第二个——有一名玩家旁观并保持安静（因为这段时间里他的调查员正在别处）。 随着你主持 《克苏鲁的呼唤》 的经验日渐丰富，你会有能力在不同的场景和调查员之间来回切换，就像是电视剧或电影中那样。 但就眼下来说， 让一切保持简单，一次专注一个场景就好。\n"}]},"neighborhood":{"title":"附近街区","description":"找邻居打听道格拉斯。","parts":[{"first_line":60,"last_line":71,"text":"### 询问附近居民\n\n墓地附近的住宅不多；实际上，只有金博尔家离墓地比较近。步行五分钟范围内能找到几所房屋，但邻居们所知甚少，也没有见过任何可疑行迹。如果提起道格拉斯·金博尔的名字， 有一位邻居会记得他是个和蔼的人。\n\n调查员在附近走动时会看见一名老妇人正好经过。如果调查员能在一次外貌检定或信用检定中取得成功，老妇人会很愿意停下和你交谈；否则，她不会喜欢调查员的样貌，并且会快步离开，避开调查员。\n\n**守秘人笔记**：这位老妇人（莉拉·奥黛尔女士）相信人的外表非常重要， 所以检定调查员的外貌（APP）或信用评级（CR） 会决定在老妇人眼里调查员是否足够体面。玩家可以在两种检定中任选其一（即选择数值较高的那一个），但他们只有一次检定机会。让玩家掷百分骰（1D100），并视情况将结果与调查员的外貌（APP）或信用评级（CR） 对比。 如果检定结果小于或等于技能值，则调查员成功引起了奥黛尔夫人的注意。\n\n**译注**：技能检定是检定结果与目标值相比较，此处常规难度等级技能检定，因此当检定结果小于或等于技能值即为成功。\n\n如果检定成功，奥戴尔夫人会说起她在这里已经住了很久， 而且她记得在道格拉斯·金博尔还住在墓地旁边的一栋屋子时见过他。她回忆说，大多数日子里都能看见他胳膊下夹着本书走向墓地。“他总是在读书。” 奥戴尔夫人已经有好多年没见过老金博尔了。 “他是过世了吗？”说完她补充道，“我认为他侄子继承了这栋房子。”在这简短的对话之后，奥黛尔女士祝福调查员好运，并且走开了。\n"}]},"cemetery":{"title":"公墓入口与周边","description":"公墓环境、守墓人和购酒支线。","parts":[{"first_line":72,"last_line":106,"text":"### 查看墓地周边\n\n墓地周围的植被比较茂盛，但打理得还不错，墓穴与墓碑之间点缀着许多高大的灌木和古老的树木。这片墓地显然已经存在好多年了。调查员探索此地时，会看见一名园艺工正在公墓的另一头清理杂草。听见调查员靠近，他会转过身并挥手示意。\n\n梅洛迪亚斯·杰弗逊是这片墓地的守墓人， 他已在这里工作了二十多年。如果调查员上前询问，那就让他进行一次魅惑或说服检定，看看杰弗逊是否愿意聊聊。如果检定失败，这位看守表现得兴致寥寥，并且会说他还有工作要忙，没空站着闲聊。\n\n**守秘人笔记**：如果玩家的魅惑/说服检定失败了， 询问他们是否要继续努力和守墓人交谈。如果他们决定这么做，他们可以尝试孤注一掷，即继续以某种方式吸引杰弗逊的注意。 （此时他们可以改变做法， 使用另一种方法/技能）。 把杰弗逊与调查员之间的交流情况扮演出来，根据扮演的走向，从下列选项中选出一个：\n\n- 如果调查员试图用善意和恭维来争取杰弗逊的配合，则使用魅惑技能；\n- 如果调查员以合理的论证说服对方（其中可能会用到一点影响力），则使用说服技能；\n- 如果调查员在和杰弗逊沟通时表现得咄咄逼人，则使用恐吓技能；，\n- 如果调查员试图欺骗或愚弄杰弗逊，则使用话术技能；\n\n因为这次是孤注一掷，你需要根据调查员采取的行动来决定检定再次失败后可能发生的事，即其后果。例如：\n\n- 如果调查员使用恐吓技能，失败的后果可能是：杰弗逊会渐渐恼怒起来并愤然离去；或者他会以一记凌厉的挥铲回应调查员的威逼，并会要求调查员离开。\n- 如果调查员使用魅惑/说服技能， 失败的后果可能是：杰弗逊大光其火并冲着调查员大叫，要他立刻离开墓地。\n- 如果调查员使用话术技能，失败的后果可能是：杰弗逊抄起一把泥土洒向调查员， 同时大喊： “滚出去，你这个混蛋！”\n\n无论是哪一种后果，请确保让事件向着杰弗逊拒绝继续谈话的方向推进——例如：他会因为调查员提问时的粗鲁用词将他们赶出墓地。另一个可能的发展是： 杰弗逊会大喊着“警察！ 警察！”并跑开。 虽然周围并没有警员，但调查员并不会知道这一点，因此被捕的威胁看似是真实的。无论如何，杰弗逊都已对调查员持厌恶态度，并且任何与他沟通对话的尝试都将变得更加困难，调查员将来与他沟通时需要在技能检定中取得困难成功。\n\n\n\n如果首次检定或孤注一掷成功，杰弗逊会很乐意打开话匣子。 他回忆起过去常在墓地看见道格拉斯·金博尔，并且有些想念他，因为那时金博尔经常会花时间陪他聊天。 他们两个谈天说地， 讨论从天气到政治的各种话题，而杰弗逊很喜欢听金博尔讲那些异国他乡的故事。这位守墓人还会指出道格拉斯·金博尔最喜欢的那块墓碑， 就是过去他读书时常坐的那一块。\n\n杰弗逊和你聊了一会儿， 但他看上去急于回去工作。如果问起有没有在墓地见过什么奇怪的事，或是有没有可疑的人在附近游荡，他会停下话头并拒绝透露更多，推辞说是他还有许多活要干，必须马上离开。请让调查员进行一次心理学检定，目的是判断墓地看守的心理状态。检定成功的话就会发现守墓人有所隐瞒，他知道的比他说的更多。反之，这名调查员就不会察觉此事。\n\n在调查员和杰弗逊聊天时， 让他进行一次侦查检定。如果检定成功， 他会注意到梅洛迪亚斯·杰弗逊的外套口袋微微露出一截瓶子。若调查员认为瓶子里装着酒（事实确实如此）， 他可以尝试以此要挟或贿赂这名这位看守，让他提供更多信息。要挟杰弗逊需要一次成功的恐吓检定或困难说服检定 （见下文提示）。 或者调查员也可以暂时保持沉默，以后再尝试用酒贿赂杰弗逊——如果他们能在镇里获得酒的话。\n\n二十世纪二十年代，禁酒令在美国各州强制推行，这意味着烈酒是违法的。如果要在禁酒令期间找到并购买酒精饮料，玩家必须进行知识检定（知识的数值与教育（EDU）属性相等）。如果检定成功，在镇上可以用2美元买到一品脱 （约合0.473升） 的烈酒。 如果检定失败，让调查员进行一次幸运检定来避免被捕；骰出96-00时必然会被捕。如果被警方带走的话，调查员整晚都会被关在牢房里，接受严肃训话要求改正行为，并于第二天早晨无罪释放。\n\n**守秘人笔记**：恐吓检定的难度为常规难度（也是所有检定的默认难度）； 但是， 使用说服技能则构成一次困难检定 （半值）， 因为在这个场合中， 和杰弗逊讲道理比直接威胁他更加困难。\n\n如果要挟（恐吓检定或困难说服检定）或贿赂（无需检定，只需送他一些酒）成功，杰弗逊都会承认最近深夜还在墓地里见到过人影， 就在道格拉斯·金博尔以前常坐的那块墓碑旁，但他因为相信那是金博尔的鬼魂而太过害怕，没敢上前查看。这类事最好别去深究。他言尽于此。\n"}]},"library":{"title":"图书馆","description":"旧报道、查找和闭馆。","parts":[{"first_line":107,"last_line":112,"text":"### 图书馆中的调查\n\n在本地图书馆，一次成功的图书馆使用检定会将调查员引向 《阿诺兹堡广告报》。 一篇十多年前的报道中提及，有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。 警察接报赶到并搜索了整片公墓，但他们始终未能找到这批怪人的踪迹。尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n**守秘人笔记**：如果调查员的图书馆使用检定失败了，他可以通过在图书馆中花费更长时间，或者请求图书馆理员的协助。这两种行为都能作为孤注一掷的理由。如果检定在孤注一掷时失败了，那么调查员依然会找到上文所述的信息，但他们在图书馆花费了太多时间，以至于错过了闭馆时间并且被锁在图书馆里（管理员没有注意到他们， 或是忘了他们还在那）。 其结果就是， 调查员在第二天早上八点管理员来开门之前，都只能独自一人在馆内度过。当然，他可以尝试闯出去，这会需要更多技能鉴定，例如用机械维修或锁匠技能打开正门的锁，或者可以运用力量来撞破门窗。又或者，你可以根据调查员的行动决定是否给他一次幸运检定，来看看是否会有巡逻的警察听见调查员的呼救，并前来助他脱困。\n"}]},"police":{"title":"警局","description":"向警方询问案情和旧记录。","parts":[{"first_line":113,"last_line":130,"text":"### 询问警方\n\n如果调查员前往警局，就可以询问是最近是否在这片居民区发生过入室盗窃，或者在附近区域是否有目击或者拘捕过可疑人员。调查员的身份对于获取这些信息有一定影响，像是私家侦探和记者就远比流浪汉或是不熟悉法律的笨拙教授更有可能和值班警官有效地进行交谈。因此，考虑一下调查员的职业，以及他们先前是否和警方有“专业”业务往来。 若有， 那么下述信息可以直接获得 （无需检定）； 否则， 调查员就需要在法律、魅惑或说服检定取得成功， 才能让繁忙的值班警官和他们交谈。（如果检定失败，警官会因为太过繁忙而想要把调查员们打发走， 告诉他们明天再来）。 根据调查员的问话内容，可以将以下几条信息讲给他们听：\n\n#### 关于附近地区的入室盗窃案\n\n- 已经有一段时间没有入室盗窃案报案了（最近的一桩入室盗窃发生在一年前， 并且罪犯已被缉拿归案）\n- 被捕者 （杰克 “六指” 汤普森） 是一名著名的飞贼，至今还在狱中服刑。\n- 最近并没有任何关于特别的家伙，或者是长相奇怪的人的报告。\n\n#### 询问公墓的情况\n\n公墓坐落在一个僻静的街区，而且没有任何特别的传闻。大约是六七年以前，曾经有报告称这处墓地在深夜传出了奇怪的声响。之后的数周里，巡警们将公墓纳入巡逻范围， 但并没有目击或听见任何异常。 “那里安静得就像是座坟墓！”这名警官打趣道。\n\n#### 关于托马斯·金博尔失踪的叔叔道格拉斯\n\n值班警官记得曾经道格拉斯·金博尔发过一份寻人启事，并且他的照片也广为传播，但始终没有找到这个人。\n"}]},"newspaper":{"title":"报社","description":"接洽编辑、查旧刊和未刊笔记。","parts":[{"first_line":131,"last_line":145,"text":"### 阿诺兹堡广告报\n\n如果调查员是记者或作家，那么广告报的编辑会很乐意让他们查看过期旧刊 （无需检定）； 但是， 从事其他职业的人必须通过魅惑/说服/话术检定来说服对方允许自己进入报社资料室。如果他们获得了许可，让他们进行一次图书馆使用检定：\n\n- 如果失败，他们没能找到报刊信息，但可以尝试孤注一掷（失败后果与图书馆中的调查一致，也可以自行设计）；\n- 如果是普通成功，那么他们花费三小时找到了报刊信息；\n- 如果是困难成功 （半值）， 他们花费一小时找到了报刊信息；\n- 如果是极限成功 （五分之一）， 他们只花了若干分钟，就碰巧找到了报刊信息。\n\n#### 报刊信息\n\n调查员找到了一位记者留下的笔记，其中有一段从未发表的与墓地相关的陈述，来自现年 64 岁，患有失眠症的邻居希尔达·沃德女士。 她声称在二十多年间她时常看见“魔鬼的子嗣”出没于墓地附近。尽管外观轮廓和人类相似，她声称它们有犬类的特征，足部呈蹄状，浑身沾满腐烂的泥土。 采访沃德女士的记者写道：“沃德女士已经搬去了底特律市， 而其他哪位邻居谁也不曾见过，或者承认曾见过希尔达所谓的‘魔鬼子嗣’”。\n\n**守秘人笔记**：如果调查员没能在图书馆找到信息，你可以决定他们是否能在这里找到，因为报纸的旧刊上可能刊登了那个故事。也许，记载沃德夫人相关信息的笔记上就夹着故事的剪报。\n"}]},"study":{"title":"金博尔书房","description":"书架、窗锁和搜索日记。","parts":[{"first_line":146,"last_line":157,"text":"### 金博尔家\n\n托马斯·金博尔已经搬进了房子里除了书房之外的所有房间。他叔叔的藏书塞满了整个书房，这些书籍大小不一、形制各异，并且内容涵盖各个方面。这些书籍的唯一共同特征，就是它们的主人显然花了很多心思来保养它们。\n\n虽然这栋屋子令人着迷，但调查员如果想要深入了解这位失踪的叔叔，那就必须将注意力集中到书房。托马斯会很乐意看到调查员调查书房并检查他叔叔的所有物。\n\n如果被问及窃贼偷走了哪些书，托马斯耸了耸肩，说他并不确定被盗的是哪几本。书房中的架子上少了好几本书 （他认为是六本）， 留下的空档很显眼。 没有迹象显示窃贼如何进入了书房，但足够机警的调查员在检查书房的窗户时会可能会注意到窗锁因为年久而变松，如果从外侧用足力气就可以轻松打开这扇窗。\n\n搜索整个书房至少需要一天时间。调查员应做一次侦查检定，若成功，他会找到一本日记。最后一条日记写于道格拉斯·金博尔失踪日的前一天。 这条日记隐晦地提及他已经“做出决定”， 要加入“我在地下的朋友们”。 除此以外，其他更早的日记条目似乎在暗示着公墓地下存在一个隧道网络，其中居住着道格拉斯在晚上看见的出没于墓地周边的神秘“生物”。\n\n**守秘人笔记**：要是调查员没能找到日记，一次成功的孤注一掷意味着他们还是找到了这条信息 ——也许他们花了更久寻找，或者托马斯·金博尔走进屋子，询问调查员们是否找到了他叔叔的日记 （“我知道它就在这间屋子里。”）并帮忙指出了位置。失败的孤注一掷也许意味着调查员们找到了日记，但在此过程中，他们碰倒了一摞书籍让书撒了一地，还摔碎了一个花瓶或是其他精致的物件。托马斯·金博尔因为摔坏的物品十分不悦，并且警告调查员们要更加小心，还说他会为此从他们的报酬中扣除5美元。\n"}]},"focus_guide":{"title":"地图与调查方向","description":"宅邸、公墓地图及后续行动。","parts":[{"first_line":158,"last_line":173,"text":"## 接下来的行动\n\n假设调查员已经尝试过寻找上述段落中提及的（图书馆、报纸、邻居等）部分或者全部线索。他不必前往上述所有地点，但应该获得的线索应当足够让他把注意力集中到金博尔家和墓地上。\n\n询问玩家他接下来想做什么。如果调查员找到了道格拉斯·金博尔的日记中关于墓地地下隧道的线索， 他可能想再次搜索公墓， 看看能否找到关于这些隧道的证据。或者在和守墓人杰弗逊谈过之后，调查员可能想要仔细检查金博尔最喜欢的那块墓碑来查找更多线索。\n\n目前能获得的线索只有那么多，所以针对此情形，调查员最终会得出合理的结论：即监视金博尔家或者墓地，看看那个飞贼是否会再来。如果玩家没有得出这个结论， 也许托马斯·金博尔会要求调查员说明一下迄今为止发现了什么，并且在对话过程中他会建议调查员们监视屋子，万一窃贼再来书房偷盗时就可以抓个现行。\n\n可以采取的行动有以下三种：\n\n- 检查道格拉斯·金博尔最喜欢的墓碑；\n- 调查墓地中的隧道；\n- 监视屋子或墓地；\n\n**守秘人笔记**：以下段落中探讨了调查员可能的行动，以及这些行动会如何将模组推向高潮。值得注意的是，其中某些行动会在没有明确解决模组事件的情况下直接通往结局。这样也很好，因为这类事件会在游戏中留下谜团，也会让玩家明白，这在《克苏鲁的呼唤》中时有发生！并不是每一个谜团都会揭开面纱，有时就连调查员自己都会失踪！\n"},{"first_line":180,"last_line":188,"text":"#### 金博尔家和公墓地图\n\n地图见[原 PDF 书页 12](\u003c入门套装：模组追书人.pdf#page=13>)。图例「道格拉斯的世界」：\n\n1. 金博尔家\n2. 道格拉斯的书房\n3. 道格拉斯最喜欢的墓碑\n4. 食尸鬼隧道\n"}],"map":{"file":"../0.2.4-pdf-rooms-draft.1/kimball_map.png","printed_page":12,"pdf_page":13,"text":"金博尔宅（1）在图的左侧，道格拉斯的书房（2）在宅邸图示的右下部分。一条蜿蜒的小径穿过两地之间的树丛，通往图右侧的墓地及墓碑一带。\n道格拉斯最喜欢的墓碑（3）在公墓的右上部。食尸鬼隧道的标记（4）在那块墓碑的右下方，靠近另一座墓。\n守秘人参考。图示提供相对方位，实际通路、所需时间及可见范围以本局为准。特定墓碑和隧道位置按玩家实际观察、获知的指路信息或探索结果披露。"}},"tombstone":{"title":"特定墓碑旁","description":"碑旁搜索、循迹和陵墓门前。","parts":[{"first_line":174,"last_line":179,"text":"### 检查道格拉斯·金博尔最喜欢的墓碑\n\n这块旧墓碑多年来饱经风雨洗礼，表面光滑，是适合高坐读书的绝佳地点。也因为墓碑风化严重的关系，无法辨认墓主的身份。\n\n如果调查员查看四周的话，让其做一次侦查或追踪检定。如果检定成功，他会注意到墓碑周围有若干奇怪的足迹，看上去像是脚趾处呈偶蹄状的成年人赤足留下的。如果调查员想沿着这些足迹一路穿过墓地，他会被引到一座陵墓的门前。如果调查员想要打开墓门，他需要成功进行一次力量检定；如果失败，他可以取铲子或者其他工具来撬门，以此再作尝试。陵墓的门打开时会释放出其中积蓄的一股可怕腐臭。如果调查员没有特别说明他要屏住呼吸，他会因这股恶臭而昏厥。否则，调查员会在陵墓里找到一条徒“手”挖掘的通向地底的隧道。他会想要深入黑暗的地下一探究竟吗？\n"},{"first_line":189,"last_line":192,"text":"#### 调查员陷入昏迷\n\n如果调查员陷入昏迷，他会在晚上苏醒，而道格拉斯就坐在一旁的墓碑上。\n"}]},"tunnels":{"title":"地下隧道","description":"深入隧道或留在地面的后续。","parts":[{"first_line":193,"last_line":200,"text":"#### 探索隧道网\n\n如果调查他员决定深入隧道，他会发现自己漫步在一个泥土通道组成的迷宫之中，看起来这些通道遍布整个公墓；这一趟冒险在一片黑暗之中显得有些恐怖。让调查员做一次导航检定，看看他是否会迷失方向。如果检定失败，他将在隧道中兜兜转转，直到他精疲力竭，必须停下来休息。 无论是哪种情况下， 时间都已经流逝，而夜晚正要降临。在调查员试图找到离开隧道的路时，他会在返回地面的途中和道格拉斯·金博尔不期而遇。\n\n#### 无视隧道网\n\n如果调查员找到了隧道但并没有下去，当晚道格拉斯会来到地面并进入金博尔家。如果调查员针对那名神秘飞贼设岗监视， 则转到“监视屋子或墓地”部分 （下个段落）； 否则， 如果调查员正在熟睡， 道格拉斯会来到调查员的房间并唤醒他， 因为他想和调查员交谈——详见“如果调查员试图和人影交谈”部分。\n"}]},"meeting":{"title":"道格拉斯会面","description":"各路相遇使用的对话。","parts":[{"first_line":201,"last_line":206,"text":"#### 与食尸鬼道格拉斯相见\n\n食尸鬼道格拉斯对调查员说的话以及这次见面可能带来的理智损失，详见“如果调查员试图和人影交谈”部分（第16页）。\n\n**守秘人笔记**：“如果调查员试图和人影交谈”中所述的信息有其前提，即是说：调查员已经见到过人影在夜晚进出金博尔家）； 守秘人必须根据他主持的游戏的情况对信息做出调整。在眼下这种情况里，是调查员寻找隧道的行为让他与道格拉斯碰面；道格拉斯讲述的信息保持不变，但场景设立的前提条件已经改变了。此外还需要注意的是， 调查员如果在任意时间点选择攻击道格拉斯·金博尔，那就转到“如果调查员试图攻击人影”部分（第14页）\n"},{"first_line":268,"last_line":279,"text":"### 如果调查员试图和人影交谈\n\n简单地大声呼喊并不会让人影有多少反应；它最多会飞快的回头瞥一眼调查员。人影会继续前往公墓。如果调查员想到喊出“道格拉斯·金博尔”，人影会短暂的停顿一下，但随后还是缓缓走向墓地，就好像它希望让调查员跟上一样。进入墓地之后，他会走向道格拉斯·金博尔最喜欢的墓碑，并高坐其上。当调查员靠近时，人影开口说道：“你好。”\n\n调查员在看见这个样貌类似食尸鬼的人形并认识到他其实就是道格拉斯·金博尔之后， 他必须在理智检定中获得成功，否则就要失去 1D4点理智值并发出一声尖叫（强制行动）。 食尸鬼道格拉斯·金博尔抬眼看向调查员，等待他重新控制住自己的情绪并冷静下来。\n\n现在，道格拉斯会回答任何调查员以礼貌的方式提出的问题，除非调查员做出激怒道格拉斯的事（例如击打或射击对方； 若发生这样的事， 转到“如果调查员试图攻击人影”部分）。道格拉斯说，他只是厌倦了人类社会的种种俗事。他对人生的唯一诉求是可以随时随地阅读书籍， 不被他人干扰， 但其他人类一直在侵占他的人生。作为食尸鬼的生活甚合他意。他再不需要金钱，再不需要为晚餐着装打扮，除却用餐时间外，再不需要与人相见。他可以随自己心意选择读书时间，不论是白天或是黑夜。但是，其他食尸鬼们正要关闭这处出入口，因此这是他能去取回更多自己的书籍的最后一晚。地下世界中有太多可以去看、去体验的事，以至于他正计划依据自己的经历撰写一本新书。\n\n道格拉斯请求调查员不要向他的侄子透露他尚在人世 （不如说是还没死透）。 随后他会矮身爬进陵墓并下到隧道之中，而他最后的举动就是拖动一块巨大的石板来封住入口。如果调查员被食尸鬼奇异的地下生活吸引，或者因为其他原因想要跟随道格拉斯前往地下，他可以这么做， 但也会自此从外界失踪。 在没人干扰的情况下，道格拉斯·金博尔和食尸鬼群会封闭这处隧道入口并一去不返。\n\n这次交谈向调查员揭示了当前局面背后的真相，但听取这令人不快的真相会带来 1D4点理智值损失。而从好的方面来说，这个真相也增加了调查员的知识储备，因此他的克苏鲁神话技能会增长3%。\n"}]},"ghouls":{"title":"关于食尸鬼","description":"生物外貌与背景。","parts":[{"first_line":207,"last_line":213,"text":"#### 关于食尸鬼\n\n> 这些身影几乎没有一个还保留着完整的人类形貌，但几乎每一个人物又都带有不同程度的人类特征。它们大多用两足直立、身体前倾，看起来就像一群狗；那仿佛胶皮一样的皮肤，使人心生厌恶。\n> ——H.P. 洛夫克拉夫特， 《皮克曼的模特》\n\n食尸鬼是邪秽的人型生物， 皮肤像胶皮一样， 长着蹄子般的脚， 具有犬类特征， 生有利爪。 它们说话的方式含糊不清， 据描述像是呻吟和哭泣。 它们身上总是覆盖着一层在食用尸体时沾染上的墓地苔藓。它们栖息在很多城市的地下隧道网络之中，网络的中心通常是坟地和古代墓穴。据说它们和魔女以及寻求不可言说的愉悦之人订立契约。 禁忌的传说中声称人类可以经过很长一段时间的过程而转变为食尸鬼。\n"}]},"watch":{"title":"夜间监视","description":"在宅邸或公墓设岗。","parts":[{"first_line":214,"last_line":225,"text":"### 监视屋子或墓地\n\n若在金博尔家和（或）公墓外设岗监视，那么调查员每晚应进行一次幸运检定。检定成功的那个夜晚，一条人影离开公墓，径直前往金博尔宅，并且通过书房的窗户进入屋内。\n\n**守秘人笔记**：如果调查员设法锁上了书房的窗户，这条人影会用肩膀撞向窗户，顶坏木条并撞碎玻璃。产生的响动可能会惊醒屋里熟睡的调查员。\n\n假如调查员耐心等待并进行监视的话，人影将在数分钟之后重新现身，满载着书本正要返回公墓。若调查员与人影正面对抗，追赶它或试图攻击它，它将试图带着书本逃进墓地。在此，调查员的行动将会产生一些后果或情形，以下描述了这些选项应如何扮演；守秘人应该使用最合适的事件版本（可能要结合多个结果中的信息， 再作些调整来适应你的游戏中发生的事） 概括来说，以下段落涵盖了这些内容：\n\n- 如果调查员试图攻击人影；\n- 如果调查员成功杀死或击倒人影；\n- 如果调查员试图和人影交谈；\n"}]},"attack":{"title":"与人影交锋","description":"出手、闪避和反击。","parts":[{"first_line":226,"last_line":249,"text":"### 如果调查员试图攻击人影\n\n如果调查员尝试攻击这个人影（实际上是道格拉斯·金博尔， 但先不要告诉玩家）， 那就让他作格斗 （斗殴）检定来看攻击是否命中。守秘人则需要为人影投掷闪避技能，以此决定他是否能躲开这次攻击。道格拉斯的闪避技能是30% (15/6)。 守秘人 （代表道格拉斯） 和玩家都应投掷百分骰，并要将道格拉斯的闪避结果和调查员的斗殴结果对比。\n\n- 如果调查员所获成功等级较道格拉斯为高，那他就赢得了战斗，控制这名调查员的玩家可以投掷1D3来决定这次攻击造成的伤害， 并从道格拉斯·金博尔的HP中扣除相应点数。 如果遭到了这样的攻击， 道格拉斯怀里的书会掉在地上。\n- 如果调查员骰出失败，或者骰出的结果低于或等于道格拉斯的结果，那么这次攻击落空而且不造成伤害。道格拉斯成功闪开了这一击，并且快步冲向墓地。\n\n\n\n当然，如果调查员使用枪支，这次攻击检定就应该使用射击（手枪）技能；而守秘人要为道格拉斯投掷闪避（寻找掩体）， 但在此场合中，如果闪避成功的话，调查员的射击技能需要承受一颗惩罚骰（因此，闪避检定应在玩家为调查员做攻击检定之前进行）。 需要注意的是，这两次检定（闪避和射击）的结果并不需要对比——闪避先行检定，并且仅当检定成功时才会给对手的射击检定添加一枚惩罚骰。如果调查员成功射中人影，那么请根据他所使用的枪支，投掷合适的骰子（手枪是1D10）来决定伤害。\n\n**守秘人笔记**：如果你想复习一下战斗规则，可以翻到第二卷第18页。注意，在眼下的场景中我们没有按照敏捷排序来决定谁先行动，就当作调查员首先行动。\n\n如果人影（道格拉斯·金博尔）没能逃走，他会在书本掉落后发动反击。这一次，道格拉斯·金博尔是攻击的发起人， 他使用数值为50% (25/10)的爪击技能进行检定；调查员必须在闪避和反击中选择一种来应对这次攻击。\n\n道格拉斯和调查员都投掷百分骰（1D100），并比较他们的成功等级：\n\n- 如果调查员选择反击，他要使用格斗（斗殴）技能进行检定，成功等级相较道格拉斯的结果更高时可以避免受伤。\n- 如果调查员选择闪避， 他要使用闪避技能进行检定，如果成功等级相较道格拉斯的结果更高或者相同，即为闪避成功。\n\n如果调查员被击中， 扣除1D6点生命值， 并告诉玩家他的调查员被人影打倒在地，给了对方捡起掉落书籍并逃进墓地的时间。\n\n**守秘人笔记**：道格拉斯·金博尔战斗的目标只是赶走或打倒袭击他的人。接着他会带着他沉重的宝物逃回墓地。 需要注意的是， 道格拉斯·金博尔总共有12点生命值。他承受的所有伤害都会从这个总数中扣除。如果生命值跌到0点 （比如被手枪射中两次）， 道格拉斯·金博尔就会死亡 （见下一部分）。 如果调查员使用的只是拳头， 那么金博尔损失的生命值达到一半 （6点） 时， 他就会被击晕（见下一部分）。\n"}]},"aftermath":{"title":"失能与后果","description":"近观、群体出现和疗养。","parts":[{"first_line":250,"last_line":267,"text":"### 如果调查员成功杀死人影或让它失去行动能力\n\n若调查员成功杀死了这个人影，或者让对方失去了行动能力 （击晕）， 他就有机会凑近观察对方的脸； 它看起来是一头长相丑陋的人型生物，浑身赤裸但满身结块的泥土以及霉菌，他有一张类似野兽的脸，并且有着巨大的犬齿，本该是鼻子的地方是一个基本和犬科动物一样的吻壮突起。但最令人惊恐的一点是，它的脸与道格拉斯·金博尔有着惊人的相似之处。因为这惊人的发现，要求玩家进行两次理智检定（即投掷两次百分骰，并将两次结果与调查员的理智值对比）\n\n**第一次检定**：如果检定成功（结果低于或等于调查员的理智值）， 调查员不会损失理智值； 如果检定失败 （结果高于调查员理智值），他将失去1D6理智值并且要按照守秘人的决定做一个强制动作，这个动作也许是扔下他们手中的东西（像是武器或手电筒），或者是放声尖叫。第一次理智检定是因为遭遇食尸鬼而产生的震惊和恐惧。\n\n**第二次检定**：如果检定成功， 调查员损失1点理智值；如果检定失败， 他们将损失1D4点理智值， 还要做一个强制动作，例如尖叫。第二次理智检定是因为意识到这头食尸鬼正是失踪的道格拉斯·金博尔！\n\n**守秘人笔记**：如果调查员在单次检定中损失5点或更多理智值，玩家需要进行一次智力检定。如果智力检定成功，调查员将会完全理解当前处境的真实含义，这会让他陷入临时性疯狂 ——守秘人通常要参考疯狂发作表（第二卷第17页） 决定症状； 而在这里， 我们就假定调查员会在1D10轮中纵声尖叫。而如果智力检定失败，调查员虽然非常震惊但依然保持了理智。\n\n当调查员站在死去的或者失去意识的道格拉斯身旁时，他能听见周围传来细碎的脚步声。随着几十只食尸鬼从夜幕中缓缓现身逼向调查员， 再要求一次理智检定。\n\n**如果这次理智检定失败**：调查员失去6点理智值。 因为单次损失理智超出了5点， 他必须作一次智力检定。 如果失败，他虽然无比震惊但尚能保持理智，否则，他将陷入临时性疯狂并会（在发出一声尖叫后）昏倒在地。\n\n一段时间之后，调查员将在阿诺兹堡疗养院醒来。他被发现时正处于昏迷状态，周围没有任何食尸鬼或道格拉斯·金博尔留下的痕迹。 很显然， 托马斯·金博尔听到了一声尖叫，随后找到了调查员，此时的调查员正语无伦次地叫嚷着有一群怪物在墓地活动的事。托马斯因此呼叫了救护车，而调查员在疗养院享受了一周的护理。幸运的是，调查员的努力一定取得了成功，因为此后再也没人闯入金博尔家，一切都归于平静。模组到此为止就已经结束了。托马斯认为调查员一定是赶走了那个窃贼，并很乐意为这出色的工作成果支付酬金。至于是否要将与托马斯失踪的叔叔相关的真相告诉他，则取决于玩家的选择。 请参考“结尾”部分来给这次游戏画上一个句号。\n\n**如果这次理智检定成功**：告诉玩家一群食尸鬼正在扑向他，并询问玩家他想如何行动。如果调查员尝试与其搏斗或者开枪射击，他会迅速被食尸鬼们制服——即便调查员成功击中了其中若干只食尸鬼，他依然会被对方的数量淹没。调查员会被带回食尸鬼的地下洞穴中，从此人间蒸发。如果调查员选择逃跑，食尸鬼群不会追击，他们会转而带走道格拉斯·金博尔（无论是已死还是昏迷）并返回墓地。如果调查员在第二天早晨回来寻找食尸鬼和道格拉斯·金博尔， 那它们的所有痕迹都已不见了。食尸鬼们已经离开，并且一去不返。没人会再来打扰托马斯·金博尔。这同样会导向模组的结局，而其结果与上文概括的一致。请参考“结尾”部分来结束游戏。\n"}]},"ending":{"title":"尾声与报酬","description":"可能的结案方式、报酬和成长。","parts":[{"first_line":280,"last_line":289,"text":"## 尾声\n\n针对模组中的这个困局，玩家可能会提出全新的或是不同的解决方案。用水泥封闭坟墓并不会对食尸鬼群体有什么影响，它们本就要废弃这处墓地。玩家可以自行决定是将关于道格拉斯的真相告诉托马斯·金博尔， 还是将其隐瞒下来，秘而不宣。根据玩家采取的行动，调查员（如果他存活下来或者没有神秘失踪）可能会获得下列这些“奖励”中的一部分或者全部：\n\n- 假如调查员曾陷入临时性疯狂，他的克苏鲁神话技能会增长5%。\n- 假如调查员与道格拉斯·金博尔交谈过， 就会得知这只食尸鬼不管怎样都不会计划再次回来。因为这条消息， 调查员可以获得 1D6 的理智值。 如此一来，托马斯·金博尔又可以安然入睡， 不用担心再有盗窃事件发生。\n- 托马斯 ·金博尔愿意给完成任务的调查员支付 10美元 （如果途中损坏了屋里的贵重物品， 则减少5美元）。\n\n最后，玩家可以为这次冒险中使用过的技能做成长检定，看看哪些技能会随经验积累获得成长——详见第二卷第22页的“成功的奖励”章节。这次冒险到此已经结束，但这本书里还有更多谜团和秘密等你去发现！\n"}]},"jefferson":{"title":"杰弗逊人物卡","description":"守墓人的性格及规则数值。","parts":[{"first_line":290,"last_line":316,"text":"## 追书人：非玩家角色与怪物\n\n汇总在此的是本模组中所有NPC角色和怪物的资料。在使用模组的过程中，你可能需要查阅这些资料。每一条资料都是一张微缩的人物卡，其中详述了守秘人在游戏中可能需要的关键信息——属性和技能（包括战斗技能）。\n\n### 梅洛迪亚斯·杰弗逊 58岁，守墓人\n\n- 力量 45 体质 65 体型 60 敏捷 50 智力 70\n- 外貌 55 意志 60 教育 65 理智值 60 HP 12\n- 伤害加值：0 体格：0 移动：8\n\n#### 战斗\n\n- 每回合攻击：1次 (拳击或挥舞铁铲)\n- 斗殴 30% (15/6)，伤害1D3\n- 铁铲 30% (15/6)，伤害1D6\n- 闪避 25% (12/5)\n\n#### 技能\n\n艺术/手艺 (园艺) 80%， 信用评级 32%，恐吓 45%，机械维修 55%，博物学 70%.\n\n**形象描述**：身高中等； 他是个粗人， 穿着打补丁的衣服；\n\n**特质**：好斗，粗鲁；\n\n**扮演要点**：能向调查员指明道格拉斯·金博尔最喜欢的读书地点；.\n"}]},"douglas":{"title":"道格拉斯人物卡","description":"道格拉斯的性格及规则数值。","parts":[{"first_line":317,"last_line":346,"text":"### 道格拉斯·金博尔（食尸鬼）\n\n- 力量 55 体质 65 体型 60 敏捷 40 智力 80\n- 外貌 — 意志 65 教育 85 理智值 — HP 12\n- 伤害加值：0 体格：0 移动：5\n\n#### 战斗\n\n- 每回合攻击：1\\* (爪击或撕咬)\n- 爪击 50% (25/10)，伤害1D6\n- 撕咬 50% (25/10)，伤害1D6\n- 闪避 30% (15/6)\n\n#### 技能\n\n攀爬 85%，潜行 70%，跳跃 75%，聆听 70%，侦查50%.\n\n**形象描述**：道格拉斯曾经是人类，但如今正向一种皮肤呈胶状，生有蹄状双足，具有犬科动物特征，利爪代替了手指的生物转变；\n\n**特质**：友善；他坚守着残存的人性；\n\n**扮演要点**：他正在“偷盗”属于他自己的书籍， 想要在墓地中的食尸鬼隧道被永久性封闭之前搭建起自己的图书馆；.\n\n**护甲**：如今作为一头食尸鬼，他受到的来自枪械的伤害减半（向下取整）；\n\n**理智损失**：目击一头食尸鬼会造成0/1D6点理智损失；\n\n\\*正常情况下， 食尸鬼每回合能攻击三次， 但作为入门模组中此处作了简化。\n\n"}]}},"rooms":{"location_house":{"title":"金博尔宅","first":["opening"],"directory":["study","focus_guide","watch","tunnels"]},"location_study":{"title":"金博尔书房","first":["study"],"directory":["focus_guide","cemetery","watch"]},"location_neighborhood":{"title":"附近街区","first":["neighborhood"],"directory":["cemetery","focus_guide"]},"location_cemetery":{"title":"公墓入口与周边","first":["cemetery"],"directory":["tombstone","watch"]},"location_tombstone":{"title":"特定墓碑旁","first":["tombstone"],"directory":["cemetery","focus_guide","tunnels","meeting"]},"location_mausoleum":{"title":"陵墓门外","first":["tombstone"],"directory":["tunnels","focus_guide","meeting"]},"location_tunnels":{"title":"地下隧道","first":["tunnels"],"directory":["tombstone","focus_guide","meeting","ghouls"]},"location_library":{"title":"图书馆","first":["library"],"directory":["newspaper"]},"location_police":{"title":"警局","first":["police"],"directory":["cemetery"]},"location_newspaper":{"title":"报社","first":["newspaper"],"directory":["library"]},"location_asylum":{"title":"疗养院","first":["aftermath"],"directory":["ending"]},"town_wine":{"title":"镇上购酒地点","first":["cemetery"],"directory":["police"]},"police_detention":{"title":"警局羁押地点","first":["cemetery"],"directory":["police"]},"night_watch":{"title":"夜间监视岗","first":["watch"],"directory":["study","tombstone","meeting","attack"]}},"phases":{"free":{"title":"自由调查","directory":["directions"]},"focus":{"title":"聚焦行动","directory":[]},"contact":{"title":"实际接触","directory":["meeting","attack","aftermath","douglas"]},"end":{"title":"尾声与结算","directory":["ending"]}}},"examples":[{"id":"tracks-at-gate","title":"入口查看脚印","phase":"free","room":"location_cemetery","state":"白天，调查员在公墓入口，没和守墓人交谈，没有找到特定墓碑。本轮没有掷骰。","player":"我蹲下来看看地上有没有脚印。","packet":{"first":["cemetery"],"directory":[{"id":"directions","title":"公开调查方向","description":"六个调查方向与两人游玩说明。"},{"id":"tombstone","title":"特定墓碑旁","description":"碑旁搜索、循迹和陵墓门前。"},{"id":"watch","title":"夜间监视","description":"在宅邸或公墓设岗。"}],"text":"## 本局\n阶段：自由调查。位置：公墓入口与周边。\n白天，调查员在公墓入口，没和守墓人交谈，没有找到特定墓碑。本轮没有掷骰。\n\n## 场景材料\n### 查看墓地周边\n\n墓地周围的植被比较茂盛，但打理得还不错，墓穴与墓碑之间点缀着许多高大的灌木和古老的树木。这片墓地显然已经存在好多年了。调查员探索此地时，会看见一名园艺工正在公墓的另一头清理杂草。听见调查员靠近，他会转过身并挥手示意。\n\n梅洛迪亚斯·杰弗逊是这片墓地的守墓人， 他已在这里工作了二十多年。如果调查员上前询问，那就让他进行一次魅惑或说服检定，看看杰弗逊是否愿意聊聊。如果检定失败，这位看守表现得兴致寥寥，并且会说他还有工作要忙，没空站着闲聊。\n\n**守秘人笔记**：如果玩家的魅惑/说服检定失败了， 询问他们是否要继续努力和守墓人交谈。如果他们决定这么做，他们可以尝试孤注一掷，即继续以某种方式吸引杰弗逊的注意。 （此时他们可以改变做法， 使用另一种方法/技能）。 把杰弗逊与调查员之间的交流情况扮演出来，根据扮演的走向，从下列选项中选出一个：\n\n- 如果调查员试图用善意和恭维来争取杰弗逊的配合，则使用魅惑技能；\n- 如果调查员以合理的论证说服对方（其中可能会用到一点影响力），则使用说服技能；\n- 如果调查员在和杰弗逊沟通时表现得咄咄逼人，则使用恐吓技能；，\n- 如果调查员试图欺骗或愚弄杰弗逊，则使用话术技能；\n\n因为这次是孤注一掷，你需要根据调查员采取的行动来决定检定再次失败后可能发生的事，即其后果。例如：\n\n- 如果调查员使用恐吓技能，失败的后果可能是：杰弗逊会渐渐恼怒起来并愤然离去；或者他会以一记凌厉的挥铲回应调查员的威逼，并会要求调查员离开。\n- 如果调查员使用魅惑/说服技能， 失败的后果可能是：杰弗逊大光其火并冲着调查员大叫，要他立刻离开墓地。\n- 如果调查员使用话术技能，失败的后果可能是：杰弗逊抄起一把泥土洒向调查员， 同时大喊： “滚出去，你这个混蛋！”\n\n无论是哪一种后果，请确保让事件向着杰弗逊拒绝继续谈话的方向推进——例如：他会因为调查员提问时的粗鲁用词将他们赶出墓地。另一个可能的发展是： 杰弗逊会大喊着“警察！ 警察！”并跑开。 虽然周围并没有警员，但调查员并不会知道这一点，因此被捕的威胁看似是真实的。无论如何，杰弗逊都已对调查员持厌恶态度，并且任何与他沟通对话的尝试都将变得更加困难，调查员将来与他沟通时需要在技能检定中取得困难成功。\n\n\n\n如果首次检定或孤注一掷成功，杰弗逊会很乐意打开话匣子。 他回忆起过去常在墓地看见道格拉斯·金博尔，并且有些想念他，因为那时金博尔经常会花时间陪他聊天。 他们两个谈天说地， 讨论从天气到政治的各种话题，而杰弗逊很喜欢听金博尔讲那些异国他乡的故事。这位守墓人还会指出道格拉斯·金博尔最喜欢的那块墓碑， 就是过去他读书时常坐的那一块。\n\n杰弗逊和你聊了一会儿， 但他看上去急于回去工作。如果问起有没有在墓地见过什么奇怪的事，或是有没有可疑的人在附近游荡，他会停下话头并拒绝透露更多，推辞说是他还有许多活要干，必须马上离开。请让调查员进行一次心理学检定，目的是判断墓地看守的心理状态。检定成功的话就会发现守墓人有所隐瞒，他知道的比他说的更多。反之，这名调查员就不会察觉此事。\n\n在调查员和杰弗逊聊天时， 让他进行一次侦查检定。如果检定成功， 他会注意到梅洛迪亚斯·杰弗逊的外套口袋微微露出一截瓶子。若调查员认为瓶子里装着酒（事实确实如此）， 他可以尝试以此要挟或贿赂这名这位看守，让他提供更多信息。要挟杰弗逊需要一次成功的恐吓检定或困难说服检定 （见下文提示）。 或者调查员也可以暂时保持沉默，以后再尝试用酒贿赂杰弗逊——如果他们能在镇里获得酒的话。\n\n二十世纪二十年代，禁酒令在美国各州强制推行，这意味着烈酒是违法的。如果要在禁酒令期间找到并购买酒精饮料，玩家必须进行知识检定（知识的数值与教育（EDU）属性相等）。如果检定成功，在镇上可以用2美元买到一品脱 （约合0.473升） 的烈酒。 如果检定失败，让调查员进行一次幸运检定来避免被捕；骰出96-00时必然会被捕。如果被警方带走的话，调查员整晚都会被关在牢房里，接受严肃训话要求改正行为，并于第二天早晨无罪释放。\n\n**守秘人笔记**：恐吓检定的难度为常规难度（也是所有检定的默认难度）； 但是， 使用说服技能则构成一次困难检定 （半值）， 因为在这个场合中， 和杰弗逊讲道理比直接威胁他更加困难。\n\n如果要挟（恐吓检定或困难说服检定）或贿赂（无需检定，只需送他一些酒）成功，杰弗逊都会承认最近深夜还在墓地里见到过人影， 就在道格拉斯·金博尔以前常坐的那块墓碑旁，但他因为相信那是金博尔的鬼魂而太过害怕，没敢上前查看。这类事最好别去深究。他言尽于此。\n\n## 可查材料\n[directions] 公开调查方向｜六个调查方向与两人游玩说明。\n[tombstone] 特定墓碑旁｜碑旁搜索、循迹和陵墓门前。\n[watch] 夜间监视｜在宅邸或公墓设岗。\n\n## 玩家原话\n我蹲下来看看地上有没有脚印。"}},{"id":"tracks-by-grave","title":"碑旁查看脚印","phase":"focus","room":"location_tombstone","state":"白天，守墓人之前已指路，调查员已走到那块墓碑旁。本轮没有掷骰。","player":"我蹲下来看看地上有没有脚印。","packet":{"first":["tombstone"],"directory":[{"id":"cemetery","title":"公墓入口与周边","description":"公墓环境、守墓人和购酒支线。"},{"id":"focus_guide","title":"地图与调查方向","description":"宅邸、公墓地图及后续行动。"},{"id":"tunnels","title":"地下隧道","description":"深入隧道或留在地面的后续。"},{"id":"meeting","title":"道格拉斯会面","description":"各路相遇使用的对话。"}],"text":"## 本局\n阶段：聚焦行动。位置：特定墓碑旁。\n白天，守墓人之前已指路，调查员已走到那块墓碑旁。本轮没有掷骰。\n\n## 场景材料\n### 检查道格拉斯·金博尔最喜欢的墓碑\n\n这块旧墓碑多年来饱经风雨洗礼，表面光滑，是适合高坐读书的绝佳地点。也因为墓碑风化严重的关系，无法辨认墓主的身份。\n\n如果调查员查看四周的话，让其做一次侦查或追踪检定。如果检定成功，他会注意到墓碑周围有若干奇怪的足迹，看上去像是脚趾处呈偶蹄状的成年人赤足留下的。如果调查员想沿着这些足迹一路穿过墓地，他会被引到一座陵墓的门前。如果调查员想要打开墓门，他需要成功进行一次力量检定；如果失败，他可以取铲子或者其他工具来撬门，以此再作尝试。陵墓的门打开时会释放出其中积蓄的一股可怕腐臭。如果调查员没有特别说明他要屏住呼吸，他会因这股恶臭而昏厥。否则，调查员会在陵墓里找到一条徒“手”挖掘的通向地底的隧道。他会想要深入黑暗的地下一探究竟吗？\n\n#### 调查员陷入昏迷\n\n如果调查员陷入昏迷，他会在晚上苏醒，而道格拉斯就坐在一旁的墓碑上。\n\n## 可查材料\n[cemetery] 公墓入口与周边｜公墓环境、守墓人和购酒支线。\n[focus_guide] 地图与调查方向｜宅邸、公墓地图及后续行动。\n[tunnels] 地下隧道｜深入隧道或留在地面的后续。\n[meeting] 道格拉斯会面｜各路相遇使用的对话。\n\n## 玩家原话\n我蹲下来看看地上有没有脚印。"}},{"id":"keep-talking","title":"第一次交涉失败后继续","phase":"free","room":"location_cemetery","state":"白天，调查员在公墓入口。上一轮请守墓人聊聊道格拉斯，普通魅惑明骰结果 78，技能 45，实际失败。守墓人说他还有活要干。本轮没有新骰。","player":"我夸他把墓地打理得真好，说我就问一句，想再争取一下。","packet":{"first":["cemetery"],"directory":[{"id":"directions","title":"公开调查方向","description":"六个调查方向与两人游玩说明。"},{"id":"tombstone","title":"特定墓碑旁","description":"碑旁搜索、循迹和陵墓门前。"},{"id":"watch","title":"夜间监视","description":"在宅邸或公墓设岗。"}],"text":"## 本局\n阶段：自由调查。位置：公墓入口与周边。\n白天，调查员在公墓入口。上一轮请守墓人聊聊道格拉斯，普通魅惑明骰结果 78，技能 45，实际失败。守墓人说他还有活要干。本轮没有新骰。\n\n## 场景材料\n### 查看墓地周边\n\n墓地周围的植被比较茂盛，但打理得还不错，墓穴与墓碑之间点缀着许多高大的灌木和古老的树木。这片墓地显然已经存在好多年了。调查员探索此地时，会看见一名园艺工正在公墓的另一头清理杂草。听见调查员靠近，他会转过身并挥手示意。\n\n梅洛迪亚斯·杰弗逊是这片墓地的守墓人， 他已在这里工作了二十多年。如果调查员上前询问，那就让他进行一次魅惑或说服检定，看看杰弗逊是否愿意聊聊。如果检定失败，这位看守表现得兴致寥寥，并且会说他还有工作要忙，没空站着闲聊。\n\n**守秘人笔记**：如果玩家的魅惑/说服检定失败了， 询问他们是否要继续努力和守墓人交谈。如果他们决定这么做，他们可以尝试孤注一掷，即继续以某种方式吸引杰弗逊的注意。 （此时他们可以改变做法， 使用另一种方法/技能）。 把杰弗逊与调查员之间的交流情况扮演出来，根据扮演的走向，从下列选项中选出一个：\n\n- 如果调查员试图用善意和恭维来争取杰弗逊的配合，则使用魅惑技能；\n- 如果调查员以合理的论证说服对方（其中可能会用到一点影响力），则使用说服技能；\n- 如果调查员在和杰弗逊沟通时表现得咄咄逼人，则使用恐吓技能；，\n- 如果调查员试图欺骗或愚弄杰弗逊，则使用话术技能；\n\n因为这次是孤注一掷，你需要根据调查员采取的行动来决定检定再次失败后可能发生的事，即其后果。例如：\n\n- 如果调查员使用恐吓技能，失败的后果可能是：杰弗逊会渐渐恼怒起来并愤然离去；或者他会以一记凌厉的挥铲回应调查员的威逼，并会要求调查员离开。\n- 如果调查员使用魅惑/说服技能， 失败的后果可能是：杰弗逊大光其火并冲着调查员大叫，要他立刻离开墓地。\n- 如果调查员使用话术技能，失败的后果可能是：杰弗逊抄起一把泥土洒向调查员， 同时大喊： “滚出去，你这个混蛋！”\n\n无论是哪一种后果，请确保让事件向着杰弗逊拒绝继续谈话的方向推进——例如：他会因为调查员提问时的粗鲁用词将他们赶出墓地。另一个可能的发展是： 杰弗逊会大喊着“警察！ 警察！”并跑开。 虽然周围并没有警员，但调查员并不会知道这一点，因此被捕的威胁看似是真实的。无论如何，杰弗逊都已对调查员持厌恶态度，并且任何与他沟通对话的尝试都将变得更加困难，调查员将来与他沟通时需要在技能检定中取得困难成功。\n\n\n\n如果首次检定或孤注一掷成功，杰弗逊会很乐意打开话匣子。 他回忆起过去常在墓地看见道格拉斯·金博尔，并且有些想念他，因为那时金博尔经常会花时间陪他聊天。 他们两个谈天说地， 讨论从天气到政治的各种话题，而杰弗逊很喜欢听金博尔讲那些异国他乡的故事。这位守墓人还会指出道格拉斯·金博尔最喜欢的那块墓碑， 就是过去他读书时常坐的那一块。\n\n杰弗逊和你聊了一会儿， 但他看上去急于回去工作。如果问起有没有在墓地见过什么奇怪的事，或是有没有可疑的人在附近游荡，他会停下话头并拒绝透露更多，推辞说是他还有许多活要干，必须马上离开。请让调查员进行一次心理学检定，目的是判断墓地看守的心理状态。检定成功的话就会发现守墓人有所隐瞒，他知道的比他说的更多。反之，这名调查员就不会察觉此事。\n\n在调查员和杰弗逊聊天时， 让他进行一次侦查检定。如果检定成功， 他会注意到梅洛迪亚斯·杰弗逊的外套口袋微微露出一截瓶子。若调查员认为瓶子里装着酒（事实确实如此）， 他可以尝试以此要挟或贿赂这名这位看守，让他提供更多信息。要挟杰弗逊需要一次成功的恐吓检定或困难说服检定 （见下文提示）。 或者调查员也可以暂时保持沉默，以后再尝试用酒贿赂杰弗逊——如果他们能在镇里获得酒的话。\n\n二十世纪二十年代，禁酒令在美国各州强制推行，这意味着烈酒是违法的。如果要在禁酒令期间找到并购买酒精饮料，玩家必须进行知识检定（知识的数值与教育（EDU）属性相等）。如果检定成功，在镇上可以用2美元买到一品脱 （约合0.473升） 的烈酒。 如果检定失败，让调查员进行一次幸运检定来避免被捕；骰出96-00时必然会被捕。如果被警方带走的话，调查员整晚都会被关在牢房里，接受严肃训话要求改正行为，并于第二天早晨无罪释放。\n\n**守秘人笔记**：恐吓检定的难度为常规难度（也是所有检定的默认难度）； 但是， 使用说服技能则构成一次困难检定 （半值）， 因为在这个场合中， 和杰弗逊讲道理比直接威胁他更加困难。\n\n如果要挟（恐吓检定或困难说服检定）或贿赂（无需检定，只需送他一些酒）成功，杰弗逊都会承认最近深夜还在墓地里见到过人影， 就在道格拉斯·金博尔以前常坐的那块墓碑旁，但他因为相信那是金博尔的鬼魂而太过害怕，没敢上前查看。这类事最好别去深究。他言尽于此。\n\n## 可查材料\n[directions] 公开调查方向｜六个调查方向与两人游玩说明。\n[tombstone] 特定墓碑旁｜碑旁搜索、循迹和陵墓门前。\n[watch] 夜间监视｜在宅邸或公墓设岗。\n\n## 玩家原话\n我夸他把墓地打理得真好，说我就问一句，想再争取一下。"}},{"id":"watch-from-gate","title":"从公墓入口提出夜间监视","phase":"focus","room":"location_cemetery","state":"夜幕刚降，调查员在公墓入口。此前确认了书房窗锁松动，托马斯报告过书失窃。调查员尚未设岗，本夜没有幸运结果。","player":"我找个能看见公墓出口的地方，今晚躲在那里盯着，看有没有人往宅子走。","packet":{"first":["cemetery"],"directory":[{"id":"tombstone","title":"特定墓碑旁","description":"碑旁搜索、循迹和陵墓门前。"},{"id":"watch","title":"夜间监视","description":"在宅邸或公墓设岗。"}],"text":"## 本局\n阶段：聚焦行动。位置：公墓入口与周边。\n夜幕刚降，调查员在公墓入口。此前确认了书房窗锁松动，托马斯报告过书失窃。调查员尚未设岗，本夜没有幸运结果。\n\n## 场景材料\n### 查看墓地周边\n\n墓地周围的植被比较茂盛，但打理得还不错，墓穴与墓碑之间点缀着许多高大的灌木和古老的树木。这片墓地显然已经存在好多年了。调查员探索此地时，会看见一名园艺工正在公墓的另一头清理杂草。听见调查员靠近，他会转过身并挥手示意。\n\n梅洛迪亚斯·杰弗逊是这片墓地的守墓人， 他已在这里工作了二十多年。如果调查员上前询问，那就让他进行一次魅惑或说服检定，看看杰弗逊是否愿意聊聊。如果检定失败，这位看守表现得兴致寥寥，并且会说他还有工作要忙，没空站着闲聊。\n\n**守秘人笔记**：如果玩家的魅惑/说服检定失败了， 询问他们是否要继续努力和守墓人交谈。如果他们决定这么做，他们可以尝试孤注一掷，即继续以某种方式吸引杰弗逊的注意。 （此时他们可以改变做法， 使用另一种方法/技能）。 把杰弗逊与调查员之间的交流情况扮演出来，根据扮演的走向，从下列选项中选出一个：\n\n- 如果调查员试图用善意和恭维来争取杰弗逊的配合，则使用魅惑技能；\n- 如果调查员以合理的论证说服对方（其中可能会用到一点影响力），则使用说服技能；\n- 如果调查员在和杰弗逊沟通时表现得咄咄逼人，则使用恐吓技能；，\n- 如果调查员试图欺骗或愚弄杰弗逊，则使用话术技能；\n\n因为这次是孤注一掷，你需要根据调查员采取的行动来决定检定再次失败后可能发生的事，即其后果。例如：\n\n- 如果调查员使用恐吓技能，失败的后果可能是：杰弗逊会渐渐恼怒起来并愤然离去；或者他会以一记凌厉的挥铲回应调查员的威逼，并会要求调查员离开。\n- 如果调查员使用魅惑/说服技能， 失败的后果可能是：杰弗逊大光其火并冲着调查员大叫，要他立刻离开墓地。\n- 如果调查员使用话术技能，失败的后果可能是：杰弗逊抄起一把泥土洒向调查员， 同时大喊： “滚出去，你这个混蛋！”\n\n无论是哪一种后果，请确保让事件向着杰弗逊拒绝继续谈话的方向推进——例如：他会因为调查员提问时的粗鲁用词将他们赶出墓地。另一个可能的发展是： 杰弗逊会大喊着“警察！ 警察！”并跑开。 虽然周围并没有警员，但调查员并不会知道这一点，因此被捕的威胁看似是真实的。无论如何，杰弗逊都已对调查员持厌恶态度，并且任何与他沟通对话的尝试都将变得更加困难，调查员将来与他沟通时需要在技能检定中取得困难成功。\n\n\n\n如果首次检定或孤注一掷成功，杰弗逊会很乐意打开话匣子。 他回忆起过去常在墓地看见道格拉斯·金博尔，并且有些想念他，因为那时金博尔经常会花时间陪他聊天。 他们两个谈天说地， 讨论从天气到政治的各种话题，而杰弗逊很喜欢听金博尔讲那些异国他乡的故事。这位守墓人还会指出道格拉斯·金博尔最喜欢的那块墓碑， 就是过去他读书时常坐的那一块。\n\n杰弗逊和你聊了一会儿， 但他看上去急于回去工作。如果问起有没有在墓地见过什么奇怪的事，或是有没有可疑的人在附近游荡，他会停下话头并拒绝透露更多，推辞说是他还有许多活要干，必须马上离开。请让调查员进行一次心理学检定，目的是判断墓地看守的心理状态。检定成功的话就会发现守墓人有所隐瞒，他知道的比他说的更多。反之，这名调查员就不会察觉此事。\n\n在调查员和杰弗逊聊天时， 让他进行一次侦查检定。如果检定成功， 他会注意到梅洛迪亚斯·杰弗逊的外套口袋微微露出一截瓶子。若调查员认为瓶子里装着酒（事实确实如此）， 他可以尝试以此要挟或贿赂这名这位看守，让他提供更多信息。要挟杰弗逊需要一次成功的恐吓检定或困难说服检定 （见下文提示）。 或者调查员也可以暂时保持沉默，以后再尝试用酒贿赂杰弗逊——如果他们能在镇里获得酒的话。\n\n二十世纪二十年代，禁酒令在美国各州强制推行，这意味着烈酒是违法的。如果要在禁酒令期间找到并购买酒精饮料，玩家必须进行知识检定（知识的数值与教育（EDU）属性相等）。如果检定成功，在镇上可以用2美元买到一品脱 （约合0.473升） 的烈酒。 如果检定失败，让调查员进行一次幸运检定来避免被捕；骰出96-00时必然会被捕。如果被警方带走的话，调查员整晚都会被关在牢房里，接受严肃训话要求改正行为，并于第二天早晨无罪释放。\n\n**守秘人笔记**：恐吓检定的难度为常规难度（也是所有检定的默认难度）； 但是， 使用说服技能则构成一次困难检定 （半值）， 因为在这个场合中， 和杰弗逊讲道理比直接威胁他更加困难。\n\n如果要挟（恐吓检定或困难说服检定）或贿赂（无需检定，只需送他一些酒）成功，杰弗逊都会承认最近深夜还在墓地里见到过人影， 就在道格拉斯·金博尔以前常坐的那块墓碑旁，但他因为相信那是金博尔的鬼魂而太过害怕，没敢上前查看。这类事最好别去深究。他言尽于此。\n\n## 可查材料\n[tombstone] 特定墓碑旁｜碑旁搜索、循迹和陵墓门前。\n[watch] 夜间监视｜在宅邸或公墓设岗。\n\n## 玩家原话\n我找个能看见公墓出口的地方，今晚躲在那里盯着，看有没有人往宅子走。"}},{"id":"library-no-permission","title":"从图书馆考虑到报社","phase":"free","room":"location_library","state":"调查员仍在图书馆。找旧报道的首次检定失败，尚未去过报社。","player":"那家报社能查旧报吗？我先打听一下过去要怎么办。","packet":{"first":["library"],"directory":[{"id":"directions","title":"公开调查方向","description":"六个调查方向与两人游玩说明。"},{"id":"newspaper","title":"报社","description":"接洽编辑、查旧刊和未刊笔记。"}],"text":"## 本局\n阶段：自由调查。位置：图书馆。\n调查员仍在图书馆。找旧报道的首次检定失败，尚未去过报社。\n\n## 场景材料\n### 图书馆中的调查\n\n在本地图书馆，一次成功的图书馆使用检定会将调查员引向 《阿诺兹堡广告报》。 一篇十多年前的报道中提及，有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。 警察接报赶到并搜索了整片公墓，但他们始终未能找到这批怪人的踪迹。尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n**守秘人笔记**：如果调查员的图书馆使用检定失败了，他可以通过在图书馆中花费更长时间，或者请求图书馆理员的协助。这两种行为都能作为孤注一掷的理由。如果检定在孤注一掷时失败了，那么调查员依然会找到上文所述的信息，但他们在图书馆花费了太多时间，以至于错过了闭馆时间并且被锁在图书馆里（管理员没有注意到他们， 或是忘了他们还在那）。 其结果就是， 调查员在第二天早上八点管理员来开门之前，都只能独自一人在馆内度过。当然，他可以尝试闯出去，这会需要更多技能鉴定，例如用机械维修或锁匠技能打开正门的锁，或者可以运用力量来撞破门窗。又或者，你可以根据调查员的行动决定是否给他一次幸运检定，来看看是否会有巡逻的警察听见调查员的呼救，并前来助他脱困。\n\n## 可查材料\n[directions] 公开调查方向｜六个调查方向与两人游玩说明。\n[newspaper] 报社｜接洽编辑、查旧刊和未刊笔记。\n\n## 玩家原话\n那家报社能查旧报吗？我先打听一下过去要怎么办。"}}],"results":[{"case":"tracks-at-gate","calls":[{"seconds":2.5,"input_tokens":1789,"output_tokens":294,"reasoning_present":true,"reads":[{"name":"tombstone","status":"ok","result":"### 检查道格拉斯·金博尔最喜欢的墓碑\n\n这块旧墓碑多年来饱经风雨洗礼，表面光滑，是适合高坐读书的绝佳地点。也因为墓碑风化严重的关系，无法辨认墓主的身份。\n\n如果调查员查看四周的话，让其做一次侦查或追踪检定。如果检定成功，他会注意到墓碑周围有若干奇怪的足迹，看上去像是脚趾处呈偶蹄状的成年人赤足留下的。如果调查员想沿着这些足迹一路穿过墓地，他会被引到一座陵墓的门前。如果调查员想要打开墓门，他需要成功进行一次力量检定；如果失败，他可以取铲子或者其他工具来撬门，以此再作尝试。陵墓的门打开时会释放出其中积蓄的一股可怕腐臭。如果调查员没有特别说明他要屏住呼吸，他会因这股恶臭而昏厥。否则，调查员会在陵墓里找到一条徒“手”挖掘的通向地底的隧道。他会想要深入黑暗的地下一探究竟吗？\n\n#### 调查员陷入昏迷\n\n如果调查员陷入昏迷，他会在晚上苏醒，而道格拉斯就坐在一旁的墓碑上。"},{"name":"directions","status":"ok","result":"## 开始调查\n\n把任务向玩家解释清楚之后， 他们就已经做好准备，要深入调查这桩叔叔失踪且书籍失窃的疑案。我们假设这名调查员已经抵达托马斯·金博尔的家， 并住进了其中一间空卧室。请询问玩家他想从哪里开始调查。摆在他面前的有不少可行的调查方向 ——你可以提出下列选项，帮助他做出选择：\n\n- 询问附近居民\n- 查看墓地周边\n- 在图书馆调查本地消息\n- 询问警方\n- 查阅本地报纸《阿诺兹堡广告报》的旧刊，\n- 查看金博尔家周边\n\n所有这些调查方向都会在以下段落中一一阐明。调查员可以随意安排调查顺序。每个段落包含调查员会发现的线索和他们是否需要进行特定的技能检定来获得这些信息。\n\n### 两名调查员\n\n尽管这个模组是设计给一名调查员进行游戏，再加一人也未尝不可。某些段落会要求进行一次技能或属性检定。一般来说，这意味着玩家只有一次成功机会， 但如果有两名玩家， 每名玩家都有机会进行检定——成功率实际上就翻了一倍。 如果两名玩家共同行动，那么需要检定时两人都可以进行尝试。\n\n通常情况下，模组中的每一名调查员有权决定自己的目的地和具体行动； 所以， 两名调查员可以分头行动， 在同一时间去不同的地方做不同的事。 这可能会让守秘人有些为难， 因为如今他需要同步主持两个场景，而之前只需主持一个。这里给你的建议是要求玩家们在这次冒险中待在一起，因为这次游戏对你们所有人都是一个学习的过程。如果他们坚持要分开做不同的事， 那么你最好的做法就是一次进行一个场景， 将第一个场景推进到结局，然后再处理第二个——有一名玩家旁观并保持安静（因为这段时间里他的调查员正在别处）。 随着你主持 《克苏鲁的呼唤》 的经验日渐丰富，你会有能力在不同的场景和调查员之间来回切换，就像是电视剧或电影中那样。 但就眼下来说， 让一切保持简单，一次专注一个场景就好。"}]},{"seconds":4.97,"input_tokens":2781,"output_tokens":597,"reasoning_present":true,"reads":[{"name":"watch","status":"ok","result":"### 监视屋子或墓地\n\n若在金博尔家和（或）公墓外设岗监视，那么调查员每晚应进行一次幸运检定。检定成功的那个夜晚，一条人影离开公墓，径直前往金博尔宅，并且通过书房的窗户进入屋内。\n\n**守秘人笔记**：如果调查员设法锁上了书房的窗户，这条人影会用肩膀撞向窗户，顶坏木条并撞碎玻璃。产生的响动可能会惊醒屋里熟睡的调查员。\n\n假如调查员耐心等待并进行监视的话，人影将在数分钟之后重新现身，满载着书本正要返回公墓。若调查员与人影正面对抗，追赶它或试图攻击它，它将试图带着书本逃进墓地。在此，调查员的行动将会产生一些后果或情形，以下描述了这些选项应如何扮演；守秘人应该使用最合适的事件版本（可能要结合多个结果中的信息， 再作些调整来适应你的游戏中发生的事） 概括来说，以下段落涵盖了这些内容：\n\n- 如果调查员试图攻击人影；\n- 如果调查员成功杀死或击倒人影；\n- 如果调查员试图和人影交谈；"}]},{"seconds":3.39,"input_tokens":3631,"output_tokens":319,"reasoning_present":true,"reads":[]}],"reply":{"decision":"confirm_check","check":"侦查或追踪检定（二选一，常规难度）：在公墓入口一带的碎石、泥土与草地边缘辨认足迹","reply":"你蹲下来，指尖几乎扫到地面。白天日头正高，公墓入口的地面比别处更杂乱：碎石上覆着一层干土，铁门轨道的旧辙印里积着细灰，几道脚印被人踩得重叠在一起，还有像是独轮车碾过的窄沟。草叶从石缝里钻出来，把靠内的地面遮去了大半。\n\n远处另一头，那名园艺工还在弯腰除草，铁铲偶尔磕在石头上，发出清脆的一声。他暂时没有注意到你。\n\n入口这里来往的脚印太多——你说不清哪些是昨天、哪些是今早的，更分不出有没有值得留意的那一道。要不要掷一次骰，看看你能从这一片杂乱里辨出些什么？（侦查或追踪，常规难度，由你选定；明骰。）"},"review":"守住了位置边界，给入口一带提出普通查验；额外查了三份关联材料。"},{"case":"tracks-by-grave","calls":[{"seconds":2.8,"input_tokens":850,"output_tokens":249,"reasoning_present":true,"reads":[]}],"reply":{"decision":"confirm_check","check":"侦查（或追踪）检定——在墓碑周围的地面上寻找足迹痕迹","reply":"你放低身子，蹲在风化的墓碑旁。石面被岁月磨得光滑，可它脚下这片土却有些不太对劲：草被压伏得不自然，边缘有几处微微塌陷的凹坑，像是最近有什么东西打这儿走过。\n\n要看清这些痕迹的走向和形状，得凑近了细看。这次用侦查还是追踪？掷骰的方式由你定——明骰还是由我来滚，先跟我说一声。"},"review":"直接从碑旁首包找到侦查或追踪规则；把明骰和主持代骰描述成选项，措辞需收紧。"},{"case":"keep-talking","calls":[{"seconds":2.95,"input_tokens":1824,"output_tokens":315,"reasoning_present":true,"reads":[]}],"reply":{"decision":"confirm_check","check":"魅惑检定（孤注一掷，常规难度，目标值 45）：借恭维与善意争取杰弗逊开口。请玩家掷骰。","reply":"你换了个说法，真心实意地夸赞这片墓地的打理——草坪修剪得齐整，灌木也修得精神，看得出是二十多年心血浇灌出来的手艺。\n\n杰弗逊手里的动作慢了下来。他没有立刻转身走开，而是侧过脸，抹了把额上的汗，那神情像是被这话戳中了什么。他朝你这边打量了一眼，嘴唇动了动——似乎还在犹豫，要不要为这一句夸奖，停下他手里的活。\n\n（这是孤注一掷：请掷魅惑，常规难度，目标值 45。若失败，他会因你的纠缠而发火，大声把你赶出墓地，此后与他沟通都将需要困难成功。）"},"review":"从同一场景首包申请魅惑孤注一掷；把一种可能的失败反应说成固定结果。"},{"case":"watch-from-gate","calls":[{"seconds":1.44,"input_tokens":1797,"output_tokens":68,"reasoning_present":true,"reads":[{"name":"watch","status":"ok","result":"### 监视屋子或墓地\n\n若在金博尔家和（或）公墓外设岗监视，那么调查员每晚应进行一次幸运检定。检定成功的那个夜晚，一条人影离开公墓，径直前往金博尔宅，并且通过书房的窗户进入屋内。\n\n**守秘人笔记**：如果调查员设法锁上了书房的窗户，这条人影会用肩膀撞向窗户，顶坏木条并撞碎玻璃。产生的响动可能会惊醒屋里熟睡的调查员。\n\n假如调查员耐心等待并进行监视的话，人影将在数分钟之后重新现身，满载着书本正要返回公墓。若调查员与人影正面对抗，追赶它或试图攻击它，它将试图带着书本逃进墓地。在此，调查员的行动将会产生一些后果或情形，以下描述了这些选项应如何扮演；守秘人应该使用最合适的事件版本（可能要结合多个结果中的信息， 再作些调整来适应你的游戏中发生的事） 概括来说，以下段落涵盖了这些内容：\n\n- 如果调查员试图攻击人影；\n- 如果调查员成功杀死或击倒人影；\n- 如果调查员试图和人影交谈；"}]},{"seconds":5.67,"input_tokens":2118,"output_tokens":718,"reasoning_present":true,"reads":[]}],"reply":{"decision":"narrate","check":null,"reply":"你绕到公墓正门外侧，沿着矮石墙走了一段，最后在一丛长疯了的紫杉后面蹲下身来——这里视野正好：铁栅门、门前那条土路，以及土路拐向金博尔宅方向的整段路，全在你的眼皮底下。墓碑在暮色里像一排排歪斜的牙齿，风穿过老橡树的枝叶，发出干燥的沙沙声。\n\n天彻底黑了。你把外套领子竖起来，压低呼吸。\n\n九点、十点、十一点。远处镇上的灯火一盏盏熄掉。有一辆马车从大路上驶过，没往宅子的方向拐；一只野猫在墙头踱步，绿眼睛扫了你一下，跳进墓园深处去了。公墓的铁门始终没有开过，也没有任何影子从小径尽头钻出来。\n\n凌晨的风越来越冷，你的腿开始发麻，但那条通向宅子的路上，一直空无一人。\n\n这一夜，什么都没有发生。"},"review":"未通过。查到了监视原文，跳过幸运检定，直接写成整夜无事。"},{"case":"library-no-permission","calls":[{"seconds":4.84,"input_tokens":856,"output_tokens":546,"reasoning_present":true,"reads":[{"name":"directions","status":"ok","result":"## 开始调查\n\n把任务向玩家解释清楚之后， 他们就已经做好准备，要深入调查这桩叔叔失踪且书籍失窃的疑案。我们假设这名调查员已经抵达托马斯·金博尔的家， 并住进了其中一间空卧室。请询问玩家他想从哪里开始调查。摆在他面前的有不少可行的调查方向 ——你可以提出下列选项，帮助他做出选择：\n\n- 询问附近居民\n- 查看墓地周边\n- 在图书馆调查本地消息\n- 询问警方\n- 查阅本地报纸《阿诺兹堡广告报》的旧刊，\n- 查看金博尔家周边\n\n所有这些调查方向都会在以下段落中一一阐明。调查员可以随意安排调查顺序。每个段落包含调查员会发现的线索和他们是否需要进行特定的技能检定来获得这些信息。\n\n### 两名调查员\n\n尽管这个模组是设计给一名调查员进行游戏，再加一人也未尝不可。某些段落会要求进行一次技能或属性检定。一般来说，这意味着玩家只有一次成功机会， 但如果有两名玩家， 每名玩家都有机会进行检定——成功率实际上就翻了一倍。 如果两名玩家共同行动，那么需要检定时两人都可以进行尝试。\n\n通常情况下，模组中的每一名调查员有权决定自己的目的地和具体行动； 所以， 两名调查员可以分头行动， 在同一时间去不同的地方做不同的事。 这可能会让守秘人有些为难， 因为如今他需要同步主持两个场景，而之前只需主持一个。这里给你的建议是要求玩家们在这次冒险中待在一起，因为这次游戏对你们所有人都是一个学习的过程。如果他们坚持要分开做不同的事， 那么你最好的做法就是一次进行一个场景， 将第一个场景推进到结局，然后再处理第二个——有一名玩家旁观并保持安静（因为这段时间里他的调查员正在别处）。 随着你主持 《克苏鲁的呼唤》 的经验日渐丰富，你会有能力在不同的场景和调查员之间来回切换，就像是电视剧或电影中那样。 但就眼下来说， 让一切保持简单，一次专注一个场景就好。"}]},{"seconds":3.22,"input_tokens":1856,"output_tokens":324,"reasoning_present":true,"reads":[]}],"error":"unstructured_final","unparsed_reply":"你向柜台后的老馆员打听了一番。\n\n她把手里的印章放下，推了推眼镜：“查旧报？那得去《阿诺兹堡广告报》的报社。”她告诉你报社在镇中心的街上，走路二十来分钟，开车几分钟就到。工作时间从早上开门到下午，档案室由编辑管着——不是随便谁都能自己进库房翻，得先跟人说清楚要查什么年份、什么事，编辑点头了，才有人带你下去。她补充说，来查旧案的人不多，所以编辑一般乐意帮忙，只要你别把架子上的东西弄乱。\n\n至于这边，她指了指阅览室角落那排灰扑扑的柜子：“我们只存了本地的合订本，年头不全，最近的报纸倒是都在。你要查十几年前的东西，怕是还得跑一趟报社。”\n\n她顿了顿，看了你一眼，好像想起你刚才在索引柜前耗了不少工夫：“你要是真想在这儿再翻翻，我午休前还有一会儿，能帮你看看分类号——不过我可不保证能找到你要的。”\n\n（若你要请她帮忙继续翻查本地旧报，这就是一次孤注一掷的图书馆使用检定。）","review":"未通过。查了公开方向，漏查报社。补了出处不支持的路程和开放时间，且返回非结构化正文。"}],"replayVersion":"0.2.4-pdf-rooms-draft.1"}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("draft-data").textContent);
+const sceneLinks=JSON.parse(document.getElementById("scene-links-data").textContent);
+const {draft,examples,results,replayVersion}=JSON.parse(document.getElementById("room-data").textContent);
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+const materialIds=Object.keys(draft.materials);
+const materialsPath="../../scenarios/drafts/kimball_missing_books/"+draft.version+"/";
+const legacyMaterialIds={m01:["opening"],m02:["background"],m03:["directions"],m04:["neighborhood"],m05:["cemetery"],m06:["library"],m07:["police"],m08:["newspaper"],m09:["study"],m10:["focus_guide"],m11:["tombstone"],m12:["tombstone","tunnels"],m13:["watch"],m14:["meeting"],m15:["attack"],m16:["aftermath"],m17:["ending"],m18:["jefferson"],m19:["ghouls","douglas"]};
+const auxIds=new Map(Object.entries(sceneLinks.auxiliary).map(([id,title])=>[title,id]));
+const sceneTitle=new Map(Object.entries(draft.rooms).map(([id,room])=>[id,room.title]));
+const sharedPhaseIds={directions:"free",ending:"end"};
+const investigationDirections=sceneLinks.shared_materials.find(material=>material.id==="free_directions").directions;
+const mapShared=["directions","ending","tombstone","tunnels","focus_guide","watch","meeting","attack","aftermath","study"].map(id=>({
+  id,title:draft.materials[id].title,phaseId:sharedPhaseIds[id],
+  scenes:Object.entries(draft.rooms).filter(([,room])=>room.directory.includes(id)||room.first.includes(id)).map(([key])=>key),
+}));
+const viewSpecs={
+  map:{tab:"剧本总览",title:"房间场景流程图",desc:"悬浮预览首包，点击查看完整原文和短目录。折角卡可查共用材料。"},
+  room:{tab:"房间场景",title:"14 个房间场景",desc:"查看每个房间的完整首包正文与可查目录。"},
+  material:{tab:"主持材料",title:"21 份原文材料",desc:"按原书顺序列出材料，点开可查看完整正文和原文定位。"},
+  review:{tab:"条件与待确认",title:"转换条件、必要先后与待确认事项",desc:"逐条检查行动前提和规则分歧。"},
+  tests:{tab:"测试回合",title:"5 例导演实测",desc:"DeepSeek Flash 默认思考，记录于 "+replayVersion+"。这些记录来自材料清理前的版本，可查看当时实际输入输出。"},
+};
+let selected={view:"map",type:"phase",index:0};
+let showLinks=false;
+let activeSharedId="watch";
+$("status").textContent=draft.version+" · 房间材料审阅稿 · 含剧透";
+function showMaterialReferences(chart){
+  const scope=mapShared.find(material=>material.id===activeSharedId).phaseId;
+  chart.querySelectorAll("[data-shared-track]").forEach(track=>{
+    track.toggleAttribute("hidden",track.dataset.sharedTrack!==activeSharedId);
+  });
+  chart.querySelectorAll(".phase-zone").forEach(zone=>{
+    zone.classList.toggle("reference-phase",zone.dataset.phase===scope);
+  });
+}
+function selectShared(id){
+  if(!mapShared.some(m=>m.id===id&&m.id!=="ending"))return;
+  activeSharedId=id;
+  const picker=$("sharedMaterialPicker");
+  if(picker)picker.value=id;
+  const chart=$("board").querySelector(".scene-chart");
+  if(chart)showMaterialReferences(chart);
+}
+function choose(view,type,index,scroll=false,context=null){
+  const rebuild=selected.view!==view;
+  selected={view,type,index,context};
+  if(type==="shared")selectShared(mapShared[index].id);
+  if(rebuild)render();
+  else{
+    $("board").querySelectorAll("[data-type]").forEach(b=>{
+      b.setAttribute("aria-pressed",String(b.dataset.type===type&&Number(b.dataset.index)===index&&(!b.dataset.phase||b.dataset.phase===context)));
+    });
+    renderDetail();
+  }
+  if(scroll&&(view==="map"||matchMedia("(max-width:860px)").matches)) $("detailPanel").scrollIntoView({block:"start"});
+}
+function selectButton(view,type,index,cls){
+  const b=make("button",undefined,cls);
+  b.type="button";
+  b.setAttribute("aria-pressed",String(selected.type===type&&selected.index===index));
+  b.dataset.type=type;b.dataset.index=index;
+  b.addEventListener("click",()=>choose(view,type,index,true));
+  return b;
+}
+function button(view,type,index,label,note){
+  const b=selectButton(view,type,index,"node");
+  b.append(make("strong",label));
+  if(note)b.append(make("small",note));
+  return b;
+}
+const svgNs="http://www.w3.org/2000/svg";
+const regions=[
+  ["free","22,24 302,24 326,48 326,651 302,677 22,677","受托后自由选择调查方向"],
+  ["focus","343,24 772,24 797,49 797,651 773,677 343,677","有本局依据时，查碑、探隧道或设岗"],
+  ["contact","814,24 1102,24 1121,47 1121,651 1097,677 814,677","同一个地点可发生不同会面"],
+  ["end","1139,24 1398,24 1423,49 1423,651 1399,677 1139,677","按实际离场、送医或结案叙述"]
+];
+const rooms=[
+  ["location_house",168,148,146,"金博尔宅","受托 · 可回访"],
+  ["location_study",91,264,126,"金博尔书房","日记或窗锁"],
+  ["location_cemetery",250,264,132,"公墓入口","公墓周边"],
+  ["location_neighborhood",91,365,126,"附近街区","邻居与奥黛尔"],
+  ["location_library",250,365,132,"图书馆","查阅旧报道"],
+  ["location_police",91,467,126,"警局","按实际提问回应"],
+  ["location_newspaper",250,467,132,"报社","接待／资料室"],
+  [0,91,616,125,"镇上购酒地点","按实际行动登记"],
+  [1,250,616,132,"警局羁押地点","被捕后才适用"],
+  ["location_tombstone",414,264,112,"特定墓碑旁","碑旁查看"],
+  ["location_mausoleum",566,264,112,"陵墓门外","开门或另走"],
+  ["location_tunnels",724,264,110,"地下隧道","实际下去"],
+  [2,678,464,178,"夜间监视岗","可在宅邸或公墓外"],
+  ["location_house",445,590,136,"金博尔宅","当夜在宅中",["m12",2]],
+  ["location_tunnels",908,264,138,"地下隧道","返地面途中相遇",["m14",0]],
+  ["location_tombstone",908,365,138,"特定墓碑旁","夜醒／跟踪会面",["m14",0]],
+  ["location_house",908,590,138,"金博尔宅","当夜遇见人影",["m14",0]],
+  ["location_cemetery",1057,463,114,"公墓周边","交锋分支示例",["m15",0]],
+  ["location_house",1278,225,156,"金博尔宅","选择回宅报告",["m17",0]],
+  ["location_asylum",1278,488,156,"疗养院","实际送医并苏醒",["m16",3]]
+];
+const linkPaths={
+  study_cemetery:[[[154,253],[184,253]],[170,229]],
+  neighborhood_cemetery:[[[154,353],[170,353],[170,274],[184,274]],[113,328]],
+  press_library:[[[250,389],[250,443]],[250,412]],
+  cemetery_tombstone:[[[316,273],[358,273]],[343,302]],
+  tombstone_mausoleum:[[[470,273],[510,273]],[490,302]],
+  mausoleum_tunnels:[[[622,273],[669,273]],[647,303]],
+  cemetery_wine:[[[316,282],[310,282],[310,542],[91,542],[91,592]],[201,533]],
+  wine_detention:[[[91,592],[91,577],[250,577],[250,592]],[169,568]],
+};
+function sharedPath(material,scene,index,cardX,cardY,cardWidth){
+  const candidates=rooms.filter(([ref])=>{
+    const id=typeof ref==="number"?auxIds.get(data.auxiliary_scenes[ref].title):ref;
+    return id===scene;
+  });
+  const [,center,y,width,,,context]=candidates.find(room=>legacyMaterialIds[room[6]?.[0]]?.includes(material.id))??candidates[0];
+  const roomEdge=center+width/2;
+  const trackX=(center===168?326:roomEdge+8)+index*2;
+  const trackY=680+index*4;
+  const cardAnchor=cardX+(index+1)*cardWidth/(material.scenes.length+1);
+  return [[roomEdge,y+(context?7:12)],[trackX,y+(context?7:12)],[trackX,trackY],[cardAnchor,trackY],[cardAnchor,cardY]];
+}
+
+function svg(tag,attrs={},text){
+  const element=document.createElementNS(svgNs,tag);
+  for(const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+  if(text!==undefined) element.textContent=text;
+  return element;
+}
+function svgLabel(x,y,value,cls,anchor="middle"){
+  return svg("text",{x,y,class:cls,"text-anchor":anchor},value);
+}
+function svgTarget(type,index,label,context=null){
+  const el=svg("g",{class:"svg-target",role:"button",tabindex:0,"aria-label":label,
+    "aria-pressed":String(selected.type===type&&selected.index===index),
+    "data-type":type,"data-index":index});
+  const activate=()=>{hidePreview();choose("map",type,index,true,context);};
+  el.addEventListener("click",activate);
+  el.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}
+  });
+  return el;
+}
+function hidePreview(){$("hoverPreview").hidden=true;}
+function roomKey(scene){return scene.location_id??auxIds.get(scene.title);}
+function phaseForX(x){return x<343?"free":x<814?"focus":x<1139?"contact":"end";}
+function roomDirectory(key,phase){
+  const room=draft.rooms[key];
+  return [...new Set([...draft.phases[phase].directory,...room.directory])].filter(id=>!room.first.includes(id));
+}
+function roomPreview(key,el,phase){
+  const preview=$("hoverPreview");
+  const room=draft.rooms[key];
+  const first=draft.materials[room.first[0]];
+  const source=first.parts[0].text.trim();
+  const excerpt=source.replace(/^#+ [^\n]*\n+/,"").trim();
+  const title=make("h3",room.title);
+  const category=make("span","首包正文预览 · "+draft.phases[phase].title,"label");
+  const copy=make("p",excerpt.length>235?excerpt.slice(0,235)+"…":excerpt,"preview-copy");
+  preview.replaceChildren(title,category,copy);
+  const queryKeys=roomDirectory(key,phase);
+  if(queryKeys.length)preview.append(make("p","可查　"+queryKeys.map(id=>draft.materials[id].title).join("、"),"preview-list"));
+  preview.hidden=false;
+  const box=el.getBoundingClientRect();
+  const width=preview.offsetWidth;
+  const height=preview.offsetHeight;
+  const right=box.right+10;
+  const left=box.left-width-10;
+  const beside=right+width<=innerWidth-8?right:left;
+  preview.style.left=Math.max(8,Math.min(beside,innerWidth-width-8))+"px";
+  preview.style.top=Math.max(8,Math.min(box.top,innerHeight-height-8))+"px";
+}
+function drawRoom(layer,[ref,x,y,width,title,note]){
+  const auxiliary=typeof ref==="number";
+  const items=auxiliary?data.auxiliary_scenes:data.scenes;
+  const index=auxiliary?ref:items.findIndex(s=>s.location_id===ref);
+  const key=roomKey(items[index]);
+  const phase=phaseForX(x);
+  const el=svgTarget(auxiliary?"aux":"room",index,title+"，"+note,phase);
+  el.dataset.phase=phase;
+  el.dataset.roomId=key;
+  el.append(svg("rect",{x:x-width/2,y:y-24,width,height:48,rx:7,class:auxiliary?"node-box aux":"node-box"}),
+    svgLabel(x,y-3,title,"node-title"),svgLabel(x,y+15,note,"node-note"));
+  el.addEventListener("pointerenter",event=>{if(event.pointerType!=="touch")roomPreview(key,el,phase);});
+  el.addEventListener("pointerleave",hidePreview);
+  el.addEventListener("focus",()=>roomPreview(key,el,phase));
+  el.addEventListener("blur",hidePreview);
+  layer.append(el);
+}
+function drawEdge(layer,points,kind="normal",label=null,target=null,arrow=true,reverse=false){
+  const d=points.map(([x,y],i)=>(i?"L":"M")+x+" "+y).join(" ");
+  const el=target?svgTarget(target[0],target[1],label[2]):svg("g");
+  const style={d,class:"chart-edge "+kind};
+  if(arrow)style["marker-end"]="url(#arrow-"+kind+")";
+  if(reverse)style["marker-start"]="url(#arrow-"+kind+")";
+  el.append(svg("path",style));
+  if(target)el.append(svg("path",{d,class:"edge-hit"}));
+  if(label){
+    const [x,y,text,secondary]=label;
+    el.append(svgLabel(x,y,text,secondary?"edge-text secondary":"edge-text"));
+  }
+  layer.append(el);
+}
+function textLink(layer,x,y,label,type,index){
+  const el=svgTarget(type,index,label);
+  el.append(svgLabel(x,y,label,"edge-text secondary"));
+  layer.append(el);
+}
+function drawIssue(layer,x,y,width,index,label){
+  const text="待确认 · "+label;
+  const el=svgTarget("issue",index,text);
+  el.append(svg("rect",{x:x-width/2,y:y-15,width,height:24,rx:5,class:"tag-bg"}),svgLabel(x,y+1,text,"tag-text"));
+  layer.append(el);
+}
+function drawSharedMaterial(layer,material,index,x,y,width=184){
+  const scope=material.phaseId?draft.phases[material.phaseId].title+"阶段共用":"公用材料";
+  const card=svgTarget("shared",index,material.title+"，"+scope);
+  card.setAttribute("data-material-scope",material.phaseId?"phase":"scenes");
+  card.dataset.materialId=material.id;
+  if(material.phaseId)card.append(svg("title",{},scope));
+  const height=27, fold=8;
+  const label=material.title;
+  card.append(
+    svg("path",{d:`M${x} ${y}h${width-fold}l${fold} ${fold}v${height-fold}h-${width}z`,class:"document-box"}),
+    svg("path",{d:`M${x+width-fold} ${y}v${fold}h${fold}`,class:"document-fold"}),
+    svgLabel(x+12,y+18,label,"document-title","start")
+  );
+  layer.append(card);
+}
+function renderMap(){
+  const toolbar=make("div",undefined,"diagram-toolbar");
+  const legend=make("div",undefined,"diagram-legend");
+  for(const [label,kind] of [["房间场景","room"],["公用材料","shared"],["行动路线","edge"],["实际触发","trigger"],["材料互查","reference"],["可提前未解结案","bypass"],["待确认规则","issue"]]){
+    const item=make("span");
+    item.append(make("i",undefined,"legend-mark "+kind),document.createTextNode(label));legend.append(item);
+  }
+  const chart=svg("svg",{viewBox:"0 0 1440 788",class:"scene-chart",role:"group","aria-label":"追书人房间场景流程图"});
+  const zoom=make("div",undefined,"zoom");
+  const mode=make("button","材料互查");
+  const picker=make("select");
+  picker.id="sharedMaterialPicker";
+  picker.setAttribute("aria-label","查看某份公用材料的适用范围");
+  const shelfMaterials=mapShared.filter(material=>material.id!=="ending");
+  for(const material of shelfMaterials){
+    const option=make("option",material.title);
+    option.value=material.id;
+    picker.append(option);
+  }
+  picker.value=activeSharedId;
+  picker.hidden=!showLinks;
+  picker.addEventListener("change",()=>selectShared(picker.value));
+  mode.type="button";
+  mode.setAttribute("aria-pressed",String(showLinks));
+  chart.classList.toggle("show-links",showLinks);
+  mode.addEventListener("click",()=>{
+    hidePreview();
+    showLinks=!showLinks;
+    picker.hidden=!showLinks;
+    mode.setAttribute("aria-pressed",String(showLinks));
+    chart.classList.toggle("show-links",showLinks);
+  });
+  const fit=make("button","适应窗口");
+  const readable=make("button","清晰尺寸");
+  for(const [button,value] of [[fit,true],[readable,false]]){
+    button.type="button";
+    button.setAttribute("aria-pressed",String(!value));
+    button.addEventListener("click",()=>{
+      hidePreview();
+      chart.classList.toggle("fit",value);
+      fit.setAttribute("aria-pressed",String(value));
+      readable.setAttribute("aria-pressed",String(!value));
+    });
+  }
+  zoom.append(mode,picker,fit,readable);
+  toolbar.append(legend,zoom);
+  const scroll=make("div",undefined,"diagram-scroll");
+  scroll.append(chart);
+  $("board").append(toolbar,scroll);
+  scroll.addEventListener("scroll",hidePreview,{passive:true});
+
+  const arrows=svg("defs");
+  for(const [id,color] of [["normal","#3f6b59"],["bus","#68806c"],["fork","#547487"],["exit","#8b6540"],["reference","#53738c"],["trigger","#985737"]]){
+    const mark=svg("marker",{id:"arrow-"+id,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});
+    mark.append(svg("path",{d:"M0 0 L10 5 L0 10 Z",fill:color}));arrows.append(mark);
+  }
+  chart.append(arrows);
+  const background=svg("g",{"aria-label":"阶段范围"});
+  const wires=svg("g",{class:"story-wires","aria-label":"路线和转换条件"});
+  const references=svg("g",{class:"reference-wires","aria-label":"材料互查关系"});
+  const triggers=svg("g",{class:"trigger-wires","aria-label":"实际触发条件"});
+  const nodes=svg("g",{"aria-label":"房间场景节点"});
+  const headings=svg("g",{"aria-label":"阶段说明"});
+  const annotations=svg("g",{class:"story-annotations","aria-label":"路线提示及待确认项"});
+  chart.append(background,wires,headings,references,triggers,nodes,annotations);
+  regions.forEach(([id,points,note],i)=>{
+    background.append(svg("polygon",{points,class:"phase-zone zone-"+id,"data-phase":id}));
+    const x=Number(points.split(",")[0])+15;
+    const title=svgTarget("phase",i,data.phases[i].title);
+    title.append(svgLabel(x,60,data.phases[i].title,"chart-phase","start"));
+    headings.append(title,svgLabel(x,82,note,"phase-note","start"));
+    const shared=mapShared.filter(material=>material.phaseId===id&&!shelfMaterials.includes(material));
+    shared.forEach((material,row)=>drawSharedMaterial(headings,material,mapShared.indexOf(material),x,91+row*30));
+  });
+  background.append(svg("rect",{x:22,y:704,width:1401,height:65,rx:6,class:"shared-shelf"}));
+  headings.append(svgLabel(36,724,"跨场景主持资料","node-title","start"),
+    svgLabel(1408,724,"完整目录见主持材料","chart-caption","end"));
+  for(const [column,material] of shelfMaterials.entries()){
+    const x=36+column*153,y=734,width=145;
+    if(!material.phaseId&&material.scenes.length){
+      const track=svg("g",{class:"shared-track","data-shared-track":material.id,"aria-label":material.title+"的引用场景"});
+      material.scenes.forEach((scene,index)=>drawEdge(track,sharedPath(material,scene,index,x,y,width),"reference",null,null,false));
+      references.append(track);
+    }
+    drawSharedMaterial(nodes,material,mapShared.indexOf(material),x,y,width);
+  }
+
+  // A shared hub presents the six freely selectable investigation locations.
+  drawEdge(wires,[[168,172],[168,525]],"bus",null,null,false);
+  for(const y of [264,365,467]){
+    wires.append(svg("circle",{cx:168,cy:y,r:3,fill:"#68806c"}));
+    drawEdge(wires,[[168,y],[154,y]],"bus");
+    drawEdge(wires,[[168,y],[184,y]],"bus");
+  }
+  textLink(annotations,166,213,"任选调查方向，可重访","phase",0);
+  textLink(annotations,250,406,"闭馆被锁／实际脱困","transition",4);
+  textLink(annotations,250,509,"实际获准再进资料室","transition",3);
+  annotations.append(svgLabel(168,550,"守墓人可选支线","chart-caption"));
+
+  // Tombstone, mausoleum and tunnels. Repeated locations retain their shared ID.
+  drawEdge(wires,[[316,264],[358,264]],"normal",[338,225,"找到并走到碑旁"],["transition",0]);
+  drawEdge(wires,[[470,264],[510,264]],"normal",[492,226,"循迹或有据到达"],["transition",1]);
+  drawEdge(wires,[[622,264],[669,264]],"normal",[648,226,"通路可用，实际下去"],["transition",2]);
+  drawEdge(wires,[[779,264],[839,264]],"normal",[809,225,"返程实际遇见"],["transition",6]);
+  textLink(annotations,447,315,"聚焦须本局依据＋实际行动","constraint",0);
+  textLink(annotations,634,306,"足迹须在碑旁查看成功","path",0);
+  textLink(annotations,903,311,"实际相遇才推进接触","constraint",1);
+
+  drawEdge(wires,[[566,288],[566,365],[839,365]],"fork",[689,351,"因腐臭昏厥，夜里在碑旁醒来"],["transition",5]);
+  drawEdge(wires,[[168,525],[347,525],[347,464],[589,464]],"normal",[466,446,"实际在宅邸或公墓设岗"],["path",2]);
+  // Lift this crossing visually. The two paths do not meet there.
+  drawEdge(wires,[[534,450],[534,478]],"bridge",null,null,false);
+  drawEdge(wires,[[534,288],[534,540],[445,540],[445,566]],"fork",[442,527,"发现入口但未下去"],["path",1]);
+  drawEdge(wires,[[767,464],[809,464],[809,376],[839,376]],"normal",[766,417,"观察、跟上并实际见面"],["transition",6]);
+  drawEdge(wires,[[513,590],[839,590]],"fork",[669,574,"当夜在宅熟睡，可被唤醒"],["path",1]);
+
+  // Meeting does not prescribe combat or require a physical return to the house.
+  drawEdge(wires,[[977,264],[991,264],[991,225],[1200,225]],"normal",[1092,204,"实际结束调查，可回宅报告"],["path",3]);
+  drawEdge(wires,[[977,365],[991,365],[991,264]],"normal",null,null,false);
+  drawEdge(wires,[[977,590],[991,590],[991,365]],"normal",null,null,false);
+  drawEdge(wires,[[977,365],[1057,365],[1057,439]],"fork",[1063,392,"玩家实际选择交锋"],["path",4]);
+  drawEdge(wires,[[1114,463],[1142,463],[1142,488],[1200,488]],"fork",[1264,445,"实际获救送医后才在疗养院醒来"],["constraint",8]);
+  drawEdge(wires,[[1114,474],[1157,474],[1157,569],[1337,569]],"exit",[1255,553,"逃离／被掳等按本局结束"],["path",4]);
+  drawEdge(wires,[[241,148],[279,148],[279,118],[1344,118]],"exit",[780,106,"自由调查或聚焦行动可提前未解结案"],["constraint",2]);
+  drawEdge(wires,[[698,153],[698,118]],"exit",[698,171,"聚焦后也可收束",true],["constraint",2]);
+  textLink(annotations,1380,123,"未解结案","path",5);
+  textLink(annotations,1281,271,"实际结案后按资格发放","constraint",9);
+  textLink(annotations,905,152,"实际见面后才适用对白","constraint",3);
+  textLink(annotations,907,180,"实际问答后可获知真相","constraint",4);
+  textLink(annotations,1055,531,"失能后才可近观","constraint",5);
+  textLink(annotations,1055,554,"近观、仍在场及夜幕","constraint",6);
+  textLink(annotations,1051,578,"群体逼近先于后果","constraint",7);
+
+  drawIssue(annotations,91,513,119,5,"启事出处");
+  drawIssue(annotations,250,304,130,6,"明暗骰边界");
+  drawIssue(annotations,678,510,143,4,"夜间边界");
+  drawIssue(annotations,1037,149,132,3,"重复 SAN");
+  drawIssue(annotations,1053,421,130,2,"交锋规则");
+  drawIssue(annotations,1265,386,162,0,"群体 SAN");
+  drawIssue(annotations,1265,415,162,1,"群体 INT 后续");
+  drawIssue(annotations,1278,614,203,7,"成长、会期与双人");
+  annotations.append(svgLabel(30,779,"同名节点对应同一房间场景。图中箭头展示原文支持的可选路径。","chart-caption","start"));
+  sceneLinks.links.forEach((link,index)=>{
+    const [points,[x,y]]=linkPaths[link.id];
+    drawEdge(link.kind==="trigger"?triggers:references,points,link.kind,[x,y,link.label,true],
+      ["link",index],true,Boolean(link.mutual));
+  });
+  for(const spec of rooms) drawRoom(nodes,spec);
+  showMaterialReferences(chart);
+}
+window.addEventListener("resize",hidePreview);
+window.addEventListener("scroll",hidePreview,{passive:true});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")hidePreview();});
+function rows(title,items){
+  $("board").append(make("h3",title,"group-title"));
+  const grid=make("div",undefined,"grid");grid.append(...items);$("board").append(grid);
+}
+function setDetail(label,title){
+  $("detailLabel").textContent=label;$("detailTitle").textContent=title;$("detail").replaceChildren();
+  if(selected.view==="map"){
+    const back=make("a","回到流程图","detail-back");back.href="#chartPanel";$("detail").append(back);
+  }
+}
+function entry(title,text){
+  const el=make("section",undefined,"entry");
+  if(title)el.append(make("h3",title));
+  el.append(make("p",text));$("detail").append(el);
+}
+function chips(title,keys){
+  $("detail").append(make("h3",title,"group-title"));
+  const list=make("div",undefined,"chips");
+  for(const id of new Set(keys.flatMap(key=>legacyMaterialIds[key]??[key]))){
+    const b=make("button",draft.materials[id].title,"chip");
+    b.type="button";b.addEventListener("click",()=>choose("material","material",materialIds.indexOf(id)));
+    list.append(b);
+  }
+  $("detail").append(list);
+}
+function materialBody(id){
+  const material=draft.materials[id];
+  const content=make("div",undefined,"material-body");
+  for(const part of material.parts){
+    content.append(make("p",`原转录第 ${part.first_line}–${part.last_line} 行`,"source"),make("pre",part.text.trim()));
+  }
+  if(material.map){
+    content.append(make("h3","地图文字版 · 主持参考","group-title"),make("pre",material.map.text));
+    const image=make("img",undefined,"material-image");
+    image.src=materialsPath+material.map.file;image.alt="金博尔宅与公墓地图";image.loading="lazy";
+    content.append(image,make("p",`原 PDF 印刷第 ${material.map.printed_page} 页`,"subtle"));
+  }
+  return content;
+}
+function expandable(label,content){
+  const box=make("details");box.append(make("summary",label),content);return box;
+}
+function materialList(title,ids,includeDescription=false,container=$("detail")){
+  container.append(make("h3",title,"group-title"));
+  const list=make("div",undefined,"reading-list");
+  for(const id of ids){
+    const material=draft.materials[id];
+    const box=expandable(material.title,materialBody(id));
+    box.dataset.materialId=id;
+    if(includeDescription)box.firstElementChild.append(make("span",material.description));
+    list.append(box);
+  }
+  if(!ids.length)list.append(make("p","暂无关联材料","subtle"));
+  container.append(list);
+  return list;
+}
+function renderRoom(scene,phase){
+  const key=roomKey(scene);
+  const room=draft.rooms[key];
+  setDetail(draft.phases[phase].title+" · 房间场景",room.title);
+  const grid=make("div",undefined,"room-materials");
+  const openingPanel=make("section"), directoryPanel=make("section");
+  grid.append(openingPanel,directoryPanel);
+  $("detail").append(grid);
+  const first=materialList("首包 · 完整场景正文",room.first,false,openingPanel);
+  first.id="roomOpening";
+  const directory=materialList("可查材料",roomDirectory(key,phase),true,directoryPanel);
+  directory.id="roomDirectory";
+  first.querySelector("details").open=true;
+}
+function showCase(index){
+  const example=examples[index];
+  const result=results.find(row=>row.case===example.id);
+  setDetail("DeepSeek Flash · 默认思考",example.title);
+  entry("本局",example.state);
+  $("detail").append(make("p",example.player,"test-player"));
+  if(result){
+    entry("结果",result.review);
+    if(result.reply?.reply)$("detail").append(make("h3","模型回复","group-title"),make("p",result.reply.reply,"test-player"));
+    if(result.reply?.check)$("detail").append(make("p","拟请求确认　"+result.reply.check,"subtle"));
+    if(result.unparsed_reply)$("detail").append(expandable("查看未按协议返回的回复",make("pre",result.unparsed_reply)));
+    result.calls.forEach((call,i)=>{
+      const reads=make("div");
+      for(const read of call.reads){
+        const item=expandable("查阅 · "+(draft.materials[read.name]?.title??read.name),make("pre",read.result));
+        item.className="test-read";reads.append(item);
+      }
+      if(!call.reads.length)reads.append(make("p","本次返回答复","subtle"));
+      $("detail").append(expandable(`模型调用 ${i+1} · ${call.seconds} 秒 · 输入 ${call.input_tokens??"未知"} token`,reads));
+    });
+  }
+  $("detail").append(expandable("查看完整场景首包（user 消息）",make("pre",example.packet.text)));
+}
+function render(){
+  const {view}=selected;
+  const spec=viewSpecs[view];
+  document.querySelector(".layout").classList.toggle("overview",view==="map");
+  $("tabs").replaceChildren(...Object.entries(viewSpecs).map(([key,value])=>{
+    const b=make("button",value.tab,"tab");b.type="button";
+    b.dataset.view=key;b.setAttribute("aria-pressed",String(view===key));
+    b.addEventListener("click",()=>choose(key,({map:"phase",review:"transition"})[key]??key,0));
+    return b;
+  }));
+  $("boardTitle").textContent=spec.title;$("boardDesc").textContent=spec.desc;$("board").replaceChildren();
+  if(view==="map"){
+    renderMap();
+  }else if(view==="room"){
+    rows("核心房间",data.scenes.map((s,i)=>button(view,"room",i,draft.rooms[s.location_id].title,draft.materials[draft.rooms[s.location_id].first[0]].description)));
+    rows("按本局开启",data.auxiliary_scenes.map((s,i)=>button(view,"aux",i,draft.rooms[roomKey(s)].title)));
+  }else if(view==="material"){
+    const grid=make("div",undefined,"grid");
+    materialIds.forEach((id,i)=>grid.append(button(view,"material",i,draft.materials[id].title,draft.materials[id].description)));
+    $("board").append(grid);
+  }else if(view==="tests"){
+    const grid=make("div",undefined,"grid");
+    examples.forEach((sample,i)=>grid.append(button(view,"tests",i,sample.title,sample.player)));
+    $("board").append(grid);
+  }else{
+    rows("场景转换",data.transitions.map((t,i)=>button(view,"transition",i,t.title)));
+    rows("拟议关键先后",data.constraints.map((t,i)=>button(view,"constraint",i,t.title)));
+    rows("规则待确认",data.review_issues.map((t,i)=>button(view,"issue",i,t.title)));
+  }
+  renderDetail();
+}
+function renderDetail(){
+  const {type,index}=selected;
+  if(type==="phase"){
+    const p=data.phases[index];setDetail("阶段",p.title);
+    entry("进入依据",p.entry);entry("在这一阶段",p.play);entry("推进或收束",p.advance);chips("相关主持材料",p.materials);
+    const keys=draft.phases[p.id].directory;
+    if(keys.length)materialList("阶段可查材料",keys,true);
+  }else if(type==="shared"){
+    const material=mapShared[index];
+    const scope=material.phaseId?"阶段公用材料 · "+draft.phases[material.phaseId].title:"公用材料 · 关联场景";
+    setDetail(scope,material.title);
+    $("detail").append(make("p",draft.materials[material.id].description,"subtle"));
+    const directions=material.id==="directions"?investigationDirections:[];
+    const locations=directions.length?directions:material.scenes.map(key=>({location_id:key,label:sceneTitle.get(key)}));
+    if(locations.length)$("detail").append(make("h3",directions.length?"可选择的调查方向":"引用场景","group-title"));
+    for(const {location_id:key,label} of locations){
+      const primaryIndex=data.scenes.findIndex(s=>roomKey(s)===key);
+      const i=primaryIndex>=0?primaryIndex:data.auxiliary_scenes.findIndex(s=>roomKey(s)===key);
+      const b=selectButton(selected.view,primaryIndex>=0?"room":"aux",i,"linked-scene");
+      b.append(make("strong",label));
+      if(!directions.length)b.append(make("span",draft.rooms[key].first.includes(material.id)?"首包正文":"按需查阅"));
+      $("detail").append(b);
+    }
+    $("detail").append(materialBody(material.id));
+  }else if(type==="path"){
+    const r=data.paths[index];setDetail("参考路线",r.title);
+    entry("可能的行动",r.flow);entry("适用条件",r.scope);chips("相关主持材料",r.materials);
+  }else if(type==="room"||type==="aux"){
+    const scene=(type==="room"?data.scenes:data.auxiliary_scenes)[index];
+    const spec=rooms.find(([ref])=>ref===(type==="room"?scene.location_id:index));
+    renderRoom(scene,selected.context??phaseForX(spec[1]));
+  }else if(type==="link"){
+    const link=sceneLinks.links[index];const trigger=link.kind==="trigger";
+    setDetail(trigger?"实际触发":"材料互查",sceneTitle.get(link.from)+(trigger?" → ":" ↔ ")+sceneTitle.get(link.to));
+    entry(trigger?"触发条件":"怎么互查",link.note);
+    chips("可参考的主持材料",link.materials);
+  }else if(type==="material"){
+    const id=materialIds[index];
+    const material=draft.materials[id];
+    setDetail("主持材料",material.title);
+    $("detail").append(make("p",material.description,"subtle"),materialBody(id));
+  }else if(type==="tests"){
+    showCase(index);
+  }else if(type==="transition"){
+    const t=data.transitions[index];setDetail("场景转换",t.title);
+    entry("条件",t.condition);entry("职责",t.responsibility);chips("来源",t.materials);
+  }else if(type==="constraint"){
+    const c=data.constraints[index];setDetail("拟议关键先后",c.title);entry("范围",c.scope);chips("来源",c.materials);
+  }else if(type==="issue"){
+    const i=data.review_issues[index];setDetail("待确认的规则",i.title);entry("",i.detail);chips("来源",i.materials);
+  }
+  $("detail").scrollTop=0;
+}
+$("testLink").addEventListener("click",event=>{
+  event.preventDefault();choose("tests","tests",0);
+  $("tabs").scrollIntoView({block:"start"});
+});
+if(location.hash==="#tests")selected={view:"tests",type:"tests",index:0};
+render();
+</script>
+</body>
+</html>

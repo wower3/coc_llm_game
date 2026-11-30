@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src http: https:; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>剧本库 · 隐秘档案</title>
+  <link rel="icon" href="./casebook.svg" type="image/svg+xml"><link rel="stylesheet" href="./casebook.css?rev=d003-2">
+  <link rel="stylesheet" href="./authoring.css?rev=e003-1"><script type="module" src="./runtime/authoring-page.mjs?rev=e003-1"></script>
+</head>
+<body class="author-body">
+  <a class="skip-link" href="#author-title">跳到剧本编辑</a>
+  <header class="author-top"><a class="wordmark" href="./index.html"><span class="overline">THE CASEBOOK</span><strong>隐秘档案</strong></a>
+    <span class="author-top-label">主持准备 / 剧本库</span><nav aria-label="页面导航"><a href="./index.html">返回调查入口 ↗</a><button id="author-logout" type="button" hidden>退出登录</button></nav></header>
+  <main id="author-login" class="author-login">
+    <div><p class="overline">BEFORE THE STORY BEGINS</p><h1>故事开始之前。</h1><p>整理背景，核对线索。<br>让每一次调查，都有自己的来处。</p><span class="author-intro-note">剧本资料仅向所属账号开放。</span></div>
+    <section class="gateway-card"><p class="paper-overline">KEEPER'S LIBRARY</p><h2>进入你的剧本库</h2><p class="gateway-caption">查看原文与拆解，准备下一次调查。</p>
+      <p id="author-login-error" class="form-error" role="alert" hidden></p><form id="author-login-form">
+        <label for="author-login-name">账号</label><input id="author-login-name" autocomplete="username" maxlength="128" required>
+        <label for="author-password">密码</label><input id="author-password" type="password" autocomplete="current-password" maxlength="256" required>
+        <details class="connection-settings"><summary>连接设置</summary><label for="author-server">游戏服务地址</label><input id="author-server" type="url" value="http://127.0.0.1:5780" required></details>
+        <button id="author-login-submit" class="button primary wide" type="submit">进入剧本库 ↗</button>
+        <p class="form-note">登录信息和未保存稿仅保留在当前页。</p>
+      </form></section>
+  </main>
+  <div id="author-app" class="author-app" hidden>
+    <aside class="author-library" aria-label="本人模组库"><div class="library-heading"><div><p class="overline">YOUR LIBRARY</p><h2>剧本库</h2></div><button id="library-refresh" class="quiet-button" type="button">刷新</button></div>
+      <label class="sr-only" for="library-search">搜索剧本</label><input id="library-search" type="search" placeholder="搜索名称或版本">
+      <nav id="library-tabs" class="library-tabs" aria-label="剧本类型"><button data-library="drafts" type="button">草稿</button><button data-library="releases" type="button">已发布</button><button data-library="preparations" type="button">准备结果</button></nav>
+      <div id="library-list" class="library-list"></div><button id="library-more" class="quiet-button" type="button" hidden>加载更多</button>
+      <p class="library-footnote">审核决定属于你。<br>Agent 根据确认后的剧本主持。</p>
+    </aside>
+    <main class="author-workspace"><section id="author-feedback" class="author-feedback" role="status" aria-live="polite" hidden><p id="author-feedback-text"></p><div><button id="author-retry" type="button" hidden>用原请求重试</button><button id="author-compare" type="button" hidden>读取服务器版本</button></div></section>
+      <section id="remote-comparison" class="remote-comparison" hidden><p id="remote-description"></p><button id="remote-load" class="button secondary" type="button">载入服务器版本</button></section>
+      <section id="author-empty" class="author-empty"><p class="overline">KEEPER'S DESK</p><h1>每一份故事，<br>都从仔细阅读开始。</h1><p>从左侧选择草稿，或将已完成的准备结果加入剧本库。<br>已发布模组可以创建新的修订版。</p></section>
+      <div id="author-editor" hidden><header class="author-document-header"><div><p class="overline">SCENARIO MANUSCRIPT</p><h1 id="author-title" tabindex="-1"></h1><p id="author-meta"></p></div><span id="author-status" class="author-status"></span></header>
+        <div class="author-actionbar"><span id="author-save-state"></span><div><button id="draft-save" class="button gold" type="button">保存修改</button><button id="draft-review" class="button secondary" type="button">审核当前稿</button><button id="draft-publish" class="button gold" type="button">发布版本</button><button id="draft-fork" class="button secondary" type="button">创建修订版</button></div></div>
+        <section id="review-panel" class="review-panel" hidden aria-labelledby="review-heading"><h2 id="review-heading">确认这份已保存稿</h2><p id="review-target"></p><form id="review-form">
+          <label for="review-scope">确认范围</label><select id="review-scope"><option value="slice">局部内容</option><option value="full_scenario">完整模组</option></select><p class="field-help">仅当完整模组都已审核时，选择“完整模组”。</p>
+          <label for="review-statement">审核说明</label><textarea id="review-statement" rows="3" maxlength="4000" required placeholder="记录你确认的范围、解释或仍需注意的边界"></textarea>
+          <label class="check-label"><input id="review-sources-check" type="checkbox" required>我已核对原文与引用</label><label class="check-label"><input id="review-order-check" type="checkbox" required>我已检查关键先后与可选调查的区分</label>
+          <div class="panel-actions"><button id="review-submit" class="button gold" type="submit">确认这份保存稿</button><button id="review-cancel" class="button secondary" type="button">暂不确认</button></div></form></section>
+        <section id="publish-panel" class="review-panel" hidden aria-labelledby="publish-heading"><h2 id="publish-heading">发布这个已确认版本</h2><p id="publish-target"></p><p>发布后可用于新的跑团。需要修改时，请创建新的修订版。</p><div class="panel-actions"><button id="publish-submit" class="button gold" type="button">发布这个版本</button><button id="publish-cancel" class="button secondary" type="button">取消</button></div></section>
+        <section id="derive-panel" class="review-panel" hidden><h2>创建新的修订版</h2><p id="derive-target"></p><form id="derive-form"><label for="derive-version">新版本名称</label><input id="derive-version" maxlength="128" required placeholder="例如：0.2.0-draft.1"><p class="field-help">原版本保持不变，新版需重新审核。</p><div class="panel-actions"><button class="button gold" type="submit">创建修订版</button><button id="derive-cancel" class="button secondary" type="button">取消</button></div></form></section>
+        <div class="author-columns"><section class="manuscript-column"><nav id="editor-tabs" class="editor-tabs" aria-label="拆解内容"></nav><p id="editor-guidance" class="editor-guidance"></p><div id="editor-body"></div></section>
+          <aside class="source-column" aria-labelledby="source-heading"><div class="source-heading"><p class="paper-overline">SOURCE MATERIAL</p><h2 id="source-heading">原文对照</h2><p>原文固定保存，拆解与解释在左侧修订。</p></div><label for="source-select">来源文档</label><select id="source-select"></select>
+            <textarea id="source-text" class="source-text" readonly spellcheck="false" aria-label="剧本原文，可选取引用"></textarea><button id="source-excerpt-add" class="button primary" type="button">将所选原文加入摘录</button><p id="source-selection-note" class="source-note">选中文字后，可以将它作为拆解的引用依据。</p>
+            <details id="preparation-notes"><summary>准备时的问题与分析</summary><div id="preparation-notes-body"></div></details>
+          </aside></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

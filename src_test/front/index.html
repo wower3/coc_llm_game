@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src http: https:; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>隐秘档案 · CoC 调查记录</title>
+  <link rel="icon" href="./casebook.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./casebook.css?rev=d003-2">
+  <link rel="stylesheet" href="./dossier.css?rev=d004-1">
+  <link rel="stylesheet" href="./effects.css?rev=records-1">
+  <link rel="stylesheet" href="./conversation.css?rev=layout-2">
+  <script type="module" src="./runtime/effects-page.mjs?rev=records-1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#story-heading">跳到调查记录</a>
+  <main id="gateway" class="gateway">
+    <div class="gateway-intro">
+      <p class="overline">THE CASEBOOK <span>—</span> CALL OF CTHULHU</p>
+      <div class="intro-rule"></div>
+      <h1>隐秘档案</h1>
+      <p class="intro-verse">留意每一个细节，<br>故事从你的选择开始。</p>
+      <div class="intro-seal" aria-hidden="true">C<span>◈</span></div>
+      <p class="intro-footnote">调查 · 记录 · 未知</p>
+    </div>
+    <section class="gateway-card" aria-labelledby="gateway-heading">
+      <p class="paper-overline">INVESTIGATOR ACCESS</p>
+      <h2 id="gateway-heading">翻开你的档案</h2>
+      <p id="gateway-caption" class="gateway-caption">登录后，继续尚未结束的调查。</p>
+      <p id="gateway-error" class="form-error" role="alert" hidden></p>
+      <form id="login-form">
+        <label for="login-name">账号</label>
+        <input id="login-name" name="username" autocomplete="username" maxlength="128" required placeholder="你的账号">
+        <label for="login-password">密码</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="输入密码">
+        <details class="connection-settings"><summary>连接设置</summary>
+          <label for="server-url">游戏服务地址</label>
+          <input id="server-url" type="url" value="http://127.0.0.1:5780" required spellcheck="false">
+          <label for="reception-mode">接收位置</label>
+          <select id="reception-mode"><option value="persistent">保留接收位置，方便恢复</option><option value="memory">仅在当前页面保留</option></select>
+        </details>
+        <button id="login-button" class="button primary wide" type="submit">进入档案 <span aria-hidden="true">↗</span></button>
+        <p class="form-note">登录信息仅保留在当前页，刷新后请重新登录。</p>
+      </form>
+      <form id="room-form" hidden>
+        <p><a class="quiet-button" href="./authoring.html">进入剧本库 · 主持准备 ↗</a></p>
+        <p class="signed-in">当前账号 <strong id="lobby-user"></strong></p>
+        <label for="room-code">房间编号</label>
+        <input id="room-code" maxlength="128" required placeholder="输入房主提供的房间编号" spellcheck="false" autocomplete="off">
+        <button id="enter-button" class="button primary wide" type="submit">继续调查 <span aria-hidden="true">↗</span></button>
+        <button id="lobby-logout" class="button text-button wide" type="button">切换账号</button>
+      </form>
+    </section>
+    <p class="gateway-footer">COC · 一份属于你的调查记录</p>
+  </main>
+
+  <div id="play" class="play" hidden>
+    <nav class="rail" aria-label="页面导航">
+      <a class="monogram" href="#story-heading" aria-label="调查记录">C<span>◈</span></a>
+      <span class="rail-rule"></span>
+      <a class="rail-active" href="#story-heading" aria-label="前往调查记录">▤</a>
+      <a href="#session-info" aria-label="前往房间资料">♙</a>
+      <button id="rail-logout" class="rail-bottom" type="button" aria-label="退出登录">↪</button>
+    </nav>
+    <header class="topbar">
+      <a class="wordmark" href="#story-heading"><span class="overline">THE CASEBOOK</span><strong>隐秘档案</strong></a>
+      <div class="room-title"><span aria-hidden="true">◇</span><span id="top-room"></span><span class="private-tag">调查房间</span></div>
+      <div id="current-scene" class="current-scene" role="status" aria-live="polite" hidden><span>当前场景</span><strong></strong></div>
+      <div class="top-actions"><button id="toggle-dossier" class="quiet-button dossier-toggle" type="button" aria-controls="session-info" aria-expanded="true" title="收起调查员资料"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="1"></rect><path d="M11 3v12"></path></svg><span>收起资料</span></button><details id="game-settings" class="game-settings"><summary class="quiet-button" aria-label="设置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 2h4l.5 2 1.7 1 2-.6 2 3.4-1.5 1.5v2l1.5 1.5-2 3.4-2-.6-1.7 1-.5 2H8l-.5-2-1.7-1-2 .6-2-3.4 1.5-1.5v-2L1.8 7.8l2-3.4 2 .6 1.7-1L8 2Z"></path><circle cx="10" cy="10" r="3"></circle></svg><span>设置</span></summary><section class="settings-panel" aria-labelledby="effects-settings-title"><h2 id="effects-settings-title">动态与声音</h2><div class="effects-options"><label><input id="effects-reduced" type="checkbox">减少动态</label><label><input id="effects-muted" type="checkbox" checked>静音</label><button id="effects-skip" class="quiet-button" type="button">跳过当前效果</button><p id="effects-preference-note"></p></div></section></details><span id="connection-status" class="connection-status">连接中</span><button id="refresh-button" class="quiet-button" type="button">重新读取</button><button id="leave-button" class="quiet-button" type="button">返回入口 ↗</button></div>
+    </header>
+    <aside class="casebar" aria-label="调查导航">
+      <p class="overline">CURRENT CASE</p>
+      <h2>本次调查</h2>
+      <p id="case-scenario" class="case-description"></p>
+      <span id="case-version" class="case-tag"></span>
+      <div class="section-rule"></div>
+      <p class="section-label">本次档案</p>
+      <button class="case-link selected workspace-button" data-workspace="story" type="button"><span aria-hidden="true">▤</span> 调查记录 <small id="message-count">0</small></button>
+      <button class="case-link workspace-button" data-workspace="sheet" type="button"><span aria-hidden="true">♙</span> 角色资料</button>
+      <button class="case-link workspace-button" data-workspace="notes" type="button"><span aria-hidden="true">⌕</span> 调查笔记</button>
+      <a class="case-link" href="#session-info"><span aria-hidden="true">♙</span> 房间资料</a>
+      <div class="case-bottom"><span class="small-dot"></span><span id="case-status">正在读取记录</span></div>
+    </aside>
+    <main class="narrative" aria-labelledby="story-heading">
+      <header class="scene-heading"><div class="scene-kicker"><span>调查记录</span><i></i><span>CASE NOTES</span></div><h1 id="story-heading" class="sr-only" tabindex="-1">调查记录</h1><p id="workspace-caption" hidden></p></header>
+      <nav class="workspace-bar" aria-label="查看调查内容"><button type="button" data-workspace="story">调查记录</button><button type="button" data-workspace="sheet">角色资料</button><button type="button" data-workspace="notes">调查笔记</button></nav>
+      <div id="dossier-feedback" class="dossier-feedback" role="status" hidden><p id="dossier-feedback-text"></p><button id="retry-dossier" type="button" class="quiet-button">重新读取资料 ↗</button></div>
+      <div id="story-workspace" class="story-workspace">
+      <div id="effects-error" class="effects-error" role="status" hidden><span id="effects-error-text"></span><button id="effects-retry" class="quiet-button" type="button">重新读取效果</button></div>
+      <p id="scene-resource" class="scene-resource"></p>
+      <div id="room-banner" class="room-banner" role="status" hidden><p id="room-error"></p><button id="reconnect-button" class="quiet-button" type="button">重新读取并连接 ↗</button></div>
+      <p id="conversation-status" class="conversation-status" role="status" hidden></p>
+      <div id="story-scroll" class="story-scroll" tabindex="0" aria-label="叙述记录，可向上滚动查看历史">
+        <p id="story-empty" class="story-empty">记录尚未写下。<br><span>准备好后，描述你的行动。</span></p>
+        <div id="story-log" role="log" aria-label="调查对话" aria-live="polite" aria-relevant="additions"></div>
+        <details id="effect-records-panel" class="effect-records-panel" hidden><summary><span>检定与调查记录</span><small id="effect-records-count"></small></summary><div id="effect-records" class="effect-records" aria-label="已结算的检定与调查记录"></div></details>
+      </div>
+      <button id="history-more" class="history-more" type="button" hidden>继续读取其余记录</button>
+      <p id="public-rolls" class="last-action roll-result-summary" aria-live="polite" hidden></p>
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-title" hidden>
+        <div class="confirmation-copy"><span class="check-label">● 等待你的确认</span><h2 id="confirmation-title">守密人的询问</h2><p id="confirmation-prompt"></p><p id="confirmation-note" class="confirmation-note"></p></div>
+        <div class="check-actions"><button id="cancel-check" class="button secondary" type="button">暂不进行</button><button id="confirm-check" class="button gold" type="button">确认进行 ↗</button></div>
+      </section>
+      <form id="action-form" class="composer">
+        <p id="turn-status" class="turn-status" role="status"></p>
+        <button id="continue-turn" class="button secondary" type="button" hidden>继续处理</button>
+        <p id="last-action" class="last-action" hidden></p>
+        <div class="input-wrap"><label for="action-text" class="sr-only">自由描述行动</label><textarea id="action-text" rows="2" maxlength="8000" placeholder="你想做什么？描述行动、对话，或想调查的事……" aria-describedby="action-hint"></textarea><div class="input-bottom"><span id="action-count">0 / 8000</span><button id="send-button" class="button gold" type="submit">发送行动 <span aria-hidden="true">↑</span></button></div></div>
+        <p id="action-hint" class="composer-hint">Enter 发送 <span>·</span> Shift + Enter 换行</p>
+      </form>
+      </div>
+      <section id="sheet-workspace" class="record-workspace" aria-label="角色资料与随身物品" hidden>
+        <div class="sheet-heading"><h2 id="sheet-name"></h2><span id="sheet-version"></span></div>
+        <div id="sheet-vitals" class="sheet-vitals"></div>
+        <details class="sheet-details" open><summary>属性与技能</summary><h3>属性</h3><dl id="attribute-list" class="attribute-list"></dl><h3>技能</h3><dl id="skill-list" class="attribute-list"></dl></details>
+        <section class="inventory-section" aria-labelledby="inventory-title"><div class="record-section-heading"><h2 id="inventory-title">随身物品</h2><span id="inventory-count"></span></div><p id="inventory-empty" class="records-empty" hidden></p><ul id="inventory-list" class="inventory-list"></ul><button id="inventory-more" type="button" class="records-more" hidden>继续读取物品</button></section>
+      </section>
+      <section id="notes-workspace" class="record-workspace" aria-label="有来源的调查笔记" hidden>
+        <div class="notes-toolbar"><label for="knowledge-filter">记录类型</label><select id="knowledge-filter"><option value="all">全部记录</option><option value="observation">亲见与观察</option><option value="npc_statement">人物说法</option><option value="player_hypothesis">尚待核实的推测</option><option value="rule_result">规则结果</option><option value="world_change">已记录的变化</option><option value="mixed">综合记录</option><option value="context_reply">对话说明</option></select></div>
+        <p class="notes-guidance">保留每条记录的来源；人物说法与推测需要继续核实。</p><p id="knowledge-count" class="record-count"></p><p id="knowledge-empty" class="records-empty" hidden></p><div id="knowledge-list" class="knowledge-list"></div><button id="knowledge-more" type="button" class="records-more" hidden>继续读取调查记录</button>
+      </section>
+    </main>
+    <aside id="session-info" class="dossier" aria-labelledby="identity-heading">
+      <button id="close-dossier" class="dossier-close" type="button" aria-label="收起调查员资料">收起 ›</button>
+      <p class="paper-overline">INVESTIGATOR</p>
+      <div class="identity-seal" aria-hidden="true">◈</div>
+      <h2 id="identity-heading">你的调查员</h2><p class="identity-caption">行动以此身份提交</p>
+      <label for="character-select">当前调查员</label><select id="character-select"></select>
+      <p id="character-status" class="character-status"></p>
+      <div id="dossier-mini-vitals" class="mini-vitals"></div>
+      <p id="dossier-side-status" class="dossier-side-status" role="status"></p>
+      <button id="refresh-dossier" class="quiet-button" type="button">重新读取资料 ↗</button>
+      <div class="section-rule"></div><div class="mini-heading"><h3>随身物品</h3><button type="button" data-workspace="sheet">查看资料 ↗</button></div><ul id="inventory-mini" class="inventory-mini"></ul>
+      <button class="notes-shortcut" type="button" data-workspace="notes">查看调查笔记 <span id="knowledge-mini-count"></span> ↗</button>
+      <div class="section-rule"></div>
+      <dl class="session-facts"><div><dt>当前账号</dt><dd id="room-user"></dd></div><div><dt>房间编号</dt><dd id="room-id"></dd></div><div><dt>记录版本</dt><dd id="state-version"></dd></div></dl>
+      <div class="section-rule"></div>
+      <details class="members-details"><summary>房间成员 <span id="member-count"></span></summary><ul id="member-list"></ul></details>
+      <div class="session-note"><span aria-hidden="true">✦</span><p>留意细节，也相信你的直觉。</p></div>
+      <button id="room-logout" class="quiet-button dossier-logout" type="button">退出登录</button>
+    </aside>
+  </div>
+  <noscript><p class="noscript">请开启 JavaScript 后使用调查记录。</p></noscript>
+</body>
+</html>

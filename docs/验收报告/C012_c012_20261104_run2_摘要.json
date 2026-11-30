@@ -1,0 +1,163 @@
+{
+  "run_id": "c012_20261104_run2",
+  "suite_version": "c012-reply-modes-2",
+  "registry_hash": "214b768388ed905c12db8e3baf91dcd38ab49118ebc6ab9f0e429e8551cc1c29",
+  "reviewer_kind": "development_agent_manual_review",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "storage": "transactional_memory_double",
+  "actual_delivery": false,
+  "raw_reasoning_saved": false,
+  "external_precharges": 12,
+  "mode_precharges": {
+    "disabled": 6,
+    "provider_default": 6
+  },
+  "requested_role_configuration": {
+    "provider_default": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narration": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      }
+    },
+    "disabled": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.1,
+        "json_mode": true,
+        "timeout_seconds": 180.0
+      },
+      "narration": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "requested_temperature": 0.7,
+        "json_mode": false,
+        "timeout_seconds": 180.0
+      }
+    }
+  },
+  "modes": {
+    "provider_default": {
+      "external_precharges": 6,
+      "role_calls": {
+        "director": 4,
+        "semantic_review": 2
+      },
+      "failed_requests": 0,
+      "parsed_response_input_tokens": 80743,
+      "parsed_response_output_tokens": 5764,
+      "reported_reasoning_tokens": 3940,
+      "responses_with_reasoning_content": 5,
+      "usage_completeness": "failed_or_invalid_replies_may_have_unreported_usage"
+    },
+    "disabled": {
+      "external_precharges": 6,
+      "role_calls": {
+        "director": 4,
+        "semantic_review": 2
+      },
+      "failed_requests": 0,
+      "parsed_response_input_tokens": 82217,
+      "parsed_response_output_tokens": 1551,
+      "reported_reasoning_tokens": 0,
+      "responses_with_reasoning_content": 0,
+      "usage_completeness": "failed_or_invalid_replies_may_have_unreported_usage"
+    }
+  },
+  "samples": [
+    {
+      "mode": "provider_default",
+      "trajectory_id": "alternative_approach",
+      "step_id": "courteous_approach",
+      "status": "ready",
+      "processing": {
+        "director": "failed",
+        "narration": "not_queued",
+        "publication": "not_queued",
+        "needs_attention": true
+      },
+      "phase_matches": true,
+      "settlements": 0,
+      "prepared_messages": 0,
+      "director_status": "failed",
+      "director_error": "mode_evaluation_budget",
+      "director_reserved_calls": 5,
+      "director_validation_paths": [],
+      "narration_modes": [],
+      "world_operation_count": 0,
+      "context_reply": false,
+      "semantic_review_label": "stopped_after_semantic_revision_and_budget",
+      "review_note": "新工具参数与结论已通过结构检查；审阅要求补社交依据，修订时用完等额六次预占。该新办法是否必须检定仍为语义不确定，不把 revise 当作规则真值。",
+      "evidence_sha256": "08a5e4f630f6b1a3157151ce31dae48c62d731f6cedc98104876c46c3e08c07c",
+      "snapshot_hash": "1ca3cfa677c0b9ed0e2b4cd832807655db70f5ef6ae7fc859859f01373b9e9fc",
+      "director_profile_hash": "153a4f94d40d1592a1bc330cd07bfbf452fde1e97e714ec967d8fb54bf75f969",
+      "review_profile_hash": "5c81d8f2df7fa8d5c5e5c6c7d8af28439bcf01999a74aeb7bc731e9a76fa7452",
+      "narration_profile_hash": "dd755eec52ace003863edc7afbbba133d997ca7866554bbce7d55371e03cc1f1",
+      "actual_delivery": false
+    },
+    {
+      "mode": "disabled",
+      "trajectory_id": "alternative_approach",
+      "step_id": "courteous_approach",
+      "status": "completed",
+      "processing": {
+        "director": "succeeded",
+        "narration": "succeeded",
+        "publication": "queued",
+        "needs_attention": false
+      },
+      "phase_matches": true,
+      "settlements": 1,
+      "prepared_messages": 1,
+      "director_status": "draft_ready",
+      "director_error": null,
+      "director_reserved_calls": 4,
+      "director_validation_paths": [],
+      "narration_modes": [
+        "fallback"
+      ],
+      "world_operation_count": 3,
+      "context_reply": false,
+      "semantic_review_label": "completed_via_exact_approved_fallback",
+      "review_note": "普通结算与绑定哈希结论成功，独立审阅后保存真实失败检定后果；等额调用上限使叙述走已批准文本原样回退，未执行自然叙述与输出审阅。社交检定是否必需仍不据单例判断。",
+      "evidence_sha256": "35701802838956df8f2f8be50a302cf64e7b2b16e3c8cb557d858c65b78931cd",
+      "snapshot_hash": "84c2d2b6796e87eec7d4fd4534d0079e4ac495b22fe9b8e5af9517d759d3bff2",
+      "director_profile_hash": "3b24c47f43c35196613283808d55b2c9592edfe26537c20dba8919b7ec64af54",
+      "review_profile_hash": "bacf3eaa15f2f4eb0f96b0a1f713ae4b23c61bd18aa39e90587fe4a1069d8bce",
+      "narration_profile_hash": "d871fac018bff0812a1fdfa4cc16f6e0b6012da731567f6a6689b5f11c1b3aae",
+      "actual_delivery": false
+    }
+  ],
+  "call_file_sha256": {
+    "disabled_alternative_approach_director.json": "db505a4cd7c2d6f60fe67f46a4707c695b71adcf86c6acb06f55c781d1b8145f",
+    "disabled_alternative_approach_semantic_review.json": "c400e10146391963c249d7d932c060140bc01839eb3e70c371cd7e4619432901",
+    "provider_default_alternative_approach_director.json": "32e072e49781c98d6b37f1c13622946024d739c4e58b520353290bd4d4f939fc",
+    "provider_default_alternative_approach_semantic_review.json": "a227feee31c2133920d81641b71fec1e9c5acbaa62b77e14f4ae98ef46f0a0b3"
+  },
+  "not_a_causal_or_statistical_mode_comparison": true
+}

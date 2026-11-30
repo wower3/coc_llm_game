@@ -1,0 +1,45 @@
+{
+  "schema_version": "d006-revision-closure-1",
+  "date": "2026-11-06",
+  "task": "D-006",
+  "change": "CHG-076",
+  "program_validation": {
+    "focused": {
+      "run": 75,
+      "seconds": 6.061,
+      "passed": true
+    },
+    "default": {
+      "discovered": 852,
+      "executed": 776,
+      "skipped": 76,
+      "seconds": 64.421,
+      "passed": true
+    },
+    "new_test_methods": 7,
+    "wire_modes": [
+      "provider_default",
+      "disabled"
+    ],
+    "judgments": "explicit_model_and_review_doubles",
+    "resource_effect": "MP 8 to 6 once"
+  },
+  "live_model_calls": 0,
+  "real_database_operations": 0,
+  "historical_model_precharges_retained": 25,
+  "natural_model_acceptance": "not_retested_prior_not_passed",
+  "task_status": "in_progress",
+  "next_feature_task": "E-002",
+  "source_hashes": {
+    "src_test/domain/game/review.py": "f0159f847e1c166faaf4270db90244212fba36c7ab0af70da17478e96b735a0d",
+    "src_test/service/harness/reviewed_director.py": "2111ad8b5d691e27b8ed89bb06dc4454098b1b40c4e0a23cd7ac70e533f67198",
+    "src_test/service/harness/director_runner.py": "d4d30831578233b50fd434d688129f1c3ddd127a60ab39ea37f35325f4a33f19",
+    "src_test/service/harness/director_actions.py": "44334b2414684637646f43482b9470ff3fde4726d5dbb31b8081984a1b8739b4",
+    "src_test/service/harness/tool_feedback.py": "fcf75f921e143ec7dedd6c4cd5f9e6945888cd749c3469870814b8fc591d9433",
+    "src_test/service/harness/prompts/director_actions.md": "02ffc2d3ecee3b6fd66920278d2d4a4984ffcc2bb1d85702ae3bb1f580c75fb6",
+    "tests/test_director_revision_feedback.py": "ffd5f142840f1ba594e0ee45cc4c9c41539defedfedec025b41a3a7f83cb8dfd"
+  },
+  "documents_checked": 5,
+  "task_count": 58,
+  "task_dependencies": "acyclic"
+}

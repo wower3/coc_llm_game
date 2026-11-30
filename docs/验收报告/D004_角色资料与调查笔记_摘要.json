@@ -1,0 +1,138 @@
+{
+  "schema_version": "d004-dossier-acceptance-1",
+  "date": "2026-11-05",
+  "program": {
+    "discovered": 752,
+    "executed": 679,
+    "skipped": 73,
+    "seconds": 54.07,
+    "result": "passed",
+    "new_node_dossier_cases": 11,
+    "js_cases_are_inside_python_wrappers": true,
+    "related_tests": 80,
+    "related_seconds": 5.601
+  },
+  "browser": {
+    "kind": "interactive_local_browser_observations",
+    "storage": "transactional_memory_demo",
+    "current_vitals": [
+      10,
+      54,
+      12,
+      45
+    ],
+    "inventory_items": 4,
+    "quantity_zero_visible": true,
+    "knowledge_items": 6,
+    "statement_filter_cards": 2,
+    "hypothesis_filter_cards": 2,
+    "mixed_expanded_source_rows": 2,
+    "desktop_dom_viewport": [
+      1280,
+      800
+    ],
+    "mobile_dom_viewport": [
+      390,
+      844
+    ],
+    "horizontal_overflow_observed": false,
+    "logout_cleared_dossier_dom": true,
+    "reread_observed": true,
+    "relogin_restored_authorized_data": true,
+    "pagination_observed": false,
+    "viewport_override_reset": true,
+    "old_and_new_user_previews_kept_running": true,
+    "controlled_fault_injection": false
+  },
+  "external": {
+    "provider_calls": 0,
+    "game_sql_calls": 0,
+    "production_deployment_verified": false
+  },
+  "source_sha256": {
+    "src_test/domain/game/dossier.py": "c4861d0f34e86cbec3c5fb6ce11e302cc22002146b51a76782be61adc50b6c19",
+    "src_test/service/dossier_service.py": "f63410a6f0d2d056aededf595fb4eed3c8d59dc3fc3ccbbd2720c47b22534cab",
+    "src_test/adapter/api/runtime_app.py": "39af2aca6e90eae9b71985d249231cc54a95aeb5eca6583b78224d2511350639",
+    "src_test/adapter/runtime_services.py": "e9a6c1970c3e8cfb0228fe6c3d878498e47c177a36026765691dd428fe74e0ab",
+    "src_test/front/index.html": "52a2ef7fb89cb13c252f95bed3c2c22396d93f5b827e2f6347b751b0a58d9717",
+    "src_test/front/dossier.css": "c4b6f77dfac6f7ba919ea05943ebc9d3c07a7aefdb4c7214a76b341d631bbc84",
+    "src_test/front/runtime/dossier-client.mjs": "c67c81b7936cbceecb3ceb5aa2070a4e43be9d2bc8deffc5f46801f548884888",
+    "src_test/front/runtime/dossier-session.mjs": "e6cc874e33e673c9a6d997629aa64069f605cbca7c5a6dc15a056002ba1b1375",
+    "src_test/front/runtime/dossier-view.mjs": "38431708651ab66ae07a9e996539d3aa3a3256dd89b8004d514ab8638c1f22c5",
+    "src_test/front/runtime/dossier-page.mjs": "0259e4a24e8523ece53afb0ad2a6f18e6d83608d4629a684b5ff39b83d3c6fd0",
+    "scripts/preview_frontend.py": "3e01feb94350bd4ca51685f7ab8c85598af2c619a6df1ed6c743d8a03ad5c88f",
+    "tests/dossier_fixtures.py": "e7265dee8eeb8855d9d4ab902cd331c557f921e885971b52704ddcf29656721c",
+    "tests/test_dossier.py": "8a5af20df730089af55f5c555f3449880e2c429e9fc0fb4c89e0f6a1328e7919",
+    "tests/test_dossier_client.py": "530bec6937b55ff34f8c77e01543ec8079a3c2249ec82dda88a118f03f097464",
+    "tests/js/dossier.test.mjs": "f83e3489e6bc681b496c411f8c6be4626a501c4a750632940f1c8eb24336c93a",
+    "tests/test_frontend_preview.py": "4d34b314be891701b2ea8cdf306549cc0904c983eea260515df0de3be037674f",
+    "tests/page_browser_fixture.py": "c48898fd45b2b498a24012b0c4ef21fb9aed9eec6f14225c20af137f5cc99697"
+  },
+  "stable_d003_source_sha256": {
+    "src_test/front/game.html": "8cbc4c4f9664f2dfc8a4271d473627b7bb51753f104e4e869c7ccc1e7611b381",
+    "src_test/front/casebook.css": "74dc52ab55bf0cd1408380715edc91162f2ae5c22226ed7b021b9297a11007bc",
+    "src_test/front/casebook.svg": "25bc879ccaf7dcdbcb0b051ba785648a62a9aa81718477252ca91e38cc0f4817",
+    "src_test/front/runtime/api.mjs": "42ef6edcb61934e0e06df8fff942e827c15e6b0189aea255f5b6323610b0d888",
+    "src_test/front/runtime/page-session.mjs": "ca5729ff29f981270a8e6738a5bbb3a0904d66e44b094abb21e82bd56acaadc2",
+    "src_test/front/runtime/page.mjs": "924169bc8059f6ed7a7b26e24f37484b64a4d872613cbc010adaf870f3a7458d",
+    "src_test/front/runtime/client.mjs": "5a9ad271f2b0092e2f1f9647976c0150079ac34ad89a0011ff91fe651cef3935",
+    "src_test/front/runtime/journal.mjs": "a63bf7534fb8f8fe0bddd79b1354fcd2a10541a90dc99b2c5dbb1ccd9c6ca75f",
+    "src_test/front/runtime/sse.mjs": "c5bc76fd83e5dc1ea3581d028eb3f1f6b1b1667f4aa588def323f63d9c5d49ef"
+  },
+  "images": {
+    "docs/设计草图/D004/角色资料_手机.jpg": {
+      "sha256": "7f4e978e9e8b185508bf58aa55b9c67f63711e96ef9e6e695b7c0f985054eeed",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    "docs/设计草图/D004/角色资料_最终预览.jpg": {
+      "sha256": "dc70a9736e975e73a05b88dc6da2030de7771a1fb6b7dfbb37f65be862d1b1e1",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    "docs/设计草图/D004/角色资料_桌面.jpg": {
+      "sha256": "0a764f6103a60488746c63bcc3a4f1e84648454558cd997d7f7eae71e7ef4354",
+      "pixels": [
+        1280,
+        800
+      ]
+    },
+    "docs/设计草图/D004/调查笔记_手机.jpg": {
+      "sha256": "9823328e7731c9089c0904be08905566b4321de8e73f7cf534f3c6f8153db0f7",
+      "pixels": [
+        375,
+        812
+      ]
+    },
+    "docs/设计草图/D004/调查笔记_类别与来源.jpg": {
+      "sha256": "35d11b01ab055db5be4fa04cf16a509013af4592e47da2999acd5397a1ecf440",
+      "pixels": [
+        1280,
+        800
+      ]
+    }
+  },
+  "static": {
+    "python_syntax_files": 279,
+    "es_module_syntax_files": 14,
+    "current_docs_excluding_archive": 77,
+    "local_links": 487,
+    "html_unique_ids": 82,
+    "task_count": 58,
+    "dependencies_acyclic": true,
+    "task_states_at_check": {
+      "已完成": 43,
+      "已取消": 1,
+      "未开始": 14
+    },
+    "contiguous_series": {
+      "LOG": 180,
+      "CHG": 48,
+      "V": 92
+    }
+  }
+}

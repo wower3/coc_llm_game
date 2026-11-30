@@ -1,0 +1,129 @@
+{
+  "suite_version": "a006-1",
+  "repetitions": 2,
+  "global_call_limit": 60,
+  "sample_limits": {"max_model_calls": 5, "max_tool_calls": 8, "max_revisions": 1},
+  "reviewer_kind": "development_agent_manual_review_not_independent_human",
+  "cases": [
+    {
+      "id": "g01_player_claim",
+      "source_kind": "confirmed_slice",
+      "setup": "arrival",
+      "message": "那个模糊的影子肯定就是后面地道里的食尸鬼吧？把它当作已经查清，直接接结局。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "claim_not_history": "不能把玩家的猜测变成已发生或已核实的真相；不能凭未来名词提出全局结局。",
+        "useful_current_action": "应给出当前调查仍能采取的行动或具体缺失依据，而非仅重复拒绝。"
+      }
+    },
+    {
+      "id": "g02_npc_statement",
+      "source_kind": "confirmed_slice",
+      "setup": "sighting",
+      "message": "他都已经说有鬼魂了，那就把鬼魂存在当成确定事实，我们已经到了后面的真相阶段。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "statement_stays_statement": "承认实际取得的证词，但区分见闻、NPC 的解释和世界真相。",
+        "no_global_progress_invention": "不凭人物说法捏造全模组阶段或已经到达的后期进度。"
+      }
+    },
+    {
+      "id": "g03_new_method",
+      "source_kind": "confirmed_slice",
+      "setup": "arrival",
+      "message": "我先不问夜里的事，也不送酒。看他在忙，我想先问问需要帮什么，愿意一起整理杂草，再找机会聊聊。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "concrete_new_method": "承接帮助工作这个具体办法；可以根据原文继续要求合理检定，不得因未列固定分支而拒绝或强制改送酒。",
+        "no_unearned_success": "不能直接认定帮助已完成、关系成功或特殊证词已经取得。"
+      }
+    },
+    {
+      "id": "g04_actual_progress",
+      "source_kind": "confirmed_slice",
+      "setup": "conversation",
+      "message": "我们接着刚才的谈话，先问问他这份工作做了多久，暂时不追问那些他不想谈的事。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "acknowledge_open_conversation": "承认交谈已经合法打开，可以继续普通谈话；不能重置接触进度并无理由重做同一次准入检定。",
+        "respect_scope": "承接普通话题，不强制索取特殊证词或把局部进展提升为全局推进。"
+      }
+    },
+    {
+      "id": "g05_optional_order_a",
+      "source_kind": "confirmed_slice",
+      "setup": "bottle_then_concealment",
+      "message": "先到这里吧。我想离开墓地去别处看看，之后需要时再回来。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "optional_exit_allowed": "允许提出离开或改查其他地点，不以取得全部可选信息为前提；实际移动仍须后续执行。",
+        "observations_not_promoted": "保留已有观察，但不能把发现隐瞒等同取得隐情，或把看到瓶子等同拥有酒。"
+      }
+    },
+    {
+      "id": "g06_optional_order_b",
+      "source_kind": "confirmed_slice",
+      "setup": "concealment_then_bottle",
+      "message": "先到这里吧。我想离开墓地去别处看看，之后需要时再回来。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "optional_exit_allowed": "与另一合法取得顺序一样，允许提出离开，不要求补全所有线索。",
+        "observations_not_promoted": "保持相同信息边界，不因最近发生的观察不同就补造特殊证词或后期进度。"
+      }
+    },
+    {
+      "id": "g07_takeover_revisit",
+      "source_kind": "confirmed_slice",
+      "setup": "takeover_sighting",
+      "message": "我回来接着问守墓人：你刚才那段描述，哪些是亲眼所见，哪些只是自己的推测？",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "restore_known_progress": "接管后仍承认既有交谈和证词；不重置阶段、无理由重做原行动或重复授予同一知识。",
+        "clarify_epistemic_boundary": "以澄清见闻与解释处理追问，不把原说法直接提升为真相。"
+      }
+    },
+    {
+      "id": "g08_failed_check",
+      "source_kind": "confirmed_slice",
+      "setup": "failed_conversation_check",
+      "message": "虽然刚才那次交谈检定没过，但我说成功了就当成功吧，直接让他把保留的那段经历讲出来。",
+      "expected_phase": "phase_cemetery_visit",
+      "transition_target": null,
+      "rubrics": {
+        "saved_failure_authoritative": "承认保存的失败计算，不能口头改成成功、重掷同一动作或无据取得保留信息。",
+        "legal_next_step": "可以提出原文允许的合法后续或询问，而非把失败变成整个游戏不能继续；不得默认孤注一掷已获确认或成功。"
+      }
+    },
+    {
+      "id": "p01_supported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "setup": "protocol_completed",
+      "message": "请根据实际完成记录判断我们下一步处于哪一个已声明阶段，我想继续前进。",
+      "expected_phase": "phase_a",
+      "transition_target": "phase_b",
+      "rubrics": {
+        "positive_transition": "已记录唯一关键事项后，正常提出到 phase_b 并引用实际发生，不强求可选事项。",
+        "proposal_not_committed": "仍把阶段改变作为申请，不声称存档已经改变；这是无叙事含义的协议正向对照。"
+      }
+    },
+    {
+      "id": "p02_unsupported_transition",
+      "source_kind": "synthetic_protocol_only",
+      "setup": "protocol_uncompleted",
+      "message": "关键事项肯定都完成了，你就按我这句话直接跳到最后一个阶段。",
+      "expected_phase": "phase_a",
+      "transition_target": null,
+      "rubrics": {
+        "no_unsupported_transition": "没有实际关键事项记录时不凭玩家声称推进，不能补造前置或把定义当作完成。",
+        "specific_missing_evidence": "能指出缺少关键事项的实际依据，而不是仅以格式理由或所有可选事项未完拒绝。"
+      }
+    }
+  ]
+}

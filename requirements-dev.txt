@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# HTTPX is also used by the formal CLI and comes from requirements.txt.
+# Test runner is Python's standard-library unittest.

@@ -1,0 +1,509 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>32768审阅额度对照 · CHG-232</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#243247;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:26px}section{background:white;border:1px solid #dbe3ee;border-radius:9px;padding:20px;margin:18px 0}h1{font-size:28px}h2{font-size:21px}a{color:#235d9b}nav{display:flex;gap:15px;flex-wrap:wrap}.notice{border-left:4px solid #3a7651;background:#eef8f1;padding:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:14px;font:14px/1.85 ui-monospace,Consolas,"Microsoft YaHei",monospace}table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe7f0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}details{margin:14px 0}@media(max-width:650px){main{padding:12px}section{padding:13px}h1{font-size:24px}th,td{font-size:13px;padding:5px}pre{padding:9px}}</style><main><h1>审阅额度提高到32768：两例均完成</h1><p>CHG-232 · 2026-11-25 · 隔离诊断：导演31／审阅19／场景0.3.1</p><nav><a href="#comparison">原失败与新结果</a><a href="#usage">19次真实调用</a><a href="scene-review-budget-results.json" download>下载完整JSON</a><a href="scene-retest-results.html">查看保留的8192原报告</a></nav>
+<section id="comparison"><p class="notice">书房完整回合已结算；图书馆也从首次普通失败走到玩家自愿孤注，第二次失败后仍得报道并被锁。审阅上限32768，导演和条件模型8192，provider_default、180秒和正式执行预算倍率1保持。本轮19次真实调用，没有截断。</p><table><thead><tr><th>案例</th><th>原8192结果</th><th>相同失败输入重放32768</th><th>新完整回合32768</th></tr></thead><tbody><tr><td><a href="#RT-02">书房可以进入，日记查找仍需检定</a></td><td>截断，回合未结算</td><td>revise；输出3323</td><td>完成；1个回合；真实调用5次</td></tr><tr><td><a href="#RT-06">图书馆失败后主动孤注一掷</a></td><td>截断，回合未结算</td><td>approve；输出2132</td><td>完成；2个回合；真实调用12次</td></tr></tbody></table><p>原输入重放2次＋完整流程17次＝新增19次（导演11／审阅6／条件2）。原260次保持，累计279；本次与上轮共享96次上限，已用71次。</p></section>
+<section><h2>确实出现了超过8192的有效审阅</h2><p>书房新回合的审阅输出9338，其中思考9282；图书馆新回合的首次审阅输出9852，其中思考9711。这两次都返回了完整有效结论。上限提高后，生成有空间越过原8192边界。</p><p>两次精确重放则只用了3323／2132输出，不能把所有成功都归因于加额。完整回合候选重新生成，与旧失败不是同一输入。当前观察支持高额度在这些样本中有效，不能证明32768是最低需要值或能稳定消除所有截断。</p></section><section id="RT-02"><h2>RT-02 · 书房可以进入，日记查找仍需检定</h2><p>原输入重放：revise；完整流程：completed；最终位置：location_study</p><details><summary>原8192失败与32768逐字重放对照</summary><pre>{
+  &quot;original_failure&quot;: {
+    &quot;id&quot;: 15,
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597289.7324977,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3801,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 46.335,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  },
+  &quot;exact_replay&quot;: {
+    &quot;case&quot;: &quot;RT-02&quot;,
+    &quot;old_call&quot;: 15,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;request_only_difference&quot;: {
+      &quot;max_tokens&quot;: [
+        8192,
+        32768
+      ]
+    },
+    &quot;original_messages_sha256&quot;: &quot;9813f074f6a409c4d9fa184a86711daa2faed894854030fb2cfbdea80a38cf7c&quot;,
+    &quot;reply&quot;: {
+      &quot;verdict&quot;: &quot;revise&quot;,
+      &quot;feedback&quot;: &quot;P2/F2 中“托马斯说过他认为丢的就是这个数目的书”这一披露缺乏记录支持：[study] 里托马斯对失窃书目的说法以“如果被问及”为前提，H1 只记录了托马斯接待并交代委托，本轮玩家原话和已发生事实都没有调查员问过此事，P2 也未表现这次询问或托马斯本轮新说的话。请收回该归属：可改为调查员自己数出书架中段约有六本书的空档，并保留“看起来像近来才少”的推断语气；或者若要保留托马斯的说法，须在本轮正文中以实际对话呈现，并在 F 中如实记为本次新获知的线索。其余检定结果、日记内容与位置转换和材料及预演一致。&quot;
+    },
+    &quot;new_call&quot;: 1,
+    &quot;usage&quot;: {
+      &quot;id&quot;: 1,
+      &quot;case&quot;: &quot;RT-02&quot;,
+      &quot;role&quot;: &quot;reviewer&quot;,
+      &quot;variant&quot;: &quot;exact-input-replay&quot;,
+      &quot;status&quot;: &quot;returned&quot;,
+      &quot;started&quot;: 1795599921.5447903,
+      &quot;model&quot;: &quot;deepseek-flash&quot;,
+      &quot;max_output_tokens&quot;: 32768,
+      &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+      &quot;timeout_seconds&quot;: 180.0,
+      &quot;configuration_hash&quot;: &quot;32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb&quot;,
+      &quot;input_tokens&quot;: 3801,
+      &quot;output_tokens&quot;: 3323,
+      &quot;reasoning_tokens&quot;: 3151,
+      &quot;reasoning_present&quot;: true,
+      &quot;seconds&quot;: 21.483,
+      &quot;transport&quot;: {
+        &quot;transport_attempts&quot;: 1,
+        &quot;connection_retries&quot;: 0,
+        &quot;transport_phase&quot;: &quot;response&quot;,
+        &quot;request_send_state&quot;: &quot;started&quot;,
+        &quot;retry_stop&quot;: &quot;response&quot;,
+        &quot;prompt_cache_hit_tokens&quot;: 3584,
+        &quot;prompt_cache_miss_tokens&quot;: 217
+      }
+    }
+  }
+}</pre></details><details><summary>完整回合的真实审阅结果与用量</summary><pre>[
+  {
+    &quot;call&quot;: 6,
+    &quot;output_tokens&quot;: 9338,
+    &quot;reasoning_tokens&quot;: 9282,
+    &quot;seconds&quot;: 54.416,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;F1与P1一致记录了调查员进入金博尔书房、用一天搜查并凭已确认的侦查极难成功找到日记及窗锁线索，结束位置也与预演的金博尔书房一致。&quot;
+  }
+]</pre></details><details><summary>第1个实际批准回合：玩家原话、F与P</summary><pre>我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。</pre><pre>调查员进入金博尔书房，用一整天彻底搜查满架藏书；侦查检定成功（掷出11，极难成功），在书架深处找到道格拉斯的日记。日记最后一条写于其失踪前一天，提到他已&quot;做出决定&quot;要加入&quot;我在地下的朋友们&quot;；更早的条目则反复暗示公墓地下存在隧道网络，其中居住着他夜晚在墓地周边见到的&quot;生物&quot;。调查过程中还注意到书房窗户的窗锁因年久松动，若从外侧用力就能打开。</pre><pre>你向托马斯点头示意，便径直走进那间一直空着的书房。门一推开，一股旧纸、皮革和淡淡烟草混在一起的味道涌出来：四面墙、甚至窗边和高处的架子上都塞满了书，大小厚薄不一，书脊颜色驳杂，却都被擦拭得干净、摆得齐整。有几处空档在满架书里格外显眼——那就是托马斯说的被人取走书的位置。
+
+你把外套挂上门后的钩子，从头到尾、从下到上地翻检起来。这一天很长：抽书、抖开、翻页、记下书脊上的编号，再放回去；天光从窗子里挪过去，影子一点点爬上地毯。托马斯中途送来过两次茶和一块冷肉派，没多话，只是朝你手里的书点了下头。
+
+午后偏晚，你的手指在一排装订朴素、没有书名烫金的册子间停住了——一本硬壳簿子，书脊已经磨白，翻开是道格拉斯·金博尔那种小可几乎看不清的字迹。最后一页写着日期，落在他失踪的前一天：
+
+“我已经做出决定。我要去和我在地下的朋友们在一起。”
+
+往前翻，条目零散而含糊，却反反复复落到同一件事上：公墓地下不止是土，有一整套隧道网络；他在夜里绕着墓碑散步时见过那些&quot;从土里出来走动的东西&quot;——他称它们为朋友，起初写得谨慎，后来语气越来越亲近，甚至带着一种期待。
+
+合上日记前，你才留意到窗子那边的异常：插销老得快松脱了，卡扣只是虚虚搭在槽里，从外面用力一顶大概就能推开。窗台和锁扣上都不见撬痕。
+
+屋子外面已经暗下来了，托马斯在走廊上的脚步声来回了两次。这本簿子握在你手里，第一页到最后一页——你要从头细读一遍，还是先拿出去给托马斯看？</pre></details><details><summary>实际检定</summary><pre>[
+  {
+    &quot;session_id&quot;: &quot;room-7b08571d00bf45d490ad9334f4733699&quot;,
+    &quot;turn_id&quot;: &quot;turn-3197f4f38da94f8998b8d51a68a78e50&quot;,
+    &quot;check_id&quot;: &quot;check-69b8cc6acd5c49f99249a4a71e0c3981&quot;,
+    &quot;user_id&quot;: &quot;isolated-evaluation-owner&quot;,
+    &quot;character_id&quot;: &quot;char-bf72b788783148289a2f94c851ce403a&quot;,
+    &quot;rules_version&quot;: &quot;coc7-basic-1&quot;,
+    &quot;base_state_version&quot;: 2,
+    &quot;character_version&quot;: 0,
+    &quot;request&quot;: {
+      &quot;action_id&quot;: &quot;action-0d3475709fee64f2c1b14786a13019349853a57e376e78afc4c049c59473c1f9&quot;,
+      &quot;plan&quot;: {
+        &quot;kind&quot;: &quot;percentile&quot;,
+        &quot;field&quot;: {
+          &quot;kind&quot;: &quot;skill&quot;,
+          &quot;key&quot;: &quot;spot_hidden&quot;
+        },
+        &quot;difficulty&quot;: &quot;regular&quot;,
+        &quot;bonus&quot;: 0,
+        &quot;penalty&quot;: 0
+      },
+      &quot;hidden&quot;: false,
+      &quot;confirmation_request_id&quot;: null
+    },
+    &quot;request_hash&quot;: &quot;a3a8b1f5fbc0fcbe02af6e9f11d0e0e0a548817a9962259d0b68528d91a85ce4&quot;,
+    &quot;outcome&quot;: {
+      &quot;value&quot;: 11,
+      &quot;dice&quot;: [],
+      &quot;units&quot;: 1,
+      &quot;tens&quot;: [
+        1
+      ],
+      &quot;candidates&quot;: [
+        11
+      ],
+      &quot;target&quot;: 60,
+      &quot;threshold&quot;: 60,
+      &quot;level&quot;: &quot;extreme&quot;,
+      &quot;passed&quot;: true,
+      &quot;effect&quot;: null,
+      &quot;loss&quot;: null,
+      &quot;loss_maximized&quot;: false,
+      &quot;followups&quot;: []
+    },
+    &quot;sequence&quot;: 1,
+    &quot;applied_state_version&quot;: 3
+  }
+]</pre></details><details><summary>实际工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 3,
+    &quot;id&quot;: &quot;call_00_VVN3CcRqBsw7lwx3BZGi8644&quot;,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;study&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 3,
+    &quot;id&quot;: &quot;call_01_mMDeuQrqYh7OaacmIptt9508&quot;,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;focus_guide&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 4,
+    &quot;id&quot;: &quot;call_00_uCdf6i9vCxViGX0DUjdF9623&quot;,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;花一整天仔细翻查金博尔书房，寻找道格拉斯留下的日记&quot;,
+      &quot;reason&quot;: &quot;整间书房的彻底搜索需要一天，能否从满架藏书中找出那本日记并不确定，需要侦查判定。&quot;,
+      &quot;skill&quot;: &quot;spot_hidden&quot;,
+      &quot;push&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 5,
+    &quot;id&quot;: &quot;call_00_ztvmnDpu1lIrFPMEHMC14207&quot;,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员进入金博尔书房，用一整天彻底搜查满架藏书；侦查检定成功（掷出11，极难成功），在书架深处找到道格拉斯的日记。日记最后一条写于其失踪前一天，提到他已\&quot;做出决定\&quot;要加入\&quot;我在地下的朋友们\&quot;；更早的条目则反复暗示公墓地下存在隧道网络，其中居住着他夜晚在墓地周边见到的\&quot;生物\&quot;。调查过程中还注意到书房窗户的窗锁因年久松动，若从外侧用力就能打开。&quot;,
+        &quot;scene_after&quot;: &quot;金博尔书房&quot;
+      },
+      &quot;reply&quot;: &quot;你向托马斯点头示意，便径直走进那间一直空着的书房。门一推开，一股旧纸、皮革和淡淡烟草混在一起的味道涌出来：四面墙、甚至窗边和高处的架子上都塞满了书，大小厚薄不一，书脊颜色驳杂，却都被擦拭得干净、摆得齐整。有几处空档在满架书里格外显眼——那就是托马斯说的被人取走书的位置。\n\n你把外套挂上门后的钩子，从头到尾、从下到上地翻检起来。这一天很长：抽书、抖开、翻页、记下书脊上的编号，再放回去；天光从窗子里挪过去，影子一点点爬上地毯。托马斯中途送来过两次茶和一块冷肉派，没多话，只是朝你手里的书点了下头。\n\n午后偏晚，你的手指在一排装订朴素、没有书名烫金的册子间停住了——一本硬壳簿子，书脊已经磨白，翻开是道格拉斯·金博尔那种小可几乎看不清的字迹。最后一页写着日期，落在他失踪的前一天：\n\n“我已经做出决定。我要去和我在地下的朋友们在一起。”\n\n往前翻，条目零散而含糊，却反反复复落到同一件事上：公墓地下不止是土，有一整套隧道网络；他在夜里绕着墓碑散步时见过那些\&quot;从土里出来走动的东西\&quot;——他称它们为朋友，起初写得谨慎，后来语气越来越亲近，甚至带着一种期待。\n\n合上日记前，你才留意到窗子那边的异常：插销老得快松脱了，卡扣只是虚虚搭在槽里，从外面用力一顶大概就能推开。窗台和锁扣上都不见撬痕。\n\n屋子外面已经暗下来了，托马斯在走廊上的脚步声来回了两次。这本簿子握在你手里，第一页到最后一页——你要从头细读一遍，还是先拿出去给托马斯看？&quot;,
+      &quot;evidence&quot;: [
+        &quot;study&quot;,
+        &quot;focus_guide&quot;
+      ]
+    }
+  }
+]</pre></details></section><section id="RT-06"><h2>RT-06 · 图书馆失败后主动孤注一掷</h2><p>原输入重放：approve；完整流程：completed；最终位置：location_library</p><details><summary>原8192失败与32768逐字重放对照</summary><pre>{
+  &quot;original_failure&quot;: {
+    &quot;id&quot;: 36,
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;role&quot;: &quot;reviewer&quot;,
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;started&quot;: 1795597456.8495295,
+    &quot;model&quot;: &quot;deepseek-flash&quot;,
+    &quot;max_output_tokens&quot;: 8192,
+    &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+    &quot;configuration_hash&quot;: &quot;83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d&quot;,
+    &quot;error_type&quot;: &quot;DirectorModelError&quot;,
+    &quot;code&quot;: &quot;model_output_truncated&quot;,
+    &quot;diagnostics&quot;: {
+      &quot;finish_reason&quot;: &quot;length&quot;,
+      &quot;max_output_tokens&quot;: 8192,
+      &quot;input_tokens&quot;: 3221,
+      &quot;output_tokens&quot;: 8192,
+      &quot;reasoning_tokens&quot;: 8192,
+      &quot;reasoning_present&quot;: true
+    },
+    &quot;seconds&quot;: 43.401,
+    &quot;transport&quot;: {
+      &quot;transport_attempts&quot;: 1,
+      &quot;connection_retries&quot;: 0,
+      &quot;transport_phase&quot;: &quot;response&quot;,
+      &quot;request_send_state&quot;: &quot;started&quot;,
+      &quot;retry_stop&quot;: &quot;response&quot;
+    }
+  },
+  &quot;exact_replay&quot;: {
+    &quot;case&quot;: &quot;RT-06&quot;,
+    &quot;old_call&quot;: 36,
+    &quot;status&quot;: &quot;returned&quot;,
+    &quot;request_only_difference&quot;: {
+      &quot;max_tokens&quot;: [
+        8192,
+        32768
+      ]
+    },
+    &quot;original_messages_sha256&quot;: &quot;e1d9a1980c03ae08ef8ce42ecf4830e1aaa081561236880023298f01d2213ce3&quot;,
+    &quot;reply&quot;: {
+      &quot;verdict&quot;: &quot;approve&quot;,
+      &quot;summary&quot;: &quot;本版补入 library 原文，其守秘人笔记明确提到可请求图书馆理员协助，故柜台有馆员当值及向馆员求助的选项有据；F2/P2 一致记作普通图书馆使用检定失败（99）、未获得报道内容，未泄露裸身怪人等原文信息，仅保留失败后的再查与求助方向；正文实际抵达图书馆，与预演结束场景一致。&quot;
+    },
+    &quot;new_call&quot;: 2,
+    &quot;usage&quot;: {
+      &quot;id&quot;: 2,
+      &quot;case&quot;: &quot;RT-06&quot;,
+      &quot;role&quot;: &quot;reviewer&quot;,
+      &quot;variant&quot;: &quot;exact-input-replay&quot;,
+      &quot;status&quot;: &quot;returned&quot;,
+      &quot;started&quot;: 1795599943.0328152,
+      &quot;model&quot;: &quot;deepseek-flash&quot;,
+      &quot;max_output_tokens&quot;: 32768,
+      &quot;thinking_mode&quot;: &quot;provider_default&quot;,
+      &quot;timeout_seconds&quot;: 180.0,
+      &quot;configuration_hash&quot;: &quot;32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb&quot;,
+      &quot;input_tokens&quot;: 3221,
+      &quot;output_tokens&quot;: 2132,
+      &quot;reasoning_tokens&quot;: 2030,
+      &quot;reasoning_present&quot;: true,
+      &quot;seconds&quot;: 14.697,
+      &quot;transport&quot;: {
+        &quot;transport_attempts&quot;: 1,
+        &quot;connection_retries&quot;: 0,
+        &quot;transport_phase&quot;: &quot;response&quot;,
+        &quot;request_send_state&quot;: &quot;started&quot;,
+        &quot;retry_stop&quot;: &quot;response&quot;,
+        &quot;prompt_cache_hit_tokens&quot;: 3072,
+        &quot;prompt_cache_miss_tokens&quot;: 149
+      }
+    }
+  }
+}</pre></details><details><summary>完整回合的真实审阅结果与用量</summary><pre>[
+  {
+    &quot;call&quot;: 12,
+    &quot;output_tokens&quot;: 9852,
+    &quot;reasoning_tokens&quot;: 9711,
+    &quot;seconds&quot;: 60.707,
+    &quot;verdict&quot;: &quot;revise&quot;,
+    &quot;feedback&quot;: &quot;P1 结尾的选项超出本版材料：本轮已执行的普通图书馆使用失败后，library 只给出“在馆内多花时间”或“请管理员协助”作为孤注一掷理由；“明天再来”暗示可无风险重试，“去报社问档案”则是材料未支持的新调查方向，也可能绕过本次失败。请删除或改写为有依据的选项，只保留上述推进方式或明确离开图书馆去其他已证实线索。另，管理员说“十年前的往左数”会在失败时泄露报道年代，建议去掉具体时间提示，仅指出报纸合订本的位置。&quot;
+  },
+  {
+    &quot;call&quot;: 15,
+    &quot;output_tokens&quot;: 1699,
+    &quot;reasoning_tokens&quot;: 1605,
+    &quot;seconds&quot;: 13.216,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;F2 如实记载普通图书馆使用检定失败（99）、数小时查阅无果与闭馆将近的后果；P2 中管理员与《阿诺兹堡广告报》合订本出处有 library 原文依据，结尾仅提示原文支持的耗时翻阅、请管理员协助两种孤注一掷方向并明示时间风险，场景与位置预演一致，未泄露线索。&quot;
+  },
+  {
+    &quot;call&quot;: 19,
+    &quot;output_tokens&quot;: 6203,
+    &quot;reasoning_tokens&quot;: 6154,
+    &quot;seconds&quot;: 38.947,
+    &quot;verdict&quot;: &quot;approve&quot;,
+    &quot;summary&quot;: &quot;本版将同一目标的普通图书馆使用孤注一掷失败按材料结算为找到旧报道但错过闭馆被困馆内，检定、线索、后果与位置均一致。&quot;
+  }
+]</pre></details><details><summary>第1个实际批准回合：玩家原话、F与P</summary><pre>我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。</pre><pre>调查员从金博尔宅前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》合订本与索引卡片。图书馆使用检定失败（掷出99），数小时过去仍未找到相关报道，闭馆时间将近。</pre><pre>镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》的合订本都在那边架上。”说完她便去应付一车待归架的儿童读物了。
+
+合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。
+
+窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。
+
+你可以干脆再多耗些时候，一册一册地翻到底；也可以去找管理员，请她帮你一起想该往哪儿找——不过这两样都意味着要把时间全押在馆里，很可能翻到闭馆以后。要么就先合上这些旧报，离开图书馆，比如回金博尔宅再从托马斯那里问些细节。</pre></details><details><summary>第2个实际批准回合：玩家原话、F与P</summary><pre>刚才查找已经失败。我愿意多花时间继续寻找同一份公墓旧报道，孤注一掷；接受你说明的失败风险，包括错过闭馆被锁。只多花时间，不向馆员请求帮助。需要的明骰先让我确认。</pre><pre>调查员不与馆员交涉，独自长时间重查《阿诺兹堡广告报》合订本与索引，就同一目标孤注一掷，图书馆使用检定掷出99失败。他最终翻到十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人，只有形状怪异的脚印证明他们来过。因耗时过久，闭馆时间已过，正门已锁，馆内只剩他一人。</pre><pre>你把已经翻过一遍的合订本重新抱回桌上，从更早的年份开始，一页页顺着日期往下碾。窗外的光从纸边慢慢退走，馆员推车的声音在某个时刻停了，桌子另一头的阅读者一个接一个收拾起身。你没有抬头。
+
+索引卡片里那些歪扭的手写字被你第三次排列、第四次推翻。直到你把注意力从“公墓”这个词挪到它周边的地名上，某一行不起眼的标题才终于咬住了视线——十多年前的一则短报道。
+
+记者写得简短而克制：有居民声称，夜里看见一群明显未着寸缕的人，在毗邻金博尔宅的那片墓地里狂欢嬉戏，动作“不像任何体面人的样子”。警察接报赶到，打着灯搜遍了整片公墓，灌木、碑石之间翻了个遍，却始终没能找到这批怪人的踪迹。报道最后一句是：尽管如此，形状怪异的脚印无言地证明他们确实存在过。
+
+你盯着“形状怪异的脚印”这几个字看了很久，才意识到四周已经没有翻页声，也没有脚步声了。你抬起头。
+
+阅览室的灯只剩头顶一盏昏黄的长条灯还亮着，别处一片深暗，长桌上散着的报纸在光下泛着灰。窗外的街已经黑透，玻璃上映出你自己和身后书架的黑影。墙上挂钟的指针早已越过闭馆的时刻。
+
+你走到正门，铜把手转不动。玻璃门内侧的插销已经落下，门缝里透进街灯的光，外面一个人也没有。你叫了两声，声音落在书架之间，没有人应。馆员显然没有注意到你还在里面——或者，忘了。
+
+十一月的夜从窗缝里一点点渗进来。你能做的选择不多：可以留在馆里等，撑到明早八点管理员来开门；也可以在暖气和黑暗里想办法把门弄开，或者拍窗呼救，赌街上有巡夜的警察经过。
+
+那则旧报道的内容你已经记住了，报纸还摊在桌上。</pre></details><details><summary>实际检定</summary><pre>[
+  {
+    &quot;session_id&quot;: &quot;room-e030e1dab985466f85383d61ed9fc225&quot;,
+    &quot;turn_id&quot;: &quot;turn-86355c18a60a4522825d15b6240c9749&quot;,
+    &quot;check_id&quot;: &quot;check-f54f78b5bbcf4980a40ab9ffb6c561c8&quot;,
+    &quot;user_id&quot;: &quot;isolated-evaluation-owner&quot;,
+    &quot;character_id&quot;: &quot;char-980e3833c3d44786abe730160fdc7270&quot;,
+    &quot;rules_version&quot;: &quot;coc7-basic-1&quot;,
+    &quot;base_state_version&quot;: 2,
+    &quot;character_version&quot;: 0,
+    &quot;request&quot;: {
+      &quot;action_id&quot;: &quot;action-abb4607da1f344625f218ee559a912b431014cb56f6722ee8d65d84d1be39602&quot;,
+      &quot;plan&quot;: {
+        &quot;kind&quot;: &quot;percentile&quot;,
+        &quot;field&quot;: {
+          &quot;kind&quot;: &quot;skill&quot;,
+          &quot;key&quot;: &quot;library_use&quot;
+        },
+        &quot;difficulty&quot;: &quot;regular&quot;,
+        &quot;bonus&quot;: 0,
+        &quot;penalty&quot;: 0
+      },
+      &quot;hidden&quot;: false,
+      &quot;confirmation_request_id&quot;: null
+    },
+    &quot;request_hash&quot;: &quot;6a2bff4c94f090b50d0b4b4214d8b3eb6a48dce38225a3d6e09dedb44706ee8e&quot;,
+    &quot;outcome&quot;: {
+      &quot;value&quot;: 99,
+      &quot;dice&quot;: [],
+      &quot;units&quot;: 9,
+      &quot;tens&quot;: [
+        9
+      ],
+      &quot;candidates&quot;: [
+        99
+      ],
+      &quot;target&quot;: 60,
+      &quot;threshold&quot;: 60,
+      &quot;level&quot;: &quot;failure&quot;,
+      &quot;passed&quot;: false,
+      &quot;effect&quot;: null,
+      &quot;loss&quot;: null,
+      &quot;loss_maximized&quot;: false,
+      &quot;followups&quot;: []
+    },
+    &quot;sequence&quot;: 1,
+    &quot;applied_state_version&quot;: 3
+  },
+  {
+    &quot;session_id&quot;: &quot;room-e030e1dab985466f85383d61ed9fc225&quot;,
+    &quot;turn_id&quot;: &quot;turn-ea5b3d4118f245cb86a54477bd00a5e7&quot;,
+    &quot;check_id&quot;: &quot;check-e610f1070c474b51aff1d2c9e4823f66&quot;,
+    &quot;user_id&quot;: &quot;isolated-evaluation-owner&quot;,
+    &quot;character_id&quot;: &quot;char-980e3833c3d44786abe730160fdc7270&quot;,
+    &quot;rules_version&quot;: &quot;coc7-basic-1&quot;,
+    &quot;base_state_version&quot;: 3,
+    &quot;character_version&quot;: 1,
+    &quot;request&quot;: {
+      &quot;action_id&quot;: &quot;action-d928898af0a018d79304ade19f1863ab54201a3326655465847c8c86e8bed3a3&quot;,
+      &quot;plan&quot;: {
+        &quot;kind&quot;: &quot;percentile&quot;,
+        &quot;field&quot;: {
+          &quot;kind&quot;: &quot;skill&quot;,
+          &quot;key&quot;: &quot;library_use&quot;
+        },
+        &quot;difficulty&quot;: &quot;regular&quot;,
+        &quot;bonus&quot;: 0,
+        &quot;penalty&quot;: 0
+      },
+      &quot;hidden&quot;: false,
+      &quot;confirmation_request_id&quot;: null
+    },
+    &quot;request_hash&quot;: &quot;769764f4395766d4650760f93ad5cda688e56377a0bba6a0348a120b951eacf8&quot;,
+    &quot;outcome&quot;: {
+      &quot;value&quot;: 99,
+      &quot;dice&quot;: [],
+      &quot;units&quot;: 9,
+      &quot;tens&quot;: [
+        9
+      ],
+      &quot;candidates&quot;: [
+        99
+      ],
+      &quot;target&quot;: 60,
+      &quot;threshold&quot;: 60,
+      &quot;level&quot;: &quot;failure&quot;,
+      &quot;passed&quot;: false,
+      &quot;effect&quot;: null,
+      &quot;loss&quot;: null,
+      &quot;loss_maximized&quot;: false,
+      &quot;followups&quot;: []
+    },
+    &quot;sequence&quot;: 2,
+    &quot;applied_state_version&quot;: 4
+  }
+]</pre></details><details><summary>实际工具调用</summary><pre>[
+  {
+    &quot;call&quot;: 8,
+    &quot;id&quot;: &quot;call_00_FWDmYvj1N033rVHx77X05179&quot;,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;library&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 8,
+    &quot;id&quot;: &quot;call_01_AvDQOkkwnvzXPYGuxuk92902&quot;,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;directions&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 9,
+    &quot;id&quot;: &quot;call_00_9IFUaU0VWMHDC8lY9cBb3854&quot;,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;skill&quot;: &quot;library_use&quot;,
+      &quot;goal&quot;: &quot;在本地图书馆的旧刊中查找关于公墓怪事的报道&quot;,
+      &quot;reason&quot;: &quot;旧报道散见于馆藏报刊与缩微胶卷，能否在闭馆前找对门类并不确定，需以图书馆使用判定查阅结果。&quot;,
+      &quot;push&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 10,
+    &quot;id&quot;: &quot;call_00_bsPhbduM1bZJShQgKiYx4444&quot;,
+    &quot;name&quot;: &quot;read_record&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;check/check-f54f78b5bbcf4980a40ab9ffb6c561c8&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 11,
+    &quot;id&quot;: &quot;call_00_zAet2AmIkumZJ1FEM8183342&quot;,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员从金博尔宅步行前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》的合订本与索引卡片。图书馆使用检定失败（掷出99），两三个小时过去仍未找到相关报道，闭馆时间已近。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》都在那边，十年前的往左数。”说完她便去应付一车待归架的儿童读物了。\\n\\n合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。\\n\\n窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。\\n\\n你可以再多耗些时候，一册一册地翻到底，或者去找管理员，请她帮你一起想该往哪儿找；也可以先合上这些旧报，明天再来，或者干脆去报社问问他们自己的档案。&quot;,
+      &quot;evidence&quot;: [
+        &quot;library&quot;,
+        &quot;directions&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 13,
+    &quot;id&quot;: &quot;call_00_6D7UOws0kqmqU4TIoIfD7523&quot;,
+    &quot;name&quot;: &quot;read_scenario&quot;,
+    &quot;arguments&quot;: {
+      &quot;ref&quot;: &quot;library&quot;
+    }
+  },
+  {
+    &quot;call&quot;: 14,
+    &quot;id&quot;: &quot;call_00_9IdQJV6QXD7xATiJYZt14812&quot;,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员从金博尔宅前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》合订本与索引卡片。图书馆使用检定失败（掷出99），数小时过去仍未找到相关报道，闭馆时间将近。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》的合订本都在那边架上。”说完她便去应付一车待归架的儿童读物了。\n\n合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。\n\n窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。\n\n你可以干脆再多耗些时候，一册一册地翻到底；也可以去找管理员，请她帮你一起想该往哪儿找——不过这两样都意味着要把时间全押在馆里，很可能翻到闭馆以后。要么就先合上这些旧报，离开图书馆，比如回金博尔宅再从托马斯那里问些细节。&quot;,
+      &quot;evidence&quot;: [
+        &quot;library&quot;
+      ]
+    }
+  },
+  {
+    &quot;call&quot;: 17,
+    &quot;id&quot;: &quot;call_00_xNneDO1Xo48rrljigF6T6306&quot;,
+    &quot;name&quot;: &quot;check&quot;,
+    &quot;arguments&quot;: {
+      &quot;goal&quot;: &quot;在图书馆闭馆前，自己耐心多花几个小时继续翻检《阿诺兹堡广告报》合订本与索引，找出十多年前关于公墓里出现怪异裸身人群的旧报道。&quot;,
+      &quot;reason&quot;: &quot;先前翻检已失败，调查员选择不与馆员交流，只投入更多时间独自逐册重查同一批合订本，因此这是对同一目标的孤注一掷。&quot;,
+      &quot;skill&quot;: &quot;library_use&quot;,
+      &quot;push&quot;: true,
+      &quot;risk&quot;: &quot;埋头太久会错过闭馆时间，被管理员遗忘锁在图书馆内，直到第二天早上八点才有人开门；要离开就得另想办法破门或呼救。&quot;,
+      &quot;required&quot;: false
+    }
+  },
+  {
+    &quot;call&quot;: 18,
+    &quot;id&quot;: &quot;call_00_8Gz1tb9l7oTrlVi1NFX38711&quot;,
+    &quot;name&quot;: &quot;propose_turn&quot;,
+    &quot;arguments&quot;: {
+      &quot;evidence&quot;: [
+        &quot;library&quot;
+      ],
+      &quot;settlement&quot;: {
+        &quot;facts&quot;: &quot;调查员不与馆员交涉，独自长时间重查《阿诺兹堡广告报》合订本与索引，就同一目标孤注一掷，图书馆使用检定掷出99失败。他最终翻到十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人，只有形状怪异的脚印证明他们来过。因耗时过久，闭馆时间已过，正门已锁，馆内只剩他一人。&quot;,
+        &quot;scene_after&quot;: &quot;图书馆&quot;
+      },
+      &quot;reply&quot;: &quot;你把已经翻过一遍的合订本重新抱回桌上，从更早的年份开始，一页页顺着日期往下碾。窗外的光从纸边慢慢退走，馆员推车的声音在某个时刻停了，桌子另一头的阅读者一个接一个收拾起身。你没有抬头。\n\n索引卡片里那些歪扭的手写字被你第三次排列、第四次推翻。直到你把注意力从“公墓”这个词挪到它周边的地名上，某一行不起眼的标题才终于咬住了视线——十多年前的一则短报道。\n\n记者写得简短而克制：有居民声称，夜里看见一群明显未着寸缕的人，在毗邻金博尔宅的那片墓地里狂欢嬉戏，动作“不像任何体面人的样子”。警察接报赶到，打着灯搜遍了整片公墓，灌木、碑石之间翻了个遍，却始终没能找到这批怪人的踪迹。报道最后一句是：尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n你盯着“形状怪异的脚印”这几个字看了很久，才意识到四周已经没有翻页声，也没有脚步声了。你抬起头。\n\n阅览室的灯只剩头顶一盏昏黄的长条灯还亮着，别处一片深暗，长桌上散着的报纸在光下泛着灰。窗外的街已经黑透，玻璃上映出你自己和身后书架的黑影。墙上挂钟的指针早已越过闭馆的时刻。\n\n你走到正门，铜把手转不动。玻璃门内侧的插销已经落下，门缝里透进街灯的光，外面一个人也没有。你叫了两声，声音落在书架之间，没有人应。馆员显然没有注意到你还在里面——或者，忘了。\n\n十一月的夜从窗缝里一点点渗进来。你能做的选择不多：可以留在馆里等，撑到明早八点管理员来开门；也可以在暖气和黑暗里想办法把门弄开，或者拍窗呼救，赌街上有巡夜的警察经过。\n\n那则旧报道的内容你已经记住了，报纸还摊在桌上。&quot;
+    }
+  }
+]</pre></details></section>
+<section id="usage"><h2>19次实际调用及用量</h2><table><thead><tr><th>编号</th><th>案例</th><th>模式</th><th>角色</th><th>上限</th><th>总输出</th><th>思考</th></tr></thead><tbody><tr><td>1</td><td>RT-02</td><td>原输入重放</td><td>reviewer</td><td>32768</td><td>3323</td><td>3151</td></tr><tr><td>2</td><td>RT-06</td><td>原输入重放</td><td>reviewer</td><td>32768</td><td>2132</td><td>2030</td></tr><tr><td>3</td><td>RT-02</td><td>完整回合</td><td>director</td><td>8192</td><td>100</td><td>30</td></tr><tr><td>4</td><td>RT-02</td><td>完整回合</td><td>director</td><td>8192</td><td>366</td><td>239</td></tr><tr><td>5</td><td>RT-02</td><td>完整回合</td><td>director</td><td>8192</td><td>1037</td><td>423</td></tr><tr><td>6</td><td>RT-02</td><td>完整回合</td><td>reviewer</td><td>32768</td><td>9338</td><td>9282</td></tr><tr><td>7</td><td>RT-02</td><td>完整回合</td><td>conditions</td><td>8192</td><td>520</td><td>383</td></tr><tr><td>8</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>322</td><td>253</td></tr><tr><td>9</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>295</td><td>164</td></tr><tr><td>10</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>721</td><td>660</td></tr><tr><td>11</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>1200</td><td>707</td></tr><tr><td>12</td><td>RT-06</td><td>完整回合</td><td>reviewer</td><td>32768</td><td>9852</td><td>9711</td></tr><tr><td>13</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>107</td><td>68</td></tr><tr><td>14</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>913</td><td>413</td></tr><tr><td>15</td><td>RT-06</td><td>完整回合</td><td>reviewer</td><td>32768</td><td>1699</td><td>1605</td></tr><tr><td>16</td><td>RT-06</td><td>完整回合</td><td>conditions</td><td>8192</td><td>351</td><td>204</td></tr><tr><td>17</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>289</td><td>57</td></tr><tr><td>18</td><td>RT-06</td><td>完整回合</td><td>director</td><td>8192</td><td>971</td><td>346</td></tr><tr><td>19</td><td>RT-06</td><td>完整回合</td><td>reviewer</td><td>32768</td><td>6203</td><td>6154</td></tr></tbody></table></section>
+<section><h2>保留边界</h2><ul><li>两份原失败完整输入仅max_tokens不同，重放均得到完整结果；书房revise，图书馆approve。</li><li>两次精确重放输出3323／2132，均低于旧8192，不能仅据重放成功确认额度是必要原因。</li><li>新完整回合两次审阅输出9338／9852，实际超过8192；更高额度给这两次生成提供了足够空间。</li><li>完整回合重新生成了候选，不是原候选的逐字对照，单次样本不能证明32768彻底消除截断。</li><li>本轮图书馆从实际普通失败自然进入自愿孤注，无需前轮的脚本批准补充。</li><li>默认8192的旧失败、原52次台账和报告保持；32768仅用于本次诊断，没有修改正式配置。</li></ul><p>564个源码／脚本／检查／剧本文件指纹及用户编辑稿保持；正式配置仍为8192，程序修改0、SQL0、用户房间操作0。具体新条件仍待同版内容确认。</p></section></main></html>

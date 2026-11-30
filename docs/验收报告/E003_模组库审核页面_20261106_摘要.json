@@ -1,0 +1,100 @@
+{
+  "schema_version": "e003-authoring-ui-1",
+  "date": "2026-11-06",
+  "task": "E-003",
+  "change": "CHG-078",
+  "status": "complete_component_scope",
+  "validation": {
+    "related": {
+      "run": 7,
+      "seconds": 2.108,
+      "passed": true
+    },
+    "javascript_subcases": 13,
+    "default": {
+      "discovered": 880,
+      "executed": 801,
+      "skipped": 79,
+      "seconds": 336.236,
+      "passed": true
+    },
+    "first_default_run": "stopped_without_completion_not_counted",
+    "syntax": {
+      "python": 331,
+      "new_es_modules": 6
+    },
+    "authoring_html_ids": 61
+  },
+  "native_http": {
+    "committed_response_losses_recovered": 3,
+    "effects_per_write": 1,
+    "prepared_import": true,
+    "derived_unconfirmed_version": true,
+    "storage": "transactional_memory"
+  },
+  "browser": {
+    "synthetic_data_only": true,
+    "observed": [
+      "login",
+      "private_library",
+      "open",
+      "save",
+      "event_fields",
+      "explicit_slice_review",
+      "separate_publish",
+      "published_readonly",
+      "fork_unconfirmed",
+      "native_AX_logout"
+    ],
+    "logout_cleared": {
+      "source": true,
+      "editor": true,
+      "library": true
+    },
+    "initial_DOM_logout": "not_triggered_not_counted",
+    "wide_viewport": 1365,
+    "narrow_viewport": 390,
+    "narrow_no_horizontal_overflow": true,
+    "source_readonly": true,
+    "full_page_screenshot": "unavailable",
+    "pixel_scope": "default_window_only",
+    "temporary_tabs_closed": 2,
+    "fixture_server_stopped": true,
+    "post_browser_changes": "explicit_discard_and_busy_control_sync_verified_by_final_JS_checks"
+  },
+  "live_model_calls": 0,
+  "real_database_operations": 0,
+  "formal_database_migrated": false,
+  "new_real_scenario_confirmations": 0,
+  "old_previews_restarted": false,
+  "next_task": "E-004",
+  "other_unaccepted": [
+    "D-006",
+    "M3",
+    "M4"
+  ],
+  "source_hashes": {
+    "src_test/domain/scenario/preparation.py": "0786140bad75a07dee54e55f32db19c126b86cc75125a797ef0fc3020c45af1d",
+    "src_test/service/content_service.py": "a46576d26e44732e89de61311ae3c959d1af62d36607a6d45d742e7538f0f37e",
+    "src_test/infrastructure/database/preparation_repository.py": "345b178ce69b97c3604cc8aa9a71bc71484802dae4ad38c363b841442c79c623",
+    "src_test/adapter/api/runtime_app.py": "226b34db55213f7679d3fe909f651d125c5c722d0dd750733422680e8c76883a",
+    "tests/fakes_runtime.py": "7fd74ed522d083dfb22cbc813c3900fa13a4646e5f5d8eaff5b3c709718fb5c6",
+    "tests/test_preparation_api.py": "a3b2d47fa1d1d9988ca5f4c0ca18c135223aac93725e5578cd3e10a51251a5a8",
+    "src_test/front/authoring.html": "42989570fe56417a501c0b529bf0d39a2ed75d1b843fc3869715f718ec740051",
+    "src_test/front/authoring.css": "6226a02a265e589a1e1de9e9b319f2352f9c5b36574a4716b402135572befd81",
+    "src_test/front/runtime/authoring-api.mjs": "d75587ddf2459ce72ff652438e6511b1f0bfc2c4b0d12d12c6dedacdb498f432",
+    "src_test/front/runtime/authoring-session.mjs": "bb75c73c8640283530b97d422b9ad7479aeeeb6327a0a9783e9913a013066338",
+    "src_test/front/runtime/authoring-editor.mjs": "2dbdc762cee0af0cd67b1b2252418250edb41fadd07b1f9375082a70fdcb5cc4",
+    "src_test/front/runtime/authoring-page.mjs": "c9d22dfc7a9f59ab9426abd7ddbaa29855134c4e731502894ddb133aca434d9d",
+    "src_test/front/index.html": "8bab84a57cfd0cb2f6102cbb33b28677e4c088346bd065699f5ba4cab97d97f8",
+    "tests/js/authoring.test.mjs": "d231d597adab639cbbb81893cff91a08c2851c5c1591120c03312075b2fa69cc",
+    "tests/test_authoring_client.py": "ec30e9e1952e6a93b6d993ada417d8a4d6c227d77c33ff5ecf70e8cdd29fad4a",
+    "tests/authoring_browser_fixture.py": "d4ee4d009333c4493593a286e66a26f23fa2f8971592a797a1058a8bd28aba5a",
+    "tests/js/authoring_http_client.mjs": "0bf51e5e56c95f9cb7480c7286019349c6d78b811a754286d586b44687f1d600",
+    "tests/test_authoring_http_client.py": "1db9e1cf0114160020c4a5487f4c66c916630f2dce3ef08102b9efe0f5b0f5d6",
+    "docs/设计草图/E003/剧本库_审核工作台.jpg": "969272b9ab810bfe4318e6141b7f499bda0d6f13e1a4fcd4c2c78ff0bf4a7a9e"
+  },
+  "private_evidence_hashes": {
+    ".local/test_results/e003_default_diagnostic.log": "6c10a41eef2b3fe3c00ca4692a9b8083a96164232125c091b18af62e720ff52b"
+  }
+}

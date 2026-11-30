@@ -1,0 +1,13 @@
+{
+  "request_id": "guardian-intro-preparation-1",
+  "scenario_id": "cemetery_guardian_intro",
+  "version": "0.1.0-preparation.1",
+  "title": "守墓人开端与结尾原文的准备任务（未确认）",
+  "sources": [
+    {
+      "id": "guardian_intro_source",
+      "path": "scenes/开始-连接-结尾.txt",
+      "kind": "original"
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>守秘人工作台 · 回合流图</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--surface:#162124;--surface-hi:#1d2b2e;--line:#304043;--text:#f1f1e7;--muted:#a9b9b7;--amber:#ffcd86;--mint:#86dfc4;--violet:#c6b7ff;--blue:#a5c9fb;--rose:#ffaba5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 76% 0,#253537 0%,transparent 46%),var(--bg);color:var(--text);font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}
+button,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button:disabled{cursor:default;opacity:.35}
+.wrap{max-width:1660px;margin:auto;padding:32px clamp(16px,3vw,48px) 32px}
+.header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:11px;font-weight:650;letter-spacing:.20em}
+.mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #56827a;border-radius:11px;font-size:20px;letter-spacing:0;background:#263d3a}
+h1{font-size:clamp(33px,4.8vw,58px);line-height:1.14;letter-spacing:.04em;margin:10px 0 6px;font-weight:700}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;background:#172225;border:1px solid var(--line);border-radius:13px;margin-bottom:14px}
+.bar label{font-size:12px;color:var(--muted);padding-left:4px}
+select,.button{background:#233235;border:1px solid #405458;border-radius:8px;padding:7px 11px;min-height:35px}
+select{max-width:100%}
+.button:hover:not(:disabled){background:#2f4546}
+a.button{display:inline-flex;align-items:center;text-decoration:none}
+.button[aria-pressed=true]{background:#2f4845;color:var(--mint);border-color:#5a857b}
+.import{color:var(--mint)}
+.bar .metrics{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.metric{border:1px solid #3a4b4d;background:#1b292c;border-radius:20px;padding:3px 9px;color:var(--muted);font-size:12px;white-space:nowrap}
+.metric b{color:var(--text);font-variant-numeric:tabular-nums;margin-right:4px}
+#notice{margin:0 0 12px;color:var(--amber);overflow-wrap:anywhere}
+#notice:empty{display:none}
+.audit{margin-bottom:14px;padding:16px;border:1px solid #795956;border-radius:15px;background:#2a2325}
+.audit h2{margin:0 0 4px;font-size:19px;color:var(--rose)}
+.audit p{margin:0;color:var(--muted)}
+.audit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:9px;margin-top:12px}
+.audit-card{text-align:left;padding:11px;overflow-wrap:anywhere;background:#382e30;border:1px solid #634b4d;border-radius:8px}
+.audit-card:hover{background:#473739}
+.audit-card strong{display:block;color:var(--rose);margin-bottom:4px}
+.audit-card span{display:block;color:var(--text);font-size:13px}
+.audit-card small{display:block;color:var(--muted);margin-top:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,395px);gap:14px;align-items:start}
+.graph,.inspector{background:var(--surface);border:1px solid var(--line);border-radius:15px;min-width:0}
+.graph-head,.inspect-head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.graph-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+.graph-head h2,.inspect-head h2{font-size:16px;margin:0}
+.legends{display:flex;flex-wrap:wrap;gap:9px 13px;color:var(--muted);font-size:11px}
+.legend::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--color);margin-right:5px}
+.scroller{overflow:auto;border-radius:0 0 15px 15px}
+.canvas{position:relative;min-width:675px;padding:0 11px 14px;isolation:isolate}
+.lane-grid,.graph-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.lane-grid{position:relative;z-index:1;padding-top:12px;padding-bottom:8px}
+.lane{padding:6px 9px;border-bottom:1px solid #394d4f;color:var(--muted);font-size:12px}
+.lane b{color:var(--text);font-weight:600;margin-left:5px}
+.lane-bg{position:absolute;inset:59px 11px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;z-index:-1;pointer-events:none}
+.lane-bg i{border-inline:1px solid #213033;background:linear-gradient(#20303270,#17222555);border-radius:9px}
+.flow-rows{position:relative;z-index:1}
+.graph-row{position:relative;padding:11px 0;min-height:75px;scroll-margin-block:20px}
+.graph-row:first-child{padding-top:8px}
+.graph-row.gate{background:repeating-linear-gradient(130deg,#ffd18c0f 0,#ffd18c0f 4px,#ffd18c03 4px,#ffd18c03 10px);border-block:1px dashed #765d3e;margin:6px 0;padding:10px 0}
+.graph-row.gate .gate-note{grid-column:2/-1;grid-row:1;align-self:center;justify-self:center;font-size:12px;color:var(--amber);letter-spacing:.05em;text-align:center}
+.lane-slot{display:flex;min-width:0;flex-direction:column;gap:5px;justify-content:center}
+.lane-player{grid-column:1}.lane-director{grid-column:2}.lane-program{grid-column:3}.lane-review{grid-column:4}
+.lane-slot{grid-row:1}
+.flow-node{--tone:var(--mint);display:block;width:100%;text-align:left;position:relative;overflow:hidden;padding:7px 8px 7px 10px;min-height:54px;background:#203135;border:1px solid #405356;border-left:3px solid var(--tone);border-radius:8px}
+.flow-node:hover{background:#2a4143}
+.flow-node[aria-pressed=true]{box-shadow:0 0 0 2px var(--tone);background:#2b4243}
+.flow-node.player{--tone:var(--mint)}
+.flow-node.director{--tone:var(--blue)}
+.flow-node.tool{--tone:var(--mint)}
+.flow-node.review,.flow-node.skill{--tone:var(--violet)}
+.flow-node.gate{--tone:var(--amber);background:#383125;border-color:#806748;border-left-color:var(--amber)}
+.flow-node.roll{--tone:var(--amber)}
+.flow-node.proposal{--tone:#b0d89d}
+.flow-node.stop{--tone:var(--rose)}
+.flow-node .badge{display:block;font-size:10px;color:var(--tone);font-weight:650;letter-spacing:.05em;line-height:1.25;margin-bottom:3px}
+.flow-node .title{display:block;font-size:12px;font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+.flow-node .caption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:11px;line-height:1.5;color:var(--muted);margin-top:2px}
+#arrows{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+#arrows path.forward{fill:none;stroke:#7d9696;stroke-width:1.35}
+#arrows path.back{fill:none;stroke:#88c5b4;stroke-width:1.4;stroke-dasharray:3 3}
+.inspector{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.inspect-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav{display:flex;gap:5px}
+.nav button{min-height:29px;padding:2px 9px}
+.detail{padding:14px 15px;overflow:auto;min-height:130px;scrollbar-width:thin}
+.step{font:11px/1.5 "Segoe UI",sans-serif;letter-spacing:.16em;color:var(--mint)}
+.detail h3{font-size:20px;line-height:1.25;margin:4px 0 5px}
+.detail p{color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.detail details{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:#1c292c}
+.detail summary{cursor:pointer;padding:7px 9px;color:#dce7e4;font-weight:600;font-size:12px}
+.detail pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:390px;padding:9px;margin:0;border-top:1px solid var(--line);font:12px/1.65 Consolas,"Microsoft YaHei UI",monospace;color:#e3e9e5}
+.detail .group-item{padding:8px 9px;border-top:1px solid var(--line)}
+.detail .group-item h4{margin:0;font-size:13px}
+.markdown{padding:13px 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;overflow-wrap:anywhere;color:#e3e9e5}
+.detail .markdown h1,.detail .markdown h2,.detail .markdown h3,.detail .markdown h4,.detail .markdown h5,.detail .markdown h6{line-height:1.45;margin:20px 0 9px;color:#d8eae2}
+.detail .markdown h1{font-size:22px}.detail .markdown h2{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.detail .markdown h3{font-size:16px}.detail .markdown h4,.detail .markdown h5,.detail .markdown h6{font-size:14px}
+.detail .markdown>:first-child{margin-top:0}.detail .markdown>:last-child{margin-bottom:0}
+.detail .markdown p{color:inherit;margin:8px 0;white-space:normal}
+.markdown ul,.markdown ol{padding-left:24px;margin:9px 0}.markdown li{margin:4px 0}
+.markdown blockquote{margin:12px 0;border-left:3px solid #78b7a1;padding:1px 12px;background:#182628;color:#c9d8d2}
+.markdown code{font:12px/1.7 Consolas,"Microsoft YaHei UI",monospace;padding:2px 4px;border-radius:3px;background:#142023;color:#c9e2d6}
+.detail .markdown pre{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:6px;white-space:pre;overflow-wrap:normal}
+.markdown pre code{padding:0;background:none;color:inherit;white-space:inherit}
+.markdown table{border-collapse:collapse;font-size:12px;min-width:100%;margin:9px 0}
+.markdown th,.markdown td{border:1px solid #3a5051;padding:6px 9px;text-align:left;vertical-align:top}
+.markdown th{background:#293e3d}.markdown tr:nth-child(even){background:#203233}
+.markdown a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.markdown img{max-width:100%;height:auto}
+.markdown hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.table-scroll{overflow-x:auto;max-width:100%}
+.detail .raw-source{margin:0;border-radius:0;border:0;border-top:1px solid var(--line);background:#162326}
+.detail .raw-source summary{font-size:11px;color:var(--muted);font-weight:400}
+.message-list{padding:8px}.message{margin:5px 0 12px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.message-label{padding:6px 10px;font:11px/1.5 Consolas,monospace;color:var(--mint);background:#213433;overflow-wrap:anywhere}
+.message .markdown{border-top:1px solid var(--line)}
+.foot{margin:13px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.foot code{color:#c5d6d3}
+.drop-active .graph{outline:2px dashed var(--mint);outline-offset:4px}
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr)}.inspector{position:static;max-height:none}.detail{max-height:70vh}.canvas{min-width:675px}}
+@media(max-width:600px){.wrap{padding-top:18px}.header{align-items:flex-start;flex-direction:column;gap:4px}.bar .metrics{margin-left:0}.graph-head{padding-inline:11px}.graph-row.gate .gate-note{justify-self:start}.canvas{min-width:635px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="header">
+    <div>
+      <div class="brand"><span class="mark" aria-hidden="true">◈</span>守秘人工作台 / CASE REPLAY</div>
+      <h1>回合流图</h1>
+      <p class="sub">从一条玩家行动，到查询、掷骰、审阅和送达。点任一节点查看这一步实际收到和发出的内容。</p>
+    </div>
+  </header>
+  <section class="bar" aria-label="回放控制">
+    <label for="case">实测回放</label>
+    <select id="case"></select>
+    <button class="button" id="expand" aria-pressed="false">展开逐次调用</button>
+    <button class="button import" id="import">导入回放 JSON</button>
+    <!--__TOOL_CATALOG_LINK__-->
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <div class="metrics" id="metrics"></div>
+  </section>
+  <p id="notice" role="status"></p>
+  <section id="audit" class="audit" aria-label="错误复盘" hidden></section>
+  <div class="layout">
+    <section class="graph" aria-label="按参与方排列的回合流图">
+      <header class="graph-head">
+        <h2>本轮经过的步骤</h2>
+        <div class="legends">
+          <span class="legend" style="--color:var(--mint)">工具往返</span>
+          <span class="legend" style="--color:var(--violet)">Skill / 审阅</span>
+          <span class="legend" style="--color:var(--amber)">玩家确认 / 掷骰</span>
+        </div>
+      </header>
+      <div class="scroller">
+        <div class="canvas" id="canvas">
+          <div class="lane-grid">
+            <span class="lane">◉ <b>玩家 / 客户端</b></span><span class="lane">✧ <b>导演 Agent</b></span>
+            <span class="lane">⌘ <b>程序 / 工具</b></span><span class="lane">◇ <b>独立审阅</b></span>
+          </div>
+          <div class="lane-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <svg id="arrows" aria-hidden="true"><defs>
+            <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#7d9696"/></marker>
+            <marker id="back-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#88c5b4"/></marker>
+          </defs></svg>
+          <div id="rows" class="flow-rows"></div>
+        </div>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="步骤输入与输出">
+      <header class="inspect-head">
+        <h2>步骤详情</h2>
+        <div class="nav"><button class="button" id="prev" aria-label="上一步">↑</button><button class="button" id="next" aria-label="下一步">↓</button></div>
+      </header>
+      <div class="detail" id="detail"></div>
+    </aside>
+  </div>
+  <p class="foot" id="source"></p>
+  <p class="foot">将导出的回放 JSON 拖进页面即可换一轮。此页包含主持侧评估材料，供本地查看。</p>
+</main>
+<script type="application/json" id="data">/*__FLOW_DATA__*/{}</script>
+<script>/*__MARKDOWN_RENDERER__*/</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const make = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+};
+const markdown = window.markdownit?.({html:false,breaks:true,linkify:false,typographer:false});
+const lanes = ["player", "director", "program", "review"];
+const tones = ["player", "director", "program", "review", "tool", "skill", "gate", "roll", "proposal", "stop"];
+const schema = "coc-turn-flow-1";
+let cases = [], active = 0, expanded = false, selected = 0, entries = [], graphRows = [];
+
+function validate(data) {
+  if (data?.schema !== schema || !Array.isArray(data.cases) || !data.cases.length) return false;
+  return data.cases.every(c => typeof c?.title === "string" && typeof c.source === "string"
+    && c.metrics && Array.isArray(c.rows) && c.rows.length
+    && c.rows.every(r => typeof r?.kind === "string" && Array.isArray(r.nodes) && r.nodes.length
+      && r.nodes.every(n => n && lanes.includes(n.lane) && tones.includes(n.tone)
+        && typeof n.title === "string" && Array.isArray(n.panels)
+        && n.panels.every(p => typeof p?.title === "string"))));
+}
+
+function setCases(data) {
+  if (!validate(data)) throw new Error("请选择回合流图导出的 JSON 文件。");
+  cases = data.cases;
+  active = 0;
+  selected = 0;
+  byId("case").replaceChildren(...cases.map((c, index) => {
+    const option = make("option", "", c.title);
+    option.value = index;
+    return option;
+  }));
+  render();
+}
+
+function displayRows(rows) {
+  if (expanded) return rows;
+  const result = [];
+  for (let i = 0; i < rows.length;) {
+    const first = rows[i++];
+    if (first.kind !== "query" || first.nodes.length < 2) {
+      result.push(first);
+      continue;
+    }
+    const group = [first];
+    const model = first.nodes[0];
+    while (rows[i]?.kind === "query" && rows[i].nodes[0].lane === model.lane) group.push(rows[i++]);
+    const models = group.map(r => r.nodes[0]);
+    const tools = group.flatMap(r => r.nodes.slice(1));
+    const returned = tools.some(t => t.returned);
+    result.push({kind:returned ? "loop" : "query", nodes:[
+      {...model, badge:"↻ 查询循环", title: (model.lane === "director" ? "导演" : "审阅") + "往返",
+        subtitle: models.length + " 次模型请求发起查询", panels:[], items:models},
+      {lane:"program", tone:"tool", badge:returned ? "工具 → 模型" : "程序侧记录", title:tools.length + " 次工具调用",
+        subtitle:[...new Set(tools.map(t => t.title))].join(" · "), panels:[], items:tools}
+    ]});
+  }
+  return result;
+}
+
+function renderAudit(audit) {
+  const region = byId("audit");
+  region.replaceChildren();
+  region.hidden = !audit || typeof audit.title !== "string" || !Array.isArray(audit.stages);
+  if (region.hidden) return;
+  const grid = make("div", "audit-grid");
+  for (const stage of audit.stages) {
+    if (typeof stage?.label !== "string" || typeof stage.node !== "string") continue;
+    const button = make("button", "audit-card");
+    button.type = "button";
+    button.append(make("strong", "", stage.label), make("span", "", stage.text),
+      make("small", "", "查看「" + stage.node + "」的实际记录 ↗"));
+    button.addEventListener("click", () => {
+      let index = entries.findIndex(({data}) => data.title === stage.node);
+      if (index < 0 && !expanded) {
+        byId("expand").click();
+        index = entries.findIndex(({data}) => data.title === stage.node);
+      }
+      if (index < 0) return;
+      select(index, true);
+      if (matchMedia("(max-width:1060px)").matches) byId("detail").parentElement.scrollIntoView({block:"nearest"});
+    });
+    grid.append(button);
+  }
+  region.append(make("h2", "", audit.title), make("p", "", audit.summary), grid);
+}
+
+function render() {
+  const c = cases[active];
+  entries = [];
+  graphRows = [];
+  byId("metrics").replaceChildren(...[
+    [c.metrics.calls, "模型请求"], [c.metrics.tools, "工具调用"],
+    [c.metrics.skills, "Skill 加载"], [c.metrics.pauses, "确认步骤"],
+    [typeof c.metrics.seconds === "number" ? c.metrics.seconds.toFixed(2) + " s" : null,
+      c.status === "已签收" ? "到签收" : "到停止"]
+  ].filter(([value]) => value != null).map(([value,label]) => {
+    const el = make("span", "metric");
+    el.append(make("b", "", value), document.createTextNode(label));
+    return el;
+  }));
+  byId("source").textContent = [c.note, c.protocol ? "导演协议 " + c.protocol : "", "采集 " + c.source].filter(Boolean).join(" · ");
+  byId("rows").replaceChildren(...displayRows(c.rows).map(r => {
+    const line = make("div", "graph-row" + (r.kind === "gate" ? " gate" : ""));
+    const slots = new Map();
+    const buttons = [];
+    for (const data of r.nodes) {
+      if (!slots.has(data.lane)) {
+        const slot = make("div", "lane-slot lane-" + data.lane);
+        slots.set(data.lane, slot);
+        line.append(slot);
+      }
+      const button = make("button", "flow-node " + data.tone);
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      if (data.badge) button.append(make("span", "badge", data.badge));
+      button.append(make("span", "title", data.title), make("span", "caption", data.subtitle));
+      const index = entries.length;
+      button.addEventListener("click", () => {
+        select(index, false);
+        if (matchMedia("(max-width:1060px)").matches) byId("detail").parentElement.scrollIntoView({block:"nearest"});
+      });
+      entries.push({data, button});
+      buttons.push(button);
+      slots.get(data.lane).append(button);
+    }
+    if (r.kind === "gate") {
+      line.append(make("span", "gate-note", r.nodes[0].title === "等待确认"
+        ? "Ⅱ  暂停在当前请求" : "Ⅱ  暂停，收到选择后才继续"));
+    }
+    graphRows.push({kind:r.kind, buttons});
+    return line;
+  }));
+  select(Math.min(selected, entries.length - 1), false);
+  renderAudit(c.audit);
+  requestAnimationFrame(draw);
+}
+
+function markdownView(text) {
+  if (!markdown) return make("pre", "", text);
+  const body = make("div", "markdown");
+  body.innerHTML = markdown.render(text);
+  for (const link of body.querySelectorAll("a")) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  for (const table of body.querySelectorAll("table")) {
+    const wrapper = make("div", "table-scroll");
+    table.replaceWith(wrapper);
+    wrapper.append(table);
+  }
+  return body;
+}
+
+function rawSource(target, text, label) {
+  const raw = make("details", "raw-source");
+  raw.append(make("summary", "", label), make("pre", "", text));
+  target.append(raw);
+}
+
+function messageList(messages) {
+  const list = make("div", "message-list");
+  messages.forEach((message, index) => {
+    const item = make("section", "message");
+    const role = message.role ?? "unknown";
+    item.append(make("div", "message-label", `${index + 1} · ${role}${message.tool_call_id ? " · " + message.tool_call_id : ""}`));
+    if (typeof message.content === "string") {
+      if (role === "tool") item.append(make("pre", "", message.content));
+      else item.append(markdownView(message.content));
+      rawSource(item, message.content, "消息原文");
+    } else if (message.content != null) {
+      item.append(make("pre", "", JSON.stringify(message.content, null, 2)));
+    }
+    if (message.tool_calls) {
+      item.append(make("pre", "", JSON.stringify(message.tool_calls, null, 2)));
+    }
+    list.append(item);
+  });
+  return list;
+}
+
+function addPanel(target, part, open) {
+  const box = make("details");
+  box.open = open;
+  box.append(make("summary", "", part.title));
+  const text = typeof part.value === "string" ? part.value : JSON.stringify(part.value, null, 2);
+  if (part.format === "messages" && Array.isArray(part.value)) {
+    box.append(messageList(part.value));
+    rawSource(box, text, "原始消息 JSON");
+  } else if (typeof part.value === "string" && (part.format === "markdown" || /(^|\n)#{1,6} |\*\*|```/.test(text))) {
+    box.append(markdownView(text));
+    rawSource(box, text, "原始 Markdown");
+  } else {
+    box.append(make("pre", "", text ?? "—"));
+  }
+  target.append(box);
+}
+
+function select(index, scroll) {
+  if (index < 0 || index >= entries.length) return;
+  selected = index;
+  entries.forEach(({button}, i) => button.setAttribute("aria-pressed", String(i === index)));
+  const {data, button} = entries[index];
+  const detail = byId("detail");
+  detail.replaceChildren(make("div", "step", "STEP " + String(index + 1).padStart(2, "0") + " / " + entries.length),
+    make("h3", "", data.title), make("p", "", data.subtitle));
+  data.panels.forEach((part, i) => addPanel(detail, part, i < 2));
+  if (data.items) {
+    data.items.forEach((item, index) => {
+      const box = make("details");
+      box.append(make("summary", "", (index + 1) + ". " + item.title + (item.badge ? " · " + item.badge : "")));
+      const group = make("div", "group-item");
+      item.panels.forEach((part, i) => addPanel(group, part, i < 2));
+      box.append(group);
+      detail.append(box);
+    });
+  }
+  detail.scrollTop = 0;
+  byId("prev").disabled = index === 0;
+  byId("next").disabled = index === entries.length - 1;
+  if (scroll) button.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+
+function draw() {
+  const svg = byId("arrows");
+  svg.querySelectorAll(".forward,.back").forEach(p => p.remove());
+  const area = byId("canvas").getBoundingClientRect();
+  const rect = button => {
+    const r = button.getBoundingClientRect();
+    return {left:r.left-area.left,right:r.right-area.left,top:r.top-area.top,
+      bottom:r.bottom-area.top,x:(r.left+r.right)/2-area.left,y:(r.top+r.bottom)/2-area.top};
+  };
+  function path(d, back=false) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    element.setAttribute("d", d);
+    element.setAttribute("class", back ? "back" : "forward");
+    element.setAttribute("marker-end", back ? "url(#back-arrow)" : "url(#arrow)");
+    svg.append(element);
+  }
+  let previous = null;
+  for (const {kind,buttons} of graphRows) {
+    const head = rect(buttons[0]);
+    if (previous) {
+      const mid = (previous.bottom + head.top) / 2;
+      path(`M${previous.x} ${previous.bottom+1} V${mid} H${head.x} V${head.top-2}`);
+    }
+    if (buttons.length > 1) {
+      const tail = rect(buttons[1]);
+      const right = head.x < tail.x;
+      const start = right ? head.right : head.left;
+      const end = right ? tail.left : tail.right;
+      const direction = right ? 1 : -1;
+      const mid = (start+end)/2;
+      path(`M${start} ${head.y-4} H${mid} V${tail.y-4} H${end-direction*2}`);
+      if (kind === "loop") path(`M${end} ${tail.y+7} C${mid} ${tail.y+19} ${mid} ${head.y+19} ${start+direction*2} ${head.y+7}`,true);
+    }
+    previous = rect(buttons.at(-1));
+  }
+}
+
+async function importFile(file) {
+  try {
+    if (!file) return;
+    if (file.size > 40 * 1024 * 1024) throw new Error("回放超过 40 MB，请按单个采集导出。");
+    setCases(JSON.parse(await file.text()));
+    byId("notice").textContent = "已导入 " + cases.length + " 个回合";
+  } catch (error) {
+    byId("notice").textContent = error instanceof SyntaxError ? "文件不是有效的 JSON。" : error.message;
+  }
+}
+byId("case").addEventListener("change", e => {active = Number(e.target.value); selected = 0; render();});
+byId("expand").addEventListener("click", e => {
+  expanded = !expanded;
+  selected = 0;
+  e.currentTarget.setAttribute("aria-pressed", String(expanded));
+  e.currentTarget.textContent = expanded ? "折叠查询循环" : "展开逐次调用";
+  render();
+});
+byId("import").addEventListener("click", () => byId("file").click());
+byId("file").addEventListener("change", e => {importFile(e.target.files[0]); e.target.value = "";});
+byId("prev").addEventListener("click", () => select(selected - 1, true));
+byId("next").addEventListener("click", () => select(selected + 1, true));
+document.addEventListener("dragover", e => {e.preventDefault(); document.body.classList.add("drop-active");});
+document.addEventListener("dragleave", e => {if (!e.relatedTarget) document.body.classList.remove("drop-active");});
+document.addEventListener("drop", e => {
+  e.preventDefault();
+  document.body.classList.remove("drop-active");
+  importFile(e.dataTransfer.files[0]);
+});
+new ResizeObserver(draw).observe(byId("canvas"));
+try {setCases(JSON.parse(byId("data").textContent));}
+catch {byId("notice").textContent = "请导入回合回放 JSON。";}
+</script>
+</body>
+</html>

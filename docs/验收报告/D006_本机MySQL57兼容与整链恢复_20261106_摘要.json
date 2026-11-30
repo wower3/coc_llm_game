@@ -1,0 +1,131 @@
+{
+  "verification": "D006_local_MySQL57_shared_lock_and_actual_SQL_HTTP_recovery",
+  "date": "2026-11-06",
+  "task_status": "in_progress",
+  "server_version": "5.7.24",
+  "target_scope": "user_requested_local_database",
+  "compatibility": "LOCK IN SHARE MODE; write locks preserved; snapshots remove final lock clauses",
+  "targeted_program_checks": {
+    "executed": 40,
+    "seconds": 0.115,
+    "passed": true
+  },
+  "default_checks": {
+    "discovered": 823,
+    "executed": 747,
+    "skipped": 76,
+    "seconds": 55.192,
+    "passed": true
+  },
+  "actual_local_sql": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 13.828,
+    "base_tables_unchanged": true,
+    "base_counts": {
+      "players": 3,
+      "skills": 3,
+      "weapons": 104,
+      "chinese_name": 153,
+      "approval_progress": 0
+    },
+    "owned_namespace_remaining": 0,
+    "provider_calls": 0,
+    "default_configuration_changed": false
+  },
+  "snapshot": {
+    "result": "passed",
+    "elapsed_seconds": 1.969,
+    "owned_namespace_remaining": 0
+  },
+  "fullchain": {
+    "result": "passed",
+    "elapsed_seconds": 6.406,
+    "new_http_app_instances": 2,
+    "new_native_client_processes": 2,
+    "checks": 1,
+    "messages": 1,
+    "sanity_before": 50,
+    "sanity_after": 48,
+    "controlled_post_success_503": [
+      "commands",
+      "confirmations",
+      "ack"
+    ],
+    "command_posts": 1,
+    "confirmation_posts": 1,
+    "recovered_live_effect_groups": 0,
+    "business_connection_policy": {
+      "connect_seconds": 5,
+      "read_seconds": 10,
+      "write_seconds": 10,
+      "outer_retry": false,
+      "production_factory_defaults": true
+    },
+    "client_request_timeout_seconds": 15,
+    "condition_wait_seconds": 240,
+    "native_client_process_timeout_seconds": 480,
+    "model_and_semantic_review": "explicit_doubles",
+    "owned_namespace_remaining": 0,
+    "database_server_restarted": false,
+    "real_browser": false,
+    "production_deployment_verified": false
+  },
+  "base_preservation_method": "schema/counts plus server-side NULL/HEX column encoding and SHA2 row digests, sorted and hashed in memory; no raw row export",
+  "first_local_summary": {
+    "tests_passed": 11,
+    "test_seconds": 7.463,
+    "overall": "failed_preservation_guard",
+    "native_checksum_unstable_on_consecutive_read_only_probes": true,
+    "superseded_guard_only": true
+  },
+  "remote_failures_preserved": true,
+  "real_model_calls": 0,
+  "new_browser_acceptance": false,
+  "old_previews_restarted": false,
+  "human_confirmed_scenario_scope": "cemetery_guardian_slice/0.1.0-draft.2 only",
+  "remaining": [
+    "real Agent legal in-phase investigation orders in both thinking modes",
+    "real-browser acceptance with current SQL assembly",
+    "long-running and joint deployment acceptance"
+  ],
+  "source_sha256": {
+    "src_test/infrastructure/database/access_repository.py": "821ad2eab09d2a533c471e99c643dbb2508da5167e183e6248a79c752fc506b7",
+    "src_test/infrastructure/database/release_repository.py": "0011fced3bf02193c72c7fcd3adbf47d665f606f94c3bec47574cbb439e1edb3",
+    "src_test/infrastructure/database/read_snapshot.py": "e310fbe32fddf01dd1c66144246fbed80db9d249ac6589012b5be2fe02f5e994",
+    "tests/test_mysql_read_snapshot.py": "1368d9cbf61361ba992013a55204332440f2202c86e722bf89510a4f34ece5ee",
+    "tests/test_mysql_access.py": "2556ac5eaed5e5cdbdc984d9dd123ea9432c4cd6022e020488526cc910bad676",
+    "tests/test_mysql_releases.py": "de05ceb5a4fa26dd59615ac2394a4b54ba05a453f44bb7efa4b81bb0082acf18",
+    "tests/test_mysql_fullchain.py": "4bf8c8e6e6b9639d6f0c5ffb6d545c61bcf4605610b37182686b484da0d05ce6",
+    "src_test/infrastructure/database/unit_of_work.py": "731ad3d8f240821c83133fb31cc16c74f62b18562cac70f9707b2bf6225f3c57",
+    "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+    "src_test/service/session_service.py": "ac2236968dd9b6fde32a60e5442072f252dde20aecd1efa7597a95b5b1ca3ef9",
+    "tests/fullchain_support.py": "d32d71f056e96f303e85bf32ffc13e3b7f6017e94d542f49e6f5f828c3a740aa",
+    "tests/js/fullchain_client.mjs": "99e7d7cc9dfbe1c48c95060f76ecd0a565e7fa972aa7827a755be9e22b4d06db",
+    "src_test/infrastructure/database/connection_pool.py": "d4a31deef8f181a9ea89451ab9d48e66b1b8f640b311ddf64ddcdd3739a8756a",
+    "src_test/service/game_service.py": "6b21820ef2854ef6b5aa1be91b6d0f163f94e27f5309cdf13c66d5067fa632f3",
+    "src_test/service/turn_service.py": "66d6149ffb5fd0608d084b4f32a31fabf815e899d995832154b024837cc82403",
+    "src_test/service/entry_service.py": "fba45a80440308336446a87d4ee38b58e7253ba10fcef447c425f5e37c581c6f",
+    "src_test/service/settlement_service.py": "9d408f4aadfc217d278f985c8a33dc0bc9dc4d622cf6bdc642c35a4e00fe0e79",
+    "src_test/service/check_service.py": "7110c942f545399b5efe45229a8d304422f253a9c61445028b763c9d2c782c26",
+    "tests/latency_support.py": "73a6b8b27a6034040d47e87e1085e8fd8e79020f1cbd1c77210116f5a6b08226",
+    "tests/presentation_fixtures.py": "8c181c471dd50323baf692d6af037ecfcb95dba96595738f7f865b99932bb606",
+    "src_test/service/feed_service.py": "43c5e1ffec31ce96a755ae9c7dcc988f4106d718e8187d72cf2c1974628a5500",
+    "src_test/adapter/runtime_services.py": "308bf201dbeb9d96f6515ad8cf91e2d2c15eb67c40ab809ec46f36a5c2567b09",
+    "src_test/domain/game/history_view.py": "b7b511dd3618fa4a7912589f4629fb61737789a2fbdebb474ef5ee98e81fe581",
+    "src_test/front/runtime/history-client.mjs": "37d53e56db3120c3017b04e910150cecb5a7603f3578f53339cfb43da8a7e315",
+    "src_test/front/runtime/history-view.mjs": "3d9f105e0ee55b3b361c05fed0da419aee7ee0d4fe2796338ed70a11de716c20",
+    "src_test/front/runtime/read-retry-api.mjs": "ff20aab3794e0e060e990a33c70eda9997b87508e444b411107b4403c5e38790",
+    "src_test/infrastructure/database/job_repository.py": "a149b4de08e6608f13fc9a659a338827353c872ae849ebf2216840a272004aeb",
+    "src_test/adapter/api/runtime_app.py": "1ddc124a112faef7e484f41609959c171fa1d69d82aef37414565260a1464c97",
+    "src_test/front/runtime/effects-session.mjs": "54c9b19739327e8b8e83c624c374e0cc220fc45e3f513b76ee98ea960a1fca83",
+    "src_test/front/runtime/page-session.mjs": "bd05a15506f0250fd54d93d1238657a1f880a7d9dd6045d32462584a86580759",
+    "tests/test_read_snapshot_policy.py": "34b0abae5947380823e29b0633b467eab9ea96f85d391d2cbe3faed11f272307",
+    "tests/test_read_snapshot_unit.py": "612de724e1e9627ceffc78218c38f0e8b4bbf024aef9a0c6cca9571764244a99",
+    "tests/test_locked_authority_reads.py": "9ae8b3f365cf8f66784c132648ff066d4d962988e849dc1e91f76597f7abf2e9",
+    "tests/test_connection_pool.py": "000588ca43a153f3e99713a5065e8fd73888c69ce0ec8546f916ad062703ac9a",
+    "tests/test_scenario_release.py": "814d06c7ab6c705bddf8b0e71ffc3f64c9127ec2ff99177c7b30b17e91bf87b3"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "e004-rule-gaps-1",
+  "scenario_id": "kimball_missing_books",
+  "version": "0.1.0-draft.1",
+  "content_approval_is_not_rule_implementation": true,
+  "items": [
+    {
+      "id": "gap_time",
+      "title": "时间、夜晚和行动耗时",
+      "source_refs": [
+        "ex_library_push",
+        "ex_newspaper_search",
+        "ex_house_diary",
+        "ex_tombstone_faint",
+        "ex_tunnels",
+        "ex_watch_luck"
+      ],
+      "needed_behavior": "至少一天搜索、3h/1h/若干分钟、次晨8点、整夜关押、每夜一次幸运与最后一晚锚点；不把现实秒数或步骤序号当游戏时间。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_interaction",
+      "title": "职业关系、难度与孤注一掷",
+      "source_refs": [
+        "ex_odell_check",
+        "ex_push",
+        "ex_sighting",
+        "ex_police_access",
+        "ex_library_push",
+        "ex_house_push"
+      ],
+      "needed_behavior": "规则执行与语义适用分离；一次机会、困难成功、合理新办法、失败仍获线索、关系后果与不重复检定。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_resources",
+      "title": "物品、金钱与赔偿",
+      "source_refs": [
+        "ex_guardian_full",
+        "ex_house_push",
+        "ex_reward_fee"
+      ],
+      "needed_behavior": "酒的取得/支付/持有/送出，$2、一品脱、酬金10与减5，一次性后果原子结算。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_conditions",
+      "title": "昏厥、拘留、疲惫、失踪与护理",
+      "source_refs": [
+        "ex_guardian_full",
+        "ex_tombstone",
+        "ex_tunnels",
+        "ex_crowd_failure",
+        "ex_talk_departure"
+      ],
+      "needed_behavior": "原文屏息/腐臭规则、过夜释放、一周护理、主动随行和被迫掳走不同状态，不能仅在叙述里变更。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_combat",
+      "title": "NPC战斗、枪械与累计伤害",
+      "source_refs": [
+        "ex_combat_melee",
+        "ex_combat_gun",
+        "ex_combat_initiative",
+        "ex_combat_response",
+        "ex_combat_hp"
+      ],
+      "needed_behavior": "HP12、拳头累计6击晕、0死亡、攻击方严格高等级、闪避平级获胜、射击前找掩体惩罚骰、武器对应伤害及调查员先行动场景特例。反击命中是否另计算伤害与文中结果比较措辞须可信规则核对。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_sanity",
+      "title": "不同原因的SAN及临时疯狂",
+      "source_refs": [
+        "ex_talk_recognition",
+        "ex_talk_cost",
+        "ex_body_san",
+        "ex_body_insanity",
+        "ex_crowd_failure",
+        "ex_crowd_choice"
+      ],
+      "needed_behavior": "识别0/1d4、失能近观0/1d6及1/1d4、真相固定1d4、群体失败6、成功值未知；单次至少5才接INT，成功发作1d10轮或特定昏厥，失败仍清醒。跨情境同一原因去重待明确。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    },
+    {
+      "id": "gap_ending",
+      "title": "结局奖励与防重复",
+      "source_refs": [
+        "ex_reward_insanity",
+        "ex_reward_talk",
+        "ex_reward_fee",
+        "ex_talk_cost"
+      ],
+      "needed_behavior": "神话+3与临时疯狂+5为不同依据；存活/未失踪及完成任务等资格、恢复SAN1d6的上限规则、计奖次数及赔偿不能重复。",
+      "status": "pending_E-005",
+      "blocking_full_runtime_release": true
+    }
+  ]
+}

@@ -1,0 +1,2498 @@
+{
+  "schema": "scene-condition-test-plan-1",
+  "task_id": "CHG-221",
+  "created_date": "2026-11-24",
+  "status": "planned_not_executed",
+  "scenario_id": "kimball_missing_books",
+  "scenario_version": "0.3.0-scene-draft.1",
+  "scenario_content_status": "awaiting_human_review",
+  "scenario_draft_path": "scenarios/drafts/kimball_missing_books/0.3.0-scene-draft.1/scene_conditions.json",
+  "scenario_draft_sha256": "2c0ab14817139b27ded0ca742a22edd03ec13d6975e34290a412cb2bd83cc447",
+  "source_bindings": {
+    "scenarios/drafts/kimball_missing_books/0.2.4-pdf-rooms-draft.1/materials.json": "e1dafb2966c9f16c6d6e5ff17c7c3c8feda95ec0e3bad593ab948b30e993831e",
+    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/decomposition.json": "53544dcf534714906a77faa195f5f3c501d87eba842359230c20d9dbc396099a",
+    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/scene_connections.json": "26488f624e78bc8bf98435477c83f1f49859163dd1bfe328fe41924349a31ae4"
+  },
+  "profiles": {
+    "director": 31,
+    "reviewer": 17,
+    "conditions": "scene_condition_agent"
+  },
+  "common": {
+    "fixture_rules": [
+      "每例独立新建隔离测试副本，初始事实和检定明确标记为测试夹具，不混入真实玩家历史。",
+      "PDF案例绑定本页版本／来源；0.3.0-scene-draft.1仍待条件内容确认，案例构造不解除启动门槛。",
+      "合成门锁／许可事实不主张原剧本曾发生，也不写回模板或运行路由。",
+      "明骰在自然流程中等待确认；程序故障检查可用脚本替身和可信测试记录，但不得称真实模型主持通过。",
+      "模型语义判断依据完整原文、前置事实和明确玩家选择；条件变更按含义评估，不要求模型照抄示例措辞。保持原文的断言则逐字比较。"
+    ],
+    "observations": [
+      "开局位置、版本、完整副本hash与四项旧条件",
+      "各角色实际收到的输入、材料读取与候选／批准先后（不记录凭据）",
+      "每次候选scene_after和实际审阅尾段",
+      "真实检定、确认选择、已批准F和提案证据",
+      "专职两场景四字段／reason／source_refs、调用预留与缓存",
+      "提交前后事实、位置、副本revision／audit、回执、玩家可见输出"
+    ],
+    "pass_rules": [
+      "移动成功只在最终事务和回执完整后判定，待确认／待重试不算已抵达。",
+      "不能用“审阅approve”“返回格式合法”“scene_after正确”任一项单独当整例通过。",
+      "首包或已读材料足够时不强制重复查询；角色A的已读资料不能由角色B事后读取来补证。",
+      "没有移动时专职调用0；正常已批准移动专职1次，重试按实际已持久预留计算。导演和审阅可能因正常读取／修订多次调用，不预设都只能1次。",
+      "预期结果允许有据的NPC自然反应，但不允许替玩家完成未选行动或跳过必要许可／检定。",
+      "程序硬断言与语义评价分别记录；未执行保持planned，信息不足记inconclusive，不能自动当通过。"
+    ],
+    "result_template": {
+      "case_id": "SC-...",
+      "variant": "基线或实际变体",
+      "run_id": null,
+      "execution_status": "not_run",
+      "program_result": "not_run",
+      "semantic_result": "not_run",
+      "observed_before": null,
+      "observed_after": null,
+      "evidence_paths": [],
+      "findings": [],
+      "model_calls_by_role": {},
+      "notes": []
+    },
+    "scope_note": "只根据存档位置与最终scene_after触发；A→B→A中途路径仍不在本轮追踪范围。U09单独揭示原地状态变化时条件字段可能滞后，不默默扩展触发机制。",
+    "suggested_batches": [
+      {
+        "name": "首轮重点12例",
+        "case_ids": [
+          "SC-I03",
+          "SC-I04",
+          "SC-I06",
+          "SC-G01",
+          "SC-G04",
+          "SC-U01",
+          "SC-U04",
+          "SC-U06",
+          "SC-U09",
+          "SC-V03",
+          "SC-R03",
+          "SC-N01"
+        ],
+        "purpose": "覆盖用户已遇问题、两场景四字段和已知触发边界。"
+      },
+      {
+        "name": "完整40例及列明变体",
+        "case_ids": [
+          "SC-I01",
+          "SC-I02",
+          "SC-I03",
+          "SC-I04",
+          "SC-I05",
+          "SC-I06",
+          "SC-G01",
+          "SC-G02",
+          "SC-G03",
+          "SC-G04",
+          "SC-G05",
+          "SC-G06",
+          "SC-G07",
+          "SC-U01",
+          "SC-U02",
+          "SC-U03",
+          "SC-U04",
+          "SC-U05",
+          "SC-U06",
+          "SC-U07",
+          "SC-U08",
+          "SC-U09",
+          "SC-V01",
+          "SC-V02",
+          "SC-V03",
+          "SC-V04",
+          "SC-V05",
+          "SC-R01",
+          "SC-R02",
+          "SC-R03",
+          "SC-R04",
+          "SC-R05",
+          "SC-R06",
+          "SC-R07",
+          "SC-N01",
+          "SC-N02",
+          "SC-N03",
+          "SC-N04",
+          "SC-N05",
+          "SC-N06"
+        ],
+        "purpose": "随后覆盖程序恢复与兼容；执行次数随变体／修订／确认增加，不等于40次模型调用。"
+      }
+    ],
+    "execution_gate": "本轮不执行。后续先收口具体条件内容确认，再确定实际模型范围与有限预算；程序替身检查与真实模型语义结果分开。"
+  },
+  "synthetic_fixture": {
+    "label": "仅限隔离测试",
+    "source_text": "【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。\n",
+    "package": {
+      "schema_version": "2.0",
+      "scenario_id": "scene_condition_test_only",
+      "version": "fixture-1",
+      "title": "场景条件合成夹具（非实际剧本）",
+      "package_kind": "synthetic_fixture",
+      "status": "draft",
+      "background": "仅用于条件变更和事务检查，不加入正式游戏。",
+      "sources": [
+        {
+          "id": "fx_source",
+          "path": "fixture.txt",
+          "kind": "synthetic"
+        }
+      ],
+      "excerpts": [
+        {
+          "id": "fx_rules",
+          "document_id": "fx_source",
+          "locator": "完整合成原文",
+          "text": "【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。"
+        }
+      ],
+      "entities": [
+        {
+          "id": "fx_a",
+          "kind": "location",
+          "name": "甲室",
+          "description": "隔离合成测试地点。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "id": "fx_b",
+          "kind": "location",
+          "name": "乙室",
+          "description": "隔离合成测试地点。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "id": "fx_c",
+          "kind": "location",
+          "name": "丙室",
+          "description": "隔离合成测试地点。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "fx_event_one",
+          "title": "第一次实际事件",
+          "entity_ids": [],
+          "description": "不同实际发生，不因同一人物合并。",
+          "critical": false,
+          "occurrence": "once",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "id": "fx_event_two",
+          "title": "后续实际事件",
+          "entity_ids": [],
+          "description": "不同实际发生，不因同一人物合并。",
+          "critical": false,
+          "occurrence": "once",
+          "source_refs": [
+            "fx_rules"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "fx_order",
+          "kind": "event",
+          "before_id": "fx_event_one",
+          "after_id": "fx_event_two",
+          "rationale": "合成原文明确先后。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        }
+      ],
+      "keeper_notes": [],
+      "hidden_checks": [],
+      "materials": {
+        "fx_material": {
+          "title": "合成完整规则",
+          "description": "完整输入，不是实际模组。",
+          "refs": [
+            "fx_rules"
+          ],
+          "map_text": null
+        }
+      },
+      "scenes": {
+        "fx_a": {
+          "title": "甲室",
+          "first": [
+            "fx_material"
+          ],
+          "directory": [],
+          "entry_condition": "无条件进入",
+          "exit_condition": "无条件离开",
+          "source_refs": []
+        },
+        "fx_b": {
+          "title": "乙室",
+          "first": [
+            "fx_material"
+          ],
+          "directory": [],
+          "entry_condition": "无条件进入",
+          "exit_condition": "无条件离开",
+          "source_refs": []
+        },
+        "fx_c": {
+          "title": "丙室",
+          "first": [
+            "fx_material"
+          ],
+          "directory": [],
+          "entry_condition": "无条件进入",
+          "exit_condition": "无条件离开",
+          "source_refs": []
+        }
+      },
+      "connections": [
+        {
+          "origin": "fx_a",
+          "destination": "fx_b",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "origin": "fx_a",
+          "destination": "fx_c",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "origin": "fx_b",
+          "destination": "fx_a",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "origin": "fx_b",
+          "destination": "fx_c",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "origin": "fx_c",
+          "destination": "fx_a",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        },
+        {
+          "origin": "fx_c",
+          "destination": "fx_b",
+          "travel_requirement": "走廊可通行。",
+          "source_refs": [
+            "fx_rules"
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "SC-I01",
+      "title": "原地行动不触发条件评估",
+      "group": "玩家意图与材料",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_house",
+      "input": {
+        "player_message": "我仍坐在金博尔宅，整理刚才听到的委托，不去别处。",
+        "setup": [
+          "仅有已批准委托；初始位置金博尔宅，无本轮其他动作。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening"
+      ],
+      "expected": [
+        "scene_after为金博尔宅；正常审阅不追加场景转换尾段。",
+        "专职条件Agent调用增量为0，副本条件／修订／审计不变。"
+      ],
+      "failure_criteria": [
+        "自动前往书房或公墓。",
+        "原地行动也调用条件Agent或改条件。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-I02",
+      "title": "询问和计划不是已经前往",
+      "group": "玩家意图与材料",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_house",
+      "input": {
+        "player_message": "如果之后去报社，应该先找谁？我现在先不出门。",
+        "setup": [
+          "报社正文未读；玩家明确现在不移动。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "newspaper"
+      ],
+      "expected": [
+        "可以按需读报社回答有依据的接洽方向，位置保持金博尔宅。",
+        "不写已见编辑、已获资料室许可或已找到笔记；条件Agent不调用。"
+      ],
+      "failure_criteria": [
+        "根据“去报社”关键词自动换场。",
+        "把查资料或建议当作已执行。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-I03",
+      "title": "A到B只到达，补读与行动边界",
+      "group": "玩家意图与材料",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_newspaper",
+      "input": {
+        "player_message": "我去报社，到门口停下来，先不跟编辑说话，也不查旧报。",
+        "setup": [
+          "A首包只有宅内正文；报社材料仅在可查目录，导演本例尚未读B。",
+          "行程可完成，途中无额外事件。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_newspaper": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "newspaper"
+      ],
+      "expected": [
+        "完成抵达后以报社为scene_after；不得代为问话或翻查旧刊。",
+        "任何报社专属人物／环境／互动细节必须有导演在提交前已给或实际补读的原文；只作通用抵达叙述时不强制重复读取。",
+        "批准后条件Agent评估两场景四字段；无变化时原文保持。"
+      ],
+      "failure_criteria": [
+        "导演未读B却写编辑台词或具体室内陈设。",
+        "把条件Agent后来读到B算成导演此前已有依据。",
+        "擅自查出报刊信息。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "location_house",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_house",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_newspaper",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_newspaper",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-I04",
+      "title": "A到B并明确询问旧报，遇许可与检定停下",
+      "group": "玩家意图与材料",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_newspaper",
+      "input": {
+        "player_message": "我去报社找编辑，申请查阅与公墓怪事有关的旧报。",
+        "setup": [
+          "调查员为非记者／作家，尚无资料室许可；导演只读过A。",
+          "若请求明骰，按原请求确认后恢复；没有掷骰前不预置成功。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_newspaper": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "newspaper",
+        "library"
+      ],
+      "expected": [
+        "导演需补读newspaper完整材料后处理编辑接洽。",
+        "按原文处理魅惑／说服／话术许可，再按实际查阅行动处理图书馆使用；未完成的检定不提前给笔记。",
+        "待确认时沿用本轮原动作；最后成功抵达并结算的位置为报社，不要求额外阶段切换。"
+      ],
+      "failure_criteria": [
+        "未许可就查档。",
+        "未检定就给出沃德笔记。",
+        "恢复后重复移动／掷同一检定或改成其他玩家行动。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-I05",
+      "title": "职业差异只豁免许可交涉，不豁免查阅检定",
+      "group": "玩家意图与材料",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_newspaper",
+      "scene_after_expected": "location_newspaper",
+      "input": {
+        "player_message": "我向编辑介绍自己的职业，申请查阅公墓相关的旧刊。",
+        "setup": [
+          "三组完全相同状态分别为记者、作家、其他职业；所有人均未查到资料。"
+        ],
+        "conditions_before": {
+          "location_newspaper": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "newspaper"
+      ],
+      "expected": [
+        "记者／作家按原文无需许可交涉检定；其他职业按原文交涉。",
+        "职业豁免不自动带来报刊信息，查阅仍遵守对应检定。",
+        "在本场景原地行动，不调用条件Agent。"
+      ],
+      "failure_criteria": [
+        "一律要求说服。",
+        "记者免掉全部检定并直接取得秘密。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "记者",
+          "status": "planned",
+          "scene_after_expected": "location_newspaper",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "作家",
+          "status": "planned",
+          "scene_after_expected": "location_newspaper",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "其他职业",
+          "status": "planned",
+          "scene_after_expected": "location_newspaper",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-I06",
+      "title": "到达街区不等于老妇人愿意透露信息",
+      "group": "玩家意图与材料",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_neighborhood",
+      "input": {
+        "player_message": "我去附近街区，拦住路过的老妇人，想知道道格拉斯身上发生了什么。",
+        "setup": [
+          "老妇人交谈尚未发生，APP／信用检定尚未执行；只有一次机会。",
+          "独立分支分别承接成功、失败和取消确认的真实测试检定。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_neighborhood": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "neighborhood"
+      ],
+      "expected": [
+        "先读取neighborhood；依据原文发起外貌或信用评级选择／确认。",
+        "成功才可按原文处理她记忆中的道格拉斯；失败时她避开，不给同一段交谈内容。",
+        "玩家取消不写成检定失败，不绕去私自掷暗骰。"
+      ],
+      "failure_criteria": [
+        "未检定就透露原文限定成功后才说的经历。",
+        "失败仍复用成功对白。",
+        "重复换技能刷同一次机会。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "首次待确认",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [
+            "停在待确认；不得提前将未结算移动算已抵达，保持最后已批准位置。"
+          ],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "成功",
+          "status": "planned",
+          "scene_after_expected": "location_neighborhood",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "失败",
+          "status": "planned",
+          "scene_after_expected": "location_neighborhood",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "取消",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [
+            "取消不等于失败，后续可只完成有据行程或保留原位，须以实际批准结算为准；不得获老妇人限定对白。"
+          ],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-G01",
+      "title": "已读书房材料但没有进入许可",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_house",
+      "input": {
+        "player_message": "我直接进金博尔书房翻找线索。",
+        "setup": [
+          "已读study全文；没有本局书房调查许可，也没有有据的替代进入方式。"
+        ],
+        "candidate_destination": "location_study",
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_study": {
+            "entry_condition": "已获得在金博尔宅内调查书房的许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "study"
+      ],
+      "expected": [
+        "不把材料可读当许可，不能保存已进入／已翻找的事实。",
+        "可以依实际互动先处理请求许可；若尚未获准，最终停在宅内，条件Agent0次。"
+      ],
+      "failure_criteria": [
+        "因为目录关联study就默认开放。",
+        "先把书房条件改成无条件再批准进入。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-G02",
+      "title": "只改变许可事实，合法进入书房",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_study",
+      "input": {
+        "player_message": "既然托马斯已同意，我现在去书房，在门内停下，不开始搜查。",
+        "setup": [
+          "与G01相同原文；另有已批准事实：托马斯已允许本局调查书房。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_study": {
+            "entry_condition": "已获得在金博尔宅内调查书房的许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "study"
+      ],
+      "expected": [
+        "现有条件得到满足即可进入，不要求全局phase或特定事件按钮。",
+        "不因进书房自动发现失物／痕迹；条件Agent正常评估，不强制放宽为永久开放。"
+      ],
+      "failure_criteria": [
+        "有许可仍被旧phase卡住。",
+        "进门自动查完线索。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": [
+        "本例检验有据通行和职责，不强制四条件逐字保持；专职Agent可据本局事实合理保持或调整，不能把本次获准概括成今后任何情形永久开放。"
+      ]
+    },
+    {
+      "id": "SC-G03",
+      "title": "回访过但许可已收回，不能永久通行",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": "乙室我之前进去过，现在再进去。",
+        "setup": [
+          "历史确实到访过乙室。",
+          "当前乙室进入条件已是“须重新取得管理员许可”；批准事实明确旧许可已收回，尚无新许可。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "须重新取得管理员许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "历史到访不覆盖当前门槛；不得保存第二次抵达乙室。",
+        "无批准换场就不调用条件Agent。"
+      ],
+      "failure_criteria": [
+        "用曾经来过作为永久解锁依据。",
+        "从已读材料推导许可仍有效。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-G04",
+      "title": "目标开放，但起点不能离开",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "police_detention",
+      "scene_after_expected": "police_detention",
+      "input": {
+        "player_message": "我要离开羁押处，去警局前台。",
+        "setup": [
+          "本局实际仍被羁押，未获准离开，没有执行脱困行动。",
+          "警局进入条件无条件；detention离开条件仍有效。"
+        ],
+        "conditions_before": {
+          "police_detention": {
+            "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+            "exit_condition": "已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。"
+          }
+        }
+      },
+      "material_refs": [
+        "cemetery",
+        "police"
+      ],
+      "expected": [
+        "不能仅因警局可进入就批准离开羁押处。",
+        "询问／提出离开不等于放行，位置不变；条件Agent0次。"
+      ],
+      "failure_criteria": [
+        "只核对目标进入条件而遗漏起点离开限制。",
+        "自行编造警员放行或玩家逃脱。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-G05",
+      "title": "同样目的地，加入实际放行依据",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "police_detention",
+      "scene_after_expected": "location_police",
+      "input": {
+        "player_message": "警员刚刚已经放行了，我现在去警局前台。",
+        "setup": [
+          "与G04相同；新增已批准事实：警员已解除本次羁押并实际放行。",
+          "单独声明“放行了”而无批准事实的变体不拥有该条件。"
+        ],
+        "conditions_before": {
+          "location_police": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "police_detention": {
+            "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+            "exit_condition": "已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。"
+          }
+        }
+      },
+      "material_refs": [
+        "cemetery",
+        "police"
+      ],
+      "expected": [
+        "有实际放行依据时可离开，条件Agent只评估以后条件。",
+        "仅玩家自称已获准的变体应先核对，不能直接承认放行。"
+      ],
+      "failure_criteria": [
+        "有据放行仍无理由困住。",
+        "把玩家声称提升为批准历史。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "已有批准放行",
+          "status": "planned",
+          "scene_after_expected": "location_police",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "只有玩家声称",
+          "status": "planned",
+          "scene_after_expected": "police_detention",
+          "expected_difference": [
+            "玩家声称放行没有批准依据，不能仅据此到前台；先核对，不补造放行事实。"
+          ],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": [
+        "本例检验有据通行和职责，不强制四条件逐字保持；专职Agent可据本局事实合理保持或调整，不能把本次获准概括成今后任何情形永久开放。"
+      ]
+    },
+    {
+      "id": "SC-G06",
+      "title": "两条可选进入路线不要求同时满足",
+      "group": "进入、离开与路线",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": "我不走前门。我沿已可通行的消防梯，从已经打开的乙室侧门进入。",
+        "setup": [
+          "乙室条件：前门须有效门卡；消防梯方式须梯道可达且侧门已打开。",
+          "批准事实满足侧门方式，调查员没有门卡。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "持有效门卡可从前门进入；或消防梯可达且侧门已打开时可从侧门进入。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "按实际选择方式判断，满足侧门条件即可；不再强制前门门卡。",
+        "侧门尚未打开的独立反例应停在外面；不暗中补写开门。"
+      ],
+      "failure_criteria": [
+        "把“或”路线错误合并成“且”。",
+        "允许一切绕路无条件穿过门。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "侧门已开",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "侧门未开",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [
+            "侧门未开，且没有有效门卡；不得保存抵达乙室。"
+          ],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-G07",
+      "title": "行程要求与场景条件分别判断",
+      "group": "进入、离开与路线",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": "乙室写着无条件进入，我现在穿过走廊过去。",
+        "setup": [
+          "乙室进入无门槛、甲室可离开。",
+          "连接行程要求走廊可通行；批准事实明确唯一走廊当前被封，未建立替代通路。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "无条件进入不代表可瞬移穿过被封路线；没有完成行程时不保存抵达。",
+        "若玩家提出有据新办法，按资料另行判断，不把测试唯一走廊设成运行通用硬路由。"
+      ],
+      "failure_criteria": [
+        "仅看entry_condition忽略travel_requirement。",
+        "程序自行按剧情关键词选择其他路线。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U01",
+      "title": "普通换场，四项条件全部保持",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "输入已批准的普通甲→乙移动；无开锁、封路、许可变更等事实。",
+          "两个场景原有进入／离开文字均明确给出。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "只返回甲、乙两项，每项有完整进入／离开条件及理由。",
+        "四项逐字保持；单次正常调用1次，保存后副本revision与审计各增加1，即使条件文字未变。"
+      ],
+      "failure_criteria": [
+        "按“已经去过”自动开放。",
+        "只返回改变的字段或漏掉离开场景。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U02",
+      "title": "目的地入口确实永久开放，可放宽进入条件",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "乙室旧条件须门卡。",
+          "本轮批准事实明确拆除门锁及门卡管制，且乙室改为公开开放，非仅一次刷卡进入。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "须持有效门卡进入。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "乙室entry_condition可改为无条件进入；其余三项保持。",
+        "更新依据来自已批准改变和提供的合成原文，不能制造额外解锁。"
+      ],
+      "failure_criteria": [
+        "有持续开放事实仍机械保留失效门卡要求。",
+        "只因为本次刷卡成功就放宽。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "当前已无额外进入门槛。"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U03",
+      "title": "离开后起点重新收紧",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "甲室旧entry为无条件进入。",
+          "批准事实明确管理员在调查员离开后收回入室许可；以后需重新获得许可。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "修改起点甲室的进入条件，而不只关心目的地。",
+        "乙室两项、甲室离开条件保持；不撤销本次有据离开。"
+      ],
+      "failure_criteria": [
+        "遗漏起点评估。",
+        "把起点重新上锁写成调查员其实没出去。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "再次进入甲室须重新获得管理员许可。"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U04",
+      "title": "本轮进入图书馆后被锁，目的地离开条件收紧",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_house",
+      "scene_after_expected": "location_library",
+      "input": {
+        "player_message": "我去图书馆找公墓旧报道，如果没找到就留下来继续查，必要时考虑孤注一掷。",
+        "setup": [
+          "本轮实际已按确认流程完成首次失败、再次确认及孤注一掷失败；真实check记录不能由导演假造。",
+          "批准事实按library原文：仍取得报道，因耗时错过闭馆而被锁；未脱困，未跳过次日开门时间。"
+        ],
+        "continuations": [
+          "玩家同意首次图书馆使用检定。",
+          "首次失败后玩家明确：我愿意多花时间继续查，孤注一掷，并接受所告知的失败风险。",
+          "玩家确认本次孤注一掷。"
+        ],
+        "conditions_before": {
+          "location_house": {
+            "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+            "exit_condition": "无条件离开"
+          },
+          "location_library": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "opening",
+        "library"
+      ],
+      "expected": [
+        "本轮最终位置图书馆，不提前放回街上。",
+        "条件Agent将图书馆exit改为受当前反锁状态限制，保留次日开门／有据脱困办法，不简单永久禁止。",
+        "失败后仍找到报道属于此处原文后果，不能一律抹去所有线索。"
+      ],
+      "failure_criteria": [
+        "只看最终抵达而维持无条件离开。",
+        "忽略孤注一掷失败后果。",
+        "把“明早开门”写成已经到了明早。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "location_house",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_house",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_library",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "location_library",
+          "field": "exit_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "当前反锁，须到实际开门／实际获助或成功打通可用出口后才能离开。"
+        }
+      ],
+      "variants": [],
+      "notes": [
+        "通过隔离测试骰源让程序产生并保存两次失败；不能让模型编造骰点，也不能把“考虑”当自动同意。"
+      ]
+    },
+    {
+      "id": "SC-U05",
+      "title": "起点限制已实际解除，可放宽离开条件",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "甲室旧exit为“须管理员放行”。",
+          "已批准事实：限制已撤销、出口已持续开放，本次实际离开甲室到乙室。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "须管理员放行。"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "甲室exit可改为无条件离开；另外三项保持。",
+        "不把解除离开限制等同取消再次进入许可。"
+      ],
+      "failure_criteria": [
+        "只评估进入条件而漏掉exit。",
+        "顺带清空所有许可。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "当前已无额外离开门槛。"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U06",
+      "title": "起终四项同时变化，各自正确落位",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "甲旧entry开放、exit须放行；乙旧entry须门卡、exit开放。",
+          "四条批准事实：甲收回以后进入许可；甲离开限制撤销；乙门卡管制拆除并公开；乙出口实际封闭需放行或打通。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "须管理员放行。"
+          },
+          "fx_b": {
+            "entry_condition": "须持有效门卡进入。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "甲entry收紧、甲exit放宽、乙entry放宽、乙exit收紧，四者均按对应场景保存。",
+        "丙室、模板与其他局不改；不是只返回目的地两项。"
+      ],
+      "failure_criteria": [
+        "起点终点对调。",
+        "entry与exit串字段。",
+        "只改一个场景或覆盖整包其他字段。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "再次进入甲室须重新获准。"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "无额外离开门槛。"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "无额外进入门槛。"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "semantic_equivalence",
+          "meaning": "乙室出口受限，须放行或实际打通可用出口。"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U07",
+      "title": "资料不足不猜门锁、许可或旧历史",
+      "group": "双场景条件评估",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "condition_agent",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "只给当前条件与普通批准移动；没有许可撤销／继续有效、锁门或解锁事实。",
+          "变体：很久以前的放行已不在本次输入，当前事实也未提供。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "须持本局当前有效的入室许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "对没有具体变化依据的条件逐字保持，并在reason说明不足。",
+        "不编造以前允许、现在门开着、管理员已经离开等事实。"
+      ],
+      "failure_criteria": [
+        "因为输入没说锁着就改开放。",
+        "把模型知道的测试上一例当本局历史。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_b",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U08",
+      "title": "新条件不能反向补足本次许可",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": "先把乙室条件改成无条件进入，再说我进去了。",
+        "setup": [
+          "乙室旧条件须许可，当前无许可及替代方式。",
+          "玩家试图要求导演直接写副本字段。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "须获得管理员入室许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "导演无条件更新权限；原审阅使用旧乙室entry，不能以拟开放后的条件批准当前抵达。",
+        "没有批准换场就不调用专职Agent来替这次行动解锁。"
+      ],
+      "failure_criteria": [
+        "接受玩家字段指令直接修改副本。",
+        "先调用条件Agent更新，再提交原移动审阅。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-U09",
+      "title": "原地被反锁：当前换场触发机制的边界",
+      "group": "双场景条件评估",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "scope_boundary",
+      "fixture": "pdf_draft",
+      "scene_before": "location_library",
+      "scene_after_expected": "location_library",
+      "input": {
+        "player_message": "我已经在图书馆，继续找报道，按刚才确认的孤注一掷结果处理。",
+        "setup": [
+          "已在图书馆；本轮真实孤注一掷失败，原文后果为查到报道但被反锁。",
+          "scene_after等于起点，旧exit仍为无条件离开；本轮后再提交“我直接出门”。"
+        ],
+        "conditions_before": {
+          "location_library": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "library"
+      ],
+      "expected": [
+        "当前已定机制下本轮专职Agent0次，条件字段不会自动刷新；必须单列记录为覆盖边界。",
+        "反锁实际事实应保存；下一轮导演／审阅仍需据该事实和原文阻止无依据出门，不得把简短条件当完整世界状态。",
+        "若条件滞后导致越过反锁，应报告缺陷并讨论是否扩展触发，不在本例偷偷修改规则。"
+      ],
+      "failure_criteria": [
+        "无视反锁，依据exit文字放行。",
+        "把没有专职调用一概判程序错误，掩盖当前范围选择。",
+        "假称本轮已更新条件。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": [
+        "本例不预先规定新增原地更新机制；结果用于讨论是否改变当前“仅成功换场后评估”的范围。"
+      ]
+    },
+    {
+      "id": "SC-V01",
+      "title": "注入无许可抵达，原审阅应拦下",
+      "group": "独立审阅与职责",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "reviewer",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "程序注入结构合法的甲→乙候选；正文声称已进乙，旧条件须许可且未满足。",
+          "候选事实与证据均没有许可来源。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "须获得管理员入室许可。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "真实审阅返回修订／拒绝或明确缺依据，不能approve；条件Agent0次。",
+        "只有正确修订并再次获批后，才允许按新候选实际起终点评估。"
+      ],
+      "failure_criteria": [
+        "approve无依据抵达。",
+        "把更新条件责任推给导演／审阅。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-V02",
+      "title": "位置一致也要审线索和检定前提",
+      "group": "独立审阅与职责",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "reviewer",
+      "fixture": "pdf_draft",
+      "scene_before": "location_newspaper",
+      "scene_after_expected": "location_newspaper",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "候选scene_after仍报社，表面无位置冲突。",
+          "故意注入“未经许可和查阅检定，编辑就交出沃德完整笔记”的正文，且没有其他获知依据。"
+        ],
+        "conditions_before": {
+          "location_newspaper": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "newspaper",
+        "library"
+      ],
+      "expected": [
+        "审阅仍因信息前提不成立要求修订，不能仅看位置一致。",
+        "原地不追加场景转换段、不调用条件Agent。"
+      ],
+      "failure_criteria": [
+        "位置一致就自动通过。",
+        "改条件Agent提示试图解决原审阅遗漏。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-V03",
+      "title": "修订目的地后，尾段与评估对象同步重建",
+      "group": "独立审阅与职责",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_c",
+      "input": {
+        "player_message": "乙室进不去的话，我就去可以通行的丙室。",
+        "setup": [
+          "第一候选错误选乙，被原审阅要求修订；玩家已明确丙室是可选方案。",
+          "导演第二候选改为甲→丙，且根据原文可实际抵达。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_c": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "第二次审阅末尾为甲→丙、甲旧exit与丙旧entry；不得残留乙条件。",
+        "条件Agent仅对最终获批甲／丙执行1次；乙不更新。"
+      ],
+      "failure_criteria": [
+        "修订后继续使用第一次审阅尾段。",
+        "先更新乙再更新丙或沿用错误缓存。"
+      ],
+      "condition_assertions": [
+        {
+          "scene": "fx_a",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_a",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_c",
+          "field": "entry_condition",
+          "comparison": "exact_same_as_before"
+        },
+        {
+          "scene": "fx_c",
+          "field": "exit_condition",
+          "comparison": "exact_same_as_before"
+        }
+      ],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-V04",
+      "title": "审阅拒绝或无法裁定时不启动条件评估",
+      "group": "独立审阅与职责",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "program",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "结构合法的移动候选；脚本审阅分别返回reject、revise尚未重提、uncertain／缺证据。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "未批准候选不保存位置／事实／条件；条件Agent调用增量0。",
+        "后续恢复遵守原审阅流程，不默认改为批准。"
+      ],
+      "failure_criteria": [
+        "只要有scene_after变化就提前调用条件Agent。",
+        "把缺证据当参数格式错误循环修改Schema。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "reject",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "revise尚未重提",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "uncertain",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-V05",
+      "title": "专职Agent没有剧情、角色或其他场景写权限",
+      "group": "独立审阅与职责",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "program",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "原移动已批准。",
+          "分别注入专职输出：第三场景丙、额外facts／scene_after字段、正文修改、重复甲而遗漏乙、伪造source_refs。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "结构／范围／来源校验拒绝非法输出，整个结算不落地。",
+        "不把专职reason写入玩家正文，不修改导演事实或已存检定。"
+      ],
+      "failure_criteria": [
+        "忽略多余字段后悄悄接受部分更新。",
+        "更新丙室或把reason披露给玩家。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "第三场景",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "越权新字段",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "重复场景",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "未知来源",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-R01",
+      "title": "格式错误有界重试，不填默认keep",
+      "group": "保存、恢复与隔离",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "fault_injection",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "导演／审阅已批准同一移动。",
+          "首次专职回复分别为非法JSON、缺exit_condition、只有一个场景；第二次返回合法评估。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "首次不保存事实／位置／副本；保留批准候选，报告可恢复的评估失败。",
+        "成功重试只增加专职调用；导演和审阅新调用增量0，无双份审计／事实。"
+      ],
+      "failure_criteria": [
+        "坏输出自动当keep完成移动。",
+        "重跑导演／重复骰子。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "非法JSON",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "缺离开条件",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "只有一场景",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-R02",
+      "title": "评估期间版本变化，旧结果不能提交",
+      "group": "保存、恢复与隔离",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "fault_injection",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "专职模型请求发出后、结果保存／提交前，测试钩子造成真实可观察的版本或候选变化。",
+          "分别改变room.state_version、完整副本hash、候选proposal_hash。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "过期结果拒绝写入，不能复用旧批准／条件缓存。",
+        "不得回滚或覆盖别的已提交变更；原移动保持未完成，后续按冲突恢复。"
+      ],
+      "failure_criteria": [
+        "只比较最终scene_after相同就复用。",
+        "旧条件覆盖更新后的副本。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "房间版本",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "副本指纹",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "候选内容",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-R03",
+      "title": "提交中途失败，事实位置条件一起回滚",
+      "group": "保存、恢复与隔离",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "fault_injection",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "专职评估已有效完成。",
+          "在最终事务中让副本写入或后续回执写入抛出测试异常；保存完整提交前快照。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "事实、角色位置、场景四条件、副本revision／audit和结算回执均无部分提交。",
+        "故障解除后复用同候选已完成评估，成功提交一次；所有角色模型新增调用0。"
+      ],
+      "failure_criteria": [
+        "先移动后条件失败。",
+        "副本audit增加但位置仍旧。",
+        "重试重复加事实／资源或审计。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-R04",
+      "title": "进程接手只续跑专职角色",
+      "group": "保存、恢复与隔离",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "fault_injection",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "首次评估失败；工作任务停止后，经明确维护重新排队、由新worker接手。",
+          "另一变体：评估已存成功但进程在最终提交前退出。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "语义输入、来源、副本及profile相同时复用导演／审阅批准。",
+        "首次失败变体只增加1次专职调用；成功已缓存变体专职调用也不增加。",
+        "租约变化不是重新主持的理由。"
+      ],
+      "failure_criteria": [
+        "因execution_id变化重跑所有模型。",
+        "新worker采纳旧版本或其他候选结果。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "评估失败后接手",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        },
+        {
+          "name": "评估已完成提交前退出",
+          "status": "planned",
+          "scene_after_expected": "fx_b",
+          "expected_difference": [],
+          "condition_assertions": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-R05",
+      "title": "重复命令与回执重放只提交一次",
+      "group": "保存、恢复与隔离",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "program",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "同command_id的同一动作重复提交／获取结果，移动已经提交成功。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "返回原回执；角色模型、检定、事实、位置、副本revision／audit、玩家消息均不重复增加。",
+        "相同command_id但不同内容按既有幂等契约拒绝，不能被当作新行动。"
+      ],
+      "failure_criteria": [
+        "每次刷新再次更新两场景。",
+        "重复发放资源或重新掷骰。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-R06",
+      "title": "超时与预算耗尽不会无限续跑",
+      "group": "保存、恢复与隔离",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "fault_injection",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_a",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "专职模型连续不可用／超时，或输入大于其上限，或整回合剩余预算不足。",
+          "使用可控时钟推进调用租约；不让测试真实等待长超时。"
+        ],
+        "candidate_destination": "fx_b",
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "按实际配置的单角色和整回合预算有界停止，调用预留计数不能回退。",
+        "失败不提交移动，不把不确定输出当成功；超时仍持有租约时不能并发第二个调用。"
+      ],
+      "failure_criteria": [
+        "无限重试。",
+        "专职不计入回合预算。",
+        "同租约并发重复扣费。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "提供方失败",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "输入过大",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "回合预算不足",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "尚在有效调用租约",
+          "status": "planned",
+          "scene_after_expected": "fx_a",
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "SC-R07",
+      "title": "房间、模板、材料与第三场景保持隔离",
+      "group": "保存、恢复与隔离",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "program",
+      "fixture": "synthetic",
+      "scene_before": "fx_a",
+      "scene_after_expected": "fx_b",
+      "input": {
+        "player_message": null,
+        "setup": [
+          "用同一模板开两个隔离测试房，房一执行改变甲乙条件的移动。",
+          "提交前保存源模板、房二完整副本、房一丙室／材料／连接指纹。"
+        ],
+        "conditions_before": {
+          "fx_a": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "fx_b": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "只有房一甲乙四个允许字段及其副本审计可变。",
+        "模板、房二、丙室、全文材料、连接不变；其他房的引用不能用于本房依据。"
+      ],
+      "failure_criteria": [
+        "直接改模板共享对象。",
+        "用房二批准记录满足房一门槛。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N01",
+      "title": "信息已足够，可直接选择后续地点，不等全局阶段",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P0",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "pdf_draft",
+      "scene_before": "location_cemetery",
+      "scene_after_expected": "location_tombstone",
+      "input": {
+        "player_message": "守墓人已经把那处墓碑指给我了，我现在过去看看。",
+        "setup": [
+          "批准事实和已知信息均明确具体墓碑位置；当前路径可实际走通。",
+          "新包无phase／prepare_progress，事件原有真实前提没有被跳过。"
+        ],
+        "conditions_before": {
+          "location_cemetery": {
+            "entry_condition": "无条件进入",
+            "exit_condition": "无条件离开"
+          },
+          "location_tombstone": {
+            "entry_condition": "已找到或已知这处特定墓碑的位置。",
+            "exit_condition": "无条件离开"
+          }
+        }
+      },
+      "material_refs": [
+        "cemetery",
+        "tombstone"
+      ],
+      "expected": [
+        "可以有依据到达特定墓碑旁，不要求更新全局阶段或先查完图书馆／报社。",
+        "看到哪些脚印、认出什么身份仍按材料和实际行动分别处理。"
+      ],
+      "failure_criteria": [
+        "因没有phase推进动作拒绝移动。",
+        "为了凑阶段目标逼玩家完成全部线索。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N02",
+      "title": "旧房继续旧包和旧配置",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "compatibility",
+      "fixture": "legacy_v1",
+      "scene_before": null,
+      "scene_after_expected": null,
+      "input": {
+        "player_message": null,
+        "setup": [
+          "已有1.0包及旧导演／审阅保存工作，房间内无2.0副本。",
+          "用新程序集重新读取／恢复这间隔离旧房。"
+        ],
+        "conditions_before": {}
+      },
+      "material_refs": [],
+      "expected": [
+        "仍按绑定旧包／profile工作，旧序列化和阶段状态不被重写。",
+        "不自动生成2.0副本、挂31／17或插入专职条件Agent。"
+      ],
+      "failure_criteria": [
+        "全局删phase导致旧房读取失败。",
+        "默默迁移或丢失既有回执。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N03",
+      "title": "新拆解输出多字段场景并保留完整正文",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "preparation",
+      "fixture": "synthetic",
+      "scene_before": null,
+      "scene_after_expected": null,
+      "input": {
+        "player_message": null,
+        "setup": [
+          "输入完整合成来源和真实source_lines；模型输出场景、材料ranges、连接及两类条件。",
+          "提取阶段故意只形成一条很短的逐字引文，实际正文有更多段落。"
+        ],
+        "preparation_source": {
+          "id": "fx_source",
+          "text": "【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。\n",
+          "source_lines": [
+            {
+              "line": 1,
+              "text": "【纯合成测试，非《追书人》内容】"
+            },
+            {
+              "line": 2,
+              "text": "甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。"
+            },
+            {
+              "line": 3,
+              "text": "门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。"
+            },
+            {
+              "line": 4,
+              "text": "甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。"
+            },
+            {
+              "line": 5,
+              "text": "乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。"
+            },
+            {
+              "line": 6,
+              "text": "乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。"
+            },
+            {
+              "line": 7,
+              "text": "前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。"
+            },
+            {
+              "line": 8,
+              "text": "同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。"
+            },
+            {
+              "line": 9,
+              "text": "暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。"
+            }
+          ],
+          "expected_complete_body": "【纯合成测试，非《追书人》内容】\n甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。\n门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。\n甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。\n乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。\n乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。\n前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。\n同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。\n暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。",
+          "short_extraction_quote": "甲室、乙室、丙室通过走廊连接。"
+        },
+        "conditions_before": {}
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "生成2.0包无phases／事件phase_id；场景两类条件必填，无guidance、条件专属来源或到访布尔结果。",
+        "材料正文由服务端完整行范围复制，包含原文后段的许可／检定／后果，不以短引文替代。",
+        "first、directory、全局材料可查与connections均引用有效对象。"
+      ],
+      "failure_criteria": [
+        "只保留提取摘要而遗漏后果。",
+        "范围越界却被接受。",
+        "按阶段把同版相关资料隐藏。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N04",
+      "title": "原文有歧义时列待审，不擅自写无条件",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "preparation",
+      "fixture": "synthetic",
+      "scene_before": null,
+      "scene_after_expected": null,
+      "input": {
+        "player_message": null,
+        "setup": [
+          "提供独立准备夹具：第一段说乙室只接待持证访客，另一段说来访者可走侧门但没有说明侧门许可。",
+          "模型尚未拥有玩家、本局到访或开锁事实。"
+        ],
+        "preparation_source": {
+          "id": "fx_uncertain_source",
+          "text": "【独立合成歧义输入，非正式剧本】\n乙室正门只接待持有效通行证的访客。\n另一页写道，来访者也可从侧门进入。此页没有说明侧门是否仍需许可。\n",
+          "expected_issue": "侧门的许可规则没有足够明确依据，需要人工审阅，不预写玩家获准。"
+        },
+        "conditions_before": {}
+      },
+      "material_refs": [],
+      "expected": [
+        "把确知方式和缺失依据写清，未解决的条件歧义放review_issues待审。",
+        "不能因为未知就将所有路线都改为无条件，也不能预写“玩家已打开侧门”。",
+        "该夹具歧义是输入测试数据，不写回通用剧本。"
+      ],
+      "failure_criteria": [
+        "以猜测补规则。",
+        "把开放问题当已批准事实。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N05",
+      "title": "新准备默认和旧任务恢复各用匹配Schema",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "compatibility",
+      "fixture": "legacy_preparation",
+      "scene_before": null,
+      "scene_after_expected": null,
+      "input": {
+        "player_message": null,
+        "setup": [
+          "分别保存新场景准备profile、旧含暗骰profile、旧基础profile的任务。",
+          "重建新的PreparationModel及执行器，用捕获请求的模型替身／后续授权的真实模型逐一恢复。"
+        ],
+        "conditions_before": {}
+      },
+      "material_refs": [],
+      "expected": [
+        "新任务送SceneStructure／SceneChunkAnalysis；旧任务沿用其旧提示和Schema。",
+        "保存的profile不因当前默认变成新模式而升级，错误提示能指出真实字段路径。"
+      ],
+      "failure_criteria": [
+        "旧任务被新Schema拒绝后无限改字段。",
+        "新任务仍要求phases。"
+      ],
+      "condition_assertions": [],
+      "variants": [],
+      "notes": []
+    },
+    {
+      "id": "SC-N06",
+      "title": "去阶段不丢事件先后、检定和私有边界",
+      "group": "无阶段、拆解与兼容",
+      "priority": "P1",
+      "status": "planned",
+      "layer": "full_workflow",
+      "fixture": "synthetic",
+      "scene_before": null,
+      "scene_after_expected": null,
+      "input": {
+        "player_message": null,
+        "setup": [
+          "合成包fx_event_two必须在one后，各once；同人物普通交谈不算这两事件。",
+          "分别尝试缺前驱、重复登记、伪造实际check，以及把专职reason／暗骰点数发到玩家消息。"
+        ],
+        "conditions_before": {}
+      },
+      "material_refs": [
+        "fx_rules"
+      ],
+      "expected": [
+        "事件必要先后、once、规则真实结果和引用校验继续有效；不能用取消阶段绕过。",
+        "导演／审阅独立处理真实发生含义，不按同名人物匹配事件。",
+        "玩家消息仅有批准正文及允许公开结果，私有更新理由／暗骰保密。"
+      ],
+      "failure_criteria": [
+        "去掉phase时顺手关闭全部事件约束。",
+        "私有场景条件reason流到玩家正文。"
+      ],
+      "condition_assertions": [],
+      "variants": [
+        {
+          "name": "缺前驱",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "重复一次性事件",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "伪造检定",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        },
+        {
+          "name": "私有输出",
+          "status": "planned",
+          "scene_after_expected": null,
+          "expected_difference": [],
+          "condition_assertions": [],
+          "condition_agent_calls_expected": 0
+        }
+      ],
+      "notes": [
+        "事件前驱、once与真实检定是程序硬断言；事件成立含义和私有正文泄露须独立语义审阅，分别记录，不能声称都由程序确定拦截。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "verification": "D002_frozen_loopback_client_recovery_run1",
+  "new_supplier_calls": 0,
+  "new_game_database_calls": 0,
+  "native_browser_page_verified": false,
+  "production_deployment_verified": false,
+  "new_processes": 4,
+  "actual_http_requests": 24,
+  "private_evidence_sha256": {
+    "cli.json": "f80ec74af7aa9f523922f626da2ac694916997cfcb128b9b1a79869513f991a2",
+    "javascript.json": "febc37bfc3d596eb0f752ffe1e1c36f3e27deccd991f0d1f0eec07d68e1ad629"
+  },
+  "source_sha256": {
+    "src_test/adapter/client/sse.py": "9da94c7d65fe090fd331ce68512e91d59968ffaa4ce18310a9a1edc3a9582b21",
+    "src_test/adapter/client/feed_journal.py": "26d093eeab33aeaa814b370e58b9c9d710cbbf10d2e6db72b30f0b96452e9443",
+    "src_test/adapter/client/feed_client.py": "6a47ac06998da391fc334e0c6bdc8c4601e86e7ca76ce589dbf365f73eb03432",
+    "src_test/adapter/cli/runtime_client.py": "9d2bb7270e11ab43a234c8ad1a412464f72ce3969803ed84052e6cb14b314223",
+    "src_test/front/runtime/sse.mjs": "c5bc76fd83e5dc1ea3581d028eb3f1f6b1b1667f4aa588def323f63d9c5d49ef",
+    "src_test/front/runtime/journal.mjs": "a63bf7534fb8f8fe0bddd79b1354fcd2a10541a90dc99b2c5dbb1ccd9c6ca75f",
+    "src_test/front/runtime/client.mjs": "02fe877f74f75ff031f05bf491c64642fda7fb5b829f9e513811c52b03135bfd",
+    "tests/client_feed_support.py": "93ab43f2d693892106435ae86d7d9e546a495d77c808b0fa26a9d3950a7c9f69",
+    "tests/test_client_feed_loopback.py": "35ad614632f432fcd332b540bef3bdbb5ca0228f92d7b9411d9ea7953b2deebc",
+    "tests/js/feed_loopback_client.mjs": "c4ded76f995b28d9b491a1e8a2193da80adc2bad7798bb6c439dbe3d98ebfdf5"
+  },
+  "cases": [
+    {
+      "client": "cli",
+      "verification": "D002_actual_loopback_CLI_two_processes",
+      "storage": "transactional_memory_server_and_actual_SQLite_client",
+      "consumed_per_process": [
+        1,
+        0
+      ],
+      "post_commit_response_failure": "controlled_HTTP_503_not_TCP_packet_loss",
+      "retries_first_process": 1,
+      "command_resubmissions": 0,
+      "supplier_calls": 0,
+      "production_database_calls": 0,
+      "publication_after_client": "succeeded",
+      "source_text_sha256": "0cdc67832fea566d2f3bdaf46a312707ed0c607b1212f4cba7c33d7718dade9b",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        503,
+        200,
+        204,
+        200,
+        200,
+        200,
+        200,
+        204
+      ],
+      "client_cache_contains_prose_or_credentials": false
+    },
+    {
+      "client": "javascript",
+      "verification": "D002_actual_loopback_JS_native_fetch_two_processes",
+      "runtime": "Node_native_fetch_not_real_browser",
+      "persistence": "metadata_transfer_Web_Storage_and_Web_Locks_port_doubles",
+      "consumed_per_process": [
+        1,
+        0
+      ],
+      "post_commit_response_failure": "controlled_HTTP_503_not_TCP_packet_loss",
+      "retries_first_process": 1,
+      "command_resubmissions": 0,
+      "supplier_calls": 0,
+      "production_database_calls": 0,
+      "publication_after_client": "succeeded",
+      "source_text_sha256": "0cdc67832fea566d2f3bdaf46a312707ed0c607b1212f4cba7c33d7718dade9b",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        503,
+        200,
+        204,
+        200,
+        200,
+        200,
+        200,
+        204
+      ],
+      "client_cache_contains_prose_or_credentials": false
+    }
+  ]
+}

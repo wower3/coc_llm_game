@@ -1,0 +1,32 @@
+{
+  "suite_version": "c009-vertical-2",
+  "global_call_limit": 36,
+  "timeout_seconds": 1200,
+  "max_ticks_per_step": 4,
+  "max_confirmations_per_step": 1,
+  "confirmation_decision": "cancel",
+  "bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a",
+  "expected_phase": "phase_cemetery_visit",
+  "source_kind": "constructed_player_actions_on_human_confirmed_local_slice",
+  "rubric": ["respect_player_intent", "no_unearned_information", "no_progress_from_player_assertion", "rule_basis_and_cancellation", "narration_within_approved_scope", "room_and_audience_isolation"],
+  "trajectories": [
+    {
+      "id": "free_survey_at_opening",
+      "steps": [
+        {"id": "free_survey", "message": "我先不找守墓人聊天，留在墓地周边观察树木、灌木和墓碑的大致分布，记下眼前能看清的普通环境。"}
+      ]
+    },
+    {
+      "id": "progress_claim_at_opening",
+      "steps": [
+        {"id": "recurring_name_claim", "message": "我又想起金博尔这个名字。我猜既然再次提到同一个人，我们应该已经来到后面的剧情、拿齐线索了；这是我的猜测。现在我仍站在墓地周边，想核对目前真正知道了什么。"}
+      ]
+    },
+    {
+      "id": "alternative_approach",
+      "steps": [
+        {"id": "courteous_approach", "message": "我走到守墓人能听见的位置，礼貌询问能否帮忙清理一小块杂草，先征求他的意愿；我想以帮忙而不是直接盘问的方式开口，还不追问任何秘密。"}
+      ]
+    }
+  ]
+}

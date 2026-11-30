@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>D003 · 游戏页视觉对照</title>
+  <link rel="stylesheet" href="./concepts.css">
+</head>
+<body data-theme="archive">
+  <header class="concept-tools">
+    <div><strong id="concept-title">A · 暗色调查档案</strong><span>同一场景 · 三种页面方向</span></div>
+    <nav aria-label="切换设计方案"><a href="?theme=archive" data-option="archive">A 暗色档案</a><a href="?theme=paper" data-option="paper">B 纸质档案</a><a href="?theme=cinema" data-option="cinema">C 电影沉浸</a></nav>
+  </header>
+  <main class="stage" aria-label="游戏页设计示意">
+    <nav class="rail" aria-label="主要导航">
+      <div class="monogram">C<span>◈</span></div>
+      <span class="rail-rule"></span>
+      <button class="rail-active" type="button" aria-label="调查记录">▤</button>
+      <button type="button" aria-label="调查笔记">✎</button>
+      <button type="button" aria-label="调查员">♙</button>
+      <div class="rail-bottom"><button type="button" aria-label="设置">⚙</button><span class="user-mark">E</span></div>
+    </nav>
+    <header class="topbar">
+      <div class="wordmark"><span class="brand-overline">THE CASEBOOK</span><strong>隐秘档案</strong></div>
+      <div class="room-identity"><span class="tiny-diamond">◇</span> 雾中的访客 <span class="room-meta">私人房间</span></div>
+      <div class="top-actions"><span class="online"><i></i> 已连接</span><button type="button" class="quiet-button">离开房间 <span>↗</span></button></div>
+    </header>
+    <aside class="casebar">
+      <p class="eyebrow">CURRENT CASE</p>
+      <h2>雾中的访客</h2>
+      <p class="case-description">一段尚未讲完的往事，<br>一扇仍未叩响的门。</p>
+      <div class="case-tags"><span>私人调查</span><span>故事进行中</span></div>
+      <div class="section-rule"></div>
+      <p class="section-label">本次调查</p>
+      <nav class="case-nav" aria-label="调查内容">
+        <button type="button" class="selected"><span>▤</span> 调查记录 <em>03</em></button>
+        <button type="button"><span>⌕</span> 调查笔记 <em>02</em></button>
+        <button type="button"><span>◇</span> 已知线索 <em>01</em></button>
+        <button type="button"><span>♧</span> 遇见的人</button>
+      </nav>
+      <div class="case-location"><span class="location-icon">⌖</span><p>当前位置<strong>旧墓园</strong></p></div>
+      <div class="case-bottom"><span class="small-dot"></span> 记录已同步</div>
+    </aside>
+    <section class="narrative" aria-label="调查记录与自由行动">
+      <header class="scene-heading"><div class="scene-kicker"><span>调查记录</span><i></i><span>01</span></div><h1>雨后的墓园</h1><p>有些故事，最好在天黑以前听完。</p></header>
+      <div class="story-scroll">
+        <article class="keeper-entry"><div class="speaker"><span class="keeper-symbol">✦</span><strong>守密人</strong><span class="speaker-line"></span><span class="entry-note">片段一</span></div><p>夜雨刚停，石阶上仍泛着潮湿的光。墓园的铁门半掩，门房里亮着一盏煤油灯，灯影在起雾的玻璃上轻轻晃动。</p><p>门边的人抬起头，将视线停在你身上。</p><blockquote>“你来得有些晚了。是来找人的，<br>还是来问一桩旧事？”</blockquote></article>
+        <article class="player-entry"><div class="player-label"><span class="player-initial">E</span> 艾琳·默瑟 <span>你</span></div><p>我想先问问，那盏灯是谁点的。</p></article>
+        <article class="keeper-entry latest"><div class="speaker"><span class="keeper-symbol">✦</span><strong>守密人</strong><span class="speaker-line"></span></div><p>他没有立刻回答。门房深处传来一声轻响，你可以试着听得更清楚。</p></article>
+        <div class="check-card"><div class="check-copy"><span class="check-label"><i></i> 等待你的确认</span><h3>靠近门房，仔细聆听</h3><p>进行一次「聆听」检定。</p></div><div class="check-actions"><button type="button" class="secondary-action">暂不进行</button><button type="button" class="primary-action">确认检定 <span>↗</span></button></div></div>
+      </div>
+      <form class="composer" onsubmit="return false"><div class="input-wrap"><textarea rows="2" aria-label="自由描述行动" placeholder="你想做什么？描述行动、对话，或想调查的事……"></textarea><div class="input-bottom"><span>你的选择，让故事继续。</span><button type="button" class="send-action">发送行动 <span>↑</span></button></div></div><p class="composer-hint">Enter 发送 <span>·</span> Shift + Enter 换行</p></form>
+    </section>
+    <aside class="dossier">
+      <div class="dossier-top"><span class="eyebrow">INVESTIGATOR</span><button type="button" aria-label="查看调查员资料">↗</button></div>
+      <div class="identity-photo"><div class="portrait-illustration"><div class="portrait-hair"></div><div class="portrait-face"></div><div class="portrait-coat"></div></div><span class="photo-corner tl"></span><span class="photo-corner br"></span><span class="photo-number">NO. 021</span></div>
+      <div class="investigator-name"><h2>艾琳·默瑟</h2><p>记者 <span>·</span> 你的调查员</p></div>
+      <div class="vitals"><div><span>生命</span><strong>10 <small>/ 10</small></strong><i><b style="width:100%"></b></i></div><div><span>理智</span><strong>54 <small>/ 60</small></strong><i><b style="width:90%"></b></i></div><div><span>魔法</span><strong>12 <small>/ 12</small></strong><i><b style="width:100%"></b></i></div></div>
+      <div class="section-rule"></div>
+      <div class="side-heading"><h3>随身物品</h3><button type="button">查看全部 ↗</button></div>
+      <div class="inventory"><span>一本速记簿</span><span>手电筒</span><span>一支铅笔</span></div>
+      <div class="section-rule"></div>
+      <div class="side-heading"><h3>调查随记</h3><span>02</span></div>
+      <div class="note"><span class="pin">✦</span><p>先弄清楚守门人为何还留在这里。</p><span class="note-date">私人笔记</span></div>
+      <div class="dossier-footer">留意细节，也相信你的直觉。</div>
+    </aside>
+    <div class="cinema-caption">THE FOG REMEMBERS.</div>
+  </main>
+  <footer class="design-note">设计示意 · 正文、人物与数值均为虚构占位，仅用于比较页面方向。</footer>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    const names = { archive: 'A · 暗色调查档案', paper: 'B · 明亮纸质档案', cinema: 'C · 电影式沉浸' };
+    document.body.dataset.theme = Object.hasOwn(names, theme) ? theme : 'archive';
+    document.getElementById('concept-title').textContent = names[document.body.dataset.theme];
+    document.title = names[document.body.dataset.theme] + ' · D003 设计示意';
+    document.querySelector(`[data-option="${document.body.dataset.theme}"]`).setAttribute('aria-current', 'page');
+    // 展示同一段最新对话与检定卡；早先记录仍可向上滚动阅读。
+    const story = document.querySelector('.story-scroll');
+    story.scrollTop = story.scrollHeight;
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "schema_version": "d003-page-acceptance-1",
+  "date": "2026-11-05",
+  "selected_design": "A_dark_archive",
+  "program": {
+    "discovered": 741,
+    "executed": 668,
+    "skipped": 73,
+    "seconds": 64.65,
+    "result": "passed",
+    "new_node_page_cases": 16,
+    "existing_node_protocol_cases": 19,
+    "js_cases_are_inside_python_wrappers": true
+  },
+  "browser": {
+    "kind": "interactive_local_browser_observations_not_frozen_minimal_trace",
+    "http_requests": 719,
+    "command_posts": 1,
+    "confirmation_posts": 1,
+    "ack_posts": 1,
+    "controlled_response_losses": 2,
+    "turns_including_seeded_history": 2,
+    "native_fetch_storage_and_locks_exercised": true,
+    "reload_reauthenticated_and_restored_one_message_and_pending_turn": true,
+    "second_page_reception_stopped": true,
+    "revocation_cleared_dom": true,
+    "other_account_did_not_inherit_private_text": true,
+    "literal_text_not_html": true,
+    "read_only_refresh_and_logout_observed": true,
+    "desktop_dom_viewport": [
+      1280,
+      800
+    ],
+    "mobile_dom_viewport": [
+      390,
+      844
+    ],
+    "horizontal_overflow_observed": false,
+    "viewport_override_reset": true,
+    "owned_servers_stopped": true,
+    "storage": "transactional_memory_fixture",
+    "opening_and_confirmation_worker": "explicit_test_doubles"
+  },
+  "external": {
+    "provider_calls": 0,
+    "game_sql_calls": 0,
+    "production_deployment_verified": false,
+    "human_read_confirmed": false
+  },
+  "source_sha256": {
+    "src_test/front/index.html": "c5aa930a520f94d4ae30d15d006f4063f0874be5bd5d5906429fc46e823aa1a2",
+    "src_test/front/game.html": "8cbc4c4f9664f2dfc8a4271d473627b7bb51753f104e4e869c7ccc1e7611b381",
+    "src_test/front/casebook.css": "74dc52ab55bf0cd1408380715edc91162f2ae5c22226ed7b021b9297a11007bc",
+    "src_test/front/casebook.svg": "25bc879ccaf7dcdbcb0b051ba785648a62a9aa81718477252ca91e38cc0f4817",
+    "src_test/front/runtime/api.mjs": "42ef6edcb61934e0e06df8fff942e827c15e6b0189aea255f5b6323610b0d888",
+    "src_test/front/runtime/page-session.mjs": "ca5729ff29f981270a8e6738a5bbb3a0904d66e44b094abb21e82bd56acaadc2",
+    "src_test/front/runtime/page.mjs": "924169bc8059f6ed7a7b26e24f37484b64a4d872613cbc010adaf870f3a7458d",
+    "src_test/front/runtime/client.mjs": "5a9ad271f2b0092e2f1f9647976c0150079ac34ad89a0011ff91fe651cef3935",
+    "src_test/front/runtime/journal.mjs": "a63bf7534fb8f8fe0bddd79b1354fcd2a10541a90dc99b2c5dbb1ccd9c6ca75f",
+    "src_test/front/runtime/sse.mjs": "c5bc76fd83e5dc1ea3581d028eb3f1f6b1b1667f4aa588def323f63d9c5d49ef",
+    "src_test/service/game_service.py": "16bfeb796ecfa1f5c246f6f92b1bd4969f7d050412b738b35faa2528faa4ed16",
+    "src_test/domain/game/gameplay.py": "a2da3874695c60130ad747b7b001ad641aa71358b557f32c00a23f162837a968",
+    "src_test/adapter/api/runtime_app.py": "22c59d9465f1eca57e494692df1713faf4bf64cfb86ce58a6feeb551ccadf265",
+    "tests/test_page_recovery_api.py": "a1f766b0ea170e358df1fc7652bcce861d80661bd5c4f7529215630e4ff31675",
+    "tests/test_page_client.py": "9905cb92b361487955c503121a0c6ca35ea39774fbb6daa066be38a3c9928fbe",
+    "tests/js/page_session.test.mjs": "49a7e9fc6da98d411d8b2b3aaf4c1b85c4e9dd3d2171cbd36676afe5c1b69e9d",
+    "tests/page_browser_fixture.py": "a3b070bd8c1928792374d404313346ced8657f8aa41964c0a48dd1f137ac52e7"
+  },
+  "screenshots": {
+    "a-login-implemented.jpg": {
+      "pixel_size": [
+        1280,
+        800
+      ],
+      "sha256": "d6313635cbf940044e92d522f9bc41d3302dd6e4cac97061694145a13288782a"
+    },
+    "a-game-implemented.jpg": {
+      "pixel_size": [
+        1280,
+        800
+      ],
+      "sha256": "cac9bf1be499b5de4f63c8a5fc267a1e3dd663ca7ac688f78f4687beea055919"
+    },
+    "a-confirmation-implemented.jpg": {
+      "pixel_size": [
+        1280,
+        800
+      ],
+      "sha256": "f0f3935035905325c2a3278d699b446f828aa2be2a02aa4cc898fea4b6c8e0f9"
+    },
+    "a-second-tab-stopped.jpg": {
+      "pixel_size": [
+        1280,
+        720
+      ],
+      "sha256": "a805a0acba1650727cbaaef04d460770b8678fef4b983e5f9c593896171b6027"
+    },
+    "a-processing-paused.jpg": {
+      "pixel_size": [
+        1280,
+        800
+      ],
+      "sha256": "d16a9c14bbf1a8a506a245d8b52299921e1f8a6502cb709d7ed3499410842fac"
+    },
+    "a-mobile-implemented.jpg": {
+      "pixel_size": [
+        375,
+        812
+      ],
+      "sha256": "5477cd7ca048d99352fe922d373f6e9bcaee472c610014245c529f8ccae4882d"
+    }
+  },
+  "remaining": [
+    "D004 data panels",
+    "D005 effects",
+    "D006 full chain",
+    "real model and production SQL gameplay",
+    "complete player command text history",
+    "broader accessibility and browser matrix"
+  ],
+  "static": {
+    "python_parsed": 272,
+    "es_modules_syntax": 9,
+    "current_markdown": 74,
+    "local_links": 465,
+    "tasks": {
+      "已完成": 41,
+      "已取消": 1,
+      "未开始": 15
+    },
+    "task_count": 57,
+    "sequences": {
+      "log": 174,
+      "change": 46,
+      "verification": 89
+    },
+    "html_resources_and_svg": "passed",
+    "task_dependencies": "acyclic; completed prerequisites satisfied",
+    "source_and_screenshot_hashes": "passed",
+    "env_and_confirmed_bundle": "unchanged",
+    "git_whitespace": "passed"
+  }
+}

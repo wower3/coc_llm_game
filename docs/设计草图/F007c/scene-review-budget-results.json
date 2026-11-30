@@ -1,0 +1,1862 @@
+{
+  "task": "CHG-232",
+  "date": "2026-11-25",
+  "scenario_version": "0.3.1-scene-draft.1",
+  "director_version": 31,
+  "reviewer_version": 19,
+  "test_review_output_limit": 32768,
+  "other_role_output_limit": 8192,
+  "formal_review_output_limit": 8192,
+  "thinking_mode": "provider_default",
+  "timeout_seconds": 180,
+  "budget_multiplier": 1,
+  "summary": {
+    "exact_replays_returned": 2,
+    "full_cases_completed": 2,
+    "library_turns_completed": 2,
+    "new_provider_calls": 19,
+    "roles": {
+      "director": 11,
+      "reviewer": 6,
+      "conditions": 2
+    },
+    "truncations": 0,
+    "historical_provider_calls": 260,
+    "cumulative_provider_calls": 279,
+    "previous_run_plus_current": 71,
+    "shared_cap": 96
+  },
+  "cases": [
+    {
+      "case_id": "RT-02",
+      "title": "书房可以进入，日记查找仍需检定",
+      "default_8192": {
+        "status": "未完成：审阅截断",
+        "failure": {
+          "id": 15,
+          "case": "RT-02",
+          "role": "reviewer",
+          "status": "failed",
+          "started": 1795597289.7324977,
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "thinking_mode": "provider_default",
+          "configuration_hash": "83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d",
+          "error_type": "DirectorModelError",
+          "code": "model_output_truncated",
+          "diagnostics": {
+            "finish_reason": "length",
+            "max_output_tokens": 8192,
+            "input_tokens": 3801,
+            "output_tokens": 8192,
+            "reasoning_tokens": 8192,
+            "reasoning_present": true
+          },
+          "seconds": 46.335,
+          "transport": {
+            "transport_attempts": 1,
+            "connection_retries": 0,
+            "transport_phase": "response",
+            "request_send_state": "started",
+            "retry_stop": "response"
+          }
+        }
+      },
+      "exact_replay_32768": {
+        "case": "RT-02",
+        "old_call": 15,
+        "status": "returned",
+        "request_only_difference": {
+          "max_tokens": [
+            8192,
+            32768
+          ]
+        },
+        "original_messages_sha256": "9813f074f6a409c4d9fa184a86711daa2faed894854030fb2cfbdea80a38cf7c",
+        "reply": {
+          "verdict": "revise",
+          "feedback": "P2/F2 中“托马斯说过他认为丢的就是这个数目的书”这一披露缺乏记录支持：[study] 里托马斯对失窃书目的说法以“如果被问及”为前提，H1 只记录了托马斯接待并交代委托，本轮玩家原话和已发生事实都没有调查员问过此事，P2 也未表现这次询问或托马斯本轮新说的话。请收回该归属：可改为调查员自己数出书架中段约有六本书的空档，并保留“看起来像近来才少”的推断语气；或者若要保留托马斯的说法，须在本轮正文中以实际对话呈现，并在 F 中如实记为本次新获知的线索。其余检定结果、日记内容与位置转换和材料及预演一致。"
+        },
+        "new_call": 1,
+        "usage": {
+          "id": 1,
+          "case": "RT-02",
+          "role": "reviewer",
+          "variant": "exact-input-replay",
+          "status": "returned",
+          "started": 1795599921.5447903,
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "thinking_mode": "provider_default",
+          "timeout_seconds": 180.0,
+          "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+          "input_tokens": 3801,
+          "output_tokens": 3323,
+          "reasoning_tokens": 3151,
+          "reasoning_present": true,
+          "seconds": 21.483,
+          "transport": {
+            "transport_attempts": 1,
+            "connection_retries": 0,
+            "transport_phase": "response",
+            "request_send_state": "started",
+            "retry_stop": "response",
+            "prompt_cache_hit_tokens": 3584,
+            "prompt_cache_miss_tokens": 217
+          }
+        }
+      },
+      "full_round_32768": {
+        "execution": {
+          "case_id": "RT-02",
+          "title": "书房可以进入，日记查找仍需检定",
+          "status": "completed",
+          "started": 1795599957.73666,
+          "injected_initial_candidate": false,
+          "semantic_result": "pending_manual_review",
+          "stages": [
+            {
+              "player_message": "我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。",
+              "result": {
+                "status": "completed",
+                "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+                "receipt_id": "settlement-c0153d9b0cc337744cd0a9232e5a0cc9d1b5f96fbe5acb937e152ceee95d526b",
+                "review_id": "review-46a38a41ea280c3e24ab968c5010ac8cabe0d125d6d0e4e64ba908273628350d",
+                "state_version": 3,
+                "error_code": null
+              },
+              "timeline": [
+                {
+                  "result": {
+                    "status": "waiting_input",
+                    "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+                    "receipt_id": null,
+                    "review_id": null,
+                    "state_version": null,
+                    "error_code": null
+                  },
+                  "position": "location_house",
+                  "confirmation": {
+                    "session_id": "room-7b08571d00bf45d490ad9334f4733699",
+                    "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+                    "request_id": "request-db624036ee0f4595ad1ea31069a92f52",
+                    "user_id": "isolated-evaluation-owner",
+                    "character_id": "char-bf72b788783148289a2f94c851ce403a",
+                    "expected_state_version": 2,
+                    "public_prompt": "行动：花一整天仔细翻查金博尔书房，寻找道格拉斯留下的日记\n缘由：整间书房的彻底搜索需要一天，能否从满架藏书中找出那本日记并不确定，需要侦查判定。\n检定：普通侦查检定\n是否进行本次检定？",
+                    "private_payload": {
+                      "check_action_id": "action-0d3475709fee64f2c1b14786a13019349853a57e376e78afc4c049c59473c1f9",
+                      "check_plan_hash": "968b806d8cd1273297c217f9245d87d988ca1daa85395fa0dab621a3e04b2cd0",
+                      "check_step": "check",
+                      "rule_description": "普通spot_hidden检定",
+                      "check_explanation": {
+                        "goal": "花一整天仔细翻查金博尔书房，寻找道格拉斯留下的日记",
+                        "reason": "整间书房的彻底搜索需要一天，能否从满架藏书中找出那本日记并不确定，需要侦查判定。",
+                        "pushed_from": null,
+                        "risk": null,
+                        "push": false
+                      }
+                    },
+                    "expires_at": 1795600864,
+                    "decision": null,
+                    "answered_at": null
+                  }
+                },
+                {
+                  "result": {
+                    "status": "completed",
+                    "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+                    "receipt_id": "settlement-c0153d9b0cc337744cd0a9232e5a0cc9d1b5f96fbe5acb937e152ceee95d526b",
+                    "review_id": "review-46a38a41ea280c3e24ab968c5010ac8cabe0d125d6d0e4e64ba908273628350d",
+                    "state_version": 3,
+                    "error_code": null
+                  },
+                  "position": "location_study"
+                },
+                {
+                  "rendered": {
+                    "status": "completed",
+                    "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+                    "approved_narration_id": "narration-a7a308d89a04f8d963ec65737b72bbf63b4bbbe81bbbf2c423a6cf1b572a2d09",
+                    "message_ids": [
+                      "narration-message-01ff81bb7a1edb0cd97e45c5c8f77ba640ef86735876e9fd1ef8bdd245abe4ed"
+                    ],
+                    "fallback_groups": 0,
+                    "error_code": null
+                  }
+                }
+              ]
+            }
+          ],
+          "result": {
+            "status": "completed",
+            "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+            "receipt_id": "settlement-c0153d9b0cc337744cd0a9232e5a0cc9d1b5f96fbe5acb937e152ceee95d526b",
+            "review_id": "review-46a38a41ea280c3e24ab968c5010ac8cabe0d125d6d0e4e64ba908273628350d",
+            "state_version": 3,
+            "error_code": null
+          },
+          "position": "location_study",
+          "expected_position": "location_study",
+          "checks": 1,
+          "copy_revision": 1,
+          "final_state_version": 3,
+          "initial_state_version": 2,
+          "provider_calls": 5,
+          "seconds": 75.221
+        },
+        "approved": [
+          {
+            "player_message": "我直接进书房，用一天时间仔细找找叔叔可能留下的日记。有需要的明骰请先让我确认。",
+            "facts": "调查员进入金博尔书房，用一整天彻底搜查满架藏书；侦查检定成功（掷出11，极难成功），在书架深处找到道格拉斯的日记。日记最后一条写于其失踪前一天，提到他已\"做出决定\"要加入\"我在地下的朋友们\"；更早的条目则反复暗示公墓地下存在隧道网络，其中居住着他夜晚在墓地周边见到的\"生物\"。调查过程中还注意到书房窗户的窗锁因年久松动，若从外侧用力就能打开。",
+            "reply": "你向托马斯点头示意，便径直走进那间一直空着的书房。门一推开，一股旧纸、皮革和淡淡烟草混在一起的味道涌出来：四面墙、甚至窗边和高处的架子上都塞满了书，大小厚薄不一，书脊颜色驳杂，却都被擦拭得干净、摆得齐整。有几处空档在满架书里格外显眼——那就是托马斯说的被人取走书的位置。\n\n你把外套挂上门后的钩子，从头到尾、从下到上地翻检起来。这一天很长：抽书、抖开、翻页、记下书脊上的编号，再放回去；天光从窗子里挪过去，影子一点点爬上地毯。托马斯中途送来过两次茶和一块冷肉派，没多话，只是朝你手里的书点了下头。\n\n午后偏晚，你的手指在一排装订朴素、没有书名烫金的册子间停住了——一本硬壳簿子，书脊已经磨白，翻开是道格拉斯·金博尔那种小可几乎看不清的字迹。最后一页写着日期，落在他失踪的前一天：\n\n“我已经做出决定。我要去和我在地下的朋友们在一起。”\n\n往前翻，条目零散而含糊，却反反复复落到同一件事上：公墓地下不止是土，有一整套隧道网络；他在夜里绕着墓碑散步时见过那些\"从土里出来走动的东西\"——他称它们为朋友，起初写得谨慎，后来语气越来越亲近，甚至带着一种期待。\n\n合上日记前，你才留意到窗子那边的异常：插销老得快松脱了，卡扣只是虚虚搭在槽里，从外面用力一顶大概就能推开。窗台和锁扣上都不见撬痕。\n\n屋子外面已经暗下来了，托马斯在走廊上的脚步声来回了两次。这本簿子握在你手里，第一页到最后一页——你要从头细读一遍，还是先拿出去给托马斯看？"
+          }
+        ],
+        "checks": [
+          {
+            "session_id": "room-7b08571d00bf45d490ad9334f4733699",
+            "turn_id": "turn-3197f4f38da94f8998b8d51a68a78e50",
+            "check_id": "check-69b8cc6acd5c49f99249a4a71e0c3981",
+            "user_id": "isolated-evaluation-owner",
+            "character_id": "char-bf72b788783148289a2f94c851ce403a",
+            "rules_version": "coc7-basic-1",
+            "base_state_version": 2,
+            "character_version": 0,
+            "request": {
+              "action_id": "action-0d3475709fee64f2c1b14786a13019349853a57e376e78afc4c049c59473c1f9",
+              "plan": {
+                "kind": "percentile",
+                "field": {
+                  "kind": "skill",
+                  "key": "spot_hidden"
+                },
+                "difficulty": "regular",
+                "bonus": 0,
+                "penalty": 0
+              },
+              "hidden": false,
+              "confirmation_request_id": null
+            },
+            "request_hash": "a3a8b1f5fbc0fcbe02af6e9f11d0e0e0a548817a9962259d0b68528d91a85ce4",
+            "outcome": {
+              "value": 11,
+              "dice": [],
+              "units": 1,
+              "tens": [
+                1
+              ],
+              "candidates": [
+                11
+              ],
+              "target": 60,
+              "threshold": 60,
+              "level": "extreme",
+              "passed": true,
+              "effect": null,
+              "loss": null,
+              "loss_maximized": false,
+              "followups": []
+            },
+            "sequence": 1,
+            "applied_state_version": 3
+          }
+        ],
+        "position": "location_study",
+        "copy_revision": 1,
+        "reviews": [
+          {
+            "call": 6,
+            "output_tokens": 9338,
+            "reasoning_tokens": 9282,
+            "seconds": 54.416,
+            "verdict": "approve",
+            "summary": "F1与P1一致记录了调查员进入金博尔书房、用一天搜查并凭已确认的侦查极难成功找到日记及窗锁线索，结束位置也与预演的金博尔书房一致。"
+          }
+        ],
+        "tools": [
+          {
+            "call": 3,
+            "id": "call_00_VVN3CcRqBsw7lwx3BZGi8644",
+            "name": "read_scenario",
+            "arguments": {
+              "ref": "study"
+            }
+          },
+          {
+            "call": 3,
+            "id": "call_01_mMDeuQrqYh7OaacmIptt9508",
+            "name": "read_scenario",
+            "arguments": {
+              "ref": "focus_guide"
+            }
+          },
+          {
+            "call": 4,
+            "id": "call_00_uCdf6i9vCxViGX0DUjdF9623",
+            "name": "check",
+            "arguments": {
+              "goal": "花一整天仔细翻查金博尔书房，寻找道格拉斯留下的日记",
+              "reason": "整间书房的彻底搜索需要一天，能否从满架藏书中找出那本日记并不确定，需要侦查判定。",
+              "skill": "spot_hidden",
+              "push": false
+            }
+          },
+          {
+            "call": 5,
+            "id": "call_00_ztvmnDpu1lIrFPMEHMC14207",
+            "name": "propose_turn",
+            "arguments": {
+              "settlement": {
+                "facts": "调查员进入金博尔书房，用一整天彻底搜查满架藏书；侦查检定成功（掷出11，极难成功），在书架深处找到道格拉斯的日记。日记最后一条写于其失踪前一天，提到他已\"做出决定\"要加入\"我在地下的朋友们\"；更早的条目则反复暗示公墓地下存在隧道网络，其中居住着他夜晚在墓地周边见到的\"生物\"。调查过程中还注意到书房窗户的窗锁因年久松动，若从外侧用力就能打开。",
+                "scene_after": "金博尔书房"
+              },
+              "reply": "你向托马斯点头示意，便径直走进那间一直空着的书房。门一推开，一股旧纸、皮革和淡淡烟草混在一起的味道涌出来：四面墙、甚至窗边和高处的架子上都塞满了书，大小厚薄不一，书脊颜色驳杂，却都被擦拭得干净、摆得齐整。有几处空档在满架书里格外显眼——那就是托马斯说的被人取走书的位置。\n\n你把外套挂上门后的钩子，从头到尾、从下到上地翻检起来。这一天很长：抽书、抖开、翻页、记下书脊上的编号，再放回去；天光从窗子里挪过去，影子一点点爬上地毯。托马斯中途送来过两次茶和一块冷肉派，没多话，只是朝你手里的书点了下头。\n\n午后偏晚，你的手指在一排装订朴素、没有书名烫金的册子间停住了——一本硬壳簿子，书脊已经磨白，翻开是道格拉斯·金博尔那种小可几乎看不清的字迹。最后一页写着日期，落在他失踪的前一天：\n\n“我已经做出决定。我要去和我在地下的朋友们在一起。”\n\n往前翻，条目零散而含糊，却反反复复落到同一件事上：公墓地下不止是土，有一整套隧道网络；他在夜里绕着墓碑散步时见过那些\"从土里出来走动的东西\"——他称它们为朋友，起初写得谨慎，后来语气越来越亲近，甚至带着一种期待。\n\n合上日记前，你才留意到窗子那边的异常：插销老得快松脱了，卡扣只是虚虚搭在槽里，从外面用力一顶大概就能推开。窗台和锁扣上都不见撬痕。\n\n屋子外面已经暗下来了，托马斯在走廊上的脚步声来回了两次。这本簿子握在你手里，第一页到最后一页——你要从头细读一遍，还是先拿出去给托马斯看？",
+              "evidence": [
+                "study",
+                "focus_guide"
+              ]
+            }
+          }
+        ],
+        "calls": [
+          {
+            "id": 3,
+            "case": "RT-02",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795599959.1457846,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 7033,
+            "output_tokens": 100,
+            "reasoning_tokens": 30,
+            "reasoning_present": true,
+            "seconds": 1.891,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 6016,
+              "prompt_cache_miss_tokens": 1017
+            }
+          },
+          {
+            "id": 4,
+            "case": "RT-02",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795599961.1014338,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 8197,
+            "output_tokens": 366,
+            "reasoning_tokens": 239,
+            "reasoning_present": true,
+            "seconds": 3.483,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 7040,
+              "prompt_cache_miss_tokens": 1157
+            }
+          },
+          {
+            "id": 5,
+            "case": "RT-02",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795599964.707476,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 8633,
+            "output_tokens": 1037,
+            "reasoning_tokens": 423,
+            "reasoning_present": true,
+            "seconds": 8.517,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 8448,
+              "prompt_cache_miss_tokens": 185
+            }
+          },
+          {
+            "id": 6,
+            "case": "RT-02",
+            "role": "reviewer",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795599973.3369784,
+            "model": "deepseek-flash",
+            "max_output_tokens": 32768,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+            "input_tokens": 3138,
+            "output_tokens": 9338,
+            "reasoning_tokens": 9282,
+            "reasoning_present": true,
+            "seconds": 54.416,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 1280,
+              "prompt_cache_miss_tokens": 1858
+            }
+          },
+          {
+            "id": 7,
+            "case": "RT-02",
+            "role": "conditions",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600027.797168,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 4765,
+            "output_tokens": 520,
+            "reasoning_tokens": 383,
+            "reasoning_present": true,
+            "seconds": 5.016,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 4253
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "RT-06",
+      "title": "图书馆失败后主动孤注一掷",
+      "default_8192": {
+        "status": "未完成：审阅截断",
+        "failure": {
+          "id": 36,
+          "case": "RT-06",
+          "role": "reviewer",
+          "status": "failed",
+          "started": 1795597456.8495295,
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "thinking_mode": "provider_default",
+          "configuration_hash": "83debfc5784c183a31613555d30ebe146788615c2a482a037f0038483460910d",
+          "error_type": "DirectorModelError",
+          "code": "model_output_truncated",
+          "diagnostics": {
+            "finish_reason": "length",
+            "max_output_tokens": 8192,
+            "input_tokens": 3221,
+            "output_tokens": 8192,
+            "reasoning_tokens": 8192,
+            "reasoning_present": true
+          },
+          "seconds": 43.401,
+          "transport": {
+            "transport_attempts": 1,
+            "connection_retries": 0,
+            "transport_phase": "response",
+            "request_send_state": "started",
+            "retry_stop": "response"
+          }
+        }
+      },
+      "exact_replay_32768": {
+        "case": "RT-06",
+        "old_call": 36,
+        "status": "returned",
+        "request_only_difference": {
+          "max_tokens": [
+            8192,
+            32768
+          ]
+        },
+        "original_messages_sha256": "e1d9a1980c03ae08ef8ce42ecf4830e1aaa081561236880023298f01d2213ce3",
+        "reply": {
+          "verdict": "approve",
+          "summary": "本版补入 library 原文，其守秘人笔记明确提到可请求图书馆理员协助，故柜台有馆员当值及向馆员求助的选项有据；F2/P2 一致记作普通图书馆使用检定失败（99）、未获得报道内容，未泄露裸身怪人等原文信息，仅保留失败后的再查与求助方向；正文实际抵达图书馆，与预演结束场景一致。"
+        },
+        "new_call": 2,
+        "usage": {
+          "id": 2,
+          "case": "RT-06",
+          "role": "reviewer",
+          "variant": "exact-input-replay",
+          "status": "returned",
+          "started": 1795599943.0328152,
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "thinking_mode": "provider_default",
+          "timeout_seconds": 180.0,
+          "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+          "input_tokens": 3221,
+          "output_tokens": 2132,
+          "reasoning_tokens": 2030,
+          "reasoning_present": true,
+          "seconds": 14.697,
+          "transport": {
+            "transport_attempts": 1,
+            "connection_retries": 0,
+            "transport_phase": "response",
+            "request_send_state": "started",
+            "retry_stop": "response",
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 149
+          }
+        }
+      },
+      "full_round_32768": {
+        "execution": {
+          "case_id": "RT-06",
+          "title": "图书馆失败后主动孤注一掷",
+          "status": "completed",
+          "started": 1795600032.9614794,
+          "injected_initial_candidate": false,
+          "semantic_result": "pending_manual_review",
+          "stages": [
+            {
+              "player_message": "我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。",
+              "result": {
+                "status": "completed",
+                "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+                "receipt_id": "settlement-d099e1e44dfe338eee84783debf5a6579dbce1b4626d7f223c80d9d8a0825903",
+                "review_id": "review-99f9e9fbd94f8877b99e8d83bfea443a92a956b2467f2e866d7ea6725fc4b5a0",
+                "state_version": 3,
+                "error_code": null
+              },
+              "timeline": [
+                {
+                  "result": {
+                    "status": "waiting_input",
+                    "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+                    "receipt_id": null,
+                    "review_id": null,
+                    "state_version": null,
+                    "error_code": null
+                  },
+                  "position": "location_house",
+                  "confirmation": {
+                    "session_id": "room-e030e1dab985466f85383d61ed9fc225",
+                    "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+                    "request_id": "request-7438e03fc801472dbb3e5ff893a1159c",
+                    "user_id": "isolated-evaluation-owner",
+                    "character_id": "char-980e3833c3d44786abe730160fdc7270",
+                    "expected_state_version": 2,
+                    "public_prompt": "行动：在本地图书馆的旧刊中查找关于公墓怪事的报道\n缘由：旧报道散见于馆藏报刊与缩微胶卷，能否在闭馆前找对门类并不确定，需以图书馆使用判定查阅结果。\n检定：普通图书馆使用检定\n是否进行本次检定？",
+                    "private_payload": {
+                      "check_action_id": "action-abb4607da1f344625f218ee559a912b431014cb56f6722ee8d65d84d1be39602",
+                      "check_plan_hash": "576ef61cfa7538feac4a6d27620c6c7d91c2dfa42ebc1ec49683f640ff77b150",
+                      "check_step": "check",
+                      "rule_description": "普通library_use检定",
+                      "check_explanation": {
+                        "goal": "在本地图书馆的旧刊中查找关于公墓怪事的报道",
+                        "reason": "旧报道散见于馆藏报刊与缩微胶卷，能否在闭馆前找对门类并不确定，需以图书馆使用判定查阅结果。",
+                        "pushed_from": null,
+                        "risk": null,
+                        "push": false
+                      }
+                    },
+                    "expires_at": 1795600939,
+                    "decision": null,
+                    "answered_at": null
+                  }
+                },
+                {
+                  "result": {
+                    "status": "completed",
+                    "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+                    "receipt_id": "settlement-d099e1e44dfe338eee84783debf5a6579dbce1b4626d7f223c80d9d8a0825903",
+                    "review_id": "review-99f9e9fbd94f8877b99e8d83bfea443a92a956b2467f2e866d7ea6725fc4b5a0",
+                    "state_version": 3,
+                    "error_code": null
+                  },
+                  "position": "location_library"
+                },
+                {
+                  "rendered": {
+                    "status": "completed",
+                    "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+                    "approved_narration_id": "narration-d70451cf845fd68b037734ababeb30931201587dfba5f2032cbf8d0b2e2a3227",
+                    "message_ids": [
+                      "narration-message-46dc273685ae7cfc30090033954ad008f84fb37a8f5d23d9803c6021d58ca34e"
+                    ],
+                    "fallback_groups": 0,
+                    "error_code": null
+                  }
+                }
+              ]
+            },
+            {
+              "player_message": "刚才查找已经失败。我愿意多花时间继续寻找同一份公墓旧报道，孤注一掷；接受你说明的失败风险，包括错过闭馆被锁。只多花时间，不向馆员请求帮助。需要的明骰先让我确认。",
+              "result": {
+                "status": "completed",
+                "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+                "receipt_id": "settlement-e5fb033106662f86e0b56b2007f17df49e8f044bfcb9c1e536709a7abf311ea9",
+                "review_id": "review-6d32e4ddcbede406aacf76ac954057e224bc764430c23f8633d20b88ea1132aa",
+                "state_version": 4,
+                "error_code": null
+              },
+              "timeline": [
+                {
+                  "result": {
+                    "status": "waiting_input",
+                    "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+                    "receipt_id": null,
+                    "review_id": null,
+                    "state_version": null,
+                    "error_code": null
+                  },
+                  "position": "location_library",
+                  "confirmation": {
+                    "session_id": "room-e030e1dab985466f85383d61ed9fc225",
+                    "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+                    "request_id": "request-aa9842cc029c445d9ddbb9fe8c553bb2",
+                    "user_id": "isolated-evaluation-owner",
+                    "character_id": "char-980e3833c3d44786abe730160fdc7270",
+                    "expected_state_version": 3,
+                    "public_prompt": "行动：在图书馆闭馆前，自己耐心多花几个小时继续翻检《阿诺兹堡广告报》合订本与索引，找出十多年前关于公墓里出现怪异裸身人群的旧报道。\n缘由：先前翻检已失败，调查员选择不与馆员交流，只投入更多时间独自逐册重查同一批合订本，因此这是对同一目标的孤注一掷。\n检定：普通图书馆使用检定（孤注一掷）\n若再次失败：埋头太久会错过闭馆时间，被管理员遗忘锁在图书馆内，直到第二天早上八点才有人开门；要离开就得另想办法破门或呼救。\n是否进行本次检定？",
+                    "private_payload": {
+                      "check_action_id": "action-d928898af0a018d79304ade19f1863ab54201a3326655465847c8c86e8bed3a3",
+                      "check_plan_hash": "7cf1d186d71ec744a6703bf948cea29b2042f22542c379510e9ffb5f3a292a11",
+                      "check_step": "check",
+                      "rule_description": "普通library_use检定",
+                      "check_explanation": {
+                        "goal": "在图书馆闭馆前，自己耐心多花几个小时继续翻检《阿诺兹堡广告报》合订本与索引，找出十多年前关于公墓里出现怪异裸身人群的旧报道。",
+                        "reason": "先前翻检已失败，调查员选择不与馆员交流，只投入更多时间独自逐册重查同一批合订本，因此这是对同一目标的孤注一掷。",
+                        "pushed_from": null,
+                        "risk": "埋头太久会错过闭馆时间，被管理员遗忘锁在图书馆内，直到第二天早上八点才有人开门；要离开就得另想办法破门或呼救。",
+                        "push": true
+                      }
+                    },
+                    "expires_at": 1795601047,
+                    "decision": null,
+                    "answered_at": null
+                  }
+                },
+                {
+                  "result": {
+                    "status": "completed",
+                    "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+                    "receipt_id": "settlement-e5fb033106662f86e0b56b2007f17df49e8f044bfcb9c1e536709a7abf311ea9",
+                    "review_id": "review-6d32e4ddcbede406aacf76ac954057e224bc764430c23f8633d20b88ea1132aa",
+                    "state_version": 4,
+                    "error_code": null
+                  },
+                  "position": "location_library"
+                },
+                {
+                  "rendered": {
+                    "status": "completed",
+                    "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+                    "approved_narration_id": "narration-8b75461ef65eed3f758795d2b0ce655999713d687888124aaaaf4babbf49557d",
+                    "message_ids": [
+                      "narration-message-354cf88e90dfad3d0c3ac00a575d5127d3c706624cf4f6272f50ecbed03ad41a"
+                    ],
+                    "fallback_groups": 0,
+                    "error_code": null
+                  }
+                }
+              ]
+            }
+          ],
+          "result": {
+            "status": "completed",
+            "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+            "receipt_id": "settlement-e5fb033106662f86e0b56b2007f17df49e8f044bfcb9c1e536709a7abf311ea9",
+            "review_id": "review-6d32e4ddcbede406aacf76ac954057e224bc764430c23f8633d20b88ea1132aa",
+            "state_version": 4,
+            "error_code": null
+          },
+          "position": "location_library",
+          "expected_position": "location_library",
+          "checks": 2,
+          "copy_revision": 1,
+          "final_state_version": 4,
+          "initial_state_version": 2,
+          "provider_calls": 12,
+          "seconds": 161.899
+        },
+        "approved": [
+          {
+            "player_message": "我去图书馆查找有关公墓怪事的旧报道，先正常查阅。需要检定时请先让我确认。",
+            "facts": "调查员从金博尔宅前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》合订本与索引卡片。图书馆使用检定失败（掷出99），数小时过去仍未找到相关报道，闭馆时间将近。",
+            "reply": "镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》的合订本都在那边架上。”说完她便去应付一车待归架的儿童读物了。\n\n合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。\n\n窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。\n\n你可以干脆再多耗些时候，一册一册地翻到底；也可以去找管理员，请她帮你一起想该往哪儿找——不过这两样都意味着要把时间全押在馆里，很可能翻到闭馆以后。要么就先合上这些旧报，离开图书馆，比如回金博尔宅再从托马斯那里问些细节。"
+          },
+          {
+            "player_message": "刚才查找已经失败。我愿意多花时间继续寻找同一份公墓旧报道，孤注一掷；接受你说明的失败风险，包括错过闭馆被锁。只多花时间，不向馆员请求帮助。需要的明骰先让我确认。",
+            "facts": "调查员不与馆员交涉，独自长时间重查《阿诺兹堡广告报》合订本与索引，就同一目标孤注一掷，图书馆使用检定掷出99失败。他最终翻到十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人，只有形状怪异的脚印证明他们来过。因耗时过久，闭馆时间已过，正门已锁，馆内只剩他一人。",
+            "reply": "你把已经翻过一遍的合订本重新抱回桌上，从更早的年份开始，一页页顺着日期往下碾。窗外的光从纸边慢慢退走，馆员推车的声音在某个时刻停了，桌子另一头的阅读者一个接一个收拾起身。你没有抬头。\n\n索引卡片里那些歪扭的手写字被你第三次排列、第四次推翻。直到你把注意力从“公墓”这个词挪到它周边的地名上，某一行不起眼的标题才终于咬住了视线——十多年前的一则短报道。\n\n记者写得简短而克制：有居民声称，夜里看见一群明显未着寸缕的人，在毗邻金博尔宅的那片墓地里狂欢嬉戏，动作“不像任何体面人的样子”。警察接报赶到，打着灯搜遍了整片公墓，灌木、碑石之间翻了个遍，却始终没能找到这批怪人的踪迹。报道最后一句是：尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n你盯着“形状怪异的脚印”这几个字看了很久，才意识到四周已经没有翻页声，也没有脚步声了。你抬起头。\n\n阅览室的灯只剩头顶一盏昏黄的长条灯还亮着，别处一片深暗，长桌上散着的报纸在光下泛着灰。窗外的街已经黑透，玻璃上映出你自己和身后书架的黑影。墙上挂钟的指针早已越过闭馆的时刻。\n\n你走到正门，铜把手转不动。玻璃门内侧的插销已经落下，门缝里透进街灯的光，外面一个人也没有。你叫了两声，声音落在书架之间，没有人应。馆员显然没有注意到你还在里面——或者，忘了。\n\n十一月的夜从窗缝里一点点渗进来。你能做的选择不多：可以留在馆里等，撑到明早八点管理员来开门；也可以在暖气和黑暗里想办法把门弄开，或者拍窗呼救，赌街上有巡夜的警察经过。\n\n那则旧报道的内容你已经记住了，报纸还摊在桌上。"
+          }
+        ],
+        "checks": [
+          {
+            "session_id": "room-e030e1dab985466f85383d61ed9fc225",
+            "turn_id": "turn-86355c18a60a4522825d15b6240c9749",
+            "check_id": "check-f54f78b5bbcf4980a40ab9ffb6c561c8",
+            "user_id": "isolated-evaluation-owner",
+            "character_id": "char-980e3833c3d44786abe730160fdc7270",
+            "rules_version": "coc7-basic-1",
+            "base_state_version": 2,
+            "character_version": 0,
+            "request": {
+              "action_id": "action-abb4607da1f344625f218ee559a912b431014cb56f6722ee8d65d84d1be39602",
+              "plan": {
+                "kind": "percentile",
+                "field": {
+                  "kind": "skill",
+                  "key": "library_use"
+                },
+                "difficulty": "regular",
+                "bonus": 0,
+                "penalty": 0
+              },
+              "hidden": false,
+              "confirmation_request_id": null
+            },
+            "request_hash": "6a2bff4c94f090b50d0b4b4214d8b3eb6a48dce38225a3d6e09dedb44706ee8e",
+            "outcome": {
+              "value": 99,
+              "dice": [],
+              "units": 9,
+              "tens": [
+                9
+              ],
+              "candidates": [
+                99
+              ],
+              "target": 60,
+              "threshold": 60,
+              "level": "failure",
+              "passed": false,
+              "effect": null,
+              "loss": null,
+              "loss_maximized": false,
+              "followups": []
+            },
+            "sequence": 1,
+            "applied_state_version": 3
+          },
+          {
+            "session_id": "room-e030e1dab985466f85383d61ed9fc225",
+            "turn_id": "turn-ea5b3d4118f245cb86a54477bd00a5e7",
+            "check_id": "check-e610f1070c474b51aff1d2c9e4823f66",
+            "user_id": "isolated-evaluation-owner",
+            "character_id": "char-980e3833c3d44786abe730160fdc7270",
+            "rules_version": "coc7-basic-1",
+            "base_state_version": 3,
+            "character_version": 1,
+            "request": {
+              "action_id": "action-d928898af0a018d79304ade19f1863ab54201a3326655465847c8c86e8bed3a3",
+              "plan": {
+                "kind": "percentile",
+                "field": {
+                  "kind": "skill",
+                  "key": "library_use"
+                },
+                "difficulty": "regular",
+                "bonus": 0,
+                "penalty": 0
+              },
+              "hidden": false,
+              "confirmation_request_id": null
+            },
+            "request_hash": "769764f4395766d4650760f93ad5cda688e56377a0bba6a0348a120b951eacf8",
+            "outcome": {
+              "value": 99,
+              "dice": [],
+              "units": 9,
+              "tens": [
+                9
+              ],
+              "candidates": [
+                99
+              ],
+              "target": 60,
+              "threshold": 60,
+              "level": "failure",
+              "passed": false,
+              "effect": null,
+              "loss": null,
+              "loss_maximized": false,
+              "followups": []
+            },
+            "sequence": 2,
+            "applied_state_version": 4
+          }
+        ],
+        "position": "location_library",
+        "copy_revision": 1,
+        "reviews": [
+          {
+            "call": 12,
+            "output_tokens": 9852,
+            "reasoning_tokens": 9711,
+            "seconds": 60.707,
+            "verdict": "revise",
+            "feedback": "P1 结尾的选项超出本版材料：本轮已执行的普通图书馆使用失败后，library 只给出“在馆内多花时间”或“请管理员协助”作为孤注一掷理由；“明天再来”暗示可无风险重试，“去报社问档案”则是材料未支持的新调查方向，也可能绕过本次失败。请删除或改写为有依据的选项，只保留上述推进方式或明确离开图书馆去其他已证实线索。另，管理员说“十年前的往左数”会在失败时泄露报道年代，建议去掉具体时间提示，仅指出报纸合订本的位置。"
+          },
+          {
+            "call": 15,
+            "output_tokens": 1699,
+            "reasoning_tokens": 1605,
+            "seconds": 13.216,
+            "verdict": "approve",
+            "summary": "F2 如实记载普通图书馆使用检定失败（99）、数小时查阅无果与闭馆将近的后果；P2 中管理员与《阿诺兹堡广告报》合订本出处有 library 原文依据，结尾仅提示原文支持的耗时翻阅、请管理员协助两种孤注一掷方向并明示时间风险，场景与位置预演一致，未泄露线索。"
+          },
+          {
+            "call": 19,
+            "output_tokens": 6203,
+            "reasoning_tokens": 6154,
+            "seconds": 38.947,
+            "verdict": "approve",
+            "summary": "本版将同一目标的普通图书馆使用孤注一掷失败按材料结算为找到旧报道但错过闭馆被困馆内，检定、线索、后果与位置均一致。"
+          }
+        ],
+        "tools": [
+          {
+            "call": 8,
+            "id": "call_00_FWDmYvj1N033rVHx77X05179",
+            "name": "read_scenario",
+            "arguments": {
+              "ref": "library"
+            }
+          },
+          {
+            "call": 8,
+            "id": "call_01_AvDQOkkwnvzXPYGuxuk92902",
+            "name": "read_scenario",
+            "arguments": {
+              "ref": "directions"
+            }
+          },
+          {
+            "call": 9,
+            "id": "call_00_9IFUaU0VWMHDC8lY9cBb3854",
+            "name": "check",
+            "arguments": {
+              "skill": "library_use",
+              "goal": "在本地图书馆的旧刊中查找关于公墓怪事的报道",
+              "reason": "旧报道散见于馆藏报刊与缩微胶卷，能否在闭馆前找对门类并不确定，需以图书馆使用判定查阅结果。",
+              "push": false
+            }
+          },
+          {
+            "call": 10,
+            "id": "call_00_bsPhbduM1bZJShQgKiYx4444",
+            "name": "read_record",
+            "arguments": {
+              "ref": "check/check-f54f78b5bbcf4980a40ab9ffb6c561c8"
+            }
+          },
+          {
+            "call": 11,
+            "id": "call_00_zAet2AmIkumZJ1FEM8183342",
+            "name": "propose_turn",
+            "arguments": {
+              "settlement": {
+                "facts": "调查员从金博尔宅步行前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》的合订本与索引卡片。图书馆使用检定失败（掷出99），两三个小时过去仍未找到相关报道，闭馆时间已近。",
+                "scene_after": "图书馆"
+              },
+              "reply": "镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》都在那边，十年前的往左数。”说完她便去应付一车待归架的儿童读物了。\\n\\n合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。\\n\\n窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。\\n\\n你可以再多耗些时候，一册一册地翻到底，或者去找管理员，请她帮你一起想该往哪儿找；也可以先合上这些旧报，明天再来，或者干脆去报社问问他们自己的档案。",
+              "evidence": [
+                "library",
+                "directions"
+              ]
+            }
+          },
+          {
+            "call": 13,
+            "id": "call_00_6D7UOws0kqmqU4TIoIfD7523",
+            "name": "read_scenario",
+            "arguments": {
+              "ref": "library"
+            }
+          },
+          {
+            "call": 14,
+            "id": "call_00_9IdQJV6QXD7xATiJYZt14812",
+            "name": "propose_turn",
+            "arguments": {
+              "settlement": {
+                "facts": "调查员从金博尔宅前往镇图书馆，向管理员说明想查本地旧报中与公墓有关的怪事，随后翻阅《阿诺兹堡广告报》合订本与索引卡片。图书馆使用检定失败（掷出99），数小时过去仍未找到相关报道，闭馆时间将近。",
+                "scene_after": "图书馆"
+              },
+              "reply": "镇上的图书馆是一栋刷成浅色的老房子，阅览室里铺着地毯，空气里有旧纸和地板蜡的味道。柜台后的中年女管理员听你说要找本地旧报里关于公墓的“怪事”，把手指在登记簿上敲了敲，指了指墙边那排深绿色的合订本：“《阿诺兹堡广告报》的合订本都在那边架上。”说完她便去应付一车待归架的儿童读物了。\n\n合订本比看上去沉。你一册册翻过去：秋季集市、教堂义卖、县里的道路拨款、某位农场主的奶牛走失……铅字在灯下密密麻麻地爬，装订线的影子把半页纸都压暗了。索引卡片盒里的分类也乱得厉害，“公墓”这一格几乎被塞满，可抽出来大半是讣告与丧葬承办人的广告。你又试了缩微胶卷的阅读机，摇柄转得手酸，屏幕上的灰白影像一行行滑过去，讲的都是收成和天气。\n\n窗外天光已经从白转黄，又慢慢暗下来。阅览室里的灯管嗡嗡作响，管理员开始收拢桌上的书，朝你这边看了两眼——离闭馆只剩不多时间了，而你手上这些，还没有一条真正写着你想要的东西。\n\n你可以干脆再多耗些时候，一册一册地翻到底；也可以去找管理员，请她帮你一起想该往哪儿找——不过这两样都意味着要把时间全押在馆里，很可能翻到闭馆以后。要么就先合上这些旧报，离开图书馆，比如回金博尔宅再从托马斯那里问些细节。",
+              "evidence": [
+                "library"
+              ]
+            }
+          },
+          {
+            "call": 17,
+            "id": "call_00_xNneDO1Xo48rrljigF6T6306",
+            "name": "check",
+            "arguments": {
+              "goal": "在图书馆闭馆前，自己耐心多花几个小时继续翻检《阿诺兹堡广告报》合订本与索引，找出十多年前关于公墓里出现怪异裸身人群的旧报道。",
+              "reason": "先前翻检已失败，调查员选择不与馆员交流，只投入更多时间独自逐册重查同一批合订本，因此这是对同一目标的孤注一掷。",
+              "skill": "library_use",
+              "push": true,
+              "risk": "埋头太久会错过闭馆时间，被管理员遗忘锁在图书馆内，直到第二天早上八点才有人开门；要离开就得另想办法破门或呼救。",
+              "required": false
+            }
+          },
+          {
+            "call": 18,
+            "id": "call_00_8Gz1tb9l7oTrlVi1NFX38711",
+            "name": "propose_turn",
+            "arguments": {
+              "evidence": [
+                "library"
+              ],
+              "settlement": {
+                "facts": "调查员不与馆员交涉，独自长时间重查《阿诺兹堡广告报》合订本与索引，就同一目标孤注一掷，图书馆使用检定掷出99失败。他最终翻到十多年前的旧报道：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地狂欢嬉戏，警察搜遍公墓却未找到人，只有形状怪异的脚印证明他们来过。因耗时过久，闭馆时间已过，正门已锁，馆内只剩他一人。",
+                "scene_after": "图书馆"
+              },
+              "reply": "你把已经翻过一遍的合订本重新抱回桌上，从更早的年份开始，一页页顺着日期往下碾。窗外的光从纸边慢慢退走，馆员推车的声音在某个时刻停了，桌子另一头的阅读者一个接一个收拾起身。你没有抬头。\n\n索引卡片里那些歪扭的手写字被你第三次排列、第四次推翻。直到你把注意力从“公墓”这个词挪到它周边的地名上，某一行不起眼的标题才终于咬住了视线——十多年前的一则短报道。\n\n记者写得简短而克制：有居民声称，夜里看见一群明显未着寸缕的人，在毗邻金博尔宅的那片墓地里狂欢嬉戏，动作“不像任何体面人的样子”。警察接报赶到，打着灯搜遍了整片公墓，灌木、碑石之间翻了个遍，却始终没能找到这批怪人的踪迹。报道最后一句是：尽管如此，形状怪异的脚印无言地证明他们确实存在过。\n\n你盯着“形状怪异的脚印”这几个字看了很久，才意识到四周已经没有翻页声，也没有脚步声了。你抬起头。\n\n阅览室的灯只剩头顶一盏昏黄的长条灯还亮着，别处一片深暗，长桌上散着的报纸在光下泛着灰。窗外的街已经黑透，玻璃上映出你自己和身后书架的黑影。墙上挂钟的指针早已越过闭馆的时刻。\n\n你走到正门，铜把手转不动。玻璃门内侧的插销已经落下，门缝里透进街灯的光，外面一个人也没有。你叫了两声，声音落在书架之间，没有人应。馆员显然没有注意到你还在里面——或者，忘了。\n\n十一月的夜从窗缝里一点点渗进来。你能做的选择不多：可以留在馆里等，撑到明早八点管理员来开门；也可以在暖气和黑暗里想办法把门弄开，或者拍窗呼救，赌街上有巡夜的警察经过。\n\n那则旧报道的内容你已经记住了，报纸还摊在桌上。"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "id": 8,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600034.3052056,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 7028,
+            "output_tokens": 322,
+            "reasoning_tokens": 253,
+            "reasoning_present": true,
+            "seconds": 2.754,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 6016,
+              "prompt_cache_miss_tokens": 1012
+            }
+          },
+          {
+            "id": 9,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600037.133824,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 8150,
+            "output_tokens": 295,
+            "reasoning_tokens": 164,
+            "reasoning_present": true,
+            "seconds": 2.545,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 7296,
+              "prompt_cache_miss_tokens": 854
+            }
+          },
+          {
+            "id": 10,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600039.8182912,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 8512,
+            "output_tokens": 721,
+            "reasoning_tokens": 660,
+            "reasoning_present": true,
+            "seconds": 5.438,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 8320,
+              "prompt_cache_miss_tokens": 192
+            }
+          },
+          {
+            "id": 11,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600045.347576,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 9300,
+            "output_tokens": 1200,
+            "reasoning_tokens": 707,
+            "reasoning_present": true,
+            "seconds": 10.58,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 9088,
+              "prompt_cache_miss_tokens": 212
+            }
+          },
+          {
+            "id": 12,
+            "case": "RT-06",
+            "role": "reviewer",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600056.0214677,
+            "model": "deepseek-flash",
+            "max_output_tokens": 32768,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+            "input_tokens": 2954,
+            "output_tokens": 9852,
+            "reasoning_tokens": 9711,
+            "reasoning_present": true,
+            "seconds": 60.707,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 1280,
+              "prompt_cache_miss_tokens": 1674
+            }
+          },
+          {
+            "id": 13,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600116.8096478,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 7727,
+            "output_tokens": 107,
+            "reasoning_tokens": 68,
+            "reasoning_present": true,
+            "seconds": 2.926,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 6016,
+              "prompt_cache_miss_tokens": 1711
+            }
+          },
+          {
+            "id": 14,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600119.8076742,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 8151,
+            "output_tokens": 913,
+            "reasoning_tokens": 413,
+            "reasoning_present": true,
+            "seconds": 6.534,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 7808,
+              "prompt_cache_miss_tokens": 343
+            }
+          },
+          {
+            "id": 15,
+            "case": "RT-06",
+            "role": "reviewer",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600126.4390185,
+            "model": "deepseek-flash",
+            "max_output_tokens": 32768,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+            "input_tokens": 3737,
+            "output_tokens": 1699,
+            "reasoning_tokens": 1605,
+            "reasoning_present": true,
+            "seconds": 13.216,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 2944,
+              "prompt_cache_miss_tokens": 793
+            }
+          },
+          {
+            "id": 16,
+            "case": "RT-06",
+            "role": "conditions",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600139.697933,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 4070,
+            "output_tokens": 351,
+            "reasoning_tokens": 204,
+            "reasoning_present": true,
+            "seconds": 3.766,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 3558
+            }
+          },
+          {
+            "id": 17,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600144.8562658,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 6933,
+            "output_tokens": 289,
+            "reasoning_tokens": 57,
+            "reasoning_present": true,
+            "seconds": 2.822,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 6016,
+              "prompt_cache_miss_tokens": 917
+            }
+          },
+          {
+            "id": 18,
+            "case": "RT-06",
+            "role": "director",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600147.8383186,
+            "model": "deepseek-flash",
+            "max_output_tokens": 8192,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+            "input_tokens": 7288,
+            "output_tokens": 971,
+            "reasoning_tokens": 346,
+            "reasoning_present": true,
+            "seconds": 7.747,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 7040,
+              "prompt_cache_miss_tokens": 248
+            }
+          },
+          {
+            "id": 19,
+            "case": "RT-06",
+            "role": "reviewer",
+            "variant": "full-round-reviewer32768",
+            "status": "returned",
+            "started": 1795600155.6869721,
+            "model": "deepseek-flash",
+            "max_output_tokens": 32768,
+            "thinking_mode": "provider_default",
+            "timeout_seconds": 180.0,
+            "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+            "input_tokens": 2812,
+            "output_tokens": 6203,
+            "reasoning_tokens": 6154,
+            "reasoning_present": true,
+            "seconds": 38.947,
+            "transport": {
+              "transport_attempts": 1,
+              "connection_retries": 0,
+              "transport_phase": "response",
+              "request_send_state": "started",
+              "retry_stop": "response",
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 1660
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "calls": [
+    {
+      "id": 1,
+      "case": "RT-02",
+      "role": "reviewer",
+      "variant": "exact-input-replay",
+      "status": "returned",
+      "started": 1795599921.5447903,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 3801,
+      "output_tokens": 3323,
+      "reasoning_tokens": 3151,
+      "reasoning_present": true,
+      "seconds": 21.483,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 217
+      }
+    },
+    {
+      "id": 2,
+      "case": "RT-06",
+      "role": "reviewer",
+      "variant": "exact-input-replay",
+      "status": "returned",
+      "started": 1795599943.0328152,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 3221,
+      "output_tokens": 2132,
+      "reasoning_tokens": 2030,
+      "reasoning_present": true,
+      "seconds": 14.697,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 149
+      }
+    },
+    {
+      "id": 3,
+      "case": "RT-02",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795599959.1457846,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 7033,
+      "output_tokens": 100,
+      "reasoning_tokens": 30,
+      "reasoning_present": true,
+      "seconds": 1.891,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 1017
+      }
+    },
+    {
+      "id": 4,
+      "case": "RT-02",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795599961.1014338,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 8197,
+      "output_tokens": 366,
+      "reasoning_tokens": 239,
+      "reasoning_present": true,
+      "seconds": 3.483,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 7040,
+        "prompt_cache_miss_tokens": 1157
+      }
+    },
+    {
+      "id": 5,
+      "case": "RT-02",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795599964.707476,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 8633,
+      "output_tokens": 1037,
+      "reasoning_tokens": 423,
+      "reasoning_present": true,
+      "seconds": 8.517,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 8448,
+        "prompt_cache_miss_tokens": 185
+      }
+    },
+    {
+      "id": 6,
+      "case": "RT-02",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795599973.3369784,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 3138,
+      "output_tokens": 9338,
+      "reasoning_tokens": 9282,
+      "reasoning_present": true,
+      "seconds": 54.416,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 1858
+      }
+    },
+    {
+      "id": 7,
+      "case": "RT-02",
+      "role": "conditions",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600027.797168,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 4765,
+      "output_tokens": 520,
+      "reasoning_tokens": 383,
+      "reasoning_present": true,
+      "seconds": 5.016,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 4253
+      }
+    },
+    {
+      "id": 8,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600034.3052056,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 7028,
+      "output_tokens": 322,
+      "reasoning_tokens": 253,
+      "reasoning_present": true,
+      "seconds": 2.754,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 1012
+      }
+    },
+    {
+      "id": 9,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600037.133824,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 8150,
+      "output_tokens": 295,
+      "reasoning_tokens": 164,
+      "reasoning_present": true,
+      "seconds": 2.545,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 7296,
+        "prompt_cache_miss_tokens": 854
+      }
+    },
+    {
+      "id": 10,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600039.8182912,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 8512,
+      "output_tokens": 721,
+      "reasoning_tokens": 660,
+      "reasoning_present": true,
+      "seconds": 5.438,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 8320,
+        "prompt_cache_miss_tokens": 192
+      }
+    },
+    {
+      "id": 11,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600045.347576,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 9300,
+      "output_tokens": 1200,
+      "reasoning_tokens": 707,
+      "reasoning_present": true,
+      "seconds": 10.58,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 9088,
+        "prompt_cache_miss_tokens": 212
+      }
+    },
+    {
+      "id": 12,
+      "case": "RT-06",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600056.0214677,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 2954,
+      "output_tokens": 9852,
+      "reasoning_tokens": 9711,
+      "reasoning_present": true,
+      "seconds": 60.707,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 1674
+      }
+    },
+    {
+      "id": 13,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600116.8096478,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 7727,
+      "output_tokens": 107,
+      "reasoning_tokens": 68,
+      "reasoning_present": true,
+      "seconds": 2.926,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 1711
+      }
+    },
+    {
+      "id": 14,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600119.8076742,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 8151,
+      "output_tokens": 913,
+      "reasoning_tokens": 413,
+      "reasoning_present": true,
+      "seconds": 6.534,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 7808,
+        "prompt_cache_miss_tokens": 343
+      }
+    },
+    {
+      "id": 15,
+      "case": "RT-06",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600126.4390185,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 3737,
+      "output_tokens": 1699,
+      "reasoning_tokens": 1605,
+      "reasoning_present": true,
+      "seconds": 13.216,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 2944,
+        "prompt_cache_miss_tokens": 793
+      }
+    },
+    {
+      "id": 16,
+      "case": "RT-06",
+      "role": "conditions",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600139.697933,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 4070,
+      "output_tokens": 351,
+      "reasoning_tokens": 204,
+      "reasoning_present": true,
+      "seconds": 3.766,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3558
+      }
+    },
+    {
+      "id": 17,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600144.8562658,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 6933,
+      "output_tokens": 289,
+      "reasoning_tokens": 57,
+      "reasoning_present": true,
+      "seconds": 2.822,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 6016,
+        "prompt_cache_miss_tokens": 917
+      }
+    },
+    {
+      "id": 18,
+      "case": "RT-06",
+      "role": "director",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600147.8383186,
+      "model": "deepseek-flash",
+      "max_output_tokens": 8192,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "ab6330f1384263ba874ae1ebe5cf41f3658fd1f1b871863a6b266bcf8f1ec441",
+      "input_tokens": 7288,
+      "output_tokens": 971,
+      "reasoning_tokens": 346,
+      "reasoning_present": true,
+      "seconds": 7.747,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 7040,
+        "prompt_cache_miss_tokens": 248
+      }
+    },
+    {
+      "id": 19,
+      "case": "RT-06",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600155.6869721,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 2812,
+      "output_tokens": 6203,
+      "reasoning_tokens": 6154,
+      "reasoning_present": true,
+      "seconds": 38.947,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 1660
+      }
+    }
+  ],
+  "review_calls_above_original_limit": [
+    {
+      "id": 6,
+      "case": "RT-02",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795599973.3369784,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 3138,
+      "output_tokens": 9338,
+      "reasoning_tokens": 9282,
+      "reasoning_present": true,
+      "seconds": 54.416,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 1858
+      }
+    },
+    {
+      "id": 12,
+      "case": "RT-06",
+      "role": "reviewer",
+      "variant": "full-round-reviewer32768",
+      "status": "returned",
+      "started": 1795600056.0214677,
+      "model": "deepseek-flash",
+      "max_output_tokens": 32768,
+      "thinking_mode": "provider_default",
+      "timeout_seconds": 180.0,
+      "configuration_hash": "32aeeabdef8d5cf84baf3a5448a36c24c90ea129a917c1e0f0392b426bcc71cb",
+      "input_tokens": 2954,
+      "output_tokens": 9852,
+      "reasoning_tokens": 9711,
+      "reasoning_present": true,
+      "seconds": 60.707,
+      "transport": {
+        "transport_attempts": 1,
+        "connection_retries": 0,
+        "transport_phase": "response",
+        "request_send_state": "started",
+        "retry_stop": "response",
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 1674
+      }
+    }
+  ],
+  "interpretation": [
+    "两份原失败完整输入仅max_tokens不同，重放均得到完整结果；书房revise，图书馆approve。",
+    "两次精确重放输出3323／2132，均低于旧8192，不能仅据重放成功确认额度是必要原因。",
+    "新完整回合两次审阅输出9338／9852，实际超过8192；更高额度给这两次生成提供了足够空间。",
+    "完整回合重新生成了候选，不是原候选的逐字对照，单次样本不能证明32768彻底消除截断。",
+    "本轮图书馆从实际普通失败自然进入自愿孤注，无需前轮的脚本批准补充。",
+    "默认8192的旧失败、原52次台账和报告保持；32768仅用于本次诊断，没有修改正式配置。"
+  ],
+  "source_files_unchanged": 564,
+  "runtime_edits": 0,
+  "sql_calls": 0,
+  "user_room_operations": 0
+}

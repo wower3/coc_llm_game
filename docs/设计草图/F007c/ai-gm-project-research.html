@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面向本项目的 AI 主持与文字 RPG 公开项目调研</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4ef;--paper:#fff;--ink:#23372f;--muted:#627268;--line:#d7dfd5;--accent:#286347;--soft:#edf5ee;--warm:#fff4d9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei",system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}header,main,footer{max-width:1160px;margin:auto;padding:28px}header{padding-top:48px}h1{font-size:clamp(27px,4vw,39px);line-height:1.4;margin:12px 0}h2{font-size:24px;margin:0 0 18px}h3{font-size:21px;margin:0 0 10px}p{margin:10px 0}.eyebrow,.meta{color:var(--muted);font-size:14px}.notice,.answer{padding:17px 20px;background:var(--soft);border-left:4px solid var(--accent);border-radius:6px}.notice{background:var(--warm);border-left-color:#aa812e}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pill{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:5px 13px;font-size:14px}nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px}section{padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;scroll-margin-top:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 10px}th{background:var(--soft);white-space:nowrap}td:first-child{min-width:150px}.stars{font-variant-numeric:tabular-nums;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:18px;border:1px solid var(--line);border-radius:9px}.card p{font-size:15px}details{border:1px solid var(--line);border-radius:9px;margin:14px 0;padding:15px 18px}summary{cursor:pointer;font-size:18px;font-weight:650}summary .meta{display:inline-block;font-weight:400;margin-left:10px}.label{font-weight:650;color:var(--accent)}code{font:0.9em/1.7 Consolas,monospace;background:#edf0eb;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0eb;padding:16px;border-radius:8px;line-height:1.7}.sources{font-size:14px;color:var(--muted)}ul,ol{padding-left:25px}li{margin:8px 0}.priority{display:inline-block;background:var(--soft);padding:2px 8px;border-radius:5px;font-size:13px}footer{color:var(--muted);font-size:14px;padding-bottom:50px}@media(max-width:700px){header,main,footer{padding:20px}header{padding-top:30px}section{padding:18px}.cards{grid-template-columns:1fr}summary .meta{display:block;margin-left:0}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">CHG-259 · 公开项目研究 · 2026-11-28（Asia/Shanghai）</div>
+<h1>按我们的 AI 跑团项目性质，重新寻找参考</h1>
+<p>研究对象是“AI 主持一个有资料依据、真实检定和持久事实的游戏”，优先考虑收藏相对较多的公开仓库。通用 Agent 框架与传统文字冒险引擎不再占据主表。</p>
+<div class="pills"><span class="pill">12 组 GitHub 检索</span><span class="pill">106 个去重检索结果</span><span class="pill">15 个仓库基础信息核对</span><span class="pill">10 个主体项目</span><span class="pill">41 份实现／设计文件获取，关键链路抽查</span></div>
+<div class="answer"><strong>主要结论：</strong>高收藏的角色扮演平台适合参考资料与记忆管理；真正接近“模组＋AI Keeper＋规则程序”的候选，收藏规模普遍小得多。对我们最有价值的是 <strong>DiceFrame、Loreweaver、NeverEndingQuest</strong>，再分别参考 SillyTavern 的资料注入和 Narrative Engine 的长局记忆。没有据此选择、安装或替换任何框架。</div>
+<nav aria-label="报告目录"><a href="#criteria">筛选口径</a><a href="#overview">项目总表</a><a href="#close">相近项目</a><a href="#popular">较高收藏项目</a><a href="#comparison">与我们的区别</a><a href="#travel">本次换场问题</a><a href="#ideas">可借鉴内容</a><a href="#limits">证据与限制</a></nav>
+</header>
+<main>
+<section id="criteria">
+<h2>1. 先明确我们正在做什么</h2>
+<p>本项目以 CoC 调查团为具体载体：玩家自由描述行动，主持 Agent 根据经确认的剧本、实际行动和既有事实判断如何继续；程序执行骰子、数值、权限、状态一致性和保存，独立审阅核对候选事实与正文。新场景模式没有全局剧情阶段，场景有本局可更新的进入／离开条件。</p>
+<pre>玩家行动 → 导演按需读取剧本与历史 → 必要的规则工具／玩家确认
+         → 本版 F／P 与拟结算状态 → 独立审阅 → 事务保存 → 已审正文</pre>
+<div class="cards">
+<div class="card"><h3>优先考察的相似性</h3><p>自然语言行动、真实主持、预写模组与原文检索、持久地点／角色／事实、程序骰子、秘密与受众边界、长局记忆，以及失败后的恢复。</p></div>
+<div class="card"><h3>收藏数怎样使用</h3><p>先筛相似性，再比较 Star。1000 以上优先看，100—999 保留相关实现；不足 100 的项目只在机制直接相关时另作说明。这里不是全 GitHub 排名，Star 也不是可靠性或规则正确性的证明。</p></div>
+</div>
+<p class="sources">本项目依据：仓库 docs/方案B_Agent导演中心修订.md、docs/项目施工文档.md。主表的“相似程度”是本次研究判断，不是第三方评分。</p>
+</section>
+<section id="overview">
+<h2>2. 本轮主体项目：收藏规模与相似性分开看</h2>
+<p class="meta">Star 为 2026-11-28 查询到的公开 GitHub 数据；精确值来自仓库 API，同日页面可能显示四舍五入值。“最近推送”仅反映仓库活动，不代表某功能已验收。</p>
+<div class="scroll"><table>
+<thead><tr><th>项目</th><th>Star</th><th>与我们的关系</th><th>最值得看的内容</th><th>最近推送</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/SillyTavern/SillyTavern">SillyTavern</a></td><td class="stars">36,173</td><td>角色扮演／资料平台；部分相近</td><td>世界书按需注入、记忆、可控上下文</td><td>2026-11-22</td></tr>
+<tr><td><a href="https://github.com/KoboldAI/KoboldAI-Client">KoboldAI-Client</a></td><td class="stars">3,967</td><td>互动故事与冒险平台；部分相近</td><td>Memory、World Info、地点扫描脚本</td><td>2026-10-14</td></tr>
+<tr><td><a href="https://github.com/4thfever/cultivation-world-simulator">修仙世界模拟器</a></td><td class="stars">2,159</td><td>Agent 世界模拟；玩法差异大</td><td>动作执行与模拟规则、NPC 自主性</td><td>2026-08-16</td></tr>
+<tr><td><a href="https://github.com/bupticybee/ChineseAiDungeonChatGPT">ChineseAiDungeonChatGPT</a></td><td class="stars">1,402</td><td>中文自由文字冒险；较早的简化方案</td><td>轻量交互、叙事节奏提示；作对照</td><td>2023-03-27</td></tr>
+<tr><td><a href="https://github.com/qianye60/XianTu">仙途 XianTu</a></td><td class="stars">408</td><td>玩家驱动的 AI 文字 RPG；中高相近</td><td>正文与状态命令、指令校验和存档保护</td><td>2026-10-19</td></tr>
+<tr><td><a href="https://github.com/neuralinitiative/claude-dnd-skill">Claude D&amp;D Skill</a></td><td class="stars">182</td><td>AI 主持、模组导入；较相近</td><td>分层资料、定点回读、连续性保存</td><td>2026-11-17</td></tr>
+<tr><td><a href="https://github.com/diceframe/diceframe">DiceFrame</a></td><td class="stars">176</td><td>CoC／D&amp;D、多玩家 AI 主持；高相近</td><td>检定规划、规则执行、模组和场景投影</td><td>2026-11-28</td></tr>
+<tr><td><a href="https://github.com/Sagesheep/NarrativeEngine-P">Narrative Engine</a></td><td class="stars">135</td><td>长局 AI 主持、持久记忆；较相近</td><td>原始归档、分层检索、行程状态</td><td>2026-11-28</td></tr>
+<tr><td><a href="https://github.com/MoonlightByte/NeverEndingQuest">NeverEndingQuest</a></td><td class="stars">80</td><td>AI DM、规则引擎与换场审查；高相近</td><td>路径依据、途中拦截、位置与恢复</td><td>2026-11-28</td></tr>
+<tr><td><a href="https://github.com/1A7432/loreweaver">Loreweaver</a></td><td class="stars">71</td><td>CoC 7e、Keeper、代码规则；高相近</td><td>工具契约、知情隔离、补记与回合核对</td><td>2026-11-27</td></tr>
+</tbody></table></div>
+<p>另核对 <a href="https://github.com/Bobby-Gray/open-tabletop-gm">open-tabletop-gm（73 Star）</a>：它明确关联 Claude D&amp;D Skill，作为同源体系的不同模型适配分支参考，不把两者算作两份独立设计验证。</p>
+</section>
+<section id="close">
+<h2>3. 最接近我们用途的项目，逐一看实际实现</h2>
+<details open><summary>DiceFrame <span class="meta">176 Star · CoC／D&amp;D · 优先研究</span></summary>
+<p><span class="label">定位：</span>自部署的 AI 桌面角色扮演平台，提供浏览器多人房间、自然语言行动、规则与骰子、世界书和冒险导入。它的演示 GIF 明确使用脚本化结果与回复，不能据此声称真实模型已稳定完成长团。</p>
+<p><span class="label">代码／提示中已查到：</span><code>check_planner.py</code>负责检定规划与参数归一；中文规划提示要求结合实际情境、不确定性和有意义的失败后果决定是否检定。场景上下文按主持／玩家视角投影，当前节点与目标受数量限制；主持可见的后继仅是候选，不等于已解锁。叙事包的结构校验也明确区分“参考规则文字”和真正能够执行的规则能力。</p>
+<p><span class="label">适合借鉴：</span>什么时候检定由语义判断，骰子与机械结果由程序执行；场景资料按受众投影；提示目录和规则能力之间不能出现“模型看得到，程序却没有”的误导。</p>
+<p><span class="label">不能照搬：</span>它的 Adventure graph v2 包含节点、目标、里程碑、连接条件和完成结果。我们已经放弃全局阶段，也不以完整剧情图替代主持判断；不建议为了相似产品而重新引入固定剧情节点。此外，README 的管理 Agent“受审操作”和发布前内容审核，不能等同于我们每轮 F／P 的独立语义审阅。其轻量 CoC 支持也不能推成完整规则覆盖。</p>
+<p class="sources">来源：<a href="https://github.com/diceframe/diceframe">仓库及功能说明</a> · <a href="https://github.com/diceframe/diceframe/blob/7ee5c2fbbb96cf55f06743027a449c64fc8b1349/prompts/check_planner_zh.md">检定规划提示</a> · <a href="https://github.com/diceframe/diceframe/blob/7ee5c2fbbb96cf55f06743027a449c64fc8b1349/src/commands/check_planner.py">规划实现</a> · <a href="https://github.com/diceframe/diceframe/blob/7ee5c2fbbb96cf55f06743027a449c64fc8b1349/src/adventures/scene_context.py">场景投影</a> · <a href="https://github.com/diceframe/diceframe/blob/7ee5c2fbbb96cf55f06743027a449c64fc8b1349/docs/adr/0009-universal-adventures.md">叙事包设计及未覆盖范围</a></p>
+</details>
+<details open><summary>Loreweaver <span class="meta">71 Star · 同样支持 CoC 7e · 低收藏但直接相关</span></summary>
+<p><span class="label">定位：</span>AI Keeper 读取模组、主持人物和情节；代码处理骰子、数值、时钟与权限。角色和场景资料按访问者投影，另有书记官维护记账，以及演出 Agent 处理图片、声音和展示。</p>
+<p><span class="label">代码中已查到：</span><code>loop.py</code>在一轮开始时固定工具目录，并让公开 schema 与派发使用同一组能力条件。<code>turn_checks.py</code>核对真实骰子与正文、场景／时钟记账及正文遗失等回合问题；作者明确区分结构检查与对行动语义的判断。<code>scribe.py</code>在回复后补记明确变化，复杂判断作为下一轮给 Keeper 的提醒。</p>
+<p><span class="label">适合借鉴：</span>工具“声明”和“实际允许执行”来自同一能力来源；回合末检查已有输出和持久状态是否脱节；辅助角色只拿完成任务所需的受众视图。</p>
+<p><span class="label">关键差异：</span>它名为 Director 的角色是<strong>演出导演</strong>，不会替 Keeper 主持剧情。书记官是<strong>回复后的补记与提醒</strong>，不能当作我们“先独立审阅、再保存”的等价实现。作者也明确说明：玩家投影去掉秘密，并不证明读过秘密的 Keeper 绝不会在正文说出来。这正是我们仍需保留语义披露核对的原因。</p>
+<p class="sources">来源：<a href="https://github.com/1A7432/loreweaver">职责与边界说明</a> · <a href="https://github.com/1A7432/loreweaver/blob/566d0374dfbd939a3eeec53fdfe4be02613d65c9/agent/loop.py">工具循环</a> · <a href="https://github.com/1A7432/loreweaver/blob/566d0374dfbd939a3eeec53fdfe4be02613d65c9/agent/turn_checks.py">回合检查</a> · <a href="https://github.com/1A7432/loreweaver/blob/566d0374dfbd939a3eeec53fdfe4be02613d65c9/agent/scribe.py">书记官</a> · <a href="https://github.com/1A7432/loreweaver/blob/566d0374dfbd939a3eeec53fdfe4be02613d65c9/agent/stage_director.py">演出导演的受众边界</a></p>
+</details>
+<details open><summary>NeverEndingQuest <span class="meta">80 Star · 与本次连续移动问题最直接相关</span></summary>
+<p><span class="label">定位：</span>AI Dungeon Master 与外部规则引擎共同运行的 RPG，拥有实际位置、地图路径、旅行时间、模组资料和换场验证。</p>
+<p><span class="label">实现与文档中已查到：</span>地图路径来自当前模组记录；路线与地图介绍分开，介绍用来理解，不直接授予移动权限。<code>transition_validator.py</code>只对指定的模糊途中路段作证据限定的判别，不能自行另选路线或停止地点；返回必须覆盖全部给定路段、引用真实输入依据。换场设计使用持久检查点、当前位置与回执恢复，随后以已确定的目的地上下文组织抵达正文。</p>
+<p><span class="label">适合借鉴：</span>分清玩家希望去的终点、本次实际走到的地点、途中为什么停下；移动后的正文必须以实际落点资料为依据；重试沿用已完成的移动与回执，而不是重走一次。</p>
+<p><span class="label">不能照搬：</span>它的换场管线、规则引擎、额外验证与多层叙述比我们当前实现更复杂，文档中也保留了部分真实验收未完成的说明。我们没有安装或运行它，因此不能宣称其复杂流程已证明可靠，更不能把所有旅行都强行做成多模型分段。公开源码包含自定义许可；本轮仅研究设计。</p>
+<p class="sources">来源：<a href="https://github.com/MoonlightByte/NeverEndingQuest">仓库</a> · <a href="https://github.com/MoonlightByte/NeverEndingQuest/blob/3a1e984ec7bc454f44d3dd8127d0ec6051904117/docs/architecture/travel-transitions.md">换场与恢复架构</a> · <a href="https://github.com/MoonlightByte/NeverEndingQuest/blob/3a1e984ec7bc454f44d3dd8127d0ec6051904117/core/ai/transition_validator.py">途中语义核对</a> · <a href="https://github.com/MoonlightByte/NeverEndingQuest/blob/3a1e984ec7bc454f44d3dd8127d0ec6051904117/utils/travel_map.py">地图与时间依据</a></p>
+</details>
+<details><summary>Narrative Engine <span class="meta">135 Star · 长局记忆与行程状态</span></summary>
+<p><span class="label">定位：</span>面向长局、多次会话的 AI 主持系统，维护原始场景归档、历史摘要、NPC、地点账本和世界事实。</p>
+<p><span class="label">代码中已查到：</span>深层历史检索先选相关章节，再选具体场景并取得原文；随后按预算生成上下文摘要。因此“无损归档”不等于模型每次拿到完整历史。移动协议区分停留、局部移动、出发、继续、抵达、场景跳转；路线由地图扩展或地点连接提供，并在应用结果前重新核对位置有没有变化。地点后台扫描也避免覆盖已改变的位置。</p>
+<p><span class="label">适合借鉴：</span>历史原文长期保留，紧凑视图只是可重建派生内容；明确的移动协议优于从任意正文猜地点；异步补记不能盖掉更新后的真实状态。</p>
+<p><span class="label">不能照搬：</span>当前移动协议对出发／继续限制一次引擎检查点，和我们希望普通跨场景行动可合并的体验存在差别。它的归档章节是历史管理单位，不应转成我们的剧情阶段。后台事实抽取也不能直接取代我们的已批准事实。</p>
+<p class="sources">来源：<a href="https://github.com/Sagesheep/NarrativeEngine-P">仓库</a> · <a href="https://github.com/Sagesheep/NarrativeEngine-P/blob/7e79ea8cc4a1cc03c95a4263f5226cd9d1835472/src/services/archive-memory/deepArchiveSearch.ts">分层历史检索</a> · <a href="https://github.com/Sagesheep/NarrativeEngine-P/blob/7e79ea8cc4a1cc03c95a4263f5226cd9d1835472/src/services/turn/storyMovement.ts">移动协议</a> · <a href="https://github.com/Sagesheep/NarrativeEngine-P/blob/7e79ea8cc4a1cc03c95a4263f5226cd9d1835472/src/services/turn/applyStoryMovement.ts">位置应用与并发核对</a></p>
+</details>
+<details><summary>Claude D&amp;D Skill 与 open-tabletop-gm <span class="meta">182／73 Star · 同源体系，侧重主持指引和文件记忆</span></summary>
+<p><span class="label">定位：</span>前者让 Claude Code 主持 D&amp;D，并使用本地工具与 Markdown 战役资料；后者将相关主持工作流适配到其他模型和多种规则。支持导入预写冒险、按需读取原始章节、NPC 资料和长期连续性记录。</p>
+<p><span class="label">实际查到：</span>主持指引要求写重要 NPC 反应前读完整人物条目；压缩上下文后，具体事实先回读紧凑状态，再按需查正文。导入模组保留可延迟读取的原文。自动保存同时包含程序复制现存状态文件，以及按节奏要求模型更新连续性信息；文件副本只能保证已写内容保存，不能自动补齐模型漏记的事实。</p>
+<p><span class="label">适合借鉴：</span>将主持原则、工具用法、剧本材料和历史事实分层；回查最小相关内容；保存玩家偏好的主持节奏；移动前理解玩家明确声明的行动，避免擅自替玩家决定。</p>
+<p><span class="label">不能照搬：</span>其预写冒险与即兴战役都带有章节／叙事弧要求，不应据此恢复我们已去掉的全局阶段。模型可以直接操作战役文件，和我们受审提案、事务保存的权威边界不同。本次将这些外部 SKILL 文件作为研究资料阅读，未安装或执行。</p>
+<p class="sources">来源：<a href="https://github.com/neuralinitiative/claude-dnd-skill">Claude 版本</a> · <a href="https://github.com/neuralinitiative/claude-dnd-skill/blob/2d05100b2f292c856bc697e821b853571ae06f53/skills/dnd/SKILL.md">主持指引与按需回读</a> · <a href="https://github.com/neuralinitiative/claude-dnd-skill/blob/2d05100b2f292c856bc697e821b853571ae06f53/skills/dnd/scripts/autosave_checkpoint.py">保存机制</a> · <a href="https://github.com/Bobby-Gray/open-tabletop-gm">多模型分支</a></p>
+</details>
+</section>
+<section id="popular">
+<h2>4. 收藏较多的相邻项目：借鉴范围要收窄</h2>
+<details><summary>SillyTavern <span class="meta">36,173 Star · 重点看资料管理</span></summary>
+<p>它是 AI 角色扮演和对话前端。世界书按关键词与上下文条件激活，支持关联条目、扫描深度、递归和预算；记忆扩展能将历史整理成摘要。实际代码先计算资料预算，再挑选并组织激活内容。</p>
+<p><strong>适合我们：</strong>资料条目独立可理解、正文与目录分开、限制注入量、展示本轮用了哪些材料。<strong>不能推导：</strong>关键词提到报社，并不证明角色已经进入报社；世界书激活不是进入许可、检定通过或线索披露。它的高收藏并未验证我们的权威状态和审阅机制。</p>
+<p class="sources"><a href="https://docs.sillytavern.app/usage/core-concepts/worldinfo/">官方世界书说明</a> · <a href="https://github.com/SillyTavern/SillyTavern/blob/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/scripts/world-info.js">扫描与预算代码</a> · <a href="https://github.com/SillyTavern/SillyTavern/blob/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/scripts/extensions/memory/index.js">记忆扩展</a></p>
+</details>
+<details><summary>KoboldAI-Client <span class="meta">3,967 Star · 互动写作、记忆与地点相关资料</span></summary>
+<p>提供互动冒险、写作和对话，具备 Memory、Author's Note、World Info、保存／加载及用户脚本。仓库内的可选地点扫描脚本会让模型推测当前地点，再据此激活地点相关世界信息。</p>
+<p><strong>适合我们：</strong>把资料选择和生成正文分开处理的思路。<strong>不宜照搬：</strong>模型推测的地点不能覆盖我们的受审实际位置；可选脚本也不能说成所有游戏默认使用的规则。它主要解决叙事上下文，不是已核验的 CoC 模组与检定系统。</p>
+<p class="sources"><a href="https://github.com/KoboldAI/KoboldAI-Client">功能与脚本说明</a> · <a href="https://github.com/KoboldAI/KoboldAI-Client/blob/6919e106a60066912b95d2752ea9877f1ba54085/userscripts/kaipreset_location_scanner.lua">地点扫描脚本</a></p>
+</details>
+<details><summary>修仙世界模拟器 <span class="meta">2,159 Star · 有规则的 Agent 世界</span></summary>
+<p>让大量修士 Agent 根据环境、目标与关系行动，程序运行世界规则和具体动作。README 的主要玩法是作为天道观察或干预涌现世界，也列有扮演模式。移动实现将行动参数限制在角色移动能力与地图边界内，再更新真实位置。</p>
+<p><strong>适合我们：</strong>Agent 选择行动，程序负责可执行动作与模拟结果；长期运行不能只靠聊天记忆。<strong>玩法区别：</strong>它主要是自主演化世界，没有与我们等价的经确认调查模组和秘密线索披露流程。网格坐标、角色行动系统也不宜作为我们的场景叙事路由。</p>
+<p class="sources"><a href="https://github.com/4thfever/cultivation-world-simulator">定位与玩法</a> · <a href="https://github.com/4thfever/cultivation-world-simulator/blob/471fe745e7c3d582048d647257c74ae566cd235f/src/classes/action/move.py">实际移动</a> · <a href="https://github.com/4thfever/cultivation-world-simulator/blob/471fe745e7c3d582048d647257c74ae566cd235f/src/classes/action_runtime.py">动作运行状态</a></p>
+</details>
+<details><summary>仙途 XianTu <span class="meta">408 Star · 玩家行动、AI 正文和结构化状态</span></summary>
+<p>玩家驱动的中文 AI 修仙文字 RPG。抽查的双向系统读取正文及状态命令，命令包含操作类型、路径和值；执行前校验格式、路径和数据结构。存档保护存在不同应用模式，默认的 best_effort 与更严格模式行为不同，不能笼统称为整轮原子事务。</p>
+<p><strong>适合我们：</strong>将玩家正文与程序操作分开、收紧可写字段、给出明确拒绝原因。<strong>区别：</strong>命令格式正确，并不能证明角色真的取得某条线索、行动符合原文或披露适当。本次没有核验到和我们同等范围的每轮独立 F／P 语义审阅。</p>
+<p class="sources"><a href="https://github.com/qianye60/XianTu">仓库</a> · <a href="https://github.com/qianye60/XianTu/blob/bc94e2645581b7370dec17921217e21dbca5ea1f/src/utils/AIBidirectionalSystem.ts">状态命令应用</a> · <a href="https://github.com/qianye60/XianTu/blob/bc94e2645581b7370dec17921217e21dbca5ea1f/src/utils/commandValidator.ts">命令校验</a></p>
+</details>
+<details><summary>ChineseAiDungeonChatGPT <span class="meta">1,402 Star · 早期中文自由文字冒险对照</span></summary>
+<p>通过模型续写组织中文冒险，核心 StoryTeller 将开场和玩家行动交给聊天模型，并提示控制叙事速度。它能说明自由输入与轻量体验的吸引力，但被查仓库最近推送停留在 2023 年。</p>
+<p><strong>适合我们：</strong>作为低复杂度叙事交互的对照。<strong>不作为本次核心依据：</strong>抽查的主循环是故事续写，未在其中看到我们所需的原文证据、受审地点和规则结算闭环；不能因收藏较多就将其当作长局状态一致性的成熟解法。</p>
+<p class="sources"><a href="https://github.com/bupticybee/ChineseAiDungeonChatGPT">仓库</a> · <a href="https://github.com/bupticybee/ChineseAiDungeonChatGPT/blob/878da213e1e195e25a3bc36eb979c8cbd186869c/story.py">核心故事循环</a></p>
+</details>
+</section>
+<section id="comparison">
+<h2>5. 同样叫“状态”“审阅”，实际边界可能不同</h2>
+<div class="scroll"><table><thead><tr><th>我们关注的边界</th><th>外部已查到的处理</th><th>用于本项目时的判断</th></tr></thead><tbody>
+<tr><td>主持知道秘密，玩家按行动获知</td><td>Loreweaver 提供受众投影，并明确 Keeper 行为仍须另测；DiceFrame 的玩家视图过滤未知内容</td><td>保留我们的受众边界与披露审阅。读过资料与角色已知继续分开</td></tr>
+<tr><td>什么时候需要检定</td><td>DiceFrame 有专门的语义检定规划；Loreweaver 把遗漏检定作为语义提醒，与骰值结构核对分开</td><td>不以动作词表代替判断，也不因其他项目拆出规划角色就给我们新增 Agent</td></tr>
+<tr><td>世界变化何时成为真实状态</td><td>XianTu 使用结构化状态命令；Loreweaver 部分事实回复后补记；NeverEndingQuest 将移动和恢复进度持久化</td><td>保留我们已经批准的“候选→审阅→事务保存”边界。回复后抽取不能当作事前审阅</td></tr>
+<tr><td>剧本与运行事实</td><td>Claude D&amp;D Skill 保留导入原文；DiceFrame 把包描述与可执行规则分开；Narrative Engine 同时保留原始归档与摘要</td><td>原剧本、已批准事实、紧凑记忆三者分别使用，不因检索命中而认定事件发生</td></tr>
+<tr><td>章节／阶段</td><td>部分项目依赖叙事弧或冒险节点；另一些用章节管理历史档案</td><td>这些做法没有推翻我们去掉全局阶段的决定。档案章节也不是剧情许可</td></tr>
+<tr><td>审阅与内容确认</td><td>发布前内容审核、管理工具批准、正文过滤、途中通行核对各自作用不同</td><td>不能把任意一个“review”命名映射成我们的每轮独立事实／正文审阅</td></tr>
+</tbody></table></div>
+</section>
+<section id="travel">
+<h2>6. 回到“墓碑旁 → 金博尔家”这一轮</h2>
+<p>已诊断的问题仍是：本局存在“墓碑旁 → 公墓 → 金博尔家”的路径，但目前提交结束场景只能通过起点直接出边检查；审阅又要求完成玩家明确选择的行程。它不是宅子的进入许可问题，也不是单纯额度不足。</p>
+<div class="cards">
+<div class="card"><h3>NeverEndingQuest 给出的参考</h3><p>把最终目标、本次实际落点和途中条件分开；允许路线包含中间地点，必要时停下；移动与后续抵达正文使用同一确定地点；通过检查点恢复已发生部分。</p></div>
+<div class="card"><h3>Narrative Engine 给出的参考</h3><p>明确表达出发、继续、抵达，防止正文里说到就被当作已到。它的一次检查点限制并不适合直接照搬成我们的每走一段都要玩家再输入。</p></div>
+</div>
+<p><strong>本项目推导：</strong>无论最终选 CHG-258 的 A、B、C 还是 D，都要表达玩家的终点目标与本次实际发生的移动，并提供实际落点需要的材料和条件。外部项目没有证明“只把直连校验改成任意可达”就足够，也没有证明必须新增行程 Agent、全局阶段或每段额外模型调用。</p>
+<p>如果保留完整硬地图，A 的显式实际路径配合 B 的按需路线查询仍值得细化；如果连接只是非穷尽的主持参考，则 D 需要先明确这一产品边界。途中必须发生的战斗、规则检查和真实位置提交，是另一个需要独立设计与验收的问题，不能借“压缩路程”直接跳过。</p>
+<p class="sources">旧方案仍为讨论稿：<a href="multi-scene-travel-options.html">四种连续移动方案与原拟稿</a>。本轮研究没有批准或实施其中任何一种。</p>
+</section>
+<section id="ideas">
+<h2>7. 我建议保留的设计方向，以及适合继续研究的顺序</h2>
+<ol>
+<li><strong>先研究直接相似的主持系统。</strong>DiceFrame 看检定与规则能力、Loreweaver 看工具契约和受众投影、NeverEndingQuest 看跨地点执行。收藏数分别 176、71、80，明确低于通用角色扮演平台，但与当前问题更接近。</li>
+<li><strong>资料注入服务于 Agent 判断。</strong>参考 SillyTavern 的资料预算与独立条目，继续保留导演按需读目的地材料；资料注入不自动改变实际位置，不触发线索或许可。</li>
+<li><strong>每项状态有清楚的权威来源。</strong>确定位置来自批准提交，骰值来自规则工具，玩家已知来自批准披露；叙事、摘要或后台扫描不能各自覆盖这些来源。</li>
+<li><strong>长局先保留原始记录，再做可重建的紧凑视图。</strong>参考 Narrative Engine 的分层回查与 Skill 体系的定点读取。摘要是找回事实的入口，关键原文和实际记录仍能查回；不在本轮顺带新增可信等级或问题列表。</li>
+<li><strong>借鉴无进展诊断，避免无限改稿。</strong>模型连续命中同一不可完成的工具限制时，系统应识别能力／要求冲突。仅提高额度不能补出尚不存在的跨场景能力；具体重试策略继续另行设计。</li>
+<li><strong>继续保留自由主持边界。</strong>合理氛围、日常人物反应可以发挥；关键线索、身份、规则、玩家选择和实际后果仍须有据。其他项目使用章节、节点或状态命令，不构成我们重新硬编码剧情的理由。</li>
+</ol>
+<div class="notice">这些是研究后的设计建议，不是本轮实施清单。未新增 Agent、工具、状态字段或提示词，未改场景／进入离开条件，未迁移旧局，也未替用户继续当前回合。</div>
+</section>
+<section id="limits">
+<h2>8. 证据、筛选限制与未做事项</h2>
+<ul>
+<li>本轮采用 12 组 GitHub 仓库检索，返回 112 条记录、去重 106 个；它们只是有界检索结果，不能当成该领域的完整数量或全部排名。随后直接核对 15 个候选仓库元数据，主体保留 10 个。</li>
+<li>基础数据与 README 用于判断定位；获取 41 份实现／设计文件，对工具循环、移动、检定规划、状态命令和历史回查等关键片段作静态抽查。不是对 41 份文件的逐行审计，没有执行外部仓库代码、安装依赖或验证其线上效果。</li>
+<li>大部分实现链接固定到当时提交，避免后来分支更新改变依据。两项新增候选查询时遇到 GitHub 公共 API 限额，DiceFrame 与修仙模拟器改用公开 Git 引用固定提交并读原始文件；WorldLines 基础信息未完成核对，不纳入主体结论。</li>
+<li><a href="https://github.com/latitudegames/AIDungeon">AI Dungeon 2 历史仓库（3215 Star）</a>已归档，最近推送停留在 2020 年。它不是现行商业 AI Dungeon 的完整公开实现，本轮只看历史定位，没有用旧代码推断当前商业产品机制。</li>
+<li><a href="https://github.com/TJurijs/llm-dungeon">llm-dungeon（10 Star）</a>、<a href="https://github.com/Aeesh/Quilltale">Quilltale（14 Star）</a>相关但规模较小，未继续作为主体深挖；<a href="https://github.com/facebookresearch/LIGHT">LIGHT（72 Star，已归档）</a>更偏文本环境研究，不占用 AI Keeper 主体名额。AutoGen、LangGraph、Ink、Inform 等前轮来源仍可作局部机制参考，未进入本轮相似产品主表。</li>
+<li>没有找到并核验一个同时具有很高 Star、完整 CoC 调查模组、自由行动、与我们等同事前语义审阅及事务边界的直接替代品。这是本轮有界研究结果，不是对所有公开项目的否定。</li>
+<li>没有新游戏模型调用、SQL 操作、房间行动或真实跑团测试。外部 README 所称通过、生产可用或完整规则，均不转记为我们已验证。</li>
+</ul>
+<p class="sources">后续若选具体机制，仍需对照我们的实际字段、提示与保存边界给出改造稿，再在隔离案例里验证。当前外部项目的内容确认不替代本项目剧本确认。</p>
+</section>
+</main>
+<footer>CHG-259 研究交付 · 数据日期 2026-11-28 · 外部项目事实与本项目推导分开说明。本文为静态研究报告；不连接游戏数据库，不执行外部脚本，也不保存玩家或主持私有记录。</footer>
+</body>
+</html>

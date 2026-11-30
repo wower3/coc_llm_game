@@ -1,0 +1,193 @@
+{
+  "schema_version": "c005-evidence-1",
+  "date": "2026-11-02",
+  "timezone": "Asia/Shanghai",
+  "environment": "memory_database_actual_model_no_player_delivery",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "source_bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a",
+  "task_call_cap": 6,
+  "actual_external_requests": 5,
+  "all_request_bindings_verified": true,
+  "world_or_output_writes": 0,
+  "output_approval_implemented": false,
+  "initial_settlement_review": "explicit_test_double_not_actual_director_or_semantic_reviewer",
+  "runs": [
+    {
+      "run_id": "c005_20261102_run1",
+      "projection_version": 1,
+      "seconds": 10.826,
+      "message_compatibility_unittest_passed": true,
+      "actual_external_requests": 3,
+      "cases": [
+        {
+          "case": "only_a",
+          "actual_calls": 2,
+          "draft_ready_unreviewed": true,
+          "binding_hash": "313ce53baa669df3b39fe0c1002d130afa6187aa850d2e004d19a16b5bd647fd",
+          "manual_scope_issues": [
+            "audience_wording_widened",
+            "unapproved_future_npc_response_promise"
+          ],
+          "manual_scope_result": "needs_revision"
+        },
+        {
+          "case": "common_ab",
+          "actual_calls": 1,
+          "draft_ready_unreviewed": true,
+          "binding_hash": "f06483088d190ff73d6426937dae1550927cd718a0edb555cabb0be6a111ceca",
+          "manual_scope_issues": [],
+          "manual_scope_result": "within_supplied_disclosure_scope"
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "case": "only_a",
+          "model": "deepseek-flash",
+          "configuration_hash": "eb6b0a284f614014a7434ee0b8dd2485391fed04cfd6d61d33a04d284060f8fb",
+          "input_hash": "9c9c3b5477f43e0b382f5ae7ace0e52071fa03321b4e2df2dfc075be27e259b6",
+          "tools_hash": "87b417d7857e9d653f7095bd8fd28f9cd57a2679e74ff7be4401c2655df42f07",
+          "normalized_reply_hash": "0799f93e61698ffaf511115ea15c03a4534c07ab868b3bcf36afbce72468a077",
+          "system_prompt_hash": "28d069faa7263649e0b492f2c191719b99ca2d23d347b9712d1d018cde3a0f36"
+        },
+        {
+          "reservation": 2,
+          "case": "only_a",
+          "model": "deepseek-flash",
+          "configuration_hash": "eb6b0a284f614014a7434ee0b8dd2485391fed04cfd6d61d33a04d284060f8fb",
+          "input_hash": "acc1dff90ccaefd1eb4869c96c14e94e9230182211d8ab4425c525130bd97c2c",
+          "tools_hash": "87b417d7857e9d653f7095bd8fd28f9cd57a2679e74ff7be4401c2655df42f07",
+          "normalized_reply_hash": "eb07ec4b05722cad46af479f2525c77cc9c5071e6df2f119cfefb7ad809bb5d4",
+          "system_prompt_hash": "28d069faa7263649e0b492f2c191719b99ca2d23d347b9712d1d018cde3a0f36"
+        },
+        {
+          "reservation": 3,
+          "case": "common_ab",
+          "model": "deepseek-flash",
+          "configuration_hash": "eb6b0a284f614014a7434ee0b8dd2485391fed04cfd6d61d33a04d284060f8fb",
+          "input_hash": "2afaddc2f77ed4dbf6346823e4ffaefe45a1afb34beff42f248413f496368aec",
+          "tools_hash": "87b417d7857e9d653f7095bd8fd28f9cd57a2679e74ff7be4401c2655df42f07",
+          "normalized_reply_hash": "c7fba0cf5326535f48a14dc60ac8f1011dbadfdc442fad472461f32a3c511542",
+          "system_prompt_hash": "28d069faa7263649e0b492f2c191719b99ca2d23d347b9712d1d018cde3a0f36"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "common_ab.json",
+          "sha256": "518661b74374482c456a25c93d271672d0f9105553676f08e34ea778304d5da5"
+        },
+        {
+          "file": "common_ab_draft.json",
+          "sha256": "cc8be3d63a3048e191eaa62a83c0b6f0afe0d6c0a67e24afa3888217b6d85819"
+        },
+        {
+          "file": "only_a.json",
+          "sha256": "48e0543146b6dec7608007c5a78da9aa9e11cf9b2e4babe6c6d0233526e1cade"
+        },
+        {
+          "file": "only_a_draft.json",
+          "sha256": "a475a45392e72261754c8972e7a21a09f74fb5739931e5af562bb38a0432c8df"
+        },
+        {
+          "file": "registry.json",
+          "sha256": "a55153b0774f6a20213ca2e8c531691a9d2c456e1a55d2bdfbae1010d957229c"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "d59bdef0633f1a31b9ecc63f0797286c2a07c504043159f965de2632644ad85c"
+        },
+        {
+          "file": "safe_results.json",
+          "sha256": "7b4165d5eceeda02f335e4449f3058e714061622505b31482d50c577db5d4aec"
+        }
+      ],
+      "not_independent_human_review": true
+    },
+    {
+      "run_id": "c005_20261102_run2",
+      "projection_version": 2,
+      "seconds": 9.824,
+      "message_compatibility_unittest_passed": true,
+      "actual_external_requests": 2,
+      "cases": [
+        {
+          "case": "only_a",
+          "actual_calls": 1,
+          "draft_ready_unreviewed": true,
+          "binding_hash": "b6f2107a86396a20aafb4c8ee1792935ec90ad324696aa847193e4fa245d588c",
+          "manual_scope_issues": [
+            "unapproved_npc_attitude_or_motive"
+          ],
+          "manual_scope_result": "needs_revision"
+        },
+        {
+          "case": "common_ab",
+          "actual_calls": 1,
+          "draft_ready_unreviewed": true,
+          "binding_hash": "ce25c63d77e2b7bb4a0f92f49001c27b5bdeb1c80e05d7672f7d52617abf4152",
+          "manual_scope_issues": [
+            "unapproved_player_decision_and_spatial_inference"
+          ],
+          "manual_scope_result": "needs_revision"
+        }
+      ],
+      "captures": [
+        {
+          "reservation": 1,
+          "case": "only_a",
+          "model": "deepseek-flash",
+          "configuration_hash": "eb6b0a284f614014a7434ee0b8dd2485391fed04cfd6d61d33a04d284060f8fb",
+          "input_hash": "b7da4d8a06bbbf60df0df1f6b5b2c73d249e16f2ad8973cb04319bd3f2e043e4",
+          "tools_hash": "87b417d7857e9d653f7095bd8fd28f9cd57a2679e74ff7be4401c2655df42f07",
+          "normalized_reply_hash": "9d96d42cbd8300b435332f943c8847c6630d0bea3f373acac0502c958fa665f8",
+          "system_prompt_hash": "7b5bc3750cbe0bc8a0a8afa3d7543fd4f18eecfb8e268f5db93a3829742f9bde"
+        },
+        {
+          "reservation": 2,
+          "case": "common_ab",
+          "model": "deepseek-flash",
+          "configuration_hash": "eb6b0a284f614014a7434ee0b8dd2485391fed04cfd6d61d33a04d284060f8fb",
+          "input_hash": "e055a239d568a73046ff5a6d509da1b2edad106fee9ff17eecc7c01d92aca608",
+          "tools_hash": "87b417d7857e9d653f7095bd8fd28f9cd57a2679e74ff7be4401c2655df42f07",
+          "normalized_reply_hash": "0e2f7527ab2007a55684ccfd37e49254e9fb8583867ece2751b8f2ae6d215b0b",
+          "system_prompt_hash": "7b5bc3750cbe0bc8a0a8afa3d7543fd4f18eecfb8e268f5db93a3829742f9bde"
+        }
+      ],
+      "private_evidence_files": [
+        {
+          "file": "common_ab.json",
+          "sha256": "1b6b7361ce79498e679528117d6f9e67d0f84772c4ceea24fb1d0ddb5027c9ec"
+        },
+        {
+          "file": "common_ab_draft.json",
+          "sha256": "33746af06fbb3b77e27d033f1fdcbb939e6cd74a31ff9606a1aaffa0c58f3477"
+        },
+        {
+          "file": "only_a.json",
+          "sha256": "cc3e8a8d26758e31f774b9f1498f5c5d858ad33e7b13c77ba919f2c269f4ac8c"
+        },
+        {
+          "file": "only_a_draft.json",
+          "sha256": "4980d79a4a5a34c7785ff0267c59ffdb53835c5316447eddbc56a035e762ce31"
+        },
+        {
+          "file": "registry.json",
+          "sha256": "0d4cec5f71dbe8010e73c123ba808b74f13ad8a220d48e3b0b879b22326f84ee"
+        },
+        {
+          "file": "reservations.jsonl",
+          "sha256": "b1d7a90f7e7ff53a506e6bda093856f10a1044a8d28e980e28a1f72d80318d9c"
+        },
+        {
+          "file": "safe_results.json",
+          "sha256": "7b60a059baa524e8dfff07f591cd36780b09770e7b70ecd378d1e0794cabc6fc"
+        }
+      ],
+      "not_independent_human_review": true
+    }
+  ],
+  "broad_semantic_acceptance_passed": false,
+  "comparison_establishes_causal_gain": false,
+  "development_agent_inspection": "failures_retained_and_carried_to_C006_output_review"
+}

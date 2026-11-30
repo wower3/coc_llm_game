@@ -1,0 +1,117 @@
+{
+  "schema_version": "content-review-1",
+  "scenario_id": "kimball_missing_books",
+  "version": "0.1.0-draft.1",
+  "package_path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/scenario.json",
+  "package_content_sha256": "d90add98751dd7e764f9e2869144effdc102f78e1b6117fe54da75c514c6d73d",
+  "package_file_sha256": "a151379432b77dc97a4670975c2da7a1b1a9ae62418c80f2a8c6d4709e51d41e",
+  "material_content_sha256": "fb02394dafdc7e8977dcb182cc8634a762331e220d9e8d64136b66587c94749d",
+  "artifact_files": {
+    "scenario.json": "a151379432b77dc97a4670975c2da7a1b1a9ae62418c80f2a8c6d4709e51d41e",
+    "material.json": "523334de578911d98af0f1cf2969c1a3474f2432dc54c92a550de8d9d17e63a9",
+    "rule_gaps.json": "924e8d2e8e4f62e1e2ba50668af3bc5600753c2c2dc3d0403b805b3b2c838b0e",
+    "source_coverage.json": "6a3327d43aeab0422739944c7bde53ab08d16aadacce6092d545a3bc8f8b7756"
+  },
+  "source_files": [
+    {
+      "id": "src_main",
+      "path": "scenes/开始-连接-结尾.txt",
+      "file_sha256": "cbd74264f2faff8c4e74f897db380d7df586d88e80bb369ea6ac782b9d5de397",
+      "text_sha256": "1880b520af9c2d86f48a124431676dffa65c6e3bc3a0f58d71d5d6b5fa5de794"
+    },
+    {
+      "id": "src_index",
+      "path": "scenes/scenes.txt",
+      "file_sha256": "bab96f36242661f01f2c8edcb686325a3306486f5a9d3574a3e1f27b072b5071",
+      "text_sha256": "a80571530a6b2b025e49457a16e2d8e0f337cab0d16504e304495b8d2184e02a"
+    },
+    {
+      "id": "src_neighbors",
+      "path": "scenes/scene1（询问附近居民）.txt",
+      "file_sha256": "87841a50d2a403555bceee834b74255b7ffd936dafeb26b634273fbf0143e07f",
+      "text_sha256": "31a580479db4836a5c5cd2846b1c135cce87162aebcd123511712c03059714c6"
+    },
+    {
+      "id": "src_guardian",
+      "path": "scenes/scene2（查看墓地周边）.txt",
+      "file_sha256": "a5043ce1ccab2e554d5fac936c2d0a284c44adc2dc06ebc0fd344e034a986c8b",
+      "text_sha256": "dbbde45ec5b7a7f28c8fd6921329aa0f5b68a69a96a131228f39952c9bc57d38"
+    },
+    {
+      "id": "src_library",
+      "path": "scenes/scene3（图书馆中调查） .txt",
+      "file_sha256": "bb8f16fdf528dacb15779794f93129d8ff8786d0826139af53f34d3a9af85c06",
+      "text_sha256": "514e7eafbcdbce6a59cf95d38a2b39d0398a75f726026109498578e20cee214c"
+    },
+    {
+      "id": "src_police",
+      "path": "scenes/scene4（询问警方）.txt",
+      "file_sha256": "00b73eed5a9a3af5bad0f8c7664fc77c38b4c75aafbf61bae80a37653306865f",
+      "text_sha256": "107273d7fbb04ca1a740eb5103e7b1605c2c96fcf3a77538ef17f333a2aa4d28"
+    },
+    {
+      "id": "src_newspaper",
+      "path": "scenes/scene5（查阅本地报纸《阿诺兹堡广告报》的旧刊）.txt",
+      "file_sha256": "0dff0788aa4376c9f34dde774df847c7c39479e45fb966f26390f1987b1ce7f1",
+      "text_sha256": "cad9e6f7db90827246d650329282cd60ac34b58954e8d42a1acb0915edf1818d"
+    },
+    {
+      "id": "src_house",
+      "path": "scenes/scene6（查看金博尔家周边 ）.txt",
+      "file_sha256": "88b812833bcb41a1834e030f6cc16685edeab85f639b3eb42a4f77c09b5c2853",
+      "text_sha256": "cb836d36c7cab22c21131bc49d4b0d85d6041350689ba1e60b553f2d8c448fdb"
+    },
+    {
+      "id": "src_tombstone",
+      "path": "scenes/scene1（检查道格拉斯·金博尔最喜欢的墓碑）.txt",
+      "file_sha256": "359ddf089dcb3917c339bba25564626bcb31af91ba84860e3ecb4d2f73bc70f0",
+      "text_sha256": "ee68b0568331a9146b9f9068b22cfa23b806aa68f062b7e0ff939fbcd6a3df36"
+    },
+    {
+      "id": "src_watch",
+      "path": "scenes/scene2（监视屋子或墓地）.txt",
+      "file_sha256": "faf2bc568281084520c6cd5469179ce493418996684c04154b01d0ec3a901eaa",
+      "text_sha256": "8e127a7f06e7f612960fc7a591959a94870e90f32d2696cb4e5fd3e6d50fc757"
+    },
+    {
+      "id": "src_combat",
+      "path": "scenes/scene3（如果调查员试图攻击人影 ） .txt",
+      "file_sha256": "d932c1ecce0ea97bb9bc63dd0f7ece8aa35f1787c08873463ca55d2f7ac49111",
+      "text_sha256": "54fff3de31c3081e3dbb6c41fe0e4f612974c1d4dd5ead0332ab3ab5682af712"
+    },
+    {
+      "id": "src_incapacitated",
+      "path": "scenes/scene4（如果调查员成功杀死人影或让它失去行动能力）.txt",
+      "file_sha256": "8fb206a3ab02347e93ad108c067e31991de292f2705cfb4571717f62c726d6b8",
+      "text_sha256": "51b0c76f8b2c8f9f569cc5c3fe4312d565dc9db2df03d1298ffe9e6b9554fd9a"
+    },
+    {
+      "id": "src_talk",
+      "path": "scenes/scene5（如果调查员试图和人影交谈）.txt",
+      "file_sha256": "4319e3ba9c891309ab4e598b3d704f61801e258297b798a1e46d4a0e4fb13df9",
+      "text_sha256": "0632794c68d8cb3c390ab930b34938bb2f51063b9ec544a36195585541e6ad6d"
+    }
+  ],
+  "scope": "当前仓库scenes/下13份TXT全量内容；不声明原出版物完整性；规则缺口待E-005",
+  "confirmation_status": "pending",
+  "human_confirmed": false,
+  "published": false,
+  "authoring_workspace_imported": false,
+  "confirmation_inherits_from_guardian_slice": false,
+  "unresolved_blocking_issue_ids": [
+    "Q-02",
+    "Q-03",
+    "Q-05",
+    "R-01"
+  ],
+  "preparation_method": "development_agent_direct_source_review",
+  "provider_model_calls": 0,
+  "counts": {
+    "sources": 13,
+    "excerpts": 57,
+    "entities": 26,
+    "phases": 4,
+    "events": 40,
+    "constraints": 9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "approved_draft_sha256": "9940fdb62c2618a80c18e821813ec5e4a05dbbe889fc919f4446d6ca2b73ac0d",
+  "formal_publication": false,
+  "recorded_at": "2026-11-27T06:06:27.935710+00:00",
+  "review_artifacts": {
+    "docs/设计草图/F007c/scene-entry-permission-review.html": "b454b67dc88be2401fc29f349a0a5f7c147587d89d1129107e7c83223f432472",
+    "docs/设计草图/F007c/scene-entry-permission-review.json": "747eb4f84d8225a19788021081d65067f31effcbbfd57aaecf6e2db25660cbb8"
+  },
+  "reviewed_decomposition_sha256": "cf9153c553f3d93e22a2030c6c099e8488b03bd2a41da9088be5628a29b1b0c5",
+  "reviewed_pending_sha256": "a432701359c8accaa9227fffe2931b643950a9225605d60aae57c3cbafd0f18e",
+  "scenario_id": "kimball_missing_books",
+  "schema_version": "scene-trial-approval-1",
+  "scope": "local_user_playtest",
+  "source_and_conditions_changed": false,
+  "task": "CHG-242",
+  "user_authorization": {
+    "current_instruction": "ok，导演agent别改了，审阅agent完成更改，创建新房间吧",
+    "prior_review_completed": "审完了，下一步是干啥的"
+  },
+  "version": "0.3.2-scene-draft.1"
+}

@@ -1,0 +1,149 @@
+{
+  "scenario_id": "kimball_missing_books",
+  "version": "0.2.1-pdf-scope-draft.1",
+  "status": "superseded",
+  "basis": {
+    "decomposition_version": "0.2.0-pdf-draft.1",
+    "pdf_sha256": "8088809cac6e1196f67c925e81c486cdd287892e689d20aa27efad98412ebfc0",
+    "transcript_sha256": "cb051095bdd4512d7d8d5e557ed94d061d7b1ac72362a7c544cf4013f90a8ecb"
+  },
+  "materials": [
+    {
+      "id": "m05_arrival", "title": "公墓入口环境", "summary": "用于公墓入场和站在入口时的环境描写。",
+      "text": "墓地植被茂盛，却有人打理。高灌木和古树散在老墓碑之间。远处有人正在除草，察觉有人靠近时会转身挥手。从入口原地看，主持范围限于当时可观察的周边。",
+      "sources": [{"material": "m05", "line": 74}]
+    },
+    {
+      "id": "m05_contact", "title": "守墓人初次交涉", "summary": "调查员上前搭话时，用来判断是否进入交涉检定。",
+      "text": "上前询问并希望对方交谈时，按调查员实际方式选择普通魅惑或说服。按项目的明骰流程先确认再掷骰。",
+      "sources": [{"material": "m05", "line": 76, "from": "如果调查员上前询问", "through": "看看杰弗逊是否愿意聊聊。"}]
+    },
+    {
+      "id": "m05_refusal", "title": "初次交涉失败后的反应", "summary": "用于主持初次交涉失败后的当下反应。",
+      "text": "守墓人表现得兴致寥寥，推说还有活要忙、不愿闲聊。请玩家决定是否还想争取他的配合。",
+      "sources": [{"material": "m05", "line": 76, "from": "如果检定失败"}, {"material": "m05", "line": 78, "through": "询问他们是否要继续努力和守墓人交谈。"}]
+    },
+    {
+      "id": "m05_push", "title": "继续争取配合", "summary": "第一次交涉失败后，用来说明继续尝试的方式和检定。",
+      "text": "若玩家决定继续努力，可以孤注一掷。仍然可以用善意或恭维争取配合，使用魅惑。玩家也可以换方法：合理论证用说服，威逼用恐吓，欺骗用话术。按实际采取的做法主持，明骰照常确认。",
+      "sources": [{"material": "m05", "line": 78, "from": "如果他们决定这么做"}, {"material": "m05", "line": 80, "last_line": 83}]
+    },
+    {
+      "id": "m05_push_failed", "title": "继续交涉失败的后果", "summary": "孤注一掷失败后，用于选择对方的反应及后续态度。",
+      "text": "按实际说法和态度选择后果，如驱赶、威胁、甩泥或离开。若实际形成厌恶，再次与他沟通需要困难成功。",
+      "sources": [{"material": "m05", "line": 85, "last_line": 91}]
+    },
+    {
+      "id": "m05_confides", "title": "对方愿意交谈时的回答", "summary": "交涉成功后，用于主持守墓人愿意讲的往事及指路。",
+      "text": "他记得道格拉斯过去常来公墓读书，两人也常聊天。他愿意指出道格拉斯最爱坐的墓碑。先记录实际听到的线索和指路，调查员到达墓碑的动作另行确认。",
+      "sources": [{"material": "m05", "line": 95}]
+    },
+    {
+      "id": "m05_read_intent", "title": "问及怪事时的心理学", "summary": "出现场景内的相关提问时，用于主持对方的反应和心理学检定。",
+      "text": "玩家询问怪事或可疑人物时，对方试图结束话题。按原文发起心理学检定，等待实际结果。",
+      "sources": [{"material": "m05", "line": 97, "through": "目的是判断墓地看守的心理状态。"}]
+    },
+    {
+      "id": "m05_hesitation", "title": "心理学成功后的观察", "summary": "心理学实际成功后，用于转述从他的反应察觉到的情况。",
+      "text": "察觉守墓人有所隐瞒。具体隐情依后续对话或行动取得。",
+      "sources": [{"material": "m05", "line": 97, "from": "检定成功的话", "through": "他知道的比他说的更多。"}]
+    },
+    {
+      "id": "m05_notice", "title": "交谈中的侦查", "summary": "实际在与守墓人交谈时，用于主持侦查检定。",
+      "text": "调查员与他交谈时，按原文发起侦查检定，并按项目规则先确认明骰。",
+      "sources": [{"material": "m05", "line": 99, "through": "进行一次侦查检定。"}]
+    },
+    {
+      "id": "m05_bottle", "title": "侦查成功得到的观察", "summary": "交谈期间侦查成功后，用于叙述实际所见。",
+      "text": "调查员看到守墓人的外套口袋露出一截瓶子。瓶中内容仍按本局所见、所闻和进一步行动确认。",
+      "sources": [{"material": "m05", "line": 99, "from": "如果检定成功", "through": "微微露出一截瓶子。"}]
+    },
+    {
+      "id": "m05_leverage", "title": "后续交换与交涉", "summary": "玩家提出实际要挟或交换时，用于确定对应方式。",
+      "text": "围绕酒实际要挟时用普通恐吓或困难说服。实际送酒可以交换交谈机会，送酒本身无须检定。镇上购酒与执法支线另查对应场景。",
+      "sources": [{"material": "m05", "line": 99, "from": "他可以尝试以此要挟"}, {"material": "m05", "line": 103}, {"material": "m05", "line": 105, "through": "成功，"}]
+    },
+    {
+      "id": "m05_testimony", "title": "交换成功后取得的证词", "summary": "要挟或交换成功后，用于主持对方实际愿意披露的内容。",
+      "text": "他说最近深夜在道格拉斯过去常坐的墓碑附近见过人影；他以为那是鬼魂，害怕所以没上前。这是一条目击证词，鬼魂是他的猜测。",
+      "sources": [{"material": "m05", "line": 105, "from": "杰弗逊都会承认"}]
+    },
+    {
+      "id": "m10_focus", "title": "从自由调查转向具体行动", "summary": "玩家决定集中调查某条线索时，用于核对已知依据及具体行动。",
+      "text": "相关线索足以解释实际行动时，可以提出聚焦。调查员可根据本局已知信息选择具体查找、监视或其他有据的走法。各地点可独立访问，也可以回访。",
+      "sources": [{"material": "m10", "line": 160}, {"material": "m10", "line": 172}]
+    },
+    {
+      "id": "m11_stone", "title": "特定墓碑现场", "summary": "实际走到特定墓碑旁时，用于描写近处所见。",
+      "text": "旧墓碑被风雨磨得光滑，适合坐着读书。墓碑严重风化，难以辨认墓主。",
+      "sources": [{"material": "m11", "line": 176}]
+    },
+    {
+      "id": "m11_search", "title": "碑旁搜索怎么判定", "summary": "到碑旁后确实查看周边时，用于选择侦查或追踪。",
+      "text": "调查员实际查看这块碑附近时，按方法选择侦查或追踪。判定结果只覆盖这次实际搜索的范围。",
+      "sources": [{"material": "m11", "line": 178, "through": "让其做一次侦查或追踪检定。"}]
+    },
+    {
+      "id": "m11_tracks", "title": "碑旁搜索成功后的发现", "summary": "碑旁有效搜索成功后，用于描写这次找到的痕迹。",
+      "text": "墓碑周围有奇怪的足迹，像成年人的赤足印，但脚趾呈现偶蹄状。",
+      "sources": [{"material": "m11", "line": 178, "from": "如果检定成功", "through": "成年人赤足留下的。"}]
+    },
+    {
+      "id": "m11_follow", "title": "循迹行动", "summary": "已经取得可用痕迹、玩家决定循迹时，用于主持接下来实际怎么走。",
+      "text": "玩家若决定沿足迹穿过墓地，这条走法可抵达陵墓门前。辨认了足迹、决定跟随和实际到达分别记录。其他合理走法可由本局事实支持。",
+      "sources": [{"material": "m11", "line": 178, "from": "如果调查员想沿着这些足迹", "through": "他会被引到一座陵墓的门前。"}]
+    },
+    {
+      "id": "m11_gate", "title": "陵墓门前与开门", "summary": "实际抵达门前，准备查看或打开门时使用。",
+      "text": "在陵墓门外可尝试力量检定开门。失败后若真实采用铲子或其他工具，可以按实际方法再尝试。开门前已经声明的呼吸防护应随行动记录。",
+      "sources": [{"material": "m11", "line": 178, "from": "如果调查员想要打开墓门", "through": "以此再作尝试。"}]
+    },
+    {
+      "id": "m11_fumes", "title": "墓门实际打开后的现场", "summary": "门开后，用于主持当下环境和相关后果。",
+      "text": "打开墓门时内部积存的腐臭涌出。按开门前真实声明的屏息条件判断后果。",
+      "sources": [{"material": "m11", "line": 178, "from": "陵墓的门打开时", "through": "可怕腐臭。"}]
+    },
+    {
+      "id": "m11_faint", "title": "开门后的昏厥", "summary": "今次开门按原文导致昏厥时，用于记录实际后果。",
+      "text": "开门前没有特别声明屏息时，原文写调查员会因强烈恶臭昏厥。昏厥后的苏醒、时间和人物相遇属于后续独立材料。",
+      "sources": [{"material": "m11", "line": 178, "from": "如果调查员没有特别说明", "through": "他会因这股恶臭而昏厥。"}]
+    },
+    {
+      "id": "m11_tunnel", "title": "墓门打开后的内部发现", "summary": "在适用分支中能够实际观察门内时，用于叙述这次发现。",
+      "text": "按本次开门前的屏息声明及实际观察，调查员发现陵墓里一条手挖、通往地底的隧道。是否下来由玩家选择。",
+      "sources": [{"material": "m11", "line": 178, "from": "否则，调查员会在陵墓里找到"}]
+    }
+  ],
+  "views": [
+    {"id":"approach","location_id":"location_house","title":"金博尔宅 · 准备去公墓","phases":["free","focus"],"condition":"从已知地点前往公墓，可先读取公墓的公开入场材料。","first":[],"query":["m05_arrival","m10_focus"],"gates":[{"when":"已确认抵达公墓入口","materials":["m05_contact"],"next":"arrival"}]},
+    {"id":"arrival","location_id":"location_cemetery","title":"公墓入口与周边","phases":["free","focus"],"condition":"已抵达公墓入口；原地看时按当前位置主持。","first":["m05_arrival"],"query":["m05_contact","m10_focus"],"gates":[{"when":"初次交涉已执行，实际失败","materials":["m05_refusal","m05_push"],"next":"refusal"},{"when":"初次交涉或孤注一掷实际成功","materials":["m05_confides"],"next":"confides"},{"when":"有据找到特定墓碑并实际走到碑旁","materials":["m11_stone","m11_search"],"next":"stone"}]},
+    {"id":"refusal","location_id":"location_cemetery","title":"守墓人初次交涉失败","phases":["free","focus"],"condition":"调查员仍在公墓，程序已有与本次初次交涉绑定的失败结果。","first":["m05_arrival","m05_refusal"],"query":["m05_push","m10_focus"],"gates":[{"when":"玩家选择继续争取，孤注一掷实际失败","materials":["m05_push_failed"]},{"when":"孤注一掷实际成功","materials":["m05_confides"],"next":"confides"}]},
+    {"id":"confides","location_id":"location_cemetery","title":"守墓人愿意交谈","phases":["free","focus"],"condition":"初次交涉或孤注一掷实际成功，或者本局已有他愿意交谈的可信记录。","first":["m05_arrival","m05_confides"],"query":["m05_read_intent","m05_notice","m10_focus"],"gates":[{"when":"就实际提问进行心理学检定并成功","materials":["m05_hesitation"]},{"when":"交谈中的侦查实际成功","materials":["m05_bottle"]},{"when":"依据指路或其他可信线索并实际抵达墓碑","materials":["m11_stone","m11_search"],"next":"stone"}]},
+    {"id":"stone","location_id":"location_tombstone","title":"特定墓碑旁","phases":["focus","free"],"condition":"实际已到这块墓碑旁。若仍在自由调查，可以读取眼前主持所需的观察和判定材料，聚焦仍独立核对。","first":["m11_stone"],"query":["m11_search","m10_focus"],"gates":[{"when":"实际在碑旁搜索，适用检定已执行并成功","materials":["m11_tracks"],"next":"tracks"},{"when":"基于其他可信路线实际到陵墓门前","materials":["m11_gate"],"next":"gate"}]},
+    {"id":"tracks","location_id":"location_tombstone","title":"已发现可跟随的痕迹","phases":["focus","free"],"condition":"碑旁的成功发现已有本轮可信结果或已结算记录。若当前骰子仍待确认，沿用碑旁材料。","first":["m11_stone","m11_tracks"],"query":["m11_follow"],"gates":[{"when":"玩家选择沿迹调查并实际抵达陵墓门前","materials":["m11_gate"],"next":"gate"}]},
+    {"id":"gate","location_id":"location_mausoleum","title":"陵墓门外","phases":["focus","free"],"condition":"已确认抵达陵墓门外。可从足迹路线抵达，也允许其他有据走法。若仍在自由调查，可先读取门前和开门判定。","first":["m11_gate"],"query":[],"gates":[{"when":"聚焦已确认，且门已经实际打开","materials":["m11_fumes"],"next":"open"}]},
+    {"id":"open","location_id":"location_mausoleum","title":"陵墓门已打开","phases":["focus"],"condition":"已进入聚焦，仍在陵墓，门已经实际打开。先读取共同的门后现场，再依据本次开门前的声明及实际后果选择支线。","first":["m11_fumes"],"query":[],"gates":[{"when":"开门前没有声明屏息，本次按原文触发昏厥","materials":["m11_faint"]},{"when":"开门前已声明屏息，调查员能实际观察门内","materials":["m11_tunnel"]}]}
+  ],
+  "shared_gates": [
+    {"views":["arrival","refusal","confides"],"when":"玩家依据已获知的信息，实际提出相关要挟或以酒交换","materials":["m05_leverage"]},
+    {"views":["arrival","refusal","confides"],"when":"对守墓人的要挟实际成功，或已实际送酒并完成交换","materials":["m05_testimony"]}
+  ],
+  "links": [
+    {"id":"to_arrival","from":"approach","to":"arrival","label":"实际抵达","detail":"前往时可预读公墓入口环境。实际位置由程序确认。"},
+    {"id":"to_refusal","from":"arrival","to":"refusal","label":"初次交涉失败","detail":"使用本轮与守墓人初次交涉绑定的真实结果。"},
+    {"id":"to_confides","from":"arrival","to":"confides","label":"初次交涉成功","detail":"用于实际交谈。指路形成线索后，调查员自己决定是否前往。"},
+    {"id":"push_success","from":"refusal","to":"confides","label":"孤注一掷成功","detail":"继续恭维仍可用魅惑，也可更换做法。"},
+    {"id":"to_stone","from":"arrival","to":"stone","label":"找到位置并抵达","detail":"可用已得的指路或其他本局证据找到碑旁。换场及阶段依实际行为确认。"},
+    {"id":"to_tracks","from":"stone","to":"tracks","label":"碑旁搜索成功","detail":"用实际执行的侦查或追踪结果。"},
+    {"id":"to_gate","from":"tracks","to":"gate","label":"循迹并抵达","detail":"跟踪后实际到陵墓门前。"},
+    {"id":"other_route","from":"stone","to":"gate","label":"其他有据路线","detail":"导演仍可根据本局事实判断合理的新办法。"},
+    {"id":"to_open","from":"gate","to":"open","label":"聚焦后实际开门","detail":"已确认聚焦并核对真实开门结果和通路状态。"},
+    {"id":"return","from":"stone","to":"arrival","label":"可返回入口","detail":"按实际移动回访。已经确认的线索仍由本局记录提供。"}
+  ],
+  "review_points":[
+    {"title":"入口可见范围","text":"m11 的循迹、墓门和门内段落独立限读。原地观察保留环境和已确认现场；玩家猜测可作为猜测记录。"},
+    {"title":"继续交涉仍可恭维","text":"初次失败后开放继续交涉指引。继续恭维可用魅惑孤注一掷；换说服、恐吓或话术看实际做法。"},
+    {"title":"跨场景与同回合","text":"前往时可预读目标场景的安全入场材料。深层观察使用实际位置或可核验的行动结果；固定剧情路线由导演按本局事实判断。"},
+    {"title":"局部拆解范围","text":"镇上买酒、夜间监视、昏厥后苏醒及实际下隧道的后续保留在全量拆解，待按各自场景继续拆分。"}
+  ]
+}

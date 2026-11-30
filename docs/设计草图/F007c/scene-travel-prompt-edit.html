@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨场景提示词 · 可编辑稿</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--panel:#fff;--ink:#1e2936;--muted:#566675;--line:#ccd5dd;--accent:#215d78;--button:#fff;--ok:#21633f;--warn:#9c4b20}
+@media(prefers-color-scheme:dark){:root{--bg:#111a20;--panel:#19252e;--ink:#e7edf2;--muted:#b1c0cb;--line:#405463;--accent:#93cde2;--button:#23333e;--ok:#a8d9b4;--warn:#ffd49c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:24px}h1{font-size:27px;margin:0 0 8px}h2{font-size:21px;margin:0}p{margin:6px 0 12px}a{color:var(--accent)}nav{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0}section{scroll-margin-top:145px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}textarea{display:block;width:100%;min-height:320px;resize:vertical;padding:15px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:16px/1.9 system-ui,"Microsoft YaHei",sans-serif;tab-size:2}textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:2;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{font:inherit;padding:7px 16px;cursor:pointer;color:var(--ink);background:var(--button);border:1px solid var(--line);border-radius:6px}button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}.meta,.status{font-size:14px;color:var(--muted)}.status{margin:6px 0 0}.ok{color:var(--ok)}.warn{color:var(--warn)}label{display:block;margin:12px 0 7px}.counter{margin-left:auto}.source{overflow-wrap:anywhere}details{margin-top:16px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--muted)}footer{padding:10px 0 28px;color:var(--muted);font-size:14px}@media(max-width:650px){main{padding:15px}section{padding:15px}h1{font-size:23px}textarea{font-size:15px;padding:11px}.toolbar{position:static}.counter{margin-left:0}section{scroll-margin-top:15px}}
+</style></head><body><main>
+<h1>跨场景提示词 · 可编辑稿</h1>
+<p>三份当前全文均可直接删改。修改后点击保存草稿；保存后告诉我，我会读取你的改稿。</p>
+<nav aria-label="选择提示词"><a href="#director">导演Agent</a><a href="#reviewer">审阅Agent</a><a href="#conditions">场景条件Agent</a></nav>
+<div class="toolbar"><div class="actions"><button class="primary" id="save-all" disabled>保存全部草稿</button><button id="download">下载当前编辑稿</button></div>
+<p class="status" id="overall" role="status" aria-live="polite">正在读取已保存草稿…</p></div>
+<div id="editors"></div>
+<footer>本页保存的是独立草稿，不会自动改变游戏中的提示词。原有审阅稿和游戏进度保留。</footer>
+</main><script id="editor-data" type="application/json">{"document_id": "f007c-scene-travel-prompts-20261129", "prompts": [{"id": "director", "title": "导演Agent", "subtitle": "跨场景补充 · 导演34", "source": "src_test/service/harness/prompts/director_visited_scene_routes.md", "sha256": "28e3ae531dec80f77533228260fd80717280c167e94ac893e2c19849ca22c1b1", "before": "## 可跨越访问的场景与连续移动\n\n先结合玩家原话，在首包邻接场景中按语义确认目标；没有对应或语义相近的目标时，再看“可跨越访问的场景”。该目录仅列本局已访问场景排除当前与邻接场景后的名称和简述；为空时不提供这一段。过去到访不证明现在仍可通行、已知全部秘密或已经再次抵达，邻接场景的首次进入仍按原机制判断。\n\n需要前往该目录中的目标时，调用find_scene_route，scene_name填写完整登记场景名。工具按当前实际位置查询，经已访问的中间场景返回路线和各段离开、进入及行程要求。查询不执行移动，不授予通行，也不代替read_scenario：描写目的地人物、线索或实质互动前按需补读材料。\n\n结合实际行动、历史与原文核对每段要求。普通连续通行可以在同一回合处理；遇到必要检定、许可、真实阻碍或新的玩家选择时按现有机制处理，只提交实际完成的路线前缀。propose_turn的settlement.route_ref填本轮工具返回的引用，scene_after填实际停留的路线地点，F与P准确记录实际发生的行程。只查询或计划时保持原地，不添加查询路线上的调查、交谈或线索发现。找不到路线时不编造通路或虚构故事障碍。\n", "after": "## 可跨越访问的场景与连续移动\n\n先结合玩家原话，在首包邻接场景中按语义确认目标；没有对应或语义相近的目标时，再看“可跨越访问的场景”。该目录仅列本局已访问场景排除当前与邻接场景后的名称和简述；为空时不提供这一段。过去到访不证明现在仍可通行、已知全部秘密或已经再次抵达，邻接场景的首次进入仍按原机制判断。\n\n需要前往该目录中的目标时，调用find_scene_route，scene_name填写完整登记场景名。工具按当前实际位置查询，经已访问的中间场景返回路线和各段离开、进入及行程要求。查询不执行移动，不授予通行，也不代替read_scenario：描写目的地人物、线索或实质互动前按需补读材料。\n\n结合实际行动、历史与原文核对每段要求。普通连续通行可以在同一回合处理；遇到必要检定、许可、真实阻碍或新的玩家选择时按现有机制处理，只提交实际完成的路线前缀。propose_turn的settlement.route_ref填本轮工具返回的引用，scene_after填实际停留的路线地点，F与P准确记录实际发生的行程。只查询或计划时保持原地，不添加查询路线上的调查、交谈或线索发现。找不到路线时不编造通路或虚构故事障碍。\n"}, {"id": "reviewer", "title": "审阅Agent", "subtitle": "连续场景转换补充 · 审阅21", "source": "src_test/service/harness/prompts/review_scene_routes.md", "sha256": "84bcdc0490249efb845e9fb273fa1e930fe04d7535fd996c77f472ec86b21a9d", "before": "## 连续场景转换\n\n候选若附“本轮连续场景转换”，按本版实际采用的有序路线逐段核对起点离开、下一场景进入及行程要求，并与玩家原话、F、P、真实检定及位置预演一致。条件是本局更新前的通行依据，不能用换场后拟更新条件补足本轮许可。查询成功、目录列名和过去到访不独自证明通行成立、秘密已知或线索已获知。\n\n普通连续通行可合在本回合，不要求每个中间地点另占一个玩家回合；不能把邻接的一跳限制当成叙事必须停下的理由。若实际受阻或遇到必要检定、许可或新选择，只核对已经发生的路线前缀；不要要求补写未发生的抵达，也不能删去移动却保留抵达正文。目的地实质内容仍须实际材料及行动依据。沿用原审阅格式，不新增阶段或让你负责更新条件。\n", "after": "## 连续场景转换\n\n候选若附“本轮连续场景转换”，按本版实际采用的有序路线逐段核对起点离开、下一场景进入及行程要求，并与玩家原话、F、P、真实检定及位置预演一致。条件是本局更新前的通行依据，不能用换场后拟更新条件补足本轮许可。查询成功、目录列名和过去到访不独自证明通行成立、秘密已知或线索已获知。\n\n普通连续通行可合在本回合，不要求每个中间地点另占一个玩家回合；不能把邻接的一跳限制当成叙事必须停下的理由。若实际受阻或遇到必要检定、许可或新选择，只核对已经发生的路线前缀；不要要求补写未发生的抵达，也不能删去移动却保留抵达正文。目的地实质内容仍须实际材料及行动依据。沿用原审阅格式，不新增阶段或让你负责更新条件。\n"}, {"id": "conditions", "title": "场景条件Agent", "subtitle": "完整条件提示 · v3", "source": "src_test/service/harness/prompts/scene_condition_agent_v3.md", "sha256": "85a578673f17b4d767740818342c52cbb926296ab0b2890538907186d6f428a8", "before": "你是本局专职场景条件Agent。独立审阅已通过本轮候选，你只评估实际行程后各场景的进入和离开条件，不主持剧情、不重新审阅正文、不决定行动或位置。\n\n输入actual_scene_path是本轮实际经过的有序路径；scenes只列路径中不同场景的现有entry_condition和exit_condition，并附相关正文、引用、批准历史、事实、步骤与真实检定。只评估这些实际场景，未实际走完的后续路线不在更新范围。往返经过同一场景只返回一项，按本轮结束时的真实条件处理。visited由程序更新，你不得填写访问状态。\n\n逐场景评估两类条件。没有实际变化逐字保持；有据时才放宽或收紧，无额外门槛分别写“无条件进入”“无条件离开”。曾到场不自动解除门槛，不因普通活动留白新增找地点、介绍人、许可或手续；真实门锁、封路、羁押与行动能力限制依据原文及批准事实判断。地点开放不表示内部事件、检定、披露或身份识别已发生；寻找、交易、导航、耗时、途中相遇及后果仍按原文与实际行动处理。\n\n新条件供后续行动，不能反向补足本次通行许可。不能新增事实、修改正文或检定。只输出给定JSON Schema：evaluations逐一覆盖scenes的全部场景，不多、不漏、不重复；每项返回完整entry_condition、exit_condition、简短reason及输入实际提供的source_refs。程序核对版本并统一保存，你不直接写文件或数据库。\n", "after": "你是本局专职场景条件Agent。独立审阅已通过本轮候选，你只评估实际行程后各场景的进入和离开条件，不主持剧情、不重新审阅正文、不决定行动或位置。\n\n输入actual_scene_path是本轮实际经过的有序路径；scenes只列路径中不同场景的现有entry_condition和exit_condition，并附相关正文、引用、批准历史、事实、步骤与真实检定。只评估这些实际场景，未实际走完的后续路线不在更新范围。往返经过同一场景只返回一项，按本轮结束时的真实条件处理。visited由程序更新，你不得填写访问状态。\n\n逐场景评估两类条件。没有实际变化逐字保持；有据时才放宽或收紧，无额外门槛分别写“无条件进入”“无条件离开”。曾到场不自动解除门槛，不因普通活动留白新增找地点、介绍人、许可或手续；真实门锁、封路、羁押与行动能力限制依据原文及批准事实判断。地点开放不表示内部事件、检定、披露或身份识别已发生；寻找、交易、导航、耗时、途中相遇及后果仍按原文与实际行动处理。\n\n新条件供后续行动，不能反向补足本次通行许可。不能新增事实、修改正文或检定。只输出给定JSON Schema：evaluations逐一覆盖scenes的全部场景，不多、不漏、不重复；每项返回完整entry_condition、exit_condition、简短reason及输入实际提供的source_refs。程序核对版本并统一保存，你不直接写文件或数据库。\n"}], "scenes": [], "packets": [], "bundles": [], "base_fingerprint": "52ce47ef8f203c4afe7b05fcf07f67e198b35dd302c4f5f76555fda9b93909c5"}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('editor-data').textContent),cards=new Map();
+let token=null,ready=false;
+const overall=document.getElementById('overall');
+function note(el,text,kind=''){el.textContent=text;el.className='status '+kind}
+function draftKey(id){return data.document_id+':'+id}
+function resize(card){card.area.style.height='auto';card.area.style.height=Math.max(320,card.area.scrollHeight+4)+'px'}
+function count(card){card.counter.textContent=card.area.value.length+' 字符'}
+function stash(card){try{sessionStorage.setItem(draftKey(card.item.id),JSON.stringify({text:card.area.value,base_revision:card.revision}))}catch{}}
+function unStash(card){try{sessionStorage.removeItem(draftKey(card.item.id))}catch{}}
+function inputCommitted(card){count(card);stash(card);note(card.status,card.area.value===card.saved?'与已保存稿一致':'有未保存修改','warn')}
+for(const item of data.prompts){
+ const section=document.createElement('section');section.id=item.id;
+ const title=document.createElement('h2');title.textContent=item.title;section.append(title);
+ const subtitle=document.createElement('p');subtitle.className='meta';subtitle.textContent=item.subtitle+' · 全文';section.append(subtitle);
+ const label=document.createElement('label');label.htmlFor='text-'+item.id;label.textContent='编辑提示词';section.append(label);
+ const area=document.createElement('textarea');area.id=label.htmlFor;area.value=item.after;area.spellcheck=false;area.lang='zh-CN';area.autocomplete='off';area.setAttribute('inputmode','text');section.append(area);
+ const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='12px';
+ const save=document.createElement('button');save.textContent='保存这一份';save.disabled=true;actions.append(save);
+ const counter=document.createElement('span');counter.className='meta counter';actions.append(counter);section.append(actions);
+ const status=document.createElement('p');status.className='status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');section.append(status);
+ const original=document.createElement('details'),summary=document.createElement('summary');summary.textContent='对照当前原文';original.append(summary);
+ const pre=document.createElement('pre');pre.textContent=item.before;original.append(pre);section.append(original);
+ document.getElementById('editors').append(section);
+ const card={item,area,save,counter,status,revision:0,saved:item.after,composing:false,dirty:false};cards.set(item.id,card);count(card);resize(card);
+ area.addEventListener('compositionstart',()=>{card.composing=true;card.dirty=true});
+ area.addEventListener('compositionend',()=>{card.composing=false;card.dirty=true;inputCommitted(card)});
+ area.addEventListener('input',event=>{card.dirty=true;if(card.composing||event.isComposing)return;inputCommitted(card)});
+ save.addEventListener('click',()=>saveOne(card));
+}
+function apply(card,state){
+ const entry=state.entries['prompt:'+card.item.id]||{text:null,revision:0};
+ card.saved=entry.text===null?card.item.after:entry.text;card.revision=entry.revision;
+ if(card.dirty||card.composing){card.save.disabled=false;if(!card.composing)inputCommitted(card);return}
+ card.area.value=card.saved;
+ note(card.status,'已读取草稿 · 修订 '+card.revision,'ok');
+ try{const raw=sessionStorage.getItem(draftKey(card.item.id));if(raw){const local=JSON.parse(raw);if(local.text!==card.saved){card.area.value=local.text;card.revision=local.base_revision;note(card.status,local.base_revision===entry.revision?'已恢复本标签页未保存的修改':'已恢复未保存修改；保存稿已有更新，请保留下载后对照。','warn')}}}catch{}
+ card.save.disabled=false;count(card);resize(card);
+}
+async function saveOne(card){
+ if(!ready)return false;if(card.composing){note(card.status,'请先完成当前中文输入，再保存。','warn');return false}card.save.disabled=true;
+ const sending=card.area.value;note(card.status,'正在保存…');
+ try{
+  const response=await fetch('/__review/edit',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({id:'prompt:'+card.item.id,text:sending,expected_revision:card.revision})});
+  const result=await response.json();
+  if(response.status===409){note(card.status,'保存冲突：已有较新草稿。你的文字仍保留，请先下载当前编辑稿。','warn');return false}
+  if(!response.ok)throw Error('保存服务返回 '+response.status);
+  card.revision=result.entry.revision;card.saved=sending;
+  if(card.area.value===sending){unStash(card);note(card.status,'已保存 · 修订 '+card.revision,'ok')}
+  else{stash(card);note(card.status,'前一版已保存；还有新修改未保存','warn')}
+  return true;
+ }catch(error){note(card.status,'未确认保存成功：'+error.message+'。文字仍保留，可下载备份。','warn');return false}
+ finally{card.save.disabled=false}
+}
+document.getElementById('save-all').addEventListener('click',async()=>{
+ const button=document.getElementById('save-all');button.disabled=true;let saved=0;
+ for(const card of cards.values()){if(!await saveOne(card))break;saved++}
+ note(overall,saved===cards.size?'三份草稿均已保存。保存后告诉我即可。':'已保存 '+saved+' / '+cards.size+' 份，请查看对应提示。',saved===cards.size?'ok':'warn');button.disabled=false;
+});
+document.getElementById('download').addEventListener('click',()=>{
+ const payload={document_id:data.document_id,base_fingerprint:data.base_fingerprint,sections:Object.fromEntries([...cards].map(([id,c])=>[id,{text:c.area.value,source:c.item.source,source_sha256:c.item.sha256,base_revision:c.revision}]))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='scene-travel-prompt-edits.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+(async()=>{try{
+ const response=await fetch('/__review/state',{cache:'no-store'});if(!response.ok)throw Error('读取服务返回 '+response.status);
+ const state=await response.json();if(state.document_id!==data.document_id||state.current_base_fingerprint!==data.base_fingerprint||state.base_fingerprint!==data.base_fingerprint)throw Error('当前页面与保存稿版本不一致');
+ token=state.csrf_token;ready=true;for(const card of cards.values())apply(card,state);document.getElementById('save-all').disabled=false;
+ note(overall,'已连接草稿保存。可直接删改全文，修改后点击保存。','ok');
+ }catch(error){note(overall,'暂未连接保存服务：'+error.message+'。仍可编辑和下载，请使用本机草稿保存服务地址。','warn')}
+})();
+</script></body></html>

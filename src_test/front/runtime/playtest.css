@@ -1,0 +1,23 @@
+.test-flag {color:#84541b;font-weight:650;margin:.15rem 0 .75rem}
+.test-entry-notice {color:#803828;margin:.5rem 0;font-size:.9rem}
+.test-open {margin:.2rem 0 .55rem}
+.test-dialog {width:min(70rem,calc(100vw - 2rem));max-height:90dvh;overflow:auto;padding:1.3rem 1.6rem;
+  border:1px solid #b69b75;border-radius:.65rem;background:#faf3e4;color:#30261b;box-shadow:0 1.2rem 4rem #1c130f76}
+.test-dialog::backdrop {background:#211910a0}
+.test-dialog [hidden] {display:none}
+.test-dialog header,.test-bar,.test-actions {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.test-dialog header {justify-content:space-between;border-bottom:1px solid #c9b59b;padding-bottom:.6rem}
+.test-dialog header h2 {margin:0;font-size:1.3rem}
+.test-dialog header p,.test-dialog [data-feedback-status] {margin:.3rem 0 0;color:#654b2f}
+.test-dialog .button.secondary {color:#483621;border-color:#aa957b}
+.test-dialog label {min-width:0}
+.test-dialog select,.test-dialog textarea {max-width:100%;font:inherit;padding:.45rem;border:1px solid #aa957b;
+  border-radius:.25rem;background:#fffaf0;color:inherit}
+.test-dialog [data-turns] {width:min(24rem,56vw)}
+.test-dialog iframe {width:100%;height:min(66vh,45rem);margin:.8rem 0;border:1px solid #c9b59b;border-radius:.3rem}
+.test-dialog details,.test-dialog form {margin-top:1rem;padding-top:.75rem;border-top:1px solid #c9b59b}
+.test-dialog summary {cursor:pointer}
+.test-dialog h3 {margin:0 0 .6rem;font-size:1rem}
+.test-dialog pre {max-height:24rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  padding:.8rem;background:#fffaf0;border:1px solid #e0d1b9;border-radius:.25rem}
+.test-note {display:grid;gap:.3rem;margin:.75rem 0}

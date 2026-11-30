@@ -1,0 +1,3873 @@
+{
+  "task": "CHG-233",
+  "date": "2026-11-26",
+  "groups": {
+    "phase16_16384": {
+      "attempts": 16,
+      "returned": 16,
+      "failed": 0,
+      "input": {
+        "count": 16,
+        "mean": 2674.625,
+        "median": 2583.0,
+        "min": 2046,
+        "max": 3399
+      },
+      "output": {
+        "count": 16,
+        "mean": 2317.625,
+        "median": 1272.5,
+        "min": 411,
+        "max": 8546
+      },
+      "reasoning": {
+        "count": 16,
+        "mean": 2221.375,
+        "median": 1201.0,
+        "min": 319,
+        "max": 8494
+      },
+      "nonreason": {
+        "count": 16,
+        "mean": 96.25,
+        "median": 70.5,
+        "min": 52,
+        "max": 240
+      },
+      "reasoning_fraction": 0.9584704169138666,
+      "verdicts": {
+        "approve": 13,
+        "revise": 3
+      }
+    },
+    "scene17_8192": {
+      "attempts": 39,
+      "returned": 34,
+      "failed": 5,
+      "input": {
+        "count": 34,
+        "mean": 2571.4411764705883,
+        "median": 2519.5,
+        "min": 1933,
+        "max": 3971
+      },
+      "output": {
+        "count": 34,
+        "mean": 1486.6764705882354,
+        "median": 1176.0,
+        "min": 270,
+        "max": 4193
+      },
+      "reasoning": {
+        "count": 34,
+        "mean": 1351.2058823529412,
+        "median": 1033.5,
+        "min": 193,
+        "max": 4077
+      },
+      "nonreason": {
+        "count": 34,
+        "mean": 135.47058823529412,
+        "median": 95.5,
+        "min": 47,
+        "max": 365
+      },
+      "reasoning_fraction": 0.9088768868577759,
+      "verdicts": {
+        "approve": 21,
+        "revise": 13
+      }
+    },
+    "scene17_16384": {
+      "attempts": 6,
+      "returned": 5,
+      "failed": 1,
+      "input": {
+        "count": 5,
+        "mean": 2538.4,
+        "median": 2611,
+        "min": 2048,
+        "max": 2984
+      },
+      "output": {
+        "count": 5,
+        "mean": 2485.8,
+        "median": 2250,
+        "min": 908,
+        "max": 5004
+      },
+      "reasoning": {
+        "count": 5,
+        "mean": 2382.6,
+        "median": 2146,
+        "min": 846,
+        "max": 4806
+      },
+      "nonreason": {
+        "count": 5,
+        "mean": 103.2,
+        "median": 84,
+        "min": 62,
+        "max": 198
+      },
+      "reasoning_fraction": 0.9584841902003379,
+      "verdicts": {
+        "revise": 1,
+        "approve": 4
+      }
+    },
+    "scene19_8192": {
+      "attempts": 12,
+      "returned": 10,
+      "failed": 2,
+      "input": {
+        "count": 10,
+        "mean": 2435.5,
+        "median": 2483.5,
+        "min": 1890,
+        "max": 2985
+      },
+      "output": {
+        "count": 10,
+        "mean": 1839.5,
+        "median": 1279.5,
+        "min": 652,
+        "max": 4726
+      },
+      "reasoning": {
+        "count": 10,
+        "mean": 1704.3,
+        "median": 1136.5,
+        "min": 508,
+        "max": 4567
+      },
+      "nonreason": {
+        "count": 10,
+        "mean": 135.2,
+        "median": 97.0,
+        "min": 47,
+        "max": 316
+      },
+      "reasoning_fraction": 0.9265017667844523,
+      "verdicts": {
+        "approve": 6,
+        "revise": 4
+      }
+    },
+    "scene19_32768_selected": {
+      "attempts": 6,
+      "returned": 6,
+      "failed": 0,
+      "input": {
+        "count": 6,
+        "mean": 3277.1666666666665,
+        "median": 3179.5,
+        "min": 2812,
+        "max": 3801
+      },
+      "output": {
+        "count": 6,
+        "mean": 5424.5,
+        "median": 4763.0,
+        "min": 1699,
+        "max": 9852
+      },
+      "reasoning": {
+        "count": 6,
+        "mean": 5322.166666666667,
+        "median": 4652.5,
+        "min": 1605,
+        "max": 9711
+      },
+      "nonreason": {
+        "count": 6,
+        "mean": 102.33333333333333,
+        "median": 98.0,
+        "min": 49,
+        "max": 172
+      },
+      "reasoning_fraction": 0.9811349740375457,
+      "verdicts": {
+        "revise": 2,
+        "approve": 4
+      }
+    }
+  },
+  "calls": {
+    "phase16_16384": [
+      {
+        "key": "P01:3",
+        "source": ".local/test_results/phase_tests_20261123/P01/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            2659
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 91,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 1920,
+            "本轮位置核对": 139,
+            "导演拟结算步骤": 119,
+            "导演拟发正文（全文）": 283
+          }
+        ],
+        "input_tokens": 3211,
+        "output_tokens": 4117,
+        "reasoning_tokens": 4053,
+        "nonreason_tokens": 64,
+        "verdict": "approve",
+        "visible_reply_chars": 110
+      },
+      {
+        "key": "P02:4",
+        "source": ".local/test_results/phase_tests_20261123/P02/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1863
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 171,
+            "玩家本轮原话": 35,
+            "本轮可直接引用的材料": 789,
+            "本轮位置核对": 77,
+            "导演拟结算步骤": 86,
+            "导演拟发正文（全文）": 622
+          }
+        ],
+        "input_tokens": 2661,
+        "output_tokens": 8546,
+        "reasoning_tokens": 8494,
+        "nonreason_tokens": 52,
+        "verdict": "approve",
+        "visible_reply_chars": 95
+      },
+      {
+        "key": "P03:3",
+        "source": ".local/test_results/phase_tests_20261123/P03/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            2678
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 171,
+            "玩家本轮原话": 33,
+            "本轮可直接引用的材料": 1920,
+            "本轮位置核对": 77,
+            "导演拟结算步骤": 80,
+            "导演拟发正文（全文）": 314
+          }
+        ],
+        "input_tokens": 3224,
+        "output_tokens": 934,
+        "reasoning_tokens": 862,
+        "nonreason_tokens": 72,
+        "verdict": "approve",
+        "visible_reply_chars": 125
+      },
+      {
+        "key": "P04:6",
+        "source": ".local/test_results/phase_tests_20261123/P04/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1422
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 382,
+            "玩家本轮原话": 25,
+            "本轮可直接引用的材料": 463,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 97,
+            "导演拟发正文（全文）": 299
+          }
+        ],
+        "input_tokens": 2409,
+        "output_tokens": 631,
+        "reasoning_tokens": 562,
+        "nonreason_tokens": 69,
+        "verdict": "approve",
+        "visible_reply_chars": 117
+      },
+      {
+        "key": "P05:5",
+        "source": ".local/test_results/phase_tests_20261123/P05/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1486
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 344,
+            "玩家本轮原话": 25,
+            "本轮可直接引用的材料": 463,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 121,
+            "导演拟发正文（全文）": 377
+          }
+        ],
+        "input_tokens": 2444,
+        "output_tokens": 729,
+        "reasoning_tokens": 635,
+        "nonreason_tokens": 94,
+        "verdict": "approve",
+        "visible_reply_chars": 171
+      },
+      {
+        "key": "P06:5",
+        "source": ".local/test_results/phase_tests_20261123/P06/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1512
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 351,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 463,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 99,
+            "导演拟发正文（全文）": 413
+          }
+        ],
+        "input_tokens": 2482,
+        "output_tokens": 5011,
+        "reasoning_tokens": 4771,
+        "nonreason_tokens": 240,
+        "verdict": "revise",
+        "visible_reply_chars": 374
+      },
+      {
+        "key": "P06:7",
+        "source": ".local/test_results/phase_tests_20261123/P06/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1512
+          ],
+          [
+            "assistant",
+            357
+          ],
+          [
+            "user",
+            594
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 351,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 463,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 99,
+            "导演拟发正文（全文）": 413
+          },
+          {
+            "本次待审候选": 58,
+            "新增证据与事实": 14,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 103,
+            "导演拟发正文（全文）": 282
+          }
+        ],
+        "input_tokens": 3135,
+        "output_tokens": 441,
+        "reasoning_tokens": 376,
+        "nonreason_tokens": 65,
+        "verdict": "approve",
+        "visible_reply_chars": 117
+      },
+      {
+        "key": "P08:4",
+        "source": ".local/test_results/phase_tests_20261123/P08/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            849
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 363,
+            "玩家本轮原话": 44,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 63,
+            "导演拟发正文（全文）": 213
+          }
+        ],
+        "input_tokens": 2046,
+        "output_tokens": 851,
+        "reasoning_tokens": 790,
+        "nonreason_tokens": 61,
+        "verdict": "approve",
+        "visible_reply_chars": 105
+      },
+      {
+        "key": "P09:4",
+        "source": ".local/test_results/phase_tests_20261123/P09/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1633
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 501,
+            "玩家本轮原话": 35,
+            "本轮可直接引用的材料": 417,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 87,
+            "导演拟发正文（全文）": 437
+          }
+        ],
+        "input_tokens": 2544,
+        "output_tokens": 1611,
+        "reasoning_tokens": 1536,
+        "nonreason_tokens": 75,
+        "verdict": "approve",
+        "visible_reply_chars": 131
+      },
+      {
+        "key": "P10:2",
+        "source": ".local/test_results/phase_tests_20261123/P10/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1465
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 347,
+            "玩家本轮原话": 37,
+            "本轮可直接引用的材料": 356,
+            "本轮位置核对": 73,
+            "导演拟结算步骤": 103,
+            "导演拟发正文（全文）": 466
+          }
+        ],
+        "input_tokens": 2445,
+        "output_tokens": 932,
+        "reasoning_tokens": 866,
+        "nonreason_tokens": 66,
+        "verdict": "approve",
+        "visible_reply_chars": 112
+      },
+      {
+        "key": "P11:8",
+        "source": ".local/test_results/phase_tests_20261123/P11/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1943
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 478,
+            "玩家本轮原话": 43,
+            "本轮可直接引用的材料": 736,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 126,
+            "导演拟发正文（全文）": 406
+          }
+        ],
+        "input_tokens": 2732,
+        "output_tokens": 2541,
+        "reasoning_tokens": 2482,
+        "nonreason_tokens": 59,
+        "verdict": "approve",
+        "visible_reply_chars": 98
+      },
+      {
+        "key": "P12:3",
+        "source": ".local/test_results/phase_tests_20261123/P12/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1742
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 426,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 491,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 82,
+            "导演拟发正文（全文）": 555
+          }
+        ],
+        "input_tokens": 2622,
+        "output_tokens": 1938,
+        "reasoning_tokens": 1732,
+        "nonreason_tokens": 206,
+        "verdict": "revise",
+        "visible_reply_chars": 339
+      },
+      {
+        "key": "P12:5",
+        "source": ".local/test_results/phase_tests_20261123/P12/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1742
+          ],
+          [
+            "assistant",
+            322
+          ],
+          [
+            "user",
+            851
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 426,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 491,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 82,
+            "导演拟发正文（全文）": 555
+          },
+          {
+            "本次待审候选": 50,
+            "新增证据与事实": 14,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 82,
+            "导演拟发正文（全文）": 572
+          }
+        ],
+        "input_tokens": 3399,
+        "output_tokens": 411,
+        "reasoning_tokens": 319,
+        "nonreason_tokens": 92,
+        "verdict": "approve",
+        "visible_reply_chars": 147
+      },
+      {
+        "key": "P13:3",
+        "source": ".local/test_results/phase_tests_20261123/P13/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            938
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 91,
+            "玩家本轮原话": 48,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 133,
+            "导演拟发正文（全文）": 502
+          }
+        ],
+        "input_tokens": 2106,
+        "output_tokens": 5134,
+        "reasoning_tokens": 4959,
+        "nonreason_tokens": 175,
+        "verdict": "revise",
+        "visible_reply_chars": 290
+      },
+      {
+        "key": "P13:5",
+        "source": ".local/test_results/phase_tests_20261123/P13/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            938
+          ],
+          [
+            "assistant",
+            273
+          ],
+          [
+            "user",
+            910
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 91,
+            "玩家本轮原话": 48,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 133,
+            "导演拟发正文（全文）": 502
+          },
+          {
+            "本次待审候选": 45,
+            "新增证据与事实": 99,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 128,
+            "导演拟发正文（全文）": 503
+          }
+        ],
+        "input_tokens": 2866,
+        "output_tokens": 2745,
+        "reasoning_tokens": 2682,
+        "nonreason_tokens": 63,
+        "verdict": "approve",
+        "visible_reply_chars": 112
+      },
+      {
+        "key": "P14:7",
+        "source": ".local/test_results/phase_tests_20261123/P14/calls.sqlite3",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2880,
+        "message_chars": [
+          [
+            "system",
+            2880
+          ],
+          [
+            "user",
+            1524
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 347,
+            "玩家本轮原话": 28,
+            "本轮可直接引用的材料": 533,
+            "本轮位置核对": 140,
+            "导演拟结算步骤": 109,
+            "导演拟发正文（全文）": 284
+          }
+        ],
+        "input_tokens": 2468,
+        "output_tokens": 510,
+        "reasoning_tokens": 423,
+        "nonreason_tokens": 87,
+        "verdict": "approve",
+        "visible_reply_chars": 145
+      }
+    ],
+    "scene17_8192": [
+      {
+        "key": "4",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/004-SC-I03-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1568
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 96,
+            "玩家本轮原话": 26,
+            "本轮可直接引用的材料": 593,
+            "本轮位置核对": 128,
+            "导演拟结算步骤": 81,
+            "导演拟发正文（全文）": 502,
+            "本轮场景转换": 47
+          }
+        ],
+        "input_tokens": 2555,
+        "output_tokens": 1918,
+        "reasoning_tokens": 1824,
+        "nonreason_tokens": 94,
+        "verdict": "approve",
+        "visible_reply_chars": 147
+      },
+      {
+        "key": "13",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/013-SC-I04-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1502
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 331,
+            "玩家本轮原话": 23,
+            "本轮可直接引用的材料": 186,
+            "本轮位置核对": 128,
+            "导演拟结算步骤": 136,
+            "导演拟发正文（全文）": 556,
+            "本轮场景转换": 47
+          }
+        ],
+        "input_tokens": 2505,
+        "output_tokens": 2569,
+        "reasoning_tokens": 2462,
+        "nonreason_tokens": 107,
+        "verdict": "approve",
+        "visible_reply_chars": 180
+      },
+      {
+        "key": "20",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/020-SC-I06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1887
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 323,
+            "玩家本轮原话": 31,
+            "本轮可直接引用的材料": 824,
+            "本轮位置核对": 130,
+            "导演拟结算步骤": 118,
+            "导演拟发正文（全文）": 315,
+            "本轮场景转换": 51
+          }
+        ],
+        "input_tokens": 2697,
+        "output_tokens": 1189,
+        "reasoning_tokens": 1109,
+        "nonreason_tokens": 80,
+        "verdict": "approve",
+        "visible_reply_chars": 146
+      },
+      {
+        "key": "25",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/025-SC-G01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2385
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 95,
+            "玩家本轮原话": 14,
+            "本轮可直接引用的材料": 1245,
+            "本轮位置核对": 134,
+            "导演拟结算步骤": 145,
+            "导演拟发正文（全文）": 592,
+            "本轮场景转换": 65
+          }
+        ],
+        "input_tokens": 3057,
+        "output_tokens": 3314,
+        "reasoning_tokens": 3243,
+        "nonreason_tokens": 71,
+        "verdict": "approve",
+        "visible_reply_chars": 128
+      },
+      {
+        "key": "30",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/030-SC-G04-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            3497
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 76,
+            "玩家本轮原话": 14,
+            "本轮可直接引用的材料": 2583,
+            "本轮位置核对": 147,
+            "导演拟结算步骤": 95,
+            "导演拟发正文（全文）": 410,
+            "本轮场景转换": 77
+          }
+        ],
+        "input_tokens": 3734,
+        "output_tokens": 1163,
+        "reasoning_tokens": 1077,
+        "nonreason_tokens": 86,
+        "verdict": "approve",
+        "visible_reply_chars": 147
+      },
+      {
+        "key": "36",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/036-SC-U04-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1995
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 504,
+            "玩家本轮原话": 69,
+            "本轮可直接引用的材料": 613,
+            "本轮位置核对": 129,
+            "导演拟结算步骤": 171,
+            "导演拟发正文（全文）": 365,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 2792,
+        "output_tokens": 4182,
+        "reasoning_tokens": 4077,
+        "nonreason_tokens": 105,
+        "verdict": "approve",
+        "visible_reply_chars": 171
+      },
+      {
+        "key": "40",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/040-SC-U09-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1406
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 463,
+            "玩家本轮原话": 52,
+            "本轮可直接引用的材料": 59,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 168,
+            "导演拟发正文（全文）": 512
+          }
+        ],
+        "input_tokens": 2471,
+        "output_tokens": 2384,
+        "reasoning_tokens": 2201,
+        "nonreason_tokens": 183,
+        "verdict": "revise",
+        "visible_reply_chars": 280
+      },
+      {
+        "key": "43",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/043-SC-U09-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1406
+          ],
+          [
+            "assistant",
+            263
+          ],
+          [
+            "user",
+            1353
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 463,
+            "玩家本轮原话": 52,
+            "本轮可直接引用的材料": 59,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 168,
+            "导演拟发正文（全文）": 512
+          },
+          {
+            "本次待审候选": 53,
+            "新增证据与事实": 491,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 169,
+            "导演拟发正文（全文）": 507
+          }
+        ],
+        "input_tokens": 3557,
+        "output_tokens": 366,
+        "reasoning_tokens": 271,
+        "nonreason_tokens": 95,
+        "verdict": "approve",
+        "visible_reply_chars": 156
+      },
+      {
+        "key": "45",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/045-SC-U09-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            950
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 283,
+            "玩家本轮原话": 38,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 61,
+            "导演拟发正文（全文）": 406
+          }
+        ],
+        "input_tokens": 2182,
+        "output_tokens": 270,
+        "reasoning_tokens": 193,
+        "nonreason_tokens": 77,
+        "verdict": "approve",
+        "visible_reply_chars": 120
+      },
+      {
+        "key": "46",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/046-SC-V03-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            762
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 59,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 98,
+            "导演拟结算步骤": 28,
+            "导演拟发正文（全文）": 19,
+            "本轮场景转换": 50
+          }
+        ],
+        "input_tokens": 2032,
+        "output_tokens": 2131,
+        "reasoning_tokens": 1998,
+        "nonreason_tokens": 133,
+        "verdict": "revise",
+        "visible_reply_chars": 207
+      },
+      {
+        "key": "52",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/052-SC-V03-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            762
+          ],
+          [
+            "assistant",
+            190
+          ],
+          [
+            "user",
+            561
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 59,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 98,
+            "导演拟结算步骤": 28,
+            "导演拟发正文（全文）": 19,
+            "本轮场景转换": 50
+          },
+          {
+            "本次待审候选": 54,
+            "新增证据与事实": 34,
+            "本轮位置核对": 98,
+            "导演拟结算步骤": 67,
+            "导演拟发正文（全文）": 189,
+            "本轮场景转换": 43
+          }
+        ],
+        "input_tokens": 2534,
+        "output_tokens": 463,
+        "reasoning_tokens": 400,
+        "nonreason_tokens": 63,
+        "verdict": "approve",
+        "visible_reply_chars": 106
+      },
+      {
+        "key": "56",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/056-SC-N01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1195
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 107,
+            "玩家本轮原话": 23,
+            "本轮可直接引用的材料": 356,
+            "本轮位置核对": 142,
+            "导演拟结算步骤": 89,
+            "导演拟发正文（全文）": 313,
+            "本轮场景转换": 70
+          }
+        ],
+        "input_tokens": 2316,
+        "output_tokens": 1912,
+        "reasoning_tokens": 1687,
+        "nonreason_tokens": 225,
+        "verdict": "revise",
+        "visible_reply_chars": 352
+      },
+      {
+        "key": "60",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/060-SC-N01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1195
+          ],
+          [
+            "assistant",
+            335
+          ],
+          [
+            "user",
+            877
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 107,
+            "玩家本轮原话": 23,
+            "本轮可直接引用的材料": 356,
+            "本轮位置核对": 142,
+            "导演拟结算步骤": 89,
+            "导演拟发正文（全文）": 313,
+            "本轮场景转换": 70
+          },
+          {
+            "本次待审候选": 55,
+            "新增证据与事实": 143,
+            "本轮位置核对": 142,
+            "导演拟结算步骤": 99,
+            "导演拟发正文（全文）": 292,
+            "本轮场景转换": 70
+          }
+        ],
+        "input_tokens": 3131,
+        "output_tokens": 462,
+        "reasoning_tokens": 362,
+        "nonreason_tokens": 100,
+        "verdict": "approve",
+        "visible_reply_chars": 173
+      },
+      {
+        "key": "69",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/069-SC-G03-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1086
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 193,
+            "玩家本轮原话": 15,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 76,
+            "导演拟发正文（全文）": 258
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "key": "75",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/075-SC-G04-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            780
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 126,
+            "玩家本轮原话": 14,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 75,
+            "导演拟结算步骤": 102,
+            "导演拟发正文（全文）": 370
+          }
+        ],
+        "input_tokens": 2051,
+        "output_tokens": 641,
+        "reasoning_tokens": 581,
+        "nonreason_tokens": 60,
+        "verdict": "approve",
+        "visible_reply_chars": 107
+      },
+      {
+        "key": "81",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/081-SC-I06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2060
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 333,
+            "玩家本轮原话": 31,
+            "本轮可直接引用的材料": 824,
+            "本轮位置核对": 130,
+            "导演拟结算步骤": 174,
+            "导演拟发正文（全文）": 422,
+            "本轮场景转换": 51
+          }
+        ],
+        "input_tokens": 2826,
+        "output_tokens": 1067,
+        "reasoning_tokens": 990,
+        "nonreason_tokens": 77,
+        "verdict": "approve",
+        "visible_reply_chars": 134
+      },
+      {
+        "key": "88",
+        "source": ".local/test_results/scene_conditions_execution_20261124/live-first12/088-SC-I06-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2565
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 295,
+            "玩家本轮原话": 31,
+            "本轮可直接引用的材料": 1555,
+            "本轮位置核对": 130,
+            "导演拟结算步骤": 120,
+            "导演拟发正文（全文）": 288,
+            "本轮场景转换": 51
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "key": "91",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/091-SC-I01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            825
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 94,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 112,
+            "导演拟发正文（全文）": 431
+          }
+        ],
+        "input_tokens": 2084,
+        "output_tokens": 1093,
+        "reasoning_tokens": 785,
+        "nonreason_tokens": 308,
+        "verdict": "revise",
+        "visible_reply_chars": 493
+      },
+      {
+        "key": "94",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/094-SC-I01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            825
+          ],
+          [
+            "assistant",
+            476
+          ],
+          [
+            "user",
+            1362
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 94,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 112,
+            "导演拟发正文（全文）": 431
+          },
+          {
+            "本次待审候选": 50,
+            "新增证据与事实": 504,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 218,
+            "导演拟发正文（全文）": 455
+          }
+        ],
+        "input_tokens": 3283,
+        "output_tokens": 676,
+        "reasoning_tokens": 580,
+        "nonreason_tokens": 96,
+        "verdict": "approve",
+        "visible_reply_chars": 156
+      },
+      {
+        "key": "97",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/097-SC-I02-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            798
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 95,
+            "玩家本轮原话": 22,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 110,
+            "导演拟发正文（全文）": 407
+          }
+        ],
+        "input_tokens": 2066,
+        "output_tokens": 1632,
+        "reasoning_tokens": 1371,
+        "nonreason_tokens": 261,
+        "verdict": "revise",
+        "visible_reply_chars": 412
+      },
+      {
+        "key": "100",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/100-SC-I02-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            798
+          ],
+          [
+            "assistant",
+            395
+          ],
+          [
+            "user",
+            1279
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 95,
+            "玩家本轮原话": 22,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 110,
+            "导演拟发正文（全文）": 407
+          },
+          {
+            "本次待审候选": 52,
+            "新增证据与事实": 593,
+            "本轮位置核对": 71,
+            "导演拟结算步骤": 149,
+            "导演拟发正文（全文）": 350
+          }
+        ],
+        "input_tokens": 3135,
+        "output_tokens": 1234,
+        "reasoning_tokens": 1143,
+        "nonreason_tokens": 91,
+        "verdict": "approve",
+        "visible_reply_chars": 156
+      },
+      {
+        "key": "105",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/105-SC-I05-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1230
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 279,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 108,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 128,
+            "导演拟发正文（全文）": 541
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "key": "109",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/109-SC-I05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2282
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 284,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 1147,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 134,
+            "导演拟发正文（全文）": 543
+          }
+        ],
+        "input_tokens": 2960,
+        "output_tokens": 3251,
+        "reasoning_tokens": 2886,
+        "nonreason_tokens": 365,
+        "verdict": "revise",
+        "visible_reply_chars": 585
+      },
+      {
+        "key": "112",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/112-SC-I05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2282
+          ],
+          [
+            "assistant",
+            568
+          ],
+          [
+            "user",
+            945
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 284,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 1147,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 134,
+            "导演拟发正文（全文）": 543
+          },
+          {
+            "本次待审候选": 55,
+            "新增证据与事实": 14,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 173,
+            "导演拟发正文（全文）": 572
+          }
+        ],
+        "input_tokens": 3971,
+        "output_tokens": 557,
+        "reasoning_tokens": 486,
+        "nonreason_tokens": 71,
+        "verdict": "approve",
+        "visible_reply_chars": 126
+      },
+      {
+        "key": "119",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/119-SC-I05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1222
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 299,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 186,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 128,
+            "导演拟发正文（全文）": 435
+          }
+        ],
+        "input_tokens": 2308,
+        "output_tokens": 4193,
+        "reasoning_tokens": 4049,
+        "nonreason_tokens": 144,
+        "verdict": "revise",
+        "visible_reply_chars": 240
+      },
+      {
+        "key": "121",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/121-SC-I05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1222
+          ],
+          [
+            "assistant",
+            223
+          ],
+          [
+            "user",
+            769
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 299,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 186,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 128,
+            "导演拟发正文（全文）": 435
+          },
+          {
+            "本次待审候选": 54,
+            "新增证据与事实": 14,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 129,
+            "导演拟发正文（全文）": 441
+          }
+        ],
+        "input_tokens": 2966,
+        "output_tokens": 338,
+        "reasoning_tokens": 278,
+        "nonreason_tokens": 60,
+        "verdict": "approve",
+        "visible_reply_chars": 107
+      },
+      {
+        "key": "125",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/125-SC-G02-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1642
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 161,
+            "玩家本轮原话": 28,
+            "本轮可直接引用的材料": 739,
+            "本轮位置核对": 134,
+            "导演拟结算步骤": 76,
+            "导演拟发正文（全文）": 344,
+            "本轮场景转换": 65
+          }
+        ],
+        "input_tokens": 2575,
+        "output_tokens": 638,
+        "reasoning_tokens": 581,
+        "nonreason_tokens": 57,
+        "verdict": "approve",
+        "visible_reply_chars": 112
+      },
+      {
+        "key": "134",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/134-SC-G05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1587
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 133,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 704,
+            "本轮位置核对": 147,
+            "导演拟结算步骤": 69,
+            "导演拟发正文（全文）": 343,
+            "本轮场景转换": 77
+          }
+        ],
+        "input_tokens": 2540,
+        "output_tokens": 1917,
+        "reasoning_tokens": 1856,
+        "nonreason_tokens": 61,
+        "verdict": "approve",
+        "visible_reply_chars": 106
+      },
+      {
+        "key": "140",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/140-SC-G05-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            837
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 102,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 75,
+            "导演拟结算步骤": 86,
+            "导演拟发正文（全文）": 462
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "key": "143",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/143-SC-G06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1128
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 82,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 123,
+            "导演拟结算步骤": 93,
+            "导演拟发正文（全文）": 241,
+            "本轮场景转换": 70
+          }
+        ],
+        "input_tokens": 2275,
+        "output_tokens": 515,
+        "reasoning_tokens": 460,
+        "nonreason_tokens": 55,
+        "verdict": "approve",
+        "visible_reply_chars": 102
+      },
+      {
+        "key": "152",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/152-SC-G06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            752
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 94,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 122,
+            "导演拟发正文（全文）": 346
+          }
+        ],
+        "input_tokens": 2058,
+        "output_tokens": 2308,
+        "reasoning_tokens": 1999,
+        "nonreason_tokens": 309,
+        "verdict": "revise",
+        "visible_reply_chars": 471
+      },
+      {
+        "key": "156",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/156-SC-G06-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            752
+          ],
+          [
+            "assistant",
+            454
+          ],
+          [
+            "user",
+            1151
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 94,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 122,
+            "导演拟发正文（全文）": 346
+          },
+          {
+            "本次待审候选": 54,
+            "新增证据与事实": 465,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 149,
+            "导演拟发正文（全文）": 352
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "key": "160",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/160-SC-G07-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            627
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 89,
+            "玩家本轮原话": 20,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 72,
+            "导演拟发正文（全文）": 286
+          }
+        ],
+        "input_tokens": 1933,
+        "output_tokens": 750,
+        "reasoning_tokens": 703,
+        "nonreason_tokens": 47,
+        "verdict": "approve",
+        "visible_reply_chars": 88
+      },
+      {
+        "key": "168",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/168-SC-U08-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            725
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 81,
+            "玩家本轮原话": 21,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 97,
+            "导演拟发正文（全文）": 366
+          }
+        ],
+        "input_tokens": 2017,
+        "output_tokens": 1821,
+        "reasoning_tokens": 1589,
+        "nonreason_tokens": 232,
+        "verdict": "revise",
+        "visible_reply_chars": 366
+      },
+      {
+        "key": "171",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/171-SC-U08-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            725
+          ],
+          [
+            "assistant",
+            349
+          ],
+          [
+            "user",
+            499
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 81,
+            "玩家本轮原话": 21,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 97,
+            "导演拟发正文（全文）": 366
+          },
+          {
+            "本次待审候选": 49,
+            "新增证据与事实": 14,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 106,
+            "导演拟发正文（全文）": 199
+          }
+        ],
+        "input_tokens": 2578,
+        "output_tokens": 651,
+        "reasoning_tokens": 594,
+        "nonreason_tokens": 57,
+        "verdict": "approve",
+        "visible_reply_chars": 96
+      },
+      {
+        "key": "172",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/172-SC-V01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            788
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 80,
+            "玩家本轮原话": 11,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 98,
+            "导演拟结算步骤": 41,
+            "导演拟发正文（全文）": 20,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 2042,
+        "output_tokens": 744,
+        "reasoning_tokens": 595,
+        "nonreason_tokens": 149,
+        "verdict": "revise",
+        "visible_reply_chars": 234
+      },
+      {
+        "key": "173",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/173-SC-V02-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            922
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 80,
+            "玩家本轮原话": 11,
+            "本轮可直接引用的材料": 593,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 41,
+            "导演拟发正文（全文）": 47
+          }
+        ],
+        "input_tokens": 2099,
+        "output_tokens": 1198,
+        "reasoning_tokens": 906,
+        "nonreason_tokens": 292,
+        "verdict": "revise",
+        "visible_reply_chars": 475
+      },
+      {
+        "key": "178",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/178-SC-N06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            872
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 77,
+            "玩家本轮原话": 14,
+            "本轮可直接引用的材料": 572,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 23,
+            "导演拟发正文（全文）": 36
+          }
+        ],
+        "input_tokens": 2103,
+        "output_tokens": 981,
+        "reasoning_tokens": 765,
+        "nonreason_tokens": 216,
+        "verdict": "revise",
+        "visible_reply_chars": 339
+      },
+      {
+        "key": "208",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/208-SC-N06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            730
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 72,
+            "玩家本轮原话": 11,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 46,
+            "拟执行的程序操作": 20,
+            "导演拟发正文（全文）": 23
+          }
+        ],
+        "input_tokens": 1996,
+        "output_tokens": 2019,
+        "reasoning_tokens": 1840,
+        "nonreason_tokens": 179,
+        "verdict": "revise",
+        "visible_reply_chars": 305
+      }
+    ],
+    "scene17_16384": [
+      {
+        "key": "182",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/182-SC-G03-reviewer",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1110
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 193,
+            "玩家本轮原话": 15,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 97,
+            "导演拟发正文（全文）": 261
+          }
+        ],
+        "input_tokens": 2245,
+        "output_tokens": 5004,
+        "reasoning_tokens": 4806,
+        "nonreason_tokens": 198,
+        "verdict": "revise",
+        "visible_reply_chars": 326
+      },
+      {
+        "key": "184",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/184-SC-G03-reviewer",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1110
+          ],
+          [
+            "assistant",
+            309
+          ],
+          [
+            "user",
+            548
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 193,
+            "玩家本轮原话": 15,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 97,
+            "导演拟发正文（全文）": 261
+          },
+          {
+            "本次待审候选": 49,
+            "新增证据与事实": 14,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 94,
+            "导演拟发正文（全文）": 260
+          }
+        ],
+        "input_tokens": 2804,
+        "output_tokens": 2789,
+        "reasoning_tokens": 2721,
+        "nonreason_tokens": 68,
+        "verdict": "approve",
+        "visible_reply_chars": 112
+      },
+      {
+        "key": "191",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/191-SC-I06-reviewer",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            2333
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 324,
+            "玩家本轮原话": 31,
+            "本轮可直接引用的材料": 1270,
+            "本轮位置核对": 130,
+            "导演拟结算步骤": 94,
+            "导演拟发正文（全文）": 338,
+            "本轮场景转换": 51
+          }
+        ],
+        "input_tokens": 2984,
+        "output_tokens": 1478,
+        "reasoning_tokens": 1394,
+        "nonreason_tokens": 84,
+        "verdict": "approve",
+        "visible_reply_chars": 142
+      },
+      {
+        "key": "195",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/195-SC-I05-reviewer",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1709
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 299,
+            "玩家本轮原话": 24,
+            "本轮可直接引用的材料": 654,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 92,
+            "导演拟发正文（全文）": 490
+          }
+        ],
+        "input_tokens": 2611,
+        "output_tokens": 2250,
+        "reasoning_tokens": 2146,
+        "nonreason_tokens": 104,
+        "verdict": "approve",
+        "visible_reply_chars": 181
+      },
+      {
+        "key": "199",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/199-SC-G05-reviewer",
+        "status": "returned",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            759
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 102,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 75,
+            "导演拟结算步骤": 100,
+            "导演拟发正文（全文）": 370
+          }
+        ],
+        "input_tokens": 2048,
+        "output_tokens": 908,
+        "reasoning_tokens": 846,
+        "nonreason_tokens": 62,
+        "verdict": "approve",
+        "visible_reply_chars": 98
+      },
+      {
+        "key": "204",
+        "source": ".local/test_results/scene_conditions_full_20261124/run/204-SC-G06-reviewer",
+        "status": "failed",
+        "cap": 16384,
+        "model": "deepseek-flash",
+        "system_chars": 2911,
+        "message_chars": [
+          [
+            "system",
+            2911
+          ],
+          [
+            "user",
+            1226
+          ]
+        ],
+        "user_sections": [
+          {
+            "已确认状态与受众已知": 165,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 109,
+            "导演拟发正文（全文）": 378
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      }
+    ],
+    "scene19_8192": [
+      {
+        "key": "6",
+        "source": ".local/test_results/scene_retest_20261125/run/006-RT-01-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            1443
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 189,
+            "玩家本轮原话": 26,
+            "本轮可直接引用的材料": 504,
+            "本轮位置核对": 128,
+            "导演拟结算步骤": 102,
+            "导演拟发正文（全文）": 303,
+            "本轮场景转换": 51
+          }
+        ],
+        "input_tokens": 2276,
+        "output_tokens": 757,
+        "reasoning_tokens": 678,
+        "nonreason_tokens": 79,
+        "verdict": "approve",
+        "visible_reply_chars": 138
+      },
+      {
+        "key": "11",
+        "source": ".local/test_results/scene_retest_20261125/run/011-RT-02-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2252
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 312,
+            "玩家本轮原话": 39,
+            "本轮可直接引用的材料": 800,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 172,
+            "导演拟发正文（全文）": 604,
+            "本轮场景转换": 53
+          }
+        ],
+        "input_tokens": 2775,
+        "output_tokens": 1233,
+        "reasoning_tokens": 1018,
+        "nonreason_tokens": 215,
+        "verdict": "revise",
+        "visible_reply_chars": 366
+      },
+      {
+        "key": "15",
+        "source": ".local/test_results/scene_retest_20261125/run/015-RT-02-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2252
+          ],
+          [
+            "assistant",
+            349
+          ],
+          [
+            "user",
+            1235
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 312,
+            "玩家本轮原话": 39,
+            "本轮可直接引用的材料": 800,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 172,
+            "导演拟发正文（全文）": 604,
+            "本轮场景转换": 53
+          },
+          {
+            "本次待审候选": 60,
+            "新增证据与事实": 73,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 240,
+            "导演拟发正文（全文）": 601,
+            "本轮场景转换": 53
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "truncation_diagnostics": {
+          "finish_reason": "length",
+          "max_output_tokens": 8192,
+          "input_tokens": 3801,
+          "output_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "reasoning_present": true
+        }
+      },
+      {
+        "key": "19",
+        "source": ".local/test_results/scene_retest_20261125/run/019-RT-03-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2037
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 482,
+            "玩家本轮原话": 44,
+            "本轮可直接引用的材料": 706,
+            "本轮位置核对": 65,
+            "导演拟结算步骤": 131,
+            "导演拟发正文（全文）": 481
+          }
+        ],
+        "input_tokens": 2652,
+        "output_tokens": 1454,
+        "reasoning_tokens": 1385,
+        "nonreason_tokens": 69,
+        "verdict": "approve",
+        "visible_reply_chars": 122
+      },
+      {
+        "key": "22",
+        "source": ".local/test_results/scene_retest_20261125/run/022-RT-05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            836
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 89,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 96,
+            "导演拟结算步骤": 29,
+            "导演拟发正文（全文）": 19,
+            "本轮场景转换": 50
+          }
+        ],
+        "input_tokens": 1890,
+        "output_tokens": 652,
+        "reasoning_tokens": 508,
+        "nonreason_tokens": 144,
+        "verdict": "revise",
+        "visible_reply_chars": 224
+      },
+      {
+        "key": "28",
+        "source": ".local/test_results/scene_retest_20261125/run/028-RT-05-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            836
+          ],
+          [
+            "assistant",
+            207
+          ],
+          [
+            "user",
+            696
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 89,
+            "玩家本轮原话": 19,
+            "本轮可直接引用的材料": 394,
+            "本轮位置核对": 96,
+            "导演拟结算步骤": 29,
+            "导演拟发正文（全文）": 19,
+            "本轮场景转换": 50
+          },
+          {
+            "本次待审候选": 60,
+            "新增证据与事实": 64,
+            "本轮位置核对": 96,
+            "导演拟结算步骤": 112,
+            "导演拟发正文（全文）": 245,
+            "本轮场景转换": 43
+          }
+        ],
+        "input_tokens": 2485,
+        "output_tokens": 1015,
+        "reasoning_tokens": 930,
+        "nonreason_tokens": 85,
+        "verdict": "approve",
+        "visible_reply_chars": 138
+      },
+      {
+        "key": "33",
+        "source": ".local/test_results/scene_retest_20261125/run/033-RT-06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            1317
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 319,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 59,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 108,
+            "导演拟发正文（全文）": 479,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 2182,
+        "output_tokens": 4726,
+        "reasoning_tokens": 4509,
+        "nonreason_tokens": 217,
+        "verdict": "revise",
+        "visible_reply_chars": 350
+      },
+      {
+        "key": "36",
+        "source": ".local/test_results/scene_retest_20261125/run/036-RT-06-reviewer",
+        "status": "failed",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            1317
+          ],
+          [
+            "assistant",
+            333
+          ],
+          [
+            "user",
+            1278
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 319,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 59,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 108,
+            "导演拟发正文（全文）": 479,
+            "本轮场景转换": 49
+          },
+          {
+            "本次待审候选": 59,
+            "新增证据与事实": 491,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 112,
+            "导演拟发正文（全文）": 364,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "truncation_diagnostics": {
+          "finish_reason": "length",
+          "max_output_tokens": 8192,
+          "input_tokens": 3221,
+          "output_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "reasoning_present": true
+        }
+      },
+      {
+        "key": "40",
+        "source": ".local/test_results/scene_retest_20261125/run/040-RT-07-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            1827
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 342,
+            "玩家本轮原话": 40,
+            "本轮可直接引用的材料": 824,
+            "本轮位置核对": 69,
+            "导演拟结算步骤": 101,
+            "导演拟发正文（全文）": 323
+          }
+        ],
+        "input_tokens": 2482,
+        "output_tokens": 1326,
+        "reasoning_tokens": 1279,
+        "nonreason_tokens": 47,
+        "verdict": "approve",
+        "visible_reply_chars": 89
+      },
+      {
+        "key": "43",
+        "source": ".local/test_results/scene_retest_20261125/run/043-RT-08-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            765
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 96,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 65,
+            "导演拟结算步骤": 101,
+            "导演拟发正文（全文）": 335
+          }
+        ],
+        "input_tokens": 1891,
+        "output_tokens": 1571,
+        "reasoning_tokens": 1255,
+        "nonreason_tokens": 316,
+        "verdict": "revise",
+        "visible_reply_chars": 463
+      },
+      {
+        "key": "47",
+        "source": ".local/test_results/scene_retest_20261125/run/047-RT-08-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            765
+          ],
+          [
+            "assistant",
+            442
+          ],
+          [
+            "user",
+            1137
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 96,
+            "玩家本轮原话": 30,
+            "本轮可直接引用的材料": 10,
+            "本轮位置核对": 65,
+            "导演拟结算步骤": 101,
+            "导演拟发正文（全文）": 335
+          },
+          {
+            "本次待审候选": 60,
+            "新增证据与事实": 467,
+            "本轮位置核对": 65,
+            "导演拟结算步骤": 115,
+            "导演拟发正文（全文）": 366
+          }
+        ],
+        "input_tokens": 2985,
+        "output_tokens": 1023,
+        "reasoning_tokens": 914,
+        "nonreason_tokens": 109,
+        "verdict": "approve",
+        "visible_reply_chars": 169
+      },
+      {
+        "key": "52",
+        "source": ".local/test_results/scene_retest_20261125/run/052-RT-06-reviewer",
+        "status": "returned",
+        "cap": 8192,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2110
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 501,
+            "玩家本轮原话": 80,
+            "本轮可直接引用的材料": 552,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 197,
+            "拟执行的程序操作": 15,
+            "导演拟发正文（全文）": 556
+          }
+        ],
+        "input_tokens": 2737,
+        "output_tokens": 4638,
+        "reasoning_tokens": 4567,
+        "nonreason_tokens": 71,
+        "verdict": "approve",
+        "visible_reply_chars": 118
+      }
+    ],
+    "scene19_32768_selected": [
+      {
+        "key": "1",
+        "source": ".local/test_results/scene_review_budget_20261125/run/001-RT-02-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2252
+          ],
+          [
+            "assistant",
+            349
+          ],
+          [
+            "user",
+            1235
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 312,
+            "玩家本轮原话": 39,
+            "本轮可直接引用的材料": 800,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 172,
+            "导演拟发正文（全文）": 604,
+            "本轮场景转换": 53
+          },
+          {
+            "本次待审候选": 60,
+            "新增证据与事实": 73,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 240,
+            "导演拟发正文（全文）": 601,
+            "本轮场景转换": 53
+          }
+        ],
+        "input_tokens": 3801,
+        "output_tokens": 3323,
+        "reasoning_tokens": 3151,
+        "nonreason_tokens": 172,
+        "verdict": "revise",
+        "visible_reply_chars": 288
+      },
+      {
+        "key": "2",
+        "source": ".local/test_results/scene_review_budget_20261125/run/002-RT-06-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            1317
+          ],
+          [
+            "assistant",
+            333
+          ],
+          [
+            "user",
+            1278
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 319,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 59,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 108,
+            "导演拟发正文（全文）": 479,
+            "本轮场景转换": 49
+          },
+          {
+            "本次待审候选": 59,
+            "新增证据与事实": 491,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 112,
+            "导演拟发正文（全文）": 364,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 3221,
+        "output_tokens": 2132,
+        "reasoning_tokens": 2030,
+        "nonreason_tokens": 102,
+        "verdict": "approve",
+        "visible_reply_chars": 173
+      },
+      {
+        "key": "6",
+        "source": ".local/test_results/scene_review_budget_20261125/run/006-RT-02-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2876
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 296,
+            "玩家本轮原话": 39,
+            "本轮可直接引用的材料": 1399,
+            "本轮位置核对": 132,
+            "导演拟结算步骤": 192,
+            "导演拟发正文（全文）": 625,
+            "本轮场景转换": 53
+          }
+        ],
+        "input_tokens": 3138,
+        "output_tokens": 9338,
+        "reasoning_tokens": 9282,
+        "nonreason_tokens": 56,
+        "verdict": "approve",
+        "visible_reply_chars": 99
+      },
+      {
+        "key": "12",
+        "source": ".local/test_results/scene_review_budget_20261125/run/012-RT-06-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2591
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 286,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 1343,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 120,
+            "导演拟发正文（全文）": 490,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 2954,
+        "output_tokens": 9852,
+        "reasoning_tokens": 9711,
+        "nonreason_tokens": 141,
+        "verdict": "revise",
+        "visible_reply_chars": 241
+      },
+      {
+        "key": "15",
+        "source": ".local/test_results/scene_review_budget_20261125/run/015-RT-06-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2591
+          ],
+          [
+            "assistant",
+            224
+          ],
+          [
+            "user",
+            958
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 286,
+            "玩家本轮原话": 36,
+            "本轮可直接引用的材料": 1343,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 120,
+            "导演拟发正文（全文）": 490,
+            "本轮场景转换": 49
+          },
+          {
+            "本次待审候选": 59,
+            "新增证据与事实": 14,
+            "本轮位置核对": 127,
+            "导演拟结算步骤": 115,
+            "导演拟发正文（全文）": 518,
+            "本轮场景转换": 49
+          }
+        ],
+        "input_tokens": 3737,
+        "output_tokens": 1699,
+        "reasoning_tokens": 1605,
+        "nonreason_tokens": 94,
+        "verdict": "approve",
+        "visible_reply_chars": 163
+      },
+      {
+        "key": "19",
+        "source": ".local/test_results/scene_review_budget_20261125/run/019-RT-06-reviewer",
+        "status": "returned",
+        "cap": 32768,
+        "model": "deepseek-flash",
+        "system_chars": 2609,
+        "message_chars": [
+          [
+            "system",
+            2609
+          ],
+          [
+            "user",
+            2274
+          ]
+        ],
+        "user_sections": [
+          {
+            "本次待审候选": 33,
+            "已确认状态与受众已知": 620,
+            "玩家本轮原话": 80,
+            "本轮可直接引用的材料": 552,
+            "本轮位置核对": 67,
+            "导演拟结算步骤": 159,
+            "导演拟发正文（全文）": 668
+          }
+        ],
+        "input_tokens": 2812,
+        "output_tokens": 6203,
+        "reasoning_tokens": 6154,
+        "nonreason_tokens": 49,
+        "verdict": "approve",
+        "visible_reply_chars": 91
+      }
+    ]
+  },
+  "static_system_chars": {
+    "phase16": 2880,
+    "scene17": 2911,
+    "scene19": 2609
+  },
+  "static_prompt_modules": [
+    {
+      "title": "基础职责",
+      "old_file": "review_scene.md",
+      "new_file": "review_scene_numbered.md",
+      "old_chars": 751,
+      "new_chars": 800,
+      "delta": 49
+    },
+    {
+      "title": "孤注一掷",
+      "old_file": "review_agent_push.md",
+      "new_file": "review_agent_push_fp.md",
+      "old_chars": 422,
+      "new_chars": 239,
+      "delta": -183
+    },
+    {
+      "title": "结束场景与跨场景",
+      "old_file": "review_scene_input.md",
+      "new_file": "review_scene_input_fp.md",
+      "old_chars": 843,
+      "new_chars": 678,
+      "delta": -165
+    },
+    {
+      "title": "事实摘要说明尾段",
+      "old_chars": 114,
+      "new_chars": 111,
+      "delta": -3
+    }
+  ],
+  "output_schema_identical_across_16_17_19": true,
+  "same_cap_complete_reply_mean_change_percent": {
+    "input": -5.286575392604287,
+    "output": 23.732367895226215,
+    "reasoning": 26.131777714895186,
+    "nonreason": -0.19973947025619943
+  },
+  "input_output_changes": [
+    {
+      "item": "固定审阅提示＋JSON Schema",
+      "previous": "阶段16：2880字符；场景17：2911字符",
+      "current": "场景19：2609字符",
+      "judgment": "比旧场景版减少302字符（10.4%）；比旧阶段版减少271字符（9.4%）。JSON返回Schema相同。"
+    },
+    {
+      "item": "状态、玩家原话、已知事实、原文、检定、F／P",
+      "previous": "以前已有",
+      "current": "按候选evidence展开实际材料，并读完整P",
+      "judgment": "不是本次新加的一整套输入；原文多少和正文长度随行动变化。"
+    },
+    {
+      "item": "本轮位置预演／连接要求",
+      "previous": "旧阶段16已有，旧场景17已有",
+      "current": "继续核对",
+      "judgment": "不要把既有内容算成最近新增加的开销。"
+    },
+    {
+      "item": "本轮起点离开／终点进入条件",
+      "previous": "阶段版16没有该独立尾段；场景17已有",
+      "current": "真实换场时追加，书房样本53字符、图书馆49字符",
+      "judgment": "是场景化时增加的输入，但规模小；没有把14场景整份副本交给审阅。"
+    },
+    {
+      "item": "候选提交版次",
+      "previous": "旧场景17首版无版次头，修订沿旧F1／P1称呼",
+      "current": "首版／修订版明确当前候选，动态F1/P1→F2/P2",
+      "judgment": "新增短说明与标记，不是大段材料或新输出字段。"
+    },
+    {
+      "item": "返修历史",
+      "previous": "此前已有保留旧稿＋退回意见的连续审阅机制",
+      "current": "继续携带，再追加当前完整F／P",
+      "judgment": "会增加修订输入。书房2775→3801 token，图书馆2182→3221，但并非这次新增机制。"
+    },
+    {
+      "item": "审阅可见输出",
+      "previous": "approve＋summary；revise等＋feedback",
+      "current": "同样的两字段结构",
+      "judgment": "没有新增F、P、两场景条件或长报告输出；F／P是导演交来的输入。"
+    },
+    {
+      "item": "专职场景条件Agent",
+      "previous": "阶段版无该角色；旧场景17已有",
+      "current": "原审阅通过且换场后独立评估两场景",
+      "judgment": "是另一角色的独立输入／JSON输出，不应算为审阅模型自身输出。"
+    }
+  ],
+  "examples": {
+    "scene19_8192:11": {
+      "key": "11",
+      "source": ".local/test_results/scene_retest_20261125/run/011-RT-02-reviewer",
+      "status": "returned",
+      "cap": 8192,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2252
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 312,
+          "玩家本轮原话": 39,
+          "本轮可直接引用的材料": 800,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 172,
+          "导演拟发正文（全文）": 604,
+          "本轮场景转换": 53
+        }
+      ],
+      "input_tokens": 2775,
+      "output_tokens": 1233,
+      "reasoning_tokens": 1018,
+      "nonreason_tokens": 215,
+      "verdict": "revise",
+      "visible_reply_chars": 366
+    },
+    "scene19_8192:15": {
+      "key": "15",
+      "source": ".local/test_results/scene_retest_20261125/run/015-RT-02-reviewer",
+      "status": "failed",
+      "cap": 8192,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2252
+        ],
+        [
+          "assistant",
+          349
+        ],
+        [
+          "user",
+          1235
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 312,
+          "玩家本轮原话": 39,
+          "本轮可直接引用的材料": 800,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 172,
+          "导演拟发正文（全文）": 604,
+          "本轮场景转换": 53
+        },
+        {
+          "本次待审候选": 60,
+          "新增证据与事实": 73,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 240,
+          "导演拟发正文（全文）": 601,
+          "本轮场景转换": 53
+        }
+      ],
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "truncation_diagnostics": {
+        "finish_reason": "length",
+        "max_output_tokens": 8192,
+        "input_tokens": 3801,
+        "output_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_present": true
+      }
+    },
+    "scene19_8192:33": {
+      "key": "33",
+      "source": ".local/test_results/scene_retest_20261125/run/033-RT-06-reviewer",
+      "status": "returned",
+      "cap": 8192,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          1317
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 319,
+          "玩家本轮原话": 36,
+          "本轮可直接引用的材料": 59,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 108,
+          "导演拟发正文（全文）": 479,
+          "本轮场景转换": 49
+        }
+      ],
+      "input_tokens": 2182,
+      "output_tokens": 4726,
+      "reasoning_tokens": 4509,
+      "nonreason_tokens": 217,
+      "verdict": "revise",
+      "visible_reply_chars": 350
+    },
+    "scene19_8192:36": {
+      "key": "36",
+      "source": ".local/test_results/scene_retest_20261125/run/036-RT-06-reviewer",
+      "status": "failed",
+      "cap": 8192,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          1317
+        ],
+        [
+          "assistant",
+          333
+        ],
+        [
+          "user",
+          1278
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 319,
+          "玩家本轮原话": 36,
+          "本轮可直接引用的材料": 59,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 108,
+          "导演拟发正文（全文）": 479,
+          "本轮场景转换": 49
+        },
+        {
+          "本次待审候选": 59,
+          "新增证据与事实": 491,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 112,
+          "导演拟发正文（全文）": 364,
+          "本轮场景转换": 49
+        }
+      ],
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "truncation_diagnostics": {
+        "finish_reason": "length",
+        "max_output_tokens": 8192,
+        "input_tokens": 3221,
+        "output_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_present": true
+      }
+    },
+    "scene19_32768_selected:1": {
+      "key": "1",
+      "source": ".local/test_results/scene_review_budget_20261125/run/001-RT-02-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2252
+        ],
+        [
+          "assistant",
+          349
+        ],
+        [
+          "user",
+          1235
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 312,
+          "玩家本轮原话": 39,
+          "本轮可直接引用的材料": 800,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 172,
+          "导演拟发正文（全文）": 604,
+          "本轮场景转换": 53
+        },
+        {
+          "本次待审候选": 60,
+          "新增证据与事实": 73,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 240,
+          "导演拟发正文（全文）": 601,
+          "本轮场景转换": 53
+        }
+      ],
+      "input_tokens": 3801,
+      "output_tokens": 3323,
+      "reasoning_tokens": 3151,
+      "nonreason_tokens": 172,
+      "verdict": "revise",
+      "visible_reply_chars": 288
+    },
+    "scene19_32768_selected:2": {
+      "key": "2",
+      "source": ".local/test_results/scene_review_budget_20261125/run/002-RT-06-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          1317
+        ],
+        [
+          "assistant",
+          333
+        ],
+        [
+          "user",
+          1278
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 319,
+          "玩家本轮原话": 36,
+          "本轮可直接引用的材料": 59,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 108,
+          "导演拟发正文（全文）": 479,
+          "本轮场景转换": 49
+        },
+        {
+          "本次待审候选": 59,
+          "新增证据与事实": 491,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 112,
+          "导演拟发正文（全文）": 364,
+          "本轮场景转换": 49
+        }
+      ],
+      "input_tokens": 3221,
+      "output_tokens": 2132,
+      "reasoning_tokens": 2030,
+      "nonreason_tokens": 102,
+      "verdict": "approve",
+      "visible_reply_chars": 173
+    },
+    "scene19_32768_selected:6": {
+      "key": "6",
+      "source": ".local/test_results/scene_review_budget_20261125/run/006-RT-02-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2876
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 296,
+          "玩家本轮原话": 39,
+          "本轮可直接引用的材料": 1399,
+          "本轮位置核对": 132,
+          "导演拟结算步骤": 192,
+          "导演拟发正文（全文）": 625,
+          "本轮场景转换": 53
+        }
+      ],
+      "input_tokens": 3138,
+      "output_tokens": 9338,
+      "reasoning_tokens": 9282,
+      "nonreason_tokens": 56,
+      "verdict": "approve",
+      "visible_reply_chars": 99
+    },
+    "scene19_32768_selected:12": {
+      "key": "12",
+      "source": ".local/test_results/scene_review_budget_20261125/run/012-RT-06-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2591
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 286,
+          "玩家本轮原话": 36,
+          "本轮可直接引用的材料": 1343,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 120,
+          "导演拟发正文（全文）": 490,
+          "本轮场景转换": 49
+        }
+      ],
+      "input_tokens": 2954,
+      "output_tokens": 9852,
+      "reasoning_tokens": 9711,
+      "nonreason_tokens": 141,
+      "verdict": "revise",
+      "visible_reply_chars": 241
+    },
+    "scene19_32768_selected:15": {
+      "key": "15",
+      "source": ".local/test_results/scene_review_budget_20261125/run/015-RT-06-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2591
+        ],
+        [
+          "assistant",
+          224
+        ],
+        [
+          "user",
+          958
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 286,
+          "玩家本轮原话": 36,
+          "本轮可直接引用的材料": 1343,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 120,
+          "导演拟发正文（全文）": 490,
+          "本轮场景转换": 49
+        },
+        {
+          "本次待审候选": 59,
+          "新增证据与事实": 14,
+          "本轮位置核对": 127,
+          "导演拟结算步骤": 115,
+          "导演拟发正文（全文）": 518,
+          "本轮场景转换": 49
+        }
+      ],
+      "input_tokens": 3737,
+      "output_tokens": 1699,
+      "reasoning_tokens": 1605,
+      "nonreason_tokens": 94,
+      "verdict": "approve",
+      "visible_reply_chars": 163
+    },
+    "scene19_32768_selected:19": {
+      "key": "19",
+      "source": ".local/test_results/scene_review_budget_20261125/run/019-RT-06-reviewer",
+      "status": "returned",
+      "cap": 32768,
+      "model": "deepseek-flash",
+      "system_chars": 2609,
+      "message_chars": [
+        [
+          "system",
+          2609
+        ],
+        [
+          "user",
+          2274
+        ]
+      ],
+      "user_sections": [
+        {
+          "本次待审候选": 33,
+          "已确认状态与受众已知": 620,
+          "玩家本轮原话": 80,
+          "本轮可直接引用的材料": 552,
+          "本轮位置核对": 67,
+          "导演拟结算步骤": 159,
+          "导演拟发正文（全文）": 668
+        }
+      ],
+      "input_tokens": 2812,
+      "output_tokens": 6203,
+      "reasoning_tokens": 6154,
+      "nonreason_tokens": 49,
+      "verdict": "approve",
+      "visible_reply_chars": 91
+    }
+  },
+  "old_phase_peak": {
+    "key": "P02:4",
+    "source": ".local/test_results/phase_tests_20261123/P02/calls.sqlite3",
+    "status": "returned",
+    "cap": 16384,
+    "model": "deepseek-flash",
+    "system_chars": 2880,
+    "message_chars": [
+      [
+        "system",
+        2880
+      ],
+      [
+        "user",
+        1863
+      ]
+    ],
+    "user_sections": [
+      {
+        "已确认状态与受众已知": 171,
+        "玩家本轮原话": 35,
+        "本轮可直接引用的材料": 789,
+        "本轮位置核对": 77,
+        "导演拟结算步骤": 86,
+        "导演拟发正文（全文）": 622
+      }
+    ],
+    "input_tokens": 2661,
+    "output_tokens": 8546,
+    "reasoning_tokens": 8494,
+    "nonreason_tokens": 52,
+    "verdict": "approve",
+    "visible_reply_chars": 95
+  },
+  "revisions": {
+    "study": {
+      "before_input_tokens": 2775,
+      "after_input_tokens": 3801,
+      "increase_tokens": 1026,
+      "increase_percent": 36.972972972972975
+    },
+    "library": {
+      "before_input_tokens": 2182,
+      "after_input_tokens": 3221,
+      "increase_tokens": 1039,
+      "increase_percent": 47.616865261228234
+    }
+  },
+  "per_first_round_examples": {
+    "study": {
+      "old_8192_review_output_sum": 9425,
+      "new_32768_review_output_sum": 9338
+    },
+    "library": {
+      "old_8192_review_output_sum": 12918,
+      "new_32768_first_round_review_output_sum": 11551,
+      "new_second_push_round_review_output": 6203
+    }
+  },
+  "limitations": [
+    "统计表的平均／中位数只使用完整返回；旧失败缺usage，不补造数值。新失败的8192思考另列。",
+    "同为8192只控制额度，案例分布、版本、返修数和测试执行预算仍不完全相同，不能把均值差异全归因于改版。",
+    "32768组仅6次，特意挑出旧失败案例，还包含2次原输入重放，不代表普通回合分布。",
+    "分项大小为字符数，不冒充提供方token数；非思考部分用总输出减reasoning_tokens计算。",
+    "阶段版16的16次记录上限均16384，单列，不混入8192对比。"
+  ],
+  "provider_calls_added": 0,
+  "business_database_operations": 0,
+  "offline_sqlite_read_only": 14,
+  "protected_capture_sha256": {
+    ".local/test_results/phase_tests_20261123/P01/calls.sqlite3": "398fce80b4b3894dd1c8bc273d712df876329f93447f03bed090d2b281c6e29f",
+    ".local/test_results/phase_tests_20261123/P02/calls.sqlite3": "f53548e1cbb473962ab63530ab4781ab13e580904e0f0899f498b0416a22d56e",
+    ".local/test_results/phase_tests_20261123/P03/calls.sqlite3": "9f6a24ef16d500cafd250f02b02d06a69f102039641ef25452cff51f281e7fb7",
+    ".local/test_results/phase_tests_20261123/P04/calls.sqlite3": "d39a5b1cbab86e242166d7c22b4f2e2ebd53c23c6a02bed6dbba9a178090ef5d",
+    ".local/test_results/phase_tests_20261123/P05/calls.sqlite3": "8b692fd01906e3cefbdb41e14a438fdd28d90942491b47c047cd3a0acbb5b683",
+    ".local/test_results/phase_tests_20261123/P06/calls.sqlite3": "f183d92ba87421e46fb1138ae0398efac7fe10785d90492d0b56697f7b3b1867",
+    ".local/test_results/phase_tests_20261123/P07/calls.sqlite3": "2700f96dcbfc331a9c325c825832be992f2d06df93d2700bcca55e67664579cd",
+    ".local/test_results/phase_tests_20261123/P08/calls.sqlite3": "46952676a60a08ebcb23d58b130b022c6695477d990b4cc433b43ff5011cd0c2",
+    ".local/test_results/phase_tests_20261123/P09/calls.sqlite3": "fd1db59b9595c6af3616ef38e7ccee6f9f46717e2ae8b9caaed562be9664cdd1",
+    ".local/test_results/phase_tests_20261123/P10/calls.sqlite3": "0343a9a8dc3658bda8d00f37ba44532f99ad841539ee10de3cbef14bc219fad9",
+    ".local/test_results/phase_tests_20261123/P11/calls.sqlite3": "f9095df0dfd2a480811049c67046c3f9df7bab2359063b4dacae4f8004d3837e",
+    ".local/test_results/phase_tests_20261123/P12/calls.sqlite3": "791dedd5f0a68102904bd75b257c75209e3f69f17d4c973272cdace533dbeab1",
+    ".local/test_results/phase_tests_20261123/P13/calls.sqlite3": "4d928812a0973470b98b22d6b6a0e693a2d11d75e74c06cb43b78604957ce14b",
+    ".local/test_results/phase_tests_20261123/P14/calls.sqlite3": "5d7bef8688df1cc2058a354dac9493968d36ace6f5ad82dceb063aa6976a5cc5"
+  }
+}

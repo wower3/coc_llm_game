@@ -1,0 +1,39 @@
+{
+  "verification": "D001_owned_loopback_HTTP_SSE_and_client_ack",
+  "storage": "transactional_memory_fixture",
+  "network": "actual_127.0.0.1_ephemeral_server_and_httpx_client",
+  "provider_calls": 0,
+  "production_database_calls": 0,
+  "human_read_confirmed": false,
+  "production_deployment_verified": false,
+  "http_response_statuses": [
+    200,
+    200,
+    200,
+    200,
+    403,
+    202,
+    200,
+    200,
+    200
+  ],
+  "publication_before": "queued",
+  "publication_after_read": "waiting",
+  "publication_after_client_ack": "succeeded",
+  "stable_message_id": true,
+  "exact_approved_text": true,
+  "sse_resume_did_not_repeat_message": true,
+  "duplicate_ack_idempotent": true,
+  "outbox_messages": 1,
+  "director_blocked_before_ack": true,
+  "director_claimable_after_ack": true,
+  "approved_text_sha256": "0cdc67832fea566d2f3bdaf46a312707ed0c607b1212f4cba7c33d7718dade9b",
+  "source_sha256": {
+    "tests/test_feed_loopback.py": "555171d3663c97f4cc8392a738b95c69f7b1b283b65a58391aab26e5dd8b2c4e",
+    "src_test/service/feed_source.py": "3be3f6747c3a66551f17d95320d47883166bb11821b7cae30176da9396c5f578",
+    "src_test/service/feed_service.py": "28f982c784fc6098c7f5f69b077f5911a346720b206ffd409b0f27d3733ac989",
+    "src_test/domain/game/feed.py": "72e5900c6b620d4708658de55a1d415e1c8d6a78411ced26074a1f1bc18984b6",
+    "src_test/adapter/api/runtime_app.py": "7840cd05804884d98e820cb1666ed994eaad836161159d0c00978e7686602b6b"
+  },
+  "private_evidence_sha256": "18f8a4ebdf4311789b8fab7e9cb3b1b16135978657b1efe5228c0acd4d556d52"
+}

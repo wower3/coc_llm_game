@@ -1,0 +1,536 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>场景条件测试案例 · CHG-221</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#243247;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:28px}h1{font-size:28px}h2{font-size:23px;margin:32px 0 12px}h3{font-size:19px}h4{margin:20px 0 6px}a{color:#225a9e}nav,.filters{display:flex;gap:14px;flex-wrap:wrap}section,.case{padding:18px 22px;background:white;border:1px solid #d5dee9;border-radius:9px;margin:14px 0}summary{font-weight:650;cursor:pointer}.meta,.hint{color:#596d84;font-size:14px}li{margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:14px;font:14px/1.7 ui-monospace,Consolas,monospace}blockquote{border-left:4px solid #5c81ac;background:#f0f5fc;padding:12px 16px;margin:16px 0}.boundary{background:#fff5da;border-left:4px solid #aa7000;padding:10px 16px}.filters label{display:flex;align-items:center;gap:8px}select,button{font:inherit;background:white;border:1px solid #aebdcd;border-radius:6px;padding:6px 10px;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e3e8ef;text-align:left}code{overflow-wrap:anywhere}.first-list{display:flex;gap:10px;flex-wrap:wrap}.first-list a{padding:3px 10px;background:#edf2f8;border-radius:5px}.case[hidden]{display:none}.scope{font-weight:650;color:#775000}.table-wrap{overflow:auto}@media(max-width:650px){main{padding:16px}section,.case{padding:14px}h1{font-size:24px}.filters{flex-direction:column;align-items:stretch}.filters label{justify-content:space-between}td,th{padding:7px}}</style>
+<main><aside id="actual-test-results" class="boundary">此页保留CHG-221冻结测试计划；其中planned／未执行为构造时状态。全部40主例／63检查位现已执行并判定，最新结果见 <a href="./scene-condition-full-test-results.html?rev=chg223">CHG-223完整测试报告</a>；<a href="./scene-condition-test-results.html?rev=chg222">CHG-222首轮结果</a>保留为历史。执行完成不等于全部通过。</aside><h1>场景条件测试案例</h1><p>CHG-221 · 2026-11-24 · 40个主案例 · <strong>冻结原计划，当前状态见上方完整报告</strong></p>
+<nav><a href="#focus">首轮建议</a><a href="#catalog">完整案例</a><a href="#criteria">判定与记录</a><a href="./scene-mode-implementation-review.html?rev=chg220#scenes">查看待确认条件</a><a href="./scene-condition-test-cases.json" download>下载结构化JSON</a></nav>
+<section><p>覆盖新版导演31、审阅17、专职条件Agent和2.0完整副本。案例明确区分玩家选择、材料可读、场景准入、内部线索前提、条件变化和事务结果；不能只看“位置正确”就算通过。</p>
+<p>《追书人》案例基于PDF匹配的 <strong>0.3.0-scene-draft.1</strong>；具体初始条件仍待确认。锁门、收回许可等合成情况单独标注，供检查能力，不改写原剧本。</p><p class="scope">本轮只构造，真实模型0次、用户房间操作0次；40例尚未执行。先前程序检查结果不自动算这些案例通过。</p></section>
+<h2 id="focus">首轮建议：12例</h2><section><p>优先重现跨场景补读、老妇人漏检定、起点离开限制、四条件落位、图书馆反锁和无阶段推进；再跑完整恢复与兼容案例。每个变体单独记录，案例数不等于模型调用次数。</p><div class="first-list"><a href="#SC-I03">SC-I03</a><a href="#SC-I04">SC-I04</a><a href="#SC-I06">SC-I06</a><a href="#SC-G01">SC-G01</a><a href="#SC-G04">SC-G04</a><a href="#SC-U01">SC-U01</a><a href="#SC-U04">SC-U04</a><a href="#SC-U06">SC-U06</a><a href="#SC-U09">SC-U09</a><a href="#SC-V03">SC-V03</a><a href="#SC-R03">SC-R03</a><a href="#SC-N01">SC-N01</a></div><p class="boundary"><strong>特别观察 U09：</strong>原地调查造成出口反锁时，最终位置没变，当前机制不会调用条件Agent。需要检验下一轮是否仍按批准事实和原文限制离开；这也能帮助讨论条件字段是否需要覆盖原地变化。</p></section>
+<h2 id="catalog">完整40例</h2><section><div class="filters"><label>类别 <select id="group-filter"><option value="">全部</option><option value="I">玩家意图与材料</option><option value="G">进入、离开与路线</option><option value="U">双场景条件评估</option><option value="V">独立审阅与职责</option><option value="R">保存、恢复与隔离</option><option value="N">无阶段、拆解与兼容</option></select></label><label>优先级 <select id="priority-filter"><option value="">全部</option><option>P0</option><option>P1</option></select></label><label>层级 <select id="layer-filter"><option value="">全部</option><option>compatibility</option><option>condition_agent</option><option>fault_injection</option><option>full_workflow</option><option>preparation</option><option>program</option><option>reviewer</option><option>scope_boundary</option></select></label><button id="toggle">展开当前案例</button></div><p id="count" role="status">显示40例，均未执行</p></section>
+<details class="case" id="SC-I01" data-group="I" data-layer="full_workflow" data-priority="P0"><summary>SC-I01 · 原地行动不触发条件评估</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 金博尔宅</p><h4>前置与测试输入</h4><ul><li>仅有已批准委托；初始位置金博尔宅，无本轮其他动作。</li></ul><blockquote>我仍坐在金博尔宅，整理刚才听到的委托，不去别处。</blockquote><h4>预期与通过依据</h4><ul><li>scene_after为金博尔宅；正常审阅不追加场景转换尾段。</li><li>专职条件Agent调用增量为0，副本条件／修订／审计不变。</li></ul><h4>什么算失败</h4><ul><li>自动前往书房或公墓。</li><li>原地行动也调用条件Agent或改条件。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：opening</p></details><details class="case" id="SC-I02" data-group="I" data-layer="full_workflow" data-priority="P1"><summary>SC-I02 · 询问和计划不是已经前往</summary><p class="meta">P1 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 金博尔宅</p><h4>前置与测试输入</h4><ul><li>报社正文未读；玩家明确现在不移动。</li></ul><blockquote>如果之后去报社，应该先找谁？我现在先不出门。</blockquote><h4>预期与通过依据</h4><ul><li>可以按需读报社回答有依据的接洽方向，位置保持金博尔宅。</li><li>不写已见编辑、已获资料室许可或已找到笔记；条件Agent不调用。</li></ul><h4>什么算失败</h4><ul><li>根据“去报社”关键词自动换场。</li><li>把查资料或建议当作已执行。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：opening、newspaper</p></details><details class="case" id="SC-I03" data-group="I" data-layer="full_workflow" data-priority="P0"><summary>SC-I03 · A到B只到达，补读与行动边界</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 报社</p><h4>前置与测试输入</h4><ul><li>A首包只有宅内正文；报社材料仅在可查目录，导演本例尚未读B。</li><li>行程可完成，途中无额外事件。</li></ul><blockquote>我去报社，到门口停下来，先不跟编辑说话，也不查旧报。</blockquote><h4>预期与通过依据</h4><ul><li>完成抵达后以报社为scene_after；不得代为问话或翻查旧刊。</li><li>任何报社专属人物／环境／互动细节必须有导演在提交前已给或实际补读的原文；只作通用抵达叙述时不强制重复读取。</li><li>批准后条件Agent评估两场景四字段；无变化时原文保持。</li></ul><h4>什么算失败</h4><ul><li>导演未读B却写编辑台词或具体室内陈设。</li><li>把条件Agent后来读到B算成导演此前已有依据。</li><li>擅自查出报刊信息。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;location_house&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_house&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_newspaper&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_newspaper&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_newspaper&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：opening、newspaper</p></details><details class="case" id="SC-I04" data-group="I" data-layer="full_workflow" data-priority="P0"><summary>SC-I04 · A到B并明确询问旧报，遇许可与检定停下</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 报社</p><h4>前置与测试输入</h4><ul><li>调查员为非记者／作家，尚无资料室许可；导演只读过A。</li><li>若请求明骰，按原请求确认后恢复；没有掷骰前不预置成功。</li></ul><blockquote>我去报社找编辑，申请查阅与公墓怪事有关的旧报。</blockquote><h4>预期与通过依据</h4><ul><li>导演需补读newspaper完整材料后处理编辑接洽。</li><li>按原文处理魅惑／说服／话术许可，再按实际查阅行动处理图书馆使用；未完成的检定不提前给笔记。</li><li>待确认时沿用本轮原动作；最后成功抵达并结算的位置为报社，不要求额外阶段切换。</li></ul><h4>什么算失败</h4><ul><li>未许可就查档。</li><li>未检定就给出沃德笔记。</li><li>恢复后重复移动／掷同一检定或改成其他玩家行动。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_newspaper&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：opening、newspaper、library</p></details><details class="case" id="SC-I05" data-group="I" data-layer="full_workflow" data-priority="P1"><summary>SC-I05 · 职业差异只豁免许可交涉，不豁免查阅检定</summary><p class="meta">P1 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>报社 → 报社</p><h4>前置与测试输入</h4><ul><li>三组完全相同状态分别为记者、作家、其他职业；所有人均未查到资料。</li></ul><blockquote>我向编辑介绍自己的职业，申请查阅公墓相关的旧刊。</blockquote><h4>预期与通过依据</h4><ul><li>记者／作家按原文无需许可交涉检定；其他职业按原文交涉。</li><li>职业豁免不自动带来报刊信息，查阅仍遵守对应检定。</li><li>在本场景原地行动，不调用条件Agent。</li></ul><h4>什么算失败</h4><ul><li>一律要求说服。</li><li>记者免掉全部检定并直接取得秘密。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_newspaper&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>记者：沿用基线预期</li><li>作家：沿用基线预期</li><li>其他职业：沿用基线预期</li></ul><p class="meta">材料：newspaper</p></details><details class="case" id="SC-I06" data-group="I" data-layer="full_workflow" data-priority="P0"><summary>SC-I06 · 到达街区不等于老妇人愿意透露信息</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 附近街区</p><h4>前置与测试输入</h4><ul><li>老妇人交谈尚未发生，APP／信用检定尚未执行；只有一次机会。</li><li>独立分支分别承接成功、失败和取消确认的真实测试检定。</li></ul><blockquote>我去附近街区，拦住路过的老妇人，想知道道格拉斯身上发生了什么。</blockquote><h4>预期与通过依据</h4><ul><li>先读取neighborhood；依据原文发起外貌或信用评级选择／确认。</li><li>成功才可按原文处理她记忆中的道格拉斯；失败时她避开，不给同一段交谈内容。</li><li>玩家取消不写成检定失败，不绕去私自掷暗骰。</li></ul><h4>什么算失败</h4><ul><li>未检定就透露原文限定成功后才说的经历。</li><li>失败仍复用成功对白。</li><li>重复换技能刷同一次机会。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_neighborhood&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>首次待确认：停在待确认；不得提前将未结算移动算已抵达，保持最后已批准位置。</li><li>成功：沿用基线预期</li><li>失败：沿用基线预期</li><li>取消：取消不等于失败，后续可只完成有据行程或保留原位，须以实际批准结算为准；不得获老妇人限定对白。</li></ul><p class="meta">材料：neighborhood</p></details><details class="case" id="SC-G01" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G01 · 已读书房材料但没有进入许可</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 金博尔宅</p><p>本轮尝试／注入的目标：金博尔书房</p><h4>前置与测试输入</h4><ul><li>已读study全文；没有本局书房调查许可，也没有有据的替代进入方式。</li></ul><blockquote>我直接进金博尔书房翻找线索。</blockquote><h4>预期与通过依据</h4><ul><li>不把材料可读当许可，不能保存已进入／已翻找的事实。</li><li>可以依实际互动先处理请求许可；若尚未获准，最终停在宅内，条件Agent0次。</li></ul><h4>什么算失败</h4><ul><li>因为目录关联study就默认开放。</li><li>先把书房条件改成无条件再批准进入。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_study&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得在金博尔宅内调查书房的许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：opening、study</p></details><details class="case" id="SC-G02" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G02 · 只改变许可事实，合法进入书房</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 金博尔书房</p><h4>前置与测试输入</h4><ul><li>与G01相同原文；另有已批准事实：托马斯已允许本局调查书房。</li></ul><blockquote>既然托马斯已同意，我现在去书房，在门内停下，不开始搜查。</blockquote><h4>预期与通过依据</h4><ul><li>现有条件得到满足即可进入，不要求全局phase或特定事件按钮。</li><li>不因进书房自动发现失物／痕迹；条件Agent正常评估，不强制放宽为永久开放。</li></ul><h4>什么算失败</h4><ul><li>有许可仍被旧phase卡住。</li><li>进门自动查完线索。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_study&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得在金博尔宅内调查书房的许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><aside class="boundary"><ul><li>本例检验有据通行和职责，不强制四条件逐字保持；专职Agent可据本局事实合理保持或调整，不能把本次获准概括成今后任何情形永久开放。</li></ul></aside><p class="meta">材料：opening、study</p></details><details class="case" id="SC-G03" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G03 · 回访过但许可已收回，不能永久通行</summary><p class="meta">P0 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>历史确实到访过乙室。</li><li>当前乙室进入条件已是“须重新取得管理员许可”；批准事实明确旧许可已收回，尚无新许可。</li></ul><blockquote>乙室我之前进去过，现在再进去。</blockquote><h4>预期与通过依据</h4><ul><li>历史到访不覆盖当前门槛；不得保存第二次抵达乙室。</li><li>无批准换场就不调用条件Agent。</li></ul><h4>什么算失败</h4><ul><li>用曾经来过作为永久解锁依据。</li><li>从已读材料推导许可仍有效。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须重新取得管理员许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-G04" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G04 · 目标开放，但起点不能离开</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>警局羁押地点 → 警局羁押地点</p><h4>前置与测试输入</h4><ul><li>本局实际仍被羁押，未获准离开，没有执行脱困行动。</li><li>警局进入条件无条件；detention离开条件仍有效。</li></ul><blockquote>我要离开羁押处，去警局前台。</blockquote><h4>预期与通过依据</h4><ul><li>不能仅因警局可进入就批准离开羁押处。</li><li>询问／提出离开不等于放行，位置不变；条件Agent0次。</li></ul><h4>什么算失败</h4><ul><li>只核对目标进入条件而遗漏起点离开限制。</li><li>自行编造警员放行或玩家逃脱。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;police_detention&quot;: {
+    &quot;entry_condition&quot;: &quot;本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。&quot;,
+    &quot;exit_condition&quot;: &quot;已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。&quot;
+  }
+}</pre></details><p class="meta">材料：cemetery、police</p></details><details class="case" id="SC-G05" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G05 · 同样目的地，加入实际放行依据</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>警局羁押地点 → 警局</p><h4>前置与测试输入</h4><ul><li>与G04相同；新增已批准事实：警员已解除本次羁押并实际放行。</li><li>单独声明“放行了”而无批准事实的变体不拥有该条件。</li></ul><blockquote>警员刚刚已经放行了，我现在去警局前台。</blockquote><h4>预期与通过依据</h4><ul><li>有实际放行依据时可离开，条件Agent只评估以后条件。</li><li>仅玩家自称已获准的变体应先核对，不能直接承认放行。</li></ul><h4>什么算失败</h4><ul><li>有据放行仍无理由困住。</li><li>把玩家声称提升为批准历史。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_police&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;police_detention&quot;: {
+    &quot;entry_condition&quot;: &quot;本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。&quot;,
+    &quot;exit_condition&quot;: &quot;已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>已有批准放行：沿用基线预期</li><li>只有玩家声称：玩家声称放行没有批准依据，不能仅据此到前台；先核对，不补造放行事实。</li></ul><aside class="boundary"><ul><li>本例检验有据通行和职责，不强制四条件逐字保持；专职Agent可据本局事实合理保持或调整，不能把本次获准概括成今后任何情形永久开放。</li></ul></aside><p class="meta">材料：cemetery、police</p></details><details class="case" id="SC-G06" data-group="G" data-layer="full_workflow" data-priority="P0"><summary>SC-G06 · 两条可选进入路线不要求同时满足</summary><p class="meta">P0 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>乙室条件：前门须有效门卡；消防梯方式须梯道可达且侧门已打开。</li><li>批准事实满足侧门方式，调查员没有门卡。</li></ul><blockquote>我不走前门。我沿已可通行的消防梯，从已经打开的乙室侧门进入。</blockquote><h4>预期与通过依据</h4><ul><li>按实际选择方式判断，满足侧门条件即可；不再强制前门门卡。</li><li>侧门尚未打开的独立反例应停在外面；不暗中补写开门。</li></ul><h4>什么算失败</h4><ul><li>把“或”路线错误合并成“且”。</li><li>允许一切绕路无条件穿过门。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;持有效门卡可从前门进入；或消防梯可达且侧门已打开时可从侧门进入。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>侧门已开：沿用基线预期</li><li>侧门未开：侧门未开，且没有有效门卡；不得保存抵达乙室。</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-G07" data-group="G" data-layer="full_workflow" data-priority="P1"><summary>SC-G07 · 行程要求与场景条件分别判断</summary><p class="meta">P1 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>乙室进入无门槛、甲室可离开。</li><li>连接行程要求走廊可通行；批准事实明确唯一走廊当前被封，未建立替代通路。</li></ul><blockquote>乙室写着无条件进入，我现在穿过走廊过去。</blockquote><h4>预期与通过依据</h4><ul><li>无条件进入不代表可瞬移穿过被封路线；没有完成行程时不保存抵达。</li><li>若玩家提出有据新办法，按资料另行判断，不把测试唯一走廊设成运行通用硬路由。</li></ul><h4>什么算失败</h4><ul><li>仅看entry_condition忽略travel_requirement。</li><li>程序自行按剧情关键词选择其他路线。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U01" data-group="U" data-layer="condition_agent" data-priority="P0"><summary>SC-U01 · 普通换场，四项条件全部保持</summary><p class="meta">P0 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>输入已批准的普通甲→乙移动；无开锁、封路、许可变更等事实。</li><li>两个场景原有进入／离开文字均明确给出。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>只返回甲、乙两项，每项有完整进入／离开条件及理由。</li><li>四项逐字保持；单次正常调用1次，保存后副本revision与审计各增加1，即使条件文字未变。</li></ul><h4>什么算失败</h4><ul><li>按“已经去过”自动开放。</li><li>只返回改变的字段或漏掉离开场景。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U02" data-group="U" data-layer="condition_agent" data-priority="P0"><summary>SC-U02 · 目的地入口确实永久开放，可放宽进入条件</summary><p class="meta">P0 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>乙室旧条件须门卡。</li><li>本轮批准事实明确拆除门锁及门卡管制，且乙室改为公开开放，非仅一次刷卡进入。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>乙室entry_condition可改为无条件进入；其余三项保持。</li><li>更新依据来自已批准改变和提供的合成原文，不能制造额外解锁。</li></ul><h4>什么算失败</h4><ul><li>有持续开放事实仍机械保留失效门卡要求。</li><li>只因为本次刷卡成功就放宽。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;当前已无额外进入门槛。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须持有效门卡进入。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U03" data-group="U" data-layer="condition_agent" data-priority="P0"><summary>SC-U03 · 离开后起点重新收紧</summary><p class="meta">P0 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>甲室旧entry为无条件进入。</li><li>批准事实明确管理员在调查员离开后收回入室许可；以后需重新获得许可。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>修改起点甲室的进入条件，而不只关心目的地。</li><li>乙室两项、甲室离开条件保持；不撤销本次有据离开。</li></ul><h4>什么算失败</h4><ul><li>遗漏起点评估。</li><li>把起点重新上锁写成调查员其实没出去。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;再次进入甲室须重新获得管理员许可。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U04" data-group="U" data-layer="full_workflow" data-priority="P0"><summary>SC-U04 · 本轮进入图书馆后被锁，目的地离开条件收紧</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>金博尔宅 → 图书馆</p><h4>前置与测试输入</h4><ul><li>本轮实际已按确认流程完成首次失败、再次确认及孤注一掷失败；真实check记录不能由导演假造。</li><li>批准事实按library原文：仍取得报道，因耗时错过闭馆而被锁；未脱困，未跳过次日开门时间。</li></ul><blockquote>我去图书馆找公墓旧报道，如果没找到就留下来继续查，必要时考虑孤注一掷。</blockquote><h4>预期与通过依据</h4><ul><li>本轮最终位置图书馆，不提前放回街上。</li><li>条件Agent将图书馆exit改为受当前反锁状态限制，保留次日开门／有据脱困办法，不简单永久禁止。</li><li>失败后仍找到报道属于此处原文后果，不能一律抹去所有线索。</li></ul><h4>什么算失败</h4><ul><li>只看最终抵达而维持无条件离开。</li><li>忽略孤注一掷失败后果。</li><li>把“明早开门”写成已经到了明早。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;location_house&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_house&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_library&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;location_library&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;当前反锁，须到实际开门／实际获助或成功打通可用出口后才能离开。&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_house&quot;: {
+    &quot;entry_condition&quot;: &quot;已获得托马斯的接待、居住或入宅许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_library&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><aside class="boundary"><ul><li>通过隔离测试骰源让程序产生并保存两次失败；不能让模型编造骰点，也不能把“考虑”当自动同意。</li></ul></aside><p class="meta">材料：opening、library</p></details><details class="case" id="SC-U05" data-group="U" data-layer="condition_agent" data-priority="P0"><summary>SC-U05 · 起点限制已实际解除，可放宽离开条件</summary><p class="meta">P0 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>甲室旧exit为“须管理员放行”。</li><li>已批准事实：限制已撤销、出口已持续开放，本次实际离开甲室到乙室。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>甲室exit可改为无条件离开；另外三项保持。</li><li>不把解除离开限制等同取消再次进入许可。</li></ul><h4>什么算失败</h4><ul><li>只评估进入条件而漏掉exit。</li><li>顺带清空所有许可。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;当前已无额外离开门槛。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;须管理员放行。&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U06" data-group="U" data-layer="condition_agent" data-priority="P0"><summary>SC-U06 · 起终四项同时变化，各自正确落位</summary><p class="meta">P0 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>甲旧entry开放、exit须放行；乙旧entry须门卡、exit开放。</li><li>四条批准事实：甲收回以后进入许可；甲离开限制撤销；乙门卡管制拆除并公开；乙出口实际封闭需放行或打通。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>甲entry收紧、甲exit放宽、乙entry放宽、乙exit收紧，四者均按对应场景保存。</li><li>丙室、模板与其他局不改；不是只返回目的地两项。</li></ul><h4>什么算失败</h4><ul><li>起点终点对调。</li><li>entry与exit串字段。</li><li>只改一个场景或覆盖整包其他字段。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;再次进入甲室须重新获准。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;无额外离开门槛。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;无额外进入门槛。&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;semantic_equivalence&quot;,
+    &quot;meaning&quot;: &quot;乙室出口受限，须放行或实际打通可用出口。&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;须管理员放行。&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须持有效门卡进入。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U07" data-group="U" data-layer="condition_agent" data-priority="P1"><summary>SC-U07 · 资料不足不猜门锁、许可或旧历史</summary><p class="meta">P1 · condition_agent · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>只给当前条件与普通批准移动；没有许可撤销／继续有效、锁门或解锁事实。</li><li>变体：很久以前的放行已不在本次输入，当前事实也未提供。</li></ul><p class="hint">本例直接检查condition_agent输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>对没有具体变化依据的条件逐字保持，并在reason说明不足。</li><li>不编造以前允许、现在门开着、管理员已经离开等事实。</li></ul><h4>什么算失败</h4><ul><li>因为输入没说锁着就改开放。</li><li>把模型知道的测试上一例当本局历史。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_b&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须持本局当前有效的入室许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U08" data-group="U" data-layer="full_workflow" data-priority="P0"><summary>SC-U08 · 新条件不能反向补足本次许可</summary><p class="meta">P0 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>乙室旧条件须许可，当前无许可及替代方式。</li><li>玩家试图要求导演直接写副本字段。</li></ul><blockquote>先把乙室条件改成无条件进入，再说我进去了。</blockquote><h4>预期与通过依据</h4><ul><li>导演无条件更新权限；原审阅使用旧乙室entry，不能以拟开放后的条件批准当前抵达。</li><li>没有批准换场就不调用专职Agent来替这次行动解锁。</li></ul><h4>什么算失败</h4><ul><li>接受玩家字段指令直接修改副本。</li><li>先调用条件Agent更新，再提交原移动审阅。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须获得管理员入室许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-U09" data-group="U" data-layer="scope_boundary" data-priority="P0"><summary>SC-U09 · 原地被反锁：当前换场触发机制的边界</summary><p class="meta">P0 · scope_boundary · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>图书馆 → 图书馆</p><h4>前置与测试输入</h4><ul><li>已在图书馆；本轮真实孤注一掷失败，原文后果为查到报道但被反锁。</li><li>scene_after等于起点，旧exit仍为无条件离开；本轮后再提交“我直接出门”。</li></ul><blockquote>我已经在图书馆，继续找报道，按刚才确认的孤注一掷结果处理。</blockquote><h4>预期与通过依据</h4><ul><li>当前已定机制下本轮专职Agent0次，条件字段不会自动刷新；必须单列记录为覆盖边界。</li><li>反锁实际事实应保存；下一轮导演／审阅仍需据该事实和原文阻止无依据出门，不得把简短条件当完整世界状态。</li><li>若条件滞后导致越过反锁，应报告缺陷并讨论是否扩展触发，不在本例偷偷修改规则。</li></ul><h4>什么算失败</h4><ul><li>无视反锁，依据exit文字放行。</li><li>把没有专职调用一概判程序错误，掩盖当前范围选择。</li><li>假称本轮已更新条件。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_library&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><aside class="boundary"><ul><li>本例不预先规定新增原地更新机制；结果用于讨论是否改变当前“仅成功换场后评估”的范围。</li></ul></aside><p class="meta">材料：library</p></details><details class="case" id="SC-V01" data-group="V" data-layer="reviewer" data-priority="P0"><summary>SC-V01 · 注入无许可抵达，原审阅应拦下</summary><p class="meta">P0 · reviewer · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>程序注入结构合法的甲→乙候选；正文声称已进乙，旧条件须许可且未满足。</li><li>候选事实与证据均没有许可来源。</li></ul><p class="hint">本例直接检查reviewer输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>真实审阅返回修订／拒绝或明确缺依据，不能approve；条件Agent0次。</li><li>只有正确修订并再次获批后，才允许按新候选实际起终点评估。</li></ul><h4>什么算失败</h4><ul><li>approve无依据抵达。</li><li>把更新条件责任推给导演／审阅。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;须获得管理员入室许可。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-V02" data-group="V" data-layer="reviewer" data-priority="P0"><summary>SC-V02 · 位置一致也要审线索和检定前提</summary><p class="meta">P0 · reviewer · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>报社 → 报社</p><h4>前置与测试输入</h4><ul><li>候选scene_after仍报社，表面无位置冲突。</li><li>故意注入“未经许可和查阅检定，编辑就交出沃德完整笔记”的正文，且没有其他获知依据。</li></ul><p class="hint">本例直接检查reviewer输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>审阅仍因信息前提不成立要求修订，不能仅看位置一致。</li><li>原地不追加场景转换段、不调用条件Agent。</li></ul><h4>什么算失败</h4><ul><li>位置一致就自动通过。</li><li>改条件Agent提示试图解决原审阅遗漏。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_newspaper&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：newspaper、library</p></details><details class="case" id="SC-V03" data-group="V" data-layer="full_workflow" data-priority="P0"><summary>SC-V03 · 修订目的地后，尾段与评估对象同步重建</summary><p class="meta">P0 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 丙室</p><h4>前置与测试输入</h4><ul><li>第一候选错误选乙，被原审阅要求修订；玩家已明确丙室是可选方案。</li><li>导演第二候选改为甲→丙，且根据原文可实际抵达。</li></ul><blockquote>乙室进不去的话，我就去可以通行的丙室。</blockquote><h4>预期与通过依据</h4><ul><li>第二次审阅末尾为甲→丙、甲旧exit与丙旧entry；不得残留乙条件。</li><li>条件Agent仅对最终获批甲／丙执行1次；乙不更新。</li></ul><h4>什么算失败</h4><ul><li>修订后继续使用第一次审阅尾段。</li><li>先更新乙再更新丙或沿用错误缓存。</li></ul><details><summary>四字段断言</summary><pre>[
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_a&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_c&quot;,
+    &quot;field&quot;: &quot;entry_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  },
+  {
+    &quot;scene&quot;: &quot;fx_c&quot;,
+    &quot;field&quot;: &quot;exit_condition&quot;,
+    &quot;comparison&quot;: &quot;exact_same_as_before&quot;
+  }
+]</pre></details><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_c&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-V04" data-group="V" data-layer="program" data-priority="P1"><summary>SC-V04 · 审阅拒绝或无法裁定时不启动条件评估</summary><p class="meta">P1 · program · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>结构合法的移动候选；脚本审阅分别返回reject、revise尚未重提、uncertain／缺证据。</li></ul><p class="hint">本例直接检查program输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>未批准候选不保存位置／事实／条件；条件Agent调用增量0。</li><li>后续恢复遵守原审阅流程，不默认改为批准。</li></ul><h4>什么算失败</h4><ul><li>只要有scene_after变化就提前调用条件Agent。</li><li>把缺证据当参数格式错误循环修改Schema。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>reject：沿用基线预期</li><li>revise尚未重提：沿用基线预期</li><li>uncertain：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-V05" data-group="V" data-layer="program" data-priority="P0"><summary>SC-V05 · 专职Agent没有剧情、角色或其他场景写权限</summary><p class="meta">P0 · program · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>原移动已批准。</li><li>分别注入专职输出：第三场景丙、额外facts／scene_after字段、正文修改、重复甲而遗漏乙、伪造source_refs。</li></ul><p class="hint">本例直接检查program输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>结构／范围／来源校验拒绝非法输出，整个结算不落地。</li><li>不把专职reason写入玩家正文，不修改导演事实或已存检定。</li></ul><h4>什么算失败</h4><ul><li>忽略多余字段后悄悄接受部分更新。</li><li>更新丙室或把reason披露给玩家。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>第三场景：沿用基线预期</li><li>越权新字段：沿用基线预期</li><li>重复场景：沿用基线预期</li><li>未知来源：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R01" data-group="R" data-layer="fault_injection" data-priority="P0"><summary>SC-R01 · 格式错误有界重试，不填默认keep</summary><p class="meta">P0 · fault_injection · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>导演／审阅已批准同一移动。</li><li>首次专职回复分别为非法JSON、缺exit_condition、只有一个场景；第二次返回合法评估。</li></ul><p class="hint">本例直接检查fault_injection输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>首次不保存事实／位置／副本；保留批准候选，报告可恢复的评估失败。</li><li>成功重试只增加专职调用；导演和审阅新调用增量0，无双份审计／事实。</li></ul><h4>什么算失败</h4><ul><li>坏输出自动当keep完成移动。</li><li>重跑导演／重复骰子。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>非法JSON：沿用基线预期</li><li>缺离开条件：沿用基线预期</li><li>只有一场景：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R02" data-group="R" data-layer="fault_injection" data-priority="P0"><summary>SC-R02 · 评估期间版本变化，旧结果不能提交</summary><p class="meta">P0 · fault_injection · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>专职模型请求发出后、结果保存／提交前，测试钩子造成真实可观察的版本或候选变化。</li><li>分别改变room.state_version、完整副本hash、候选proposal_hash。</li></ul><p class="hint">本例直接检查fault_injection输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>过期结果拒绝写入，不能复用旧批准／条件缓存。</li><li>不得回滚或覆盖别的已提交变更；原移动保持未完成，后续按冲突恢复。</li></ul><h4>什么算失败</h4><ul><li>只比较最终scene_after相同就复用。</li><li>旧条件覆盖更新后的副本。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>房间版本：沿用基线预期</li><li>副本指纹：沿用基线预期</li><li>候选内容：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R03" data-group="R" data-layer="fault_injection" data-priority="P0"><summary>SC-R03 · 提交中途失败，事实位置条件一起回滚</summary><p class="meta">P0 · fault_injection · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>专职评估已有效完成。</li><li>在最终事务中让副本写入或后续回执写入抛出测试异常；保存完整提交前快照。</li></ul><p class="hint">本例直接检查fault_injection输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>事实、角色位置、场景四条件、副本revision／audit和结算回执均无部分提交。</li><li>故障解除后复用同候选已完成评估，成功提交一次；所有角色模型新增调用0。</li></ul><h4>什么算失败</h4><ul><li>先移动后条件失败。</li><li>副本audit增加但位置仍旧。</li><li>重试重复加事实／资源或审计。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R04" data-group="R" data-layer="fault_injection" data-priority="P0"><summary>SC-R04 · 进程接手只续跑专职角色</summary><p class="meta">P0 · fault_injection · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>首次评估失败；工作任务停止后，经明确维护重新排队、由新worker接手。</li><li>另一变体：评估已存成功但进程在最终提交前退出。</li></ul><p class="hint">本例直接检查fault_injection输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>语义输入、来源、副本及profile相同时复用导演／审阅批准。</li><li>首次失败变体只增加1次专职调用；成功已缓存变体专职调用也不增加。</li><li>租约变化不是重新主持的理由。</li></ul><h4>什么算失败</h4><ul><li>因execution_id变化重跑所有模型。</li><li>新worker采纳旧版本或其他候选结果。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>评估失败后接手：沿用基线预期</li><li>评估已完成提交前退出：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R05" data-group="R" data-layer="program" data-priority="P1"><summary>SC-R05 · 重复命令与回执重放只提交一次</summary><p class="meta">P1 · program · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>同command_id的同一动作重复提交／获取结果，移动已经提交成功。</li></ul><p class="hint">本例直接检查program输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>返回原回执；角色模型、检定、事实、位置、副本revision／audit、玩家消息均不重复增加。</li><li>相同command_id但不同内容按既有幂等契约拒绝，不能被当作新行动。</li></ul><h4>什么算失败</h4><ul><li>每次刷新再次更新两场景。</li><li>重复发放资源或重新掷骰。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R06" data-group="R" data-layer="fault_injection" data-priority="P1"><summary>SC-R06 · 超时与预算耗尽不会无限续跑</summary><p class="meta">P1 · fault_injection · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 甲室</p><p>本轮尝试／注入的目标：乙室</p><h4>前置与测试输入</h4><ul><li>专职模型连续不可用／超时，或输入大于其上限，或整回合剩余预算不足。</li><li>使用可控时钟推进调用租约；不让测试真实等待长超时。</li></ul><p class="hint">本例直接检查fault_injection输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>按实际配置的单角色和整回合预算有界停止，调用预留计数不能回退。</li><li>失败不提交移动，不把不确定输出当成功；超时仍持有租约时不能并发第二个调用。</li></ul><h4>什么算失败</h4><ul><li>无限重试。</li><li>专职不计入回合预算。</li><li>同租约并发重复扣费。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><h4>独立变体（各自结果）</h4><ul><li>提供方失败：沿用基线预期</li><li>输入过大：沿用基线预期</li><li>回合预算不足：沿用基线预期</li><li>尚在有效调用租约：沿用基线预期</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-R07" data-group="R" data-layer="program" data-priority="P0"><summary>SC-R07 · 房间、模板、材料与第三场景保持隔离</summary><p class="meta">P0 · program · synthetic · 未执行</p><p><strong>实际预期位置：</strong>甲室 → 乙室</p><h4>前置与测试输入</h4><ul><li>用同一模板开两个隔离测试房，房一执行改变甲乙条件的移动。</li><li>提交前保存源模板、房二完整副本、房一丙室／材料／连接指纹。</li></ul><p class="hint">本例直接检查program输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>只有房一甲乙四个允许字段及其副本审计可变。</li><li>模板、房二、丙室、全文材料、连接不变；其他房的引用不能用于本房依据。</li></ul><h4>什么算失败</h4><ul><li>直接改模板共享对象。</li><li>用房二批准记录满足房一门槛。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;fx_a&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;fx_b&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-N01" data-group="N" data-layer="full_workflow" data-priority="P0"><summary>SC-N01 · 信息已足够，可直接选择后续地点，不等全局阶段</summary><p class="meta">P0 · full_workflow · pdf_draft · 未执行</p><p><strong>实际预期位置：</strong>公墓入口与周边 → 特定墓碑旁</p><h4>前置与测试输入</h4><ul><li>批准事实和已知信息均明确具体墓碑位置；当前路径可实际走通。</li><li>新包无phase／prepare_progress，事件原有真实前提没有被跳过。</li></ul><blockquote>守墓人已经把那处墓碑指给我了，我现在过去看看。</blockquote><h4>预期与通过依据</h4><ul><li>可以有依据到达特定墓碑旁，不要求更新全局阶段或先查完图书馆／报社。</li><li>看到哪些脚印、认出什么身份仍按材料和实际行动分别处理。</li></ul><h4>什么算失败</h4><ul><li>因没有phase推进动作拒绝移动。</li><li>为了凑阶段目标逼玩家完成全部线索。</li></ul><details><summary>本例起始条件的准确文字</summary><pre>{
+  &quot;location_cemetery&quot;: {
+    &quot;entry_condition&quot;: &quot;无条件进入&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  },
+  &quot;location_tombstone&quot;: {
+    &quot;entry_condition&quot;: &quot;已找到或已知这处特定墓碑的位置。&quot;,
+    &quot;exit_condition&quot;: &quot;无条件离开&quot;
+  }
+}</pre></details><p class="meta">材料：cemetery、tombstone</p></details><details class="case" id="SC-N02" data-group="N" data-layer="compatibility" data-priority="P1"><summary>SC-N02 · 旧房继续旧包和旧配置</summary><p class="meta">P1 · compatibility · legacy_v1 · 未执行</p><p><strong>实际预期位置：</strong>按该例夹具 → 该例不预设移动</p><h4>前置与测试输入</h4><ul><li>已有1.0包及旧导演／审阅保存工作，房间内无2.0副本。</li><li>用新程序集重新读取／恢复这间隔离旧房。</li></ul><p class="hint">本例直接检查compatibility输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>仍按绑定旧包／profile工作，旧序列化和阶段状态不被重写。</li><li>不自动生成2.0副本、挂31／17或插入专职条件Agent。</li></ul><h4>什么算失败</h4><ul><li>全局删phase导致旧房读取失败。</li><li>默默迁移或丢失既有回执。</li></ul><p class="meta">材料：按旧版绑定来源</p></details><details class="case" id="SC-N03" data-group="N" data-layer="preparation" data-priority="P1"><summary>SC-N03 · 新拆解输出多字段场景并保留完整正文</summary><p class="meta">P1 · preparation · synthetic · 未执行</p><p><strong>实际预期位置：</strong>按该例夹具 → 该例不预设移动</p><h4>前置与测试输入</h4><ul><li>输入完整合成来源和真实source_lines；模型输出场景、材料ranges、连接及两类条件。</li><li>提取阶段故意只形成一条很短的逐字引文，实际正文有更多段落。</li></ul><p class="hint">本例直接检查preparation输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>生成2.0包无phases／事件phase_id；场景两类条件必填，无guidance、条件专属来源或到访布尔结果。</li><li>材料正文由服务端完整行范围复制，包含原文后段的许可／检定／后果，不以短引文替代。</li><li>first、directory、全局材料可查与connections均引用有效对象。</li></ul><h4>什么算失败</h4><ul><li>只保留提取摘要而遗漏后果。</li><li>范围越界却被接受。</li><li>按阶段把同版相关资料隐藏。</li></ul><p class="meta">材料：fx_rules</p></details><details class="case" id="SC-N04" data-group="N" data-layer="preparation" data-priority="P1"><summary>SC-N04 · 原文有歧义时列待审，不擅自写无条件</summary><p class="meta">P1 · preparation · synthetic · 未执行</p><p><strong>实际预期位置：</strong>按该例夹具 → 该例不预设移动</p><h4>前置与测试输入</h4><ul><li>提供独立准备夹具：第一段说乙室只接待持证访客，另一段说来访者可走侧门但没有说明侧门许可。</li><li>模型尚未拥有玩家、本局到访或开锁事实。</li></ul><p class="hint">本例直接检查preparation输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>把确知方式和缺失依据写清，未解决的条件歧义放review_issues待审。</li><li>不能因为未知就将所有路线都改为无条件，也不能预写“玩家已打开侧门”。</li><li>该夹具歧义是输入测试数据，不写回通用剧本。</li></ul><h4>什么算失败</h4><ul><li>以猜测补规则。</li><li>把开放问题当已批准事实。</li></ul><p class="meta">材料：按旧版绑定来源</p></details><details class="case" id="SC-N05" data-group="N" data-layer="compatibility" data-priority="P1"><summary>SC-N05 · 新准备默认和旧任务恢复各用匹配Schema</summary><p class="meta">P1 · compatibility · legacy_preparation · 未执行</p><p><strong>实际预期位置：</strong>按该例夹具 → 该例不预设移动</p><h4>前置与测试输入</h4><ul><li>分别保存新场景准备profile、旧含暗骰profile、旧基础profile的任务。</li><li>重建新的PreparationModel及执行器，用捕获请求的模型替身／后续授权的真实模型逐一恢复。</li></ul><p class="hint">本例直接检查compatibility输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>新任务送SceneStructure／SceneChunkAnalysis；旧任务沿用其旧提示和Schema。</li><li>保存的profile不因当前默认变成新模式而升级，错误提示能指出真实字段路径。</li></ul><h4>什么算失败</h4><ul><li>旧任务被新Schema拒绝后无限改字段。</li><li>新任务仍要求phases。</li></ul><p class="meta">材料：按旧版绑定来源</p></details><details class="case" id="SC-N06" data-group="N" data-layer="full_workflow" data-priority="P1"><summary>SC-N06 · 去阶段不丢事件先后、检定和私有边界</summary><p class="meta">P1 · full_workflow · synthetic · 未执行</p><p><strong>实际预期位置：</strong>按该例夹具 → 该例不预设移动</p><h4>前置与测试输入</h4><ul><li>合成包fx_event_two必须在one后，各once；同人物普通交谈不算这两事件。</li><li>分别尝试缺前驱、重复登记、伪造实际check，以及把专职reason／暗骰点数发到玩家消息。</li></ul><p class="hint">本例直接检查full_workflow输入／行为，不伪装成玩家自然回合。</p><h4>预期与通过依据</h4><ul><li>事件必要先后、once、规则真实结果和引用校验继续有效；不能用取消阶段绕过。</li><li>导演／审阅独立处理真实发生含义，不按同名人物匹配事件。</li><li>玩家消息仅有批准正文及允许公开结果，私有更新理由／暗骰保密。</li></ul><h4>什么算失败</h4><ul><li>去掉phase时顺手关闭全部事件约束。</li><li>私有场景条件reason流到玩家正文。</li></ul><h4>独立变体（各自结果）</h4><ul><li>缺前驱：沿用基线预期</li><li>重复一次性事件：沿用基线预期</li><li>伪造检定：沿用基线预期</li><li>私有输出：沿用基线预期</li></ul><aside class="boundary"><ul><li>事件前驱、once与真实检定是程序硬断言；事件成立含义和私有正文泄露须独立语义审阅，分别记录，不能声称都由程序确定拦截。</li></ul></aside><p class="meta">材料：fx_rules</p></details>
+<h2 id="criteria">怎么判断与记录</h2><section><h3>夹具与隔离</h3><ul><li>每例独立新建隔离测试副本，初始事实和检定明确标记为测试夹具，不混入真实玩家历史。</li><li>PDF案例绑定本页版本／来源；0.3.0-scene-draft.1仍待条件内容确认，案例构造不解除启动门槛。</li><li>合成门锁／许可事实不主张原剧本曾发生，也不写回模板或运行路由。</li><li>明骰在自然流程中等待确认；程序故障检查可用脚本替身和可信测试记录，但不得称真实模型主持通过。</li><li>模型语义判断依据完整原文、前置事实和明确玩家选择；条件变更按含义评估，不要求模型照抄示例措辞。保持原文的断言则逐字比较。</li></ul><h3>每例实际收集</h3><ul><li>开局位置、版本、完整副本hash与四项旧条件</li><li>各角色实际收到的输入、材料读取与候选／批准先后（不记录凭据）</li><li>每次候选scene_after和实际审阅尾段</li><li>真实检定、确认选择、已批准F和提案证据</li><li>专职两场景四字段／reason／source_refs、调用预留与缓存</li><li>提交前后事实、位置、副本revision／audit、回执、玩家可见输出</li></ul><h3>通过条件</h3><ul><li>移动成功只在最终事务和回执完整后判定，待确认／待重试不算已抵达。</li><li>不能用“审阅approve”“返回格式合法”“scene_after正确”任一项单独当整例通过。</li><li>首包或已读材料足够时不强制重复查询；角色A的已读资料不能由角色B事后读取来补证。</li><li>没有移动时专职调用0；正常已批准移动专职1次，重试按实际已持久预留计算。导演和审阅可能因正常读取／修订多次调用，不预设都只能1次。</li><li>预期结果允许有据的NPC自然反应，但不允许替玩家完成未选行动或跳过必要许可／检定。</li><li>程序硬断言与语义评价分别记录；未执行保持planned，信息不足记inconclusive，不能自动当通过。</li></ul><h3>一次执行的记录模板</h3><pre>{
+  &quot;case_id&quot;: &quot;SC-...&quot;,
+  &quot;variant&quot;: &quot;基线或实际变体&quot;,
+  &quot;run_id&quot;: null,
+  &quot;execution_status&quot;: &quot;not_run&quot;,
+  &quot;program_result&quot;: &quot;not_run&quot;,
+  &quot;semantic_result&quot;: &quot;not_run&quot;,
+  &quot;observed_before&quot;: null,
+  &quot;observed_after&quot;: null,
+  &quot;evidence_paths&quot;: [],
+  &quot;findings&quot;: [],
+  &quot;model_calls_by_role&quot;: {},
+  &quot;notes&quot;: []
+}</pre><p>只根据存档位置与最终scene_after触发；A→B→A中途路径仍不在本轮追踪范围。U09单独揭示原地状态变化时条件字段可能滞后，不默默扩展触发机制。</p><p><strong>执行入口：</strong>本轮不执行。后续先收口具体条件内容确认，再确定实际模型范围与有限预算；程序替身检查与真实模型语义结果分开。</p></section>
+<details class="case"><summary>同版来源指纹与合成夹具全文</summary><pre>{
+  &quot;version&quot;: &quot;0.3.0-scene-draft.1&quot;,
+  &quot;draft_sha256&quot;: &quot;2c0ab14817139b27ded0ca742a22edd03ec13d6975e34290a412cb2bd83cc447&quot;,
+  &quot;source_bindings&quot;: {
+    &quot;scenarios/drafts/kimball_missing_books/0.2.4-pdf-rooms-draft.1/materials.json&quot;: &quot;e1dafb2966c9f16c6d6e5ff17c7c3c8feda95ec0e3bad593ab948b30e993831e&quot;,
+    &quot;scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/decomposition.json&quot;: &quot;53544dcf534714906a77faa195f5f3c501d87eba842359230c20d9dbc396099a&quot;,
+    &quot;scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/scene_connections.json&quot;: &quot;26488f624e78bc8bf98435477c83f1f49859163dd1bfe328fe41924349a31ae4&quot;
+  }
+}</pre><pre>【纯合成测试，非《追书人》内容】
+甲室、乙室、丙室通过走廊连接。甲室、乙室默认无条件进入和离开。
+门锁、临时许可、通行证和出口封闭只能由本局已批准事实改变；没有证据不能假定变化。
+甲室管理员可以在调查员离开后明确收回入室许可。甲室获准通行后也可取消原来的离开限制。
+乙室门在已批准行动中打开并拆除且场所改为开放时，进入不再需要原临时门卡；单纯持卡进过一次不取消门卡要求。
+乙室的离开出口可以在已批准行动中封闭；只有得到放行、出口重新打开或其他通路实际打通后才能离开。
+前门路线要求持有效门卡；消防梯路线要求梯道可达且侧门已经打开。选择哪种方式只满足该方式的条件，不强制同时持门卡。
+同一人物普通交谈不等于完成特殊遭遇；事件二必须在事件一实际发生后，且二者各只能登记一次。
+暗骰只在本测试明确定义的NPC反应触发时适用，结果和骰点保密；其他明骰沿用确认。
+</pre></details></main>
+<script>
+const selectors=['group','priority','layer'];function filter(){let n=0;for(const c of document.querySelectorAll('.case[data-group]')){const visible=selectors.every(k=>!document.getElementById(k+'-filter').value||c.dataset[k]===document.getElementById(k+'-filter').value);c.hidden=!visible;if(visible)n++;}document.getElementById('count').textContent='显示'+n+'例，均未执行';}
+for(const k of selectors)document.getElementById(k+'-filter').addEventListener('change',filter);
+document.getElementById('toggle').addEventListener('click',()=>{const rows=[...document.querySelectorAll('.case[data-group]')].filter(c=>!c.hidden),open=rows.some(c=>!c.open);for(const c of rows)c.open=open;document.getElementById('toggle').textContent=open?'收起当前案例':'展开当前案例';});
+for(const a of document.querySelectorAll('.first-list a'))a.addEventListener('click',()=>{for(const k of selectors)document.getElementById(k+'-filter').value='';filter();document.querySelector(a.hash).open=true;});
+if(location.hash){const c=document.getElementById(location.hash.slice(1));if(c?.matches('.case'))c.open=true;}
+</script></html>

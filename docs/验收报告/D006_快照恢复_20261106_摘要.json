@@ -1,0 +1,843 @@
+{
+  "schema_version": "d006-snapshot-recovery-20261106-1",
+  "date": "2026-11-06",
+  "task": "D-006",
+  "status": "in_progress",
+  "program": {
+    "discovered": 822,
+    "executed": 747,
+    "skipped": 75,
+    "seconds": 54.424,
+    "result": "passed",
+    "latest_related_tests": 43,
+    "latest_related_seconds": 3.407,
+    "new_locked_authority_tests": 8,
+    "prior_read_retry_related_tests": 11,
+    "prior_read_retry_related_seconds": 7.297,
+    "history_JS_cases_in_wrapper": 6,
+    "read_retry_JS_cases_in_wrapper": 5
+  },
+  "provider_calls": 0,
+  "real_browser_tested_this_revision": false,
+  "production_deployment_verified": false,
+  "real_agent_investigation_orders_verified": false,
+  "old_preview_processes": 0,
+  "old_preview_listeners": 0,
+  "client_request_timeout_seconds_per_attempt": 15,
+  "pure_read_max_attempts": 3,
+  "pure_read_backoff_ms": [
+    250,
+    500
+  ],
+  "normal_command_and_confirmation_automatic_replay": false,
+  "message_offer_ACK_recovery": "existing_bounded_idempotent_protocol",
+  "condition_wait_seconds": 240,
+  "native_client_process_timeout_seconds": 480,
+  "sql_poll_ms": 2000,
+  "business_connection_policy": {
+    "connect_seconds": 5,
+    "read_seconds": 10,
+    "write_seconds": 10,
+    "outer_retry": false,
+    "production_factory_defaults": true
+  },
+  "sql_executor_and_review": "explicit_synthetic_doubles",
+  "read_policy": "one_committed_read_only_snapshot_for_account_membership_control_and_data;fresh_write_authorization_for_offer_ACK_and_mutations",
+  "authority_row_reuse": "single_UoW_held_or_snapshot_rows_only;write_through_or_invalidation;no_cross_request_permission_cache",
+  "snapshot_SQL_boundaries": [
+    {
+      "verification": "D006_owned_SQL_snapshot_authorization_boundary",
+      "result": "passed",
+      "provider_calls": 0,
+      "production_namespace_written": false,
+      "http_or_browser_verified": false,
+      "owned_namespace_remaining": 0,
+      "elapsed_seconds": 96.5,
+      "source_sha256": {
+        "src_test/infrastructure/database/read_snapshot.py": "fa9c0702afcf6c5e58866e140e5f48c97f7f3a87de769c42ce49349da1fc1d03",
+        "src_test/infrastructure/database/unit_of_work.py": "731ad3d8f240821c83133fb31cc16c74f62b18562cac70f9707b2bf6225f3c57",
+        "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+        "src_test/service/session_service.py": "084f702882211c4f58212257f8e098a83d91a669cf61e7a4f794a839d40ccb18",
+        "tests/test_mysql_read_snapshot.py": "96aa1fe74ec85bf6c427d7d37757440ad0dac52b59b59a4dc7dc96b60bad9516"
+      },
+      "safe_evidence_sha256": "080e8b88cbefab36ec8487d6ab82f453a35f27adc9e89cc4fcc71d56f01e5196"
+    },
+    {
+      "verification": "D006_owned_SQL_snapshot_authorization_boundary",
+      "result": "passed",
+      "provider_calls": 0,
+      "production_namespace_written": false,
+      "http_or_browser_verified": false,
+      "owned_namespace_remaining": 0,
+      "elapsed_seconds": 128.453,
+      "source_sha256": {
+        "src_test/infrastructure/database/read_snapshot.py": "fa9c0702afcf6c5e58866e140e5f48c97f7f3a87de769c42ce49349da1fc1d03",
+        "src_test/infrastructure/database/unit_of_work.py": "731ad3d8f240821c83133fb31cc16c74f62b18562cac70f9707b2bf6225f3c57",
+        "src_test/infrastructure/database/access_repository.py": "1e75dc9e7e6c13b10b308ea7f5ac657864024b3dead7721a4dc4b721f97bb50f",
+        "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+        "src_test/service/session_service.py": "ac2236968dd9b6fde32a60e5442072f252dde20aecd1efa7597a95b5b1ca3ef9",
+        "tests/test_mysql_read_snapshot.py": "dc23c689497f756d17f0a64ce4e7d15c3c885025c5333edf18252b24bc372a59"
+      },
+      "safe_evidence_sha256": "67dbe2a0a5556774d43651487869bd86628b47deaaf955816899e8a29645b715"
+    }
+  ],
+  "fullchain_runs": [
+    {
+      "round": 6,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 455.422,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "confirmation_recovery",
+      "error_type": "AssertionError",
+      "client_diagnostics": {
+        "stage": "confirmation_recovery",
+        "error_type": "Error",
+        "code": "service_unavailable",
+        "page_error": null,
+        "connection": "connecting",
+        "requests": [
+          {
+            "category": "login",
+            "status": 200,
+            "seconds": 2.213
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.198
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 6.198
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 5.895
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 9.715
+          },
+          {
+            "category": "feed",
+            "status": 200,
+            "seconds": 6.275
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.147
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 4.596
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 8.915
+          },
+          {
+            "category": "events",
+            "status": 200,
+            "seconds": 5.874
+          },
+          {
+            "category": "feed",
+            "status": 200,
+            "seconds": 10.69
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 6.715
+          },
+          {
+            "category": "events",
+            "status": 200,
+            "seconds": 6.753
+          },
+          {
+            "category": "commands",
+            "status": 503,
+            "seconds": 13.298
+          },
+          {
+            "category": "events",
+            "status": 0,
+            "seconds": 7.35
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.134
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 8.684
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 8.074
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 10.904
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 8.721
+          },
+          {
+            "category": "feed",
+            "status": 200,
+            "seconds": 5.55
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.403
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 7.398
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 8.371
+          },
+          {
+            "category": "confirmations",
+            "status": 503,
+            "seconds": 12.913
+          },
+          {
+            "category": "events",
+            "status": 0,
+            "seconds": 12.948
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 6.294
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 8.061
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 10.928
+          },
+          {
+            "category": "dossier",
+            "status": 0,
+            "seconds": 15.006
+          },
+          {
+            "category": "feed",
+            "status": 503,
+            "seconds": 0.218
+          }
+        ]
+      },
+      "worker_error_types": [],
+      "condition_wait_seconds": 120,
+      "native_client_process_timeout_seconds": 300,
+      "safe_evidence_sha256": "f3dab256c3ee34f9e2d5b2151ae1ce34ea349039540bccf5a7279666828fc7d1"
+    },
+    {
+      "round": 7,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 73.109,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": null,
+      "error_type": "OperationalError",
+      "client_diagnostics": null,
+      "worker_error_types": [],
+      "condition_wait_seconds": 120,
+      "native_client_process_timeout_seconds": 300,
+      "safe_evidence_sha256": "1f299c1506e1984175748a67182868f90cb95a65170712555ad393995ae5d9b1"
+    },
+    {
+      "round": 8,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 181.484,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "ready",
+      "error_type": "AssertionError",
+      "client_diagnostics": {
+        "stage": "ready",
+        "error_type": "Error",
+        "code": "service_unavailable",
+        "page_error": null,
+        "connection": "live",
+        "requests": [
+          {
+            "category": "login",
+            "status": 200,
+            "seconds": 2.573
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.889
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 6.46
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 7.079
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 12.809
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 6.139
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.271
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 6.083
+          },
+          {
+            "category": "feed",
+            "status": 503,
+            "seconds": 0.133
+          }
+        ]
+      },
+      "worker_error_types": [],
+      "condition_wait_seconds": 240,
+      "native_client_process_timeout_seconds": 480,
+      "safe_evidence_sha256": "c0a97a0f8682f1d6e1cff4bc78875811cc19d1648963f217dc43e999f0c428b7"
+    },
+    {
+      "round": 9,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 402.781,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "ready",
+      "error_type": "AssertionError",
+      "client_diagnostics": {
+        "stage": "ready",
+        "error_type": "Error",
+        "code": null,
+        "page_error": "service_unavailable",
+        "connection": "stopped",
+        "requests": [
+          {
+            "category": "login",
+            "status": 200,
+            "seconds": 3.04
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.373
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 6.506
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 6.781
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 11.214
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 7.077
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.291
+          },
+          {
+            "category": "play-view",
+            "status": 503,
+            "seconds": 0.707
+          },
+          {
+            "category": "other",
+            "status": 0,
+            "seconds": 0.421
+          }
+        ]
+      },
+      "worker_error_types": [],
+      "condition_wait_seconds": 240,
+      "native_client_process_timeout_seconds": 480,
+      "safe_evidence_sha256": "c0a7e05153b7647e3658ea0b69df5ebdd4d2dde8e8b3f5c09c8f285dc36db720"
+    },
+    {
+      "round": 10,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 464.25,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": "confirmation",
+      "error_type": "AssertionError",
+      "client_diagnostics": {
+        "stage": "confirmation",
+        "error_type": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "page_error": "page_network_interrupted",
+        "connection": "stopped",
+        "processing": {
+          "director": "waiting",
+          "narration": "not_queued",
+          "publication": "not_queued",
+          "needs_attention": false
+        },
+        "requests": [
+          {
+            "category": "login",
+            "status": 200,
+            "seconds": 3.067
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.431
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 6.692
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 7.702
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 11.881
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 6.463
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.496
+          },
+          {
+            "category": "play-view",
+            "status": 503,
+            "seconds": 0.723
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 5.663
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 11.664
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 6.723
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 7.302
+          },
+          {
+            "category": "commands",
+            "status": 503,
+            "seconds": 13.682
+          },
+          {
+            "category": "history",
+            "status": 0,
+            "seconds": 2.388
+          },
+          {
+            "category": "me",
+            "status": 503,
+            "seconds": 0.338
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 5.455
+          },
+          {
+            "category": "entry-view",
+            "status": 200,
+            "seconds": 9.598
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 9.399
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 8.499
+          },
+          {
+            "category": "dossier",
+            "status": 200,
+            "seconds": 12.199
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 7.279
+          },
+          {
+            "category": "me",
+            "status": 200,
+            "seconds": 2.735
+          },
+          {
+            "category": "other",
+            "status": 200,
+            "seconds": 9.267
+          },
+          {
+            "category": "play-view",
+            "status": 200,
+            "seconds": 12.184
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 6.866
+          },
+          {
+            "category": "history",
+            "status": 200,
+            "seconds": 7.448
+          },
+          {
+            "category": "confirmations",
+            "status": 0,
+            "seconds": 15.007
+          }
+        ]
+      },
+      "worker_error_types": [],
+      "condition_wait_seconds": 240,
+      "native_client_process_timeout_seconds": 480,
+      "safe_evidence_sha256": "0e57939a9a175e5a00c3bba43c407187a079ac8c7663a39141053e6aa276fce3"
+    },
+    {
+      "round": 11,
+      "result": "failed_before_completion",
+      "elapsed_seconds": 109.344,
+      "owned_namespace_remaining": 0,
+      "provider_calls": 0,
+      "stage": null,
+      "error_type": "OperationalError",
+      "client_diagnostics": null,
+      "worker_error_types": [],
+      "condition_wait_seconds": 240,
+      "native_client_process_timeout_seconds": 480,
+      "safe_evidence_sha256": "ec38a227f9de62a3b948ade4f9169daf0520e3eb0e306c2690ad8e860a5dc701"
+    }
+  ],
+  "baseline_transaction_observations": [
+    {
+      "id": 62,
+      "phase": "worker_check",
+      "end": "commit",
+      "seconds": 18.5,
+      "room_lock_to_end_seconds": 13.719,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 19,
+        "select": 7,
+        "write": 1
+      }
+    },
+    {
+      "id": 66,
+      "phase": "worker_settlement",
+      "end": "rollback",
+      "seconds": 21.719,
+      "room_lock_to_end_seconds": 17.438,
+      "operations": {
+        "room_lock": 1,
+        "select": 16,
+        "select_for_update": 12
+      }
+    },
+    {
+      "id": 67,
+      "phase": "worker_settlement",
+      "end": "commit",
+      "seconds": 63.282,
+      "room_lock_to_end_seconds": 61.953,
+      "operations": {
+        "room_lock": 1,
+        "select": 34,
+        "select_for_update": 50,
+        "write": 10
+      }
+    },
+    {
+      "id": 68,
+      "phase": "worker_narration",
+      "end": "commit",
+      "seconds": 3.797,
+      "room_lock_to_end_seconds": 2.609,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 2,
+        "select": 1,
+        "write": 1
+      }
+    },
+    {
+      "id": 69,
+      "phase": "worker_narration",
+      "end": "rollback",
+      "seconds": 2.453,
+      "room_lock_to_end_seconds": 1.922,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 1,
+        "select": 1
+      }
+    },
+    {
+      "id": 70,
+      "phase": "worker_narration",
+      "end": "rollback",
+      "seconds": 3.406,
+      "room_lock_to_end_seconds": 2.937,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 2,
+        "select": 3
+      }
+    },
+    {
+      "id": 71,
+      "phase": "worker_narration",
+      "end": "rollback",
+      "seconds": 3.703,
+      "room_lock_to_end_seconds": 3.219,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 2,
+        "select": 4
+      }
+    },
+    {
+      "id": 72,
+      "phase": "worker_narration",
+      "end": "commit",
+      "seconds": 10.062,
+      "room_lock_to_end_seconds": 9.578,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 7,
+        "select": 10,
+        "write": 1
+      }
+    },
+    {
+      "id": 73,
+      "phase": "worker_narration",
+      "end": "commit",
+      "seconds": 10.422,
+      "room_lock_to_end_seconds": 9.938,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 7,
+        "select": 10,
+        "write": 1
+      }
+    },
+    {
+      "id": 74,
+      "phase": "worker_narration",
+      "end": "commit",
+      "seconds": 9.531,
+      "room_lock_to_end_seconds": 9.031,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 7,
+        "select": 10,
+        "write": 1
+      }
+    },
+    {
+      "id": 75,
+      "phase": "worker_narration",
+      "end": "commit",
+      "seconds": 16.015,
+      "room_lock_to_end_seconds": 15.281,
+      "operations": {
+        "room_lock": 1,
+        "select_for_update": 14,
+        "select": 11,
+        "write": 4
+      }
+    }
+  ],
+  "transaction_intervals_include_network": true,
+  "direct_database_global_lock_monitor_used": false,
+  "connection_header_probe": {
+    "verification": "D006_configured_endpoint_TCP_and_first_header_only",
+    "endpoint_kind": "hostname",
+    "attempts": [
+      {
+        "attempt": 1,
+        "tcp_seconds": 0.031,
+        "header_bytes_received": 4,
+        "header_wait_seconds": 1.672
+      },
+      {
+        "attempt": 2,
+        "tcp_seconds": 0.016,
+        "header_bytes_received": 0,
+        "header_wait_seconds": 0.234
+      },
+      {
+        "attempt": 3,
+        "tcp_seconds": 0.0,
+        "header_bytes_received": 4,
+        "header_wait_seconds": 1.719
+      }
+    ],
+    "database_authentication_attempted": false,
+    "business_queries": 0,
+    "provider_calls": 0,
+    "endpoint_and_credentials_recorded": false,
+    "meaning": "small_sample_not_a_connection_reliability_pass"
+  },
+  "latest_fullchain_result": "failed_connecting_before_HTTP;current_confirmation_optimization_not_yet_measured_in_fullchain",
+  "connection_topology_question_pending": true,
+  "next_entry": "identify_database_connection_path_and_pre_authentication_disconnect;then_revalidate_fullchain_without_relaxing_authority_or_per_request_timeouts",
+  "static_checks": {
+    "python_syntax_files": 310,
+    "es_module_syntax_files": 28,
+    "current_documents_checked": 81,
+    "local_document_links": "passed",
+    "task_count": 58,
+    "task_status_counts": {
+      "已完成": 44,
+      "已取消": 1,
+      "进行中": 1,
+      "未开始": 12
+    },
+    "task_dependencies": "acyclic",
+    "ledger_sequences": {
+      "LOG": 211,
+      "CHG": 64,
+      "V": 110
+    },
+    "html_unique_ids": 91,
+    "html_resource_and_literal_dom_references": "passed",
+    "es_module_imports": "passed",
+    "confirmed_source_and_package_hashes": "passed",
+    "confirmed_bundle_validation": "passed",
+    "historical_core_hash_changes": [
+      "src_test/front/runtime/page-session.mjs",
+      "src_test/front/runtime/dossier-session.mjs"
+    ],
+    "historical_evidence_rewritten": false,
+    "git_worktree_and_index_whitespace": "passed",
+    "private_env_and_evaluations_ignored": "passed"
+  },
+  "source_sha256": {
+    "src_test/adapter/api/runtime_app.py": "1ddc124a112faef7e484f41609959c171fa1d69d82aef37414565260a1464c97",
+    "src_test/adapter/runtime_services.py": "308bf201dbeb9d96f6515ad8cf91e2d2c15eb67c40ab809ec46f36a5c2567b09",
+    "src_test/domain/game/history_view.py": "b7b511dd3618fa4a7912589f4629fb61737789a2fbdebb474ef5ee98e81fe581",
+    "src_test/front/index.html": "e4cb53779fd153533d7a8a8f21993e0db19d8a088e90dbb17e812f288ef7d780",
+    "src_test/front/runtime/dossier-session.mjs": "a74a5fc03165b32a66184e6d15400177e108e371cbf7511508648e7556792c31",
+    "src_test/front/runtime/effects-page.mjs": "dca17b7e50cb843ffd26c233815ed5a8f5168a3c71f406d8a6841ab87c8e7676",
+    "src_test/front/runtime/effects-session.mjs": "54c9b19739327e8b8e83c624c374e0cc220fc45e3f513b76ee98ea960a1fca83",
+    "src_test/front/runtime/history-client.mjs": "37d53e56db3120c3017b04e910150cecb5a7603f3578f53339cfb43da8a7e315",
+    "src_test/front/runtime/history-view.mjs": "3d9f105e0ee55b3b361c05fed0da419aee7ee0d4fe2796338ed70a11de716c20",
+    "src_test/front/runtime/page-session.mjs": "bd05a15506f0250fd54d93d1238657a1f880a7d9dd6045d32462584a86580759",
+    "src_test/front/runtime/read-retry-api.mjs": "ff20aab3794e0e060e990a33c70eda9997b87508e444b411107b4403c5e38790",
+    "src_test/infrastructure/database/access_repository.py": "1e75dc9e7e6c13b10b308ea7f5ac657864024b3dead7721a4dc4b721f97bb50f",
+    "src_test/infrastructure/database/connection_pool.py": "d4a31deef8f181a9ea89451ab9d48e66b1b8f640b311ddf64ddcdd3739a8756a",
+    "src_test/infrastructure/database/job_repository.py": "a149b4de08e6608f13fc9a659a338827353c872ae849ebf2216840a272004aeb",
+    "src_test/infrastructure/database/read_snapshot.py": "fa9c0702afcf6c5e58866e140e5f48c97f7f3a87de769c42ce49349da1fc1d03",
+    "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+    "src_test/infrastructure/database/unit_of_work.py": "731ad3d8f240821c83133fb31cc16c74f62b18562cac70f9707b2bf6225f3c57",
+    "src_test/service/check_service.py": "7110c942f545399b5efe45229a8d304422f253a9c61445028b763c9d2c782c26",
+    "src_test/service/dossier_service.py": "f63410a6f0d2d056aededf595fb4eed3c8d59dc3fc3ccbbd2720c47b22534cab",
+    "src_test/service/entry_service.py": "fba45a80440308336446a87d4ee38b58e7253ba10fcef447c425f5e37c581c6f",
+    "src_test/service/feed_service.py": "43c5e1ffec31ce96a755ae9c7dcc988f4106d718e8187d72cf2c1974628a5500",
+    "src_test/service/feed_source.py": "3be3f6747c3a66551f17d95320d47883166bb11821b7cae30176da9396c5f578",
+    "src_test/service/game_service.py": "6b21820ef2854ef6b5aa1be91b6d0f163f94e27f5309cdf13c66d5067fa632f3",
+    "src_test/service/presentation_service.py": "657e85e4a848975d83bd493da98b96417ab4bba7cc74e3e4465d7c14edc70fa5",
+    "src_test/service/session_service.py": "ac2236968dd9b6fde32a60e5442072f252dde20aecd1efa7597a95b5b1ca3ef9",
+    "src_test/service/settlement_service.py": "9d408f4aadfc217d278f985c8a33dc0bc9dc4d622cf6bdc642c35a4e00fe0e79",
+    "src_test/service/turn_service.py": "66d6149ffb5fd0608d084b4f32a31fabf815e899d995832154b024837cc82403",
+    "tests/fullchain_support.py": "d32d71f056e96f303e85bf32ffc13e3b7f6017e94d542f49e6f5f828c3a740aa",
+    "tests/js/fullchain_client.mjs": "99e7d7cc9dfbe1c48c95060f76ecd0a565e7fa972aa7827a755be9e22b4d06db",
+    "tests/js/history_view.test.mjs": "2feefa97237c703b6d072e23b113d1ad0d04b1a57c6ecd62475ee67100e95fae",
+    "tests/js/read_retry.test.mjs": "c4f422e1d808699ce4468c3c7c7ec5d475ca43dda4542e3c4ff254747a50e667",
+    "tests/latency_support.py": "73a6b8b27a6034040d47e87e1085e8fd8e79020f1cbd1c77210116f5a6b08226",
+    "tests/presentation_fixtures.py": "8c181c471dd50323baf692d6af037ecfcb95dba96595738f7f865b99932bb606",
+    "tests/test_fullchain.py": "20060c7b4e777722872828488b0aad4d690b373e2121ed0f9c489aaddf3d09b5",
+    "tests/test_history_service.py": "4c4c8e39ac92e95702979dc7afee4d8903835a174f15ae62af1576c8234fcc3f",
+    "tests/test_history_view_client.py": "6220c8bdd1b42bf5de44573f8e789b27e9b6db9d102b5aeccc7dd2f9ddbeb97d",
+    "tests/test_latency_support.py": "fa2bdef959de4b267980bf79189d17ae88fdea3ee2f103cbaf1b9ce0fe0c09e7",
+    "tests/test_locked_authority_reads.py": "43ef9089ee07c72c5616f8a64d73c65fc5a6b031961578d673569ba75e26101d",
+    "tests/test_mysql_fullchain.py": "a803b0020f6e3eb2ee7494931a11fdab009b6ef2ac4f42f7a76ffb3c214f29cb",
+    "tests/test_mysql_read_snapshot.py": "dc23c689497f756d17f0a64ce4e7d15c3c885025c5333edf18252b24bc372a59",
+    "tests/test_read_retry_client.py": "4876c01cda50a6d184de327cb823218c8b7d10ae5dbae61ea6987f5e5198edf8",
+    "tests/test_read_snapshot_policy.py": "dfc0602d9b9612fd3f3e75ddd2d40f34106403def2156fa77e93b08d951657d2",
+    "tests/test_read_snapshot_unit.py": "85b83f43b0056a42dec4fe791050510e1b78e65c3abc831458d19b074bb96888"
+  },
+  "historical_evidence_sha256": {
+    "docs\\验收报告\\D005_D006_阶段验收_摘要.json": "b0f5f838c21a7ba1274b222a260fac815e49580c20a6e5ce538643df7da9406b",
+    "docs\\验收报告\\D006_读取延时_20261106_摘要.json": "e7926ed4413b90d54c88249f57bed57796cdd12c9bbe1ea758a6525738a07de2"
+  }
+}

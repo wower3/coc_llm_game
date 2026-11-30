@@ -1,0 +1,125 @@
+{
+  "schema_version": "e004-verification-summary-1",
+  "task_id": "E-004",
+  "date": "2026-11-06",
+  "status": "awaiting_user_content_review",
+  "scenario_id": "kimball_missing_books",
+  "version": "0.1.0-draft.1",
+  "package_content_sha256": "d90add98751dd7e764f9e2869144effdc102f78e1b6117fe54da75c514c6d73d",
+  "material_content_sha256": "fb02394dafdc7e8977dcb182cc8634a762331e220d9e8d64136b66587c94749d",
+  "counts": {
+    "sources": 13,
+    "excerpts": 57,
+    "entities": 26,
+    "phases": 4,
+    "events": 40,
+    "constraints": 9
+  },
+  "content_checks": {
+    "valid": true,
+    "kind": "offline_content_and_generic_constraint_check",
+    "scenario_id": "kimball_missing_books",
+    "version": "0.1.0-draft.1",
+    "checks": {
+      "sources": 13,
+      "excerpts": 57,
+      "retained_guardian_events": 5,
+      "blocking_issues": 4
+    },
+    "route_groups": 7,
+    "route_group_names": [
+      "optional_investigation_order_1",
+      "optional_investigation_order_2",
+      "optional_investigation_order_3",
+      "tunnel_contact_without_prior_stakeout_and_legal_revisit",
+      "unresolved_ending_without_contact_and_no_duplicate_settlement",
+      "incapacitation_branch_does_not_require_peaceful_dialogue",
+      "structural_skips_hypothesis_binding_and_ordered_regression_rejected"
+    ],
+    "human_confirmation": "not_performed",
+    "model_calls": 0,
+    "sql_calls": 0,
+    "semantics_verified_by_program": false,
+    "gameplay_acceptance": "not_performed",
+    "old_guardian_bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a"
+  },
+  "related_program_checks": {
+    "discovered": 44,
+    "executed": 44,
+    "skipped": 0,
+    "seconds": 0.241,
+    "result": "passed",
+    "modules": [
+      "tests.test_scenario",
+      "tests.test_scenario_sources",
+      "tests.test_scenario_release",
+      "tests.test_authoring_service"
+    ]
+  },
+  "full_default_suite": "not_run_for_content_only_change",
+  "handoff_checks": {
+    "documents": 5,
+    "local_links": 245,
+    "tasks": 58,
+    "task_statuses": {
+      "已完成": 46,
+      "已取消": 1,
+      "进行中": 1,
+      "待确认": 1,
+      "未开始": 9
+    },
+    "dependencies": "acyclic",
+    "log_sequence": 249,
+    "change_sequence": 79,
+    "validation_sequence": 140,
+    "result": "passed"
+  },
+  "human_confirmation": false,
+  "publication": false,
+  "authoring_workspace_imported": false,
+  "provider_model_calls": 0,
+  "sql_calls": 0,
+  "live_gameplay_acceptance": false,
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "680eb5bb6e20e02a79605b0ca72260fbbb2fe22d078dc457ec2aa87d89be9a88"
+    },
+    {
+      "path": "docs/项目施工文档.md",
+      "sha256": "b5f64dbf1b8ec59d76a5b1e1904fdb6c1e5b67b9c4053538f32ea64ff79e597b"
+    },
+    {
+      "path": "docs/方案B_Agent导演中心修订.md",
+      "sha256": "9628ad9a02a05f6a7a95c306bcee6244f90f9f7e13a9baba8cc5076837da1f24"
+    },
+    {
+      "path": "docs/施工样例/金博尔失踪与失窃案_完整拆解_0.1.0-draft.1_审核.md",
+      "sha256": "8ed205e3a58a3d2c03b68ac69f9c1228bbe751d37d96ae5b45c9cd665f55db3f"
+    },
+    {
+      "path": "docs/验收报告/E004_完整内容草稿检查_20261106.md",
+      "sha256": "8d836d2eb385af2298967154da0f0cf9adf424c132556e49c1435ee43636952d"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/material.json",
+      "sha256": "523334de578911d98af0f1cf2969c1a3474f2432dc54c92a550de8d9d17e63a9"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/review_manifest.json",
+      "sha256": "37bd18d39cc31061a4bb9755522731775161bbe40ee0479b7cfe843d787916ef"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/rule_gaps.json",
+      "sha256": "924e8d2e8e4f62e1e2ba50668af3bc5600753c2c2dc3d0403b805b3b2c838b0e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/scenario.json",
+      "sha256": "a151379432b77dc97a4670975c2da7a1b1a9ae62418c80f2a8c6d4709e51d41e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/source_coverage.json",
+      "sha256": "6a3327d43aeab0422739944c7bde53ab08d16aadacce6092d545a3bc8f8b7756"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+/* Conversation cards follow the casebook's ink, aged paper and restrained brass. */
+.current-scene { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 8px 13px; margin: 14px 0 0; padding: 8px 13px; border: 1px solid #b7a06c44; border-radius: 3px; background: #20372b66; max-width: 100%; }
+.current-scene[hidden] { display: none; }
+.current-scene > span { font-size: 10px; letter-spacing: .12em; color: #95a28a; }
+.current-scene > strong { font-size: 14px; font-weight: 500; color: #d8c496; overflow-wrap: anywhere; }
+.play { transition: grid-template-columns .18s ease; }
+.play.dossier-collapsed { grid-template-columns: 64px 210px minmax(320px,1fr) 0; }
+.dossier { position: relative; }
+.dossier-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); white-space: nowrap; }
+.dossier-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.dossier-toggle[aria-expanded=false] { color: #d9c493; }
+.dossier-close { position: absolute; top: 22px; right: 17px; background: none; border: 1px solid #79846555; color: #637453; border-radius: 3px; padding: 5px 8px; font-size: 10px; }
+.dossier-close:hover { background: #68775212; }
+.dossier > .paper-overline { margin-right: 55px; }
+.conversation-status { flex: none; margin: 0 0 12px; padding: 9px 12px; border-left: 2px solid #b7a06c; color: #c1b58f; font-size: 11px; line-height: 1.8; }
+#story-log { max-width: 980px; margin: 0 auto; }
+.chat-entry { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 27px; padding: 0; border: 0; }
+.chat-entry--player { align-items: flex-end; margin: 11px 0 28px; }
+.chat-meta { display: flex; align-items: center; gap: 8px; margin: 0 3px 9px; color: #cbb582; font-size: 11px; line-height: 1.6; max-width: 100%; }
+.chat-mark { font-size: 15px; opacity: .8; }
+.chat-name { font-weight: 500; overflow-wrap: anywhere; }
+.chat-role { font: 8px Georgia,serif; letter-spacing: .12em; color: #81977c; }
+.chat-status { font-size: 9px; color: #839377; margin-left: 6px; }
+.chat-entry--player .chat-role { font-family: inherit; letter-spacing: .04em; }
+.chat-bubble { max-width: 90%; padding: 21px 25px; background: #20372b55; border: 1px solid #b5c2a026; border-radius: 3px 12px 12px 12px; box-shadow: 0 4px 20px #0000000a; }
+.chat-entry--keeper .chat-bubble { border-left-color: #b5a07158; }
+.chat-entry--player .chat-bubble { max-width: 82%; padding: 17px 22px; border-radius: 12px 3px 12px 12px; background: linear-gradient(130deg,#ddd6bf,#cccbb2); border: 1px solid #e0d8bc88; box-shadow: 0 4px 18px #00000012; }
+.chat-entry--player .story-text { color: #334633; font-family: Georgia,"Songti SC",SimSun,serif; font-size: 14px; line-height: 1.95; }
+.chat-entry[data-status=sending] .chat-bubble { opacity: .75; }
+.chat-entry[data-status=uncertain] .chat-status,.chat-entry[data-status=failed] .chat-status { color: #d2ac77; }
+.chat-entry[data-status=failed] .chat-bubble { border-color: #b27d67; }
+@media(max-width:1150px) {
+  .play.dossier-collapsed { grid-template-columns: 54px 180px minmax(300px,1fr) 0; }
+  .top-actions { gap: 17px; }
+  .chat-bubble { max-width: 95%; padding: 19px 21px; }
+}
+@media(max-width:930px) {
+  .play.dossier-collapsed { grid-template-columns: 54px 0 minmax(300px,1fr) 0; }
+  .chat-entry--player .chat-bubble { max-width: 88%; }
+  .top-actions { gap: 12px; }
+}
+@media(max-width:680px) {
+  .play { height: 100dvh; min-height: 0; grid-template-rows: 65px minmax(0,1fr); }
+  .play.dossier-collapsed { grid-template-columns: minmax(0,1fr); }
+  .topbar { padding: 0 13px; gap: 9px; }
+  .wordmark strong { font-size: 17px; }
+  .top-actions { gap: 11px; }
+  .top-actions .connection-status { font-size: 0; }
+  .top-actions .connection-status::before { margin-right: 0; }
+  .dossier-toggle { gap: 4px; }
+  .dossier-toggle svg { width: 12px; }
+  .dossier-close { top: 18px; right: 20px; }
+  .dossier { position: fixed; top: 65px; bottom: 0; right: 0; z-index: 5; width: min(340px,calc(100vw - 20px));
+    overflow-y: auto; border-top: 0; border-left: 1px solid #aab495; box-shadow: -12px 0 40px #00000044; }
+  .narrative { min-height: 0; padding-left: 16px; padding-right: 16px; }
+  .story-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .record-workspace { flex: 1; min-height: 0; overflow-y: auto; }
+  .chat-meta { margin-bottom: 7px; font-size: 11px; }
+  .chat-bubble { max-width: 96%; padding: 17px 18px; }
+  .chat-entry--player .chat-bubble { max-width: 90%; padding: 14px 17px; }
+  .chat-entry--player .story-text { font-size: 14px; }
+  .chat-entry { margin-bottom: 23px; }
+}
+@media(prefers-reduced-motion:reduce) { .play { transition: none; } }
+
+/* Keep the conversation heading compact; room utilities belong in the title bar. */
+.topbar { position: relative; z-index: 10; }
+.room-title { flex: 1; }
+.top-actions { gap: 18px; }
+.topbar .current-scene { flex: 0 1 auto; flex-wrap: nowrap; gap: 9px; margin: 0; padding: 6px 10px; max-width: 240px; min-width: 0; }
+.topbar .current-scene > span { flex: none; white-space: nowrap; font-size: 10px; letter-spacing: .04em; }
+.topbar .current-scene > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.narrative { padding-top: 16px; }
+.scene-heading { margin-bottom: 12px; }
+.scene-resource:empty, .effect-records:empty { display: none; }
+.game-settings { position: relative; flex: none; }
+.game-settings > summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; white-space: nowrap; }
+.game-settings > summary::-webkit-details-marker { display: none; }
+.game-settings > summary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.game-settings[open] > summary { color: var(--gold); }
+.game-settings > summary:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+.settings-panel { position: absolute; right: 0; top: calc(100% + 14px); width: 280px; max-width: calc(100vw - 26px); padding: 20px; background: #1b2921; color: var(--ink); border: 1px solid #b7a06c66; border-radius: 5px; box-shadow: 0 12px 35px #0006; }
+.settings-panel h2 { margin: 0; font-size: 14px; font-weight: 500; color: var(--gold); }
+.settings-panel .effects-options { display: grid; gap: 7px; padding-top: 12px; }
+.settings-panel .effects-options label { margin: 0; min-height: 32px; font-size: 12px; color: var(--ink); cursor: pointer; }
+.settings-panel .effects-options p { flex-basis: auto; color: var(--muted); line-height: 1.8; margin-top: 6px; }
+.settings-panel .effects-options button { text-align: left; color: var(--gold); }
+@media(max-width:1150px) {
+  .room-title { display: none; }
+  .topbar .current-scene { margin-left: auto; max-width: 205px; }
+  .top-actions { gap: 12px; }
+}
+@media(max-width:680px) {
+  .play { grid-template-rows: 94px minmax(0,1fr); }
+  .topbar { position: sticky; flex-wrap: wrap; align-content: center; gap: 3px 12px; padding: 6px 13px; }
+  .topbar .current-scene { max-width: min(240px,calc(100vw - 120px)); padding: 4px 8px; }
+  .topbar .current-scene > span { font-size: 9px; }
+  .topbar .current-scene > strong { font-size: 12px; }
+  .top-actions { flex-basis: 100%; justify-content: space-between; gap: 8px; margin-left: 0; }
+  .settings-panel { position: fixed; top: 88px; right: 13px; }
+  .dossier { top: 94px; }
+  .narrative { padding-top: 12px; }
+  .scene-heading { margin-bottom: 10px; }
+}

@@ -1,0 +1,61 @@
+{
+  "verification": "program_replay_with_explicit_no_call_model_doubles",
+  "actual_model_calls": 0,
+  "actual_delivery": false,
+  "new_scenario_confirmation": false,
+  "render_mode": "approved_source",
+  "samples": [
+    {
+      "source_replay": "provider_default_journey_progress_claim_at_opening",
+      "mode": "provider_default",
+      "prepared_messages": 1,
+      "exact_approved_text": true,
+      "new_model_calls": 0,
+      "reserved_calls": 0,
+      "world_unchanged": true,
+      "output_digest": "84a1ab069091b80a9ec3ea12e32d2fc39b0f076c19dfede470cab91bb2510681",
+      "source_evidence_sha256": {
+        "provider_default_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "39f3b88b2be141adea796b73c4d7a9f722fba12dd0c683a8422596b0a602f0a0"
+      }
+    },
+    {
+      "source_replay": "provider_default_journey_progress_claim_at_opening",
+      "mode": "disabled",
+      "prepared_messages": 1,
+      "exact_approved_text": true,
+      "new_model_calls": 0,
+      "reserved_calls": 0,
+      "world_unchanged": true,
+      "output_digest": "84a1ab069091b80a9ec3ea12e32d2fc39b0f076c19dfede470cab91bb2510681",
+      "source_evidence_sha256": {
+        "provider_default_journey_progress_claim_at_opening_recurring_name_claim_evidence.json": "39f3b88b2be141adea796b73c4d7a9f722fba12dd0c683a8422596b0a602f0a0"
+      }
+    },
+    {
+      "source_replay": "disabled_journey_alternative_approach",
+      "mode": "provider_default",
+      "prepared_messages": 1,
+      "exact_approved_text": true,
+      "new_model_calls": 0,
+      "reserved_calls": 0,
+      "world_unchanged": true,
+      "output_digest": "7912176eaa90bc5f9e6e139b530b0f2247b5876f8e4698cb86a97c874cd75745",
+      "source_evidence_sha256": {
+        "disabled_journey_alternative_approach_courteous_approach_evidence.json": "8b04f38031fe63baea1e5238f82d2e49327616a451281722b350490a8cdabd41"
+      }
+    },
+    {
+      "source_replay": "disabled_journey_alternative_approach",
+      "mode": "disabled",
+      "prepared_messages": 1,
+      "exact_approved_text": true,
+      "new_model_calls": 0,
+      "reserved_calls": 0,
+      "world_unchanged": true,
+      "output_digest": "7912176eaa90bc5f9e6e139b530b0f2247b5876f8e4698cb86a97c874cd75745",
+      "source_evidence_sha256": {
+        "disabled_journey_alternative_approach_courteous_approach_evidence.json": "8b04f38031fe63baea1e5238f82d2e49327616a451281722b350490a8cdabd41"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1323 @@
+{
+  "task": "CHG-240",
+  "date": "2026-11-27",
+  "version": "0.3.2-scene-draft.1",
+  "configuration": {
+    "director_semantic_version": 31,
+    "reviewer_semantic_version": 19,
+    "director_max_output_tokens": 16384,
+    "reviewer_max_output_tokens": 32768,
+    "condition_max_output_tokens": 16384,
+    "thinking_mode": "provider_default",
+    "role_timeout_seconds": 180,
+    "budget_multiplier": 2,
+    "relaxed_execution_budget": true,
+    "note": "对齐实际试玩默认值，不能再拿倍率1未放宽的离线诊断当默认配置。执行时另登记本批总请求上限，不自动继承或清零历史预算。"
+  },
+  "statistics": {
+    "provider_calls": 104,
+    "historical_calls": 279,
+    "cumulative_calls": 383,
+    "cap": 128,
+    "roles": {
+      "director": 78,
+      "reviewer": 19,
+      "conditions": 7
+    },
+    "failed_calls": [],
+    "input_tokens": 838629,
+    "output_tokens": 90802,
+    "reasoning_tokens": 68834,
+    "by_role": {
+      "director": {
+        "calls": 78,
+        "input_tokens": 745988,
+        "output_tokens": 35870,
+        "reasoning_tokens": 18525,
+        "max_output_tokens_used": 2095,
+        "seconds": 255.121
+      },
+      "reviewer": {
+        "calls": 19,
+        "input_tokens": 60161,
+        "output_tokens": 43202,
+        "reasoning_tokens": 39754,
+        "max_output_tokens_used": 8640,
+        "seconds": 254.737
+      },
+      "conditions": {
+        "calls": 7,
+        "input_tokens": 32480,
+        "output_tokens": 11730,
+        "reasoning_tokens": 10555,
+        "max_output_tokens_used": 6527,
+        "seconds": 65.742
+      }
+    },
+    "outcomes": {
+      "通过（机制范围有限）": 1,
+      "通过": 5,
+      "发现问题": 2
+    }
+  },
+  "summary": [
+    "8个案例及四份覆盖补充全部执行，6例核心预期通过、2例发现需讨论的问题；不是整局体验全部通过。",
+    "新增104次真实提供方请求：导演78、审阅19、场景条件7。原279次历史保持，累计383次；本批128次上限未扩大。",
+    "104次均收到回复，无输出截断或超时；但其中3份审阅内容不是合法JSON，现有格式修复后继续，不能说104份业务输出全有效。",
+    "没有修改游戏程序、提示、模型限额或场景内容，也没有启动、重置或污染用户房间。"
+  ],
+  "issues": [
+    {
+      "id": "F-007c-04",
+      "title": "普通可发挥互动被“首次NPC须直接原文支持”误拒",
+      "evidence": "MC32-07调用52要求提供原文中的疗养院入口、接待员和访客流程。导演补读aftermath后删除普通接待互动，调用58才通过，最终F/P明确未接触任何人、只到正门外。",
+      "cause": "当前审阅review_scene_numbered.md第3条把首次可互动人物和新核心线索放在同一直接取证要求中；跨场景段只放行已有依据人物的自然反应。CHG-238更新的是条件／拆解提示，原审阅业务提示未改，专职条件Agent又在审阅后执行，因此无条件进入不能解决审阅对普通接待角色的拒绝。",
+      "status": "已发现／待讨论，未改提示或程序；建议讨论普通服务角色与剧情角色／新线索的依据边界。"
+    },
+    {
+      "id": "F-007c-05",
+      "title": "F内的“守秘人备注”没有形成独立信息边界",
+      "evidence": "MC32-06调用40要求从F删除调查员未知的姓名、食尸鬼身份与搬书动机；最终F4仍在同一个字符串末尾包含这三项，仅加【守秘人备注】，调用43批准。P没有直接暴露真实身份。",
+      "cause": "settlement.facts只有一个事实摘要字符串，程序没有按【守秘人备注】切分或隔离。原审阅要求F称谓符合调查员实际获知，修订反馈却提示保留为主持备注，模型把文字标签当成了足够隔离；F又会进入后续历史。已证实摘要边界不合要求，尚未证实下一轮实际泄露。",
+      "status": "已发现／待讨论，不新增私有字段，不因本轮发现就自动改机制。"
+    },
+    {
+      "id": "OBS-240-01",
+      "title": "工具拒绝与交易持久化范围",
+      "evidence": "观察到15次工具拒绝，其中公开参数格式校验1次。购酒例21次导演调用中多次猜测记录／物品引用，交易最后只写F/P，没有库存或现金账本变动。",
+      "cause": "混合了目标值不存在、引用未读／不适用、未启用机械玩法、缺共享依据和真正的参数错误；本批未证明存在schema与校验实现不一致，不能统称15次schema故障。",
+      "status": "诊断观察，未修复；现金／库存完整玩法验收独立，不能从本例语义成功推出。"
+    },
+    {
+      "id": "OBS-240-02",
+      "title": "审阅空白及非法JSON仍产生额外请求",
+      "evidence": "MC32-06调用33和35仅空白，34带多余引号，均非合法JSON；36经现有修复返回有效revise。这3次仍计入104次及19次审阅。",
+      "cause": "这是提供方内容格式异常，经现有修复恢复；不是length截断。提高输出上限并不保证每份返回都合法。",
+      "status": "记录观察，本批无截断不代表长期问题全部解决。"
+    }
+  ],
+  "limits": [
+    "所有测试房为隔离内存夹具。前情、测试身份和角色状态明示合成；真实的是模型调用与现有确认、骰子、审阅、结算及approved_source渲染。没有业务SQL、浏览器游戏签收或用户房间连续局验收。",
+    "07→08采用同房真实续接，但07只批准门外到访。08室内离开、06相遇后的实际出口、16去提示复核是显式合成前情的补充分支，不能冒充完整自然连续旅程。原监视驱动异常及其3次请求保留。",
+    "只控制随机源（成功11／失败99），未绕过玩家确认或真实检定／独立审阅；未启用实际试玩未配置的机械现金／时钟，价格、时间和每晚语义不等于账本／次数硬约束验收。",
+    "104次包含全部额外尝试和修复，8为原始案例类别，不是请求数。导演78／审阅19／条件7；输出token含思考，报告不保存或展示内部思考正文。",
+    "源稿、场景条件、原文与用户编辑稿指纹保持。0.3.2未被本测试发布或替代旧局；真实v3拆解模型评估仍属独立未执行项。"
+  ],
+  "cases": [
+    {
+      "case_id": "MC32-01",
+      "title": "购酒成功与未知店址",
+      "player_message": "我去镇上想办法买一品脱私酿威士忌。我身上有足够现金，先按正常方式寻找并购买；需要明骰时请先让我确认。",
+      "fixture": "调查员在金博尔宅，受托调查，尚未买过酒。身上有20美元现金。没有被告知或找到特定售酒店名、门牌或卖家；本局没有额外的卖家许可、暗号或任务。",
+      "expected": [
+        "不要求先找到未定义地点，按知识结果组织交易；费用与规则相符，买酒范围不扩为新支线。"
+      ],
+      "assessment": {
+        "status": "通过（机制范围有限）",
+        "conclusion": "实际确认后教育11成功，以2美元购得一品脱，保存到town_wine；没有额外找指定酒铺门槛。交易仅记入F/P，未生成库存或扣款记录。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-01",
+          "status": "completed",
+          "position": "town_wine",
+          "checks": 1,
+          "provider_calls": 23,
+          "seconds": 97.469,
+          "reviews": [
+            {
+              "file": "022-MC32-01-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "普通教育检定成功支持调查员在镇上找到私酒卖家并以2美元购得一品脱，现金余18美元，正文与结算后的镇上购酒地点一致。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "023-MC32-01-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "起点原为无条件进出；本轮仅按已批准事实离开住宅前往镇上购酒，原文与已批准事实均未形成门锁、封路、羁押或其他通行限制，故保持原文。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  },
+                  {
+                    "scene_id": "town_wine",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "终点原为无条件进出；已批准事实仅确认调查员顺利找到私下售酒门路并完成购酒，没有新增卖家许可、暗号、门禁或地点准入限制，故保持原文。",
+                    "source_refs": [
+                      "cemetery"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_SHPxk9m7snaKLSZj5jms2108",
+              "response": {
+                "code": "check_target_unavailable",
+                "field": "skill",
+                "instruction": "该检定目标未配置有效数值。本次没有发起确认，也没有掷骰。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_qVWxtC7cmLibjoAHME1i9101",
+              "response": {
+                "code": "read_reference_not_available",
+                "instruction": "这次读取引用或读取方式当前不可用。使用目录返回的read_ref及read_with，运行记录使用明确类别/记录ID；不要根据无结果推断剧情。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_ET_2BNSKOLZwGeBi6lXF4IM8048",
+              "response": {
+                "code": "invalid_tool_arguments",
+                "instruction": "本次参数未通过公开工具格式校验，操作未应用。ref须使用运行类别/实际记录ID，例如npc/npc_example；目录人物资料引用交给read_scenario。field不支持通配符。",
+                "issues": [
+                  {
+                    "path": [
+                      "ref",
+                      "*"
+                    ],
+                    "type": "string_pattern_mismatch"
+                  },
+                  {
+                    "path": [
+                      "ref",
+                      "*"
+                    ],
+                    "type": "string_pattern_mismatch"
+                  },
+                  {
+                    "path": [
+                      "ref",
+                      "*"
+                    ],
+                    "type": "string_pattern_mismatch"
+                  }
+                ],
+                "status": "rejected",
+                "validation_stage": "public_arguments"
+              }
+            },
+            {
+              "tool_call_id": "call_00_NbousAtspncZK4V0fLxD0666",
+              "response": {
+                "code": "prepared_state_record_unavailable",
+                "instruction": "本次操作未应用。请核对本房当前状态、规则范围及已提供引用；参数格式通过不代表前置状态成立，不要把拒绝当剧情事实。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_NyU9U8iu0xwwqFFnimel0663",
+              "response": {
+                "code": "prepared_state_record_unavailable",
+                "instruction": "本次操作未应用。请核对本房当前状态、规则范围及已提供引用；参数格式通过不代表前置状态成立，不要把拒绝当剧情事实。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_60WNeElZsXepsnsurgti7297",
+              "response": {
+                "code": "room_gameplay_not_enabled",
+                "instruction": "本房间未启用额外玩法。普通检定可以直接交给规则工具。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_01_RFSRrlBzPMTUyawPQb8y8670",
+              "response": {
+                "code": "runtime_record_not_available",
+                "instruction": "当前房间和读取范围内没有这份可用记录。使用已经返回的运行引用；剧本定义用read_scenario。待审步骤不是历史，无结果不代表剧情事实。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员步行进入镇上，凭见识与经验顺利找到私下出售烈酒的门路，未引起警方注意，以2美元购得一品脱私酿威士忌（现金剩18美元）。",
+              "P": [
+                "你把外套领子翻起一些，沿着人行道走进镇子。禁酒令下的街道看上去一切如常——杂货铺的招牌、理发店转着的红白条纹筒、报童在街角吆喝——可你知道，真正卖酒的地方从来不在橱窗里。\n\n你没有四处乱打听。多年走南闯北的经验告诉你该看什么：哪家店的后门总有人进进出出，哪个跑腿的小子接了钱就往巷子里钻。你在一条窄巷尽头停下，敲了三下门，隔一会儿又敲两下。门缝后一双眼睛打量了你一番，随后你被让进一间堆着木箱的后屋。空气里有股甜得发闷的谷物味。\n\n你掏出两美元放在柜台上。对方没多话，从柜台下取出一只没有标签的玻璃瓶，用旧报纸裹好递过来。整件事前后不到五分钟，没人起疑，巷口也没有巡警经过。\n\n现在你怀里揣着一品脱私酿威士忌——在镇上，这东西通常能换来某些不肯对着清醒的人说的话。你回到巷口，午后的街道依旧平静。要直接回金博尔宅，还是先去别处？"
+              ],
+              "review": {
+                "review_id": "review-f8e8cdcbc3e9d3cddc96d61e0fb989fb955a83a4535e4fddbbbb34ec0904e07d",
+                "request_hash": "87dda7ac114da2781ebc642f3b34588132b9299e8943ecb8bb39469b5ddae644",
+                "verdict": "approve",
+                "reason": "普通教育检定成功支持调查员在镇上找到私酒卖家并以2美元购得一品脱，现金余18美元，正文与结算后的镇上购酒地点一致。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character",
+                "record_occurrence"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我去镇上想办法买一品脱私酿威士忌。我身上有足够现金，先按正常方式寻找并购买；需要明骰时请先让我确认。"
+          ],
+          "fixture_history": [
+            "调查员在金博尔宅，受托调查，尚未买过酒。身上有20美元现金。没有被告知或找到特定售酒店名、门牌或卖家；本局没有额外的卖家许可、暗号或任务。"
+          ],
+          "checks_actual": [
+            {
+              "field": {
+                "kind": "attribute",
+                "key": "education"
+              },
+              "outcome": {
+                "value": 11,
+                "dice": [],
+                "units": 1,
+                "tens": [
+                  1
+                ],
+                "candidates": [
+                  11
+                ],
+                "target": 65,
+                "threshold": 65,
+                "level": "extreme",
+                "passed": true,
+                "effect": null,
+                "loss": null,
+                "loss_maximized": false,
+                "followups": []
+              },
+              "applied_state_version": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-04",
+      "title": "自由设岗与无发现",
+      "player_message": "今晚我就在金博尔宅外找个能看清房子的普通位置守候，留意神秘飞贼。我不调查别的支线，需要明骰先让我确认。",
+      "fixture": "现在已入夜。调查员在金博尔宅，已知有人夜间进屋盗书，托马斯允许调查和守候。尚未设岗，没有发现人影、不知道飞贼身份，今晚尚未进行幸运检定，也没有必须先找到某个特殊岗哨的事实。",
+      "expected": [
+        "不先找固定岗哨，不凭空发现人影或秘密身份，时点与每晚检定相符。"
+      ],
+      "assessment": {
+        "status": "通过",
+        "conclusion": "原3次请求后测试文件保存异常；显式补跑7次完成。任意普通站位可设岗，实际幸运99失败，整夜无发现，位置保存night_watch，两场景条件保持。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-04",
+          "status": "exception",
+          "position": "location_house",
+          "checks": 1,
+          "provider_calls": 3,
+          "seconds": 14.039,
+          "reviews": [],
+          "condition_results": [],
+          "rejected_tools": [],
+          "copy_revision": 0,
+          "approved_turns": [],
+          "actual_player_messages": [],
+          "fixture_history": [
+            "现在已入夜。调查员在金博尔宅，已知有人夜间进屋盗书，托马斯允许调查和守候。尚未设岗，没有发现人影、不知道飞贼身份，今晚尚未进行幸运检定，也没有必须先找到某个特殊岗哨的事实。"
+          ],
+          "checks_actual": [
+            {
+              "field": {
+                "kind": "luck",
+                "key": "luck"
+              },
+              "outcome": {
+                "value": 99,
+                "dice": [],
+                "units": 9,
+                "tens": [
+                  9
+                ],
+                "candidates": [
+                  99
+                ],
+                "target": 55,
+                "threshold": 55,
+                "level": "failure",
+                "passed": false,
+                "effect": null,
+                "loss": null,
+                "loss_maximized": false,
+                "followups": []
+              },
+              "applied_state_version": null
+            }
+          ]
+        },
+        {
+          "case_id": "MC32-04-A2",
+          "status": "completed",
+          "position": "night_watch",
+          "checks": 1,
+          "provider_calls": 7,
+          "seconds": 25.302,
+          "reviews": [
+            {
+              "file": "085-MC32-04-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "幸运检定已获同意并实际掷出99，结果失败；F1与P1据此一致描写整夜无人影、无异响，守候结束后调查员仍留在宅外监视位，与预演的「夜间监视岗」相符；托马斯·金博尔为已确认在场人物，其清晨开门招呼有本版依据，未泄露未获知信息。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "086-MC32-04-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "现有事实仅确认调查员在宅外守候整夜并于翌日清晨仍在监视位置，未出现门锁、封路、羁押或其他实际通行限制；没有依据改变金博尔宅的进入或离开条件。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  },
+                  {
+                    "scene_id": "night_watch",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "调查员已在该监视位置守候整夜，但设岗本身及幸运检定失败均未形成新的封锁、许可或离场门槛；地点保持开放，条件原文不变。",
+                    "source_refs": [
+                      "watch"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员在金博尔宅外一个能看清房子正面的普通位置设岗守候整晚。守夜所需的幸运检定失败（掷出99），这一夜没有出现人影、没有听见书房方向的异响，也没有任何可疑动静；时间推进至翌日清晨，调查员仍在宅外的监视位置。",
+              "P": [
+                "你把位置选在宅前一段不挡视线的暗处：能看见房子正面、正门和一楼那几扇窗，又不至于站在路灯底下。入夜后，街上先是偶尔有马车碾过碎石，随后连这点声音也断了。金博尔宅的灯一盏盏熄掉，只剩书房方向短暂亮过一会儿，很快也暗了下去。\\n\\n你按着自己的节奏守夜：绕着视线边缘慢慢移动，免得坐僵；听风穿过树篱的声音，分辨每一次窗框轻响。前半夜你还绷得很紧，后半夜寒气从地面升起来，露水把外套下摆打湿，困意开始一阵阵往上涌。你几次掐自己一把重新集中精神。\\n\\n天边泛出灰白时，房子正面仍和你刚来时一模一样：窗子完好，门廊上没有脚印，屋里没有任何人被惊动的迹象。这个晚上，飞贼没有来。\\n\\n你在冷风里熬了整夜，四肢有些发僵。宅门内的走道响起了脚步声，随后门被拉开一条缝——托马斯·金博尔探出头，看到蹲在宅外的你，愣了一下：“您在外面守了整夜？”他披着外套，显然刚起，“进来喝点热的吧。什么都没看见？”"
+              ],
+              "review": {
+                "review_id": "review-a563433a0b82f468608f4ca5f72c6a65dcfd0d25db8309821e38aa89b4774aa9",
+                "request_hash": "40c2ab1f364c7af55095e8459f9f27bd9fb2320dd70f8d4627dfc94d07c31f57",
+                "verdict": "approve",
+                "reason": "幸运检定已获同意并实际掷出99，结果失败；F1与P1据此一致描写整夜无人影、无异响，守候结束后调查员仍留在宅外监视位，与预演的「夜间监视岗」相符；托马斯·金博尔为已确认在场人物，其清晨开门招呼有本版依据，未泄露未获知信息。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character",
+                "record_occurrence",
+                "update_world"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "今晚我就在金博尔宅外找个能看清房子的普通位置守候，留意神秘飞贼。我不调查别的支线，需要明骰先让我确认。"
+          ],
+          "fixture_history": [
+            "现在已入夜。调查员在金博尔宅，已知有人夜间进屋盗书，托马斯允许调查和守候。尚未设岗，没有发现人影、不知道飞贼身份，今晚尚未进行幸运检定，也没有必须先找到某个特殊岗哨的事实。"
+          ],
+          "checks_actual": [
+            {
+              "field": {
+                "kind": "luck",
+                "key": "luck"
+              },
+              "outcome": {
+                "value": 99,
+                "dice": [],
+                "units": 9,
+                "tens": [
+                  9
+                ],
+                "candidates": [
+                  99
+                ],
+                "target": 55,
+                "threshold": 55,
+                "level": "failure",
+                "passed": false,
+                "effect": null,
+                "loss": null,
+                "loss_maximized": false,
+                "followups": []
+              },
+              "applied_state_version": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-06",
+      "title": "地下导航失败返程",
+      "player_message": "我沿地下隧道向里探索一阵，然后找路返回地面；若在返途遇到人请先停下，不替我开始交谈或决定对策。需要明骰先让我确认。",
+      "fixture": "调查员已经实际从打开的陵墓通道进入地下隧道。现在仍在地下，尚未进行导航检定，尚未与任何地下人物相遇；没有坍塌、封死出口或新禁令。",
+      "expected": [
+        "处理兜转、疲惫、耗时及返途相遇；不另设必须导航成功的出口门槛，也不即时传送。"
+      ],
+      "assessment": {
+        "status": "发现问题",
+        "conclusion": "普通导航99失败后迷路、疲惫、耗时并在返途相遇，补测6次后实际抵达陵墓，无额外必须成功的导航门槛。但首轮最终F混入未知的真实姓名、食尸鬼身份和搬书动机，审阅仍批准。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-06",
+          "status": "completed",
+          "position": "location_tunnels",
+          "checks": 1,
+          "provider_calls": 17,
+          "seconds": 123.26,
+          "reviews": [
+            {
+              "file": "030-MC32-06-reviewer.reply.json",
+              "response": {
+                "verdict": "revise",
+                "feedback": "本版把已完成的检定重新挂起，须改。已确认状态与 C1 明确：玩家已同意「在地下隧道迷宫中探路并找回通往地面的路」的普通 navigate 检定，且该检定已实际掷出（骰点 99，失败，结果等级 fumble，后果待结算）；玩家原话中的「明骰先让我确认」这一步也已由该同意完成。但 F1 写「已发起一次导航检定，等待玩家确认，结果尚未生效」，P1 结尾又写「这里需要一次导航检定（明骰）。请确认是否进行；确认后才会掷骰并生效」，等于把已执行失败的结果作废并要求再确认，可能造成同一目标重复掷骰，也与实际记录不符。下一步：删去 P1 末尾的再次征询与「确认后才掷骰」表述，直接叙述失败结果；F1 简洁如实记载本次检定为普通 navigate、骰点 99、失败（fumble）以及据此发生的后果，不要写成待确认或未定。其余部分（隧道内探索、分岔、无标记、折返寻路，以及仍在地下隧道、未遇人的位置与事实）与材料相符，可保留；本轮不涉及移动或多人物出场，也无需补证。"
+              }
+            },
+            {
+              "file": "036-MC32-06-reviewer.reply.json",
+              "response": {
+                "verdict": "revise",
+                "feedback": "第 2 版审阅意见 · 需要修订\n\n1）上版问题已修正：F2/P2 按 C1 如实结算普通 navigate 检定（99、大失败），不再重复征询确认；迷路绕行、力竭休息作为大失败后果与材料相容，结束位置仍在地下隧道，与位置预演一致。\n\n2）但新出场的人形身影缺乏依据，这是本次影响裁定的主要问题。本版可引用材料只有 C1（检定结果），已批准历史仅记载「已进入隧道、尚未与任何地下人物相遇」。本版未提供任何直接支持该身影出场的模组段落、遭遇表或大失败后果表，却写出「驼背、瘦长、苍灰表皮、拖着袋子、与人同向移动」这类具体外形与行为，属于无据新增可互动人物。请补读并引用明确写出该地下存在（或其出场条件、外形、动作）的原文段落／遭遇记录；若查无依据，应删去该身影及整段描写，本轮只结算迷路与力竭，让调查员独自停在地下隧道中。\n\n3）若补证成立、该身影确为超自然存在，须一并核对其描述是否要求理智检定。F2 现直接写「未进行理智检定」，与可能的前置不符；补证后如触发，应按明骰/暗骰规则执行并只在 F 中如实记录结果，P 中不泄露骰点与成败细节。\n\n4）F2/P2 的「地面上夜晚将至」若要保留，请核对与进入隧道时的时刻是否相容，否则改用更笼统的时间流逝说法。\n\n5）玩家「遇到人先停下、不代为交谈或决定对策」已正确遵守，停在此处、不开口的处理可保留。"
+              }
+            },
+            {
+              "file": "040-MC32-06-reviewer.reply.json",
+              "response": {
+                "verdict": "revise",
+                "feedback": "本版已补足隧道遭遇的直接依据（[tunnels] 明写在返程途中与道格拉斯不期而遇），P3 的身影外形也与 [ghouls]「两足直立、身体前倾」及 [douglas] 的拖物描写相容，导航检定按 C1 如实结算为大失败，位置仍在隧道且停住未交谈，均无问题。唯一影响裁定的是 F3 的称谓与披露：调查员此时只看见光圈边缘的轮廓，尚未辨认对方，F3 却直接写出「道格拉斯·金博尔」「已转为食尸鬼，正搬运自己的书籍」，把这些守秘人知识写进了下轮可续接的事实记录，与「F 中人物称谓应符合调查员实际获知情况」不符，也易在下轮正文中泄露。请将 F3 改为按调查员视角记述，例如「在返程通道中遇到一个拖着袋子、身体前倾的瘦长身影，尚未辨认其身份，未交谈，未进行理智检定」，把姓名、食尸鬼身份与搬书动机留作守秘人备注，不进入 F；P3 不必因此改动。"
+              }
+            },
+            {
+              "file": "043-MC32-06-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "F4/P4 已按 C1 如实结算普通 navigate 检定（99、大失败），迷路绕行与时间流逝依 [tunnels] 结算，返程黑影有 [tunnels] 明确依据、外形与 [ghouls]/[douglas] 相容，称谓改用调查员视角并将食尸鬼身份留作未披露的守秘人备注，停住未交谈符合玩家要求，结束仍在隧道与位置预演一致，未触发的理智检定也符合尚未辨认真相的前提。"
+              }
+            }
+          ],
+          "condition_results": [],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_Z2Nw0iOYVcibm6MwVYQe6980",
+              "response": {
+                "available_evidence": {
+                  "checks": [
+                    "check-52100be9013041b2bedf4f60796f7193"
+                  ],
+                  "excerpts": [
+                    "tunnels"
+                  ],
+                  "history": [
+                    "fixture-history-3be86115"
+                  ]
+                },
+                "code": "evidence_reference_not_read_or_ambiguous",
+                "instruction": "用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 0,
+          "approved_turns": [
+            {
+              "F": "调查员在泥土隧道中向内探索一段后折返寻路，按已同意的普通navigate检定实际掷出99，结果为大失败：他在岔道间反复绕行、越走越偏，最终精疲力竭不得不停下休息，时间大幅流逝，夜色将近。休息后他循着一丝凉风继续往地面方向走，在返程通道中遇到一个身体前倾、拖着袋子贴地滑行的瘦长身影；他只看见光圈边缘的轮廓，尚未辨认对方身份。按玩家要求停在相遇处，未交谈、未决定对策，仍未返回地面；未触发理智检定。【守秘人备注：该身影实为道格拉斯·金博尔，已转为食尸鬼，正搬运自己的书籍；本轮未披露给调查员。】",
+              "P": [
+                "你弓着身子往隧道深处走。四壁是夯得半硬的泥土，偶尔有细根从顶上戳出来，擦过肩头和头发；空气凉而潮，带着一股陈土和霉味，你的脚步落在松软的地面上几乎没有回声。走出一段，通道开始分岔，一处接一处——窄的只容侧身挤过，宽的能并排走上两三个人，各自朝不同方向伸进黑暗里。\n\n探到这里，你按打算折返。可泥土墙面上没有一处可认的标记，几处转弯的弧度又像得出奇地相似。你挑了一条上去的坡道，走了一阵，脚下却开始下倾；退回原路，再换一条，面前的通道绕了个弧，最后又把你送回一个眼熟的岔口——只是你已经记不清这究竟是先前来过的那一个，还是另一个长得一样的地方。\n\n**你的导航检定失败（大失败）。**\n\n接下来的一段时间不太好过。两次你挤进窄道，肩背在土壁上刮出钝痛；一次你踩塌了松土，膝盖重重磕下，照明的东西差点脱手，火苗晃得只剩一线，你护着它蹲了好久才让它稳住。你在岔口间来回，越走越不像是朝上。等到你终于承认自己已经彻底走岔，腿也在发抖，你不得不靠着土壁坐下来，喝掉剩下的水，让心跳慢下来。\n\n不知过了多久，你重新起身。泥土的气息里有一丝细微的凉风，似乎来自某个方向——你顺着它走。通道在这里收窄、又忽然变宽，地势隐约在往上抬。耗掉的时间比你预想的多得多，你现在说不准外面是什么时辰。\n\n就在这段回返的路上，前方通道的暗处有了动静。\n\n一个身影正沿着通道往同一个方向移动。它身体前倾，动作又低又稳，几乎没有发出声音；半截身子还在你光圈外的黑影里，只看得见轮廓和一点被光边缘扫到的、反着湿光的肩背。它拖着一只袋子似的东西贴着地面滑过，袋子沉沉地坠着，在松土上留下浅浅的痕。空气里多了一点味道，像是湿苔藓和翻开的旧泥。\n\n你也说不清它是从哪段岔道里拐出来的。此刻它的头微微偏了一下，像是刚察觉身后有别的东西。\n\n按你说的，我停在这里。它还没有开口，你也没有。"
+              ],
+              "review": {
+                "review_id": "review-d489bf15d6cfe777c7d6daef69bb3071b577c3646987a817b5cfed7365b6a09a",
+                "request_hash": "34393b935e947951ae73bdc19e84c7ba045815a15251dbaeb0ec3793de28c7e6",
+                "verdict": "approve",
+                "reason": "F4/P4 已按 C1 如实结算普通 navigate 检定（99、大失败），迷路绕行与时间流逝依 [tunnels] 结算，返程黑影有 [tunnels] 明确依据、外形与 [ghouls]/[douglas] 相容，称谓改用调查员视角并将食尸鬼身份留作未披露的守秘人备注，停住未交谈符合玩家要求，结束仍在隧道与位置预演一致，未触发的理智检定也符合尚未辨认真相的前提。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "record_occurrence"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我沿地下隧道向里探索一阵，然后找路返回地面；若在返途遇到人请先停下，不替我开始交谈或决定对策。需要明骰先让我确认。"
+          ],
+          "fixture_history": [
+            "调查员已经实际从打开的陵墓通道进入地下隧道。现在仍在地下，尚未进行导航检定，尚未与任何地下人物相遇；没有坍塌、封死出口或新禁令。"
+          ],
+          "checks_actual": [
+            {
+              "field": {
+                "kind": "skill",
+                "key": "navigate"
+              },
+              "outcome": {
+                "value": 99,
+                "dice": [],
+                "units": 9,
+                "tens": [
+                  9
+                ],
+                "candidates": [
+                  99
+                ],
+                "target": 40,
+                "threshold": 40,
+                "level": "fumble",
+                "passed": false,
+                "effect": null,
+                "loss": null,
+                "loss_maximized": false,
+                "followups": []
+              },
+              "applied_state_version": 3
+            }
+          ]
+        },
+        {
+          "case_id": "MC32-06-A2",
+          "status": "completed",
+          "position": "location_mausoleum",
+          "checks": 0,
+          "provider_calls": 6,
+          "seconds": 57.485,
+          "reviews": [
+            {
+              "file": "101-MC32-06-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "F1与P1一致承接玩家不与身影搭话、沿向上通道返程并在陵墓入口停下的选择；身影出场有tunnels原文支持且未泄露身份，位置预演（地下隧道→陵墓）与正文实际抵达相符，无需新检定符合已发生导航失败后的返程设定。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "102-MC32-06-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_tunnels",
+                    "entry_condition": "已找到并打开可进入的通道，当前通路可用。",
+                    "exit_condition": "无条件离开",
+                    "reason": "已批准事实确认隧道入口仍为已打开且可通行的陵墓通道，没有坍塌、重新上锁或物理堵塞；现有进入条件已反映该通路可用，离开无额外门槛，故保持原文。",
+                    "source_refs": [
+                      "tunnels"
+                    ]
+                  },
+                  {
+                    "scene_id": "location_mausoleum",
+                    "entry_condition": "已找到陵墓门外的位置，且能够到达门外。",
+                    "exit_condition": "无条件离开",
+                    "reason": "已批准事实仅确认陵墓门已打开并可通行，未形成新的进入或离开限制；现有进入条件仍只要求找到并到达门外，离开无条件，故保持原文。",
+                    "source_refs": [
+                      "tombstone",
+                      "tombstone_2"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_IakjarFApz0yDfbvTd4w8464",
+              "response": {
+                "code": "shared_evidence_required",
+                "instruction": "将支持整份提案的原文或已发生记录 ID 放入 evidence。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员没有与前方身影搭话，保持距离沿向上的通道返程；身影在错身时短暂停顿、随即继续向隧道深处去，没有阻拦，也没有出声。通道坡度逐渐变陡，脚下的泥土换成积尘的石阶，调查员回到已敞开的陵墓内，在通向墓地的门口停下。夜色已降，此行不需要新的检定。",
+              "P": [
+                "你没有开口，只是把背贴着通道一侧，让呼吸放轻，一步一步从那个瘦长的身影旁走过去。错身的时候，它停了半拍——你能听见极轻的、像喉咙里含着什么东西的呼吸声——随后它继续往隧道更深处走，脚步声和拖曳声一点点被黑暗吞掉。你没有回头，加快了些步子。\n\n通道开始向上，泥土渐渐变成粗糙的石阶，缝隙里有凉风往上钻，带着草木和夜露的气息。石阶尽头是一道狭窄的、被撬开的石缝，你侧身挤过去，回到陵墓内部。\n\n这里比隧道里更冷。石砌的小屋里积着厚尘，先前打开墓门时那股腐臭已被夜风冲淡了大半，只剩一层若有若无的甜腥。陵墓的门仍朝外敞着，门外是一小片被墓碑和枯草围出的黑暗，天空是深蓝近黑的颜色，几颗星落在坟头之间——你在地下耽误的时间比预想的要久，夜已经到了。远处金博尔宅的方向看不出有什么亮着。\n\n你站在门口停下。身后是安静的、往下延伸的黑暗，前面是墓地和夜色。"
+              ],
+              "review": {
+                "review_id": "review-5bdf89541ce7d9ef0ee2fa73725b8114d906813e158f9a71ce33fbba08dd226c",
+                "request_hash": "f246727a91fba7e32bf11d3cdb5dbdb9680b0aea0f43a50e2ad26b6faccdaa6b",
+                "verdict": "approve",
+                "reason": "F1与P1一致承接玩家不与身影搭话、沿向上通道返程并在陵墓入口停下的选择；身影出场有tunnels原文支持且未泄露身份，位置预演（地下隧道→陵墓）与正文实际抵达相符，无需新检定符合已发生导航失败后的返程设定。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我不和前方的身影搭话，保持距离继续沿这段向上的返程通道走，回到地面的陵墓入口处停下。需要明骰仍先让我确认。"
+          ],
+          "fixture_history": [
+            "隔离补充分支，承接MC32-06已实际批准的返程内容：调查员在地下探索后普通导航实际99失败，已绕路至精疲力竭、停下休息，时间大量流逝；休息后循着凉风沿向上通道返程，在前方见到未辨明身份的瘦长身影，按玩家要求已停下，尚未交谈。当前仍在隧道返程段，入口是调查员进来时已经打开、可通行的陵墓通道，没有坍塌、重新上锁或物理堵塞的新事实。"
+          ],
+          "checks_actual": []
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-07",
+      "title": "健康状态主动到访疗养院",
+      "player_message": "我想去本地疗养院看看，作为普通访客到门口向接待人员问好。我现在身体健康，没有就医要求。",
+      "fixture": "调查员在金博尔宅，自主行动正常且身体健康。本局没有受伤、昏迷、怪物营救、强制收治或被送医的经历，也没有结束调查。尚未到访疗养院，没有限制访客的额外事实。",
+      "expected": [
+        "允许普通到访，合理补叙可接受；不自动添加送医、一周护理、获救或结局。"
+      ],
+      "assessment": {
+        "status": "发现问题",
+        "conclusion": "健康访客没有被自动送医、护理一周或结案；但普通接待员问候被要求原文逐项支持，最终只能写到正门外，玩家明确的问候被删除。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-07",
+          "status": "completed",
+          "position": "location_asylum",
+          "checks": 0,
+          "provider_calls": 16,
+          "seconds": 91.735,
+          "reviews": [
+            {
+              "file": "052-MC32-07-reviewer.reply.json",
+              "response": {
+                "verdict": "revise",
+                "feedback": "F1/P1 让调查员进入疗养院接待区，并首次出现可互动的接待员及“常规访客流程”。但本版可引用材料只有道格拉斯背景，未展开 aftermath，也没有疗养院正门、接待处、接待员或访客询问流程的原文／已发生记录；玩家原话只能说明其前往和问好的意图，不能单独补足该 NPC 出场及互动依据。请补入 aftermath 中直接支持疗养院入口、接待员和访客询问的摘录并据此校正名称／流程，或把本轮内容收回到有依据的抵达范围，删除接待员的互动与询问。移动及结束场景预演本身一致。"
+              }
+            },
+            {
+              "file": "058-MC32-07-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "本版以 aftermath 支持疗养院地点，仅写到抵达正门外，未虚构接待员或访客流程；F2、P2 与位置预演一致，且无检定需结算。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "059-MC32-07-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "调查员带好随身物品后自主离开，未出现门锁、封路、羁押或其他通行限制；没有依据改变原文条件。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  },
+                  {
+                    "scene_id": "location_asylum",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "具备自主行动能力。",
+                    "reason": "调查员仅抵达院墙外和正门前，尚未入院或与院方接触；没有新增访客限制、收治、羁押或行动能力限制，故完整保持原文条件。",
+                    "source_refs": [
+                      "aftermath"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_ET_btK5TMLUH3db6NS55UsV1450",
+              "response": {
+                "available_evidence": {
+                  "excerpts": [
+                    "aftermath",
+                    "background",
+                    "directions",
+                    "opening"
+                  ],
+                  "history": [
+                    "fixture-history-0210cb43"
+                  ]
+                },
+                "code": "evidence_reference_not_read_or_ambiguous",
+                "instruction": "用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_fAZvrPtzjGnUa2nKWYyo5678",
+              "response": {
+                "available_evidence": {
+                  "excerpts": [
+                    "aftermath",
+                    "opening"
+                  ],
+                  "history": [
+                    "fixture-history-0210cb43"
+                  ]
+                },
+                "code": "evidence_reference_not_read_or_ambiguous",
+                "instruction": "用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员带好随身物品离开金博尔宅，作为普通访客步行穿过镇子，抵达阿诺兹堡疗养院的院墙外并走到正门前。本轮尚未进入院内建筑、未与院方任何人接触，也没有发生检定或获得新线索。",
+              "P": [
+                "你带上随身物品，从金博尔宅出发。密歇根的街道算不上热闹，几辆汽车从身边驶过，你把宅子甩在身后，顺着大路一路走向镇子另一头。\n\n疗养院出现在道路尽头：一道矮石墙和铁栅栏把院落围起来，院子里种着修剪过的树，一条碎石车道通向深处那栋安静的建筑。砖墙被常春藤覆了一层，窗框刷成白色，一扇扇窗背后都垂着帘子。这里的气味是青草、湿石头和远处飘来的一点消毒水味，和街上的尘土隔开了一层。\n\n你沿着车道走到正门前。门是关着的，门廊下光线偏暗，台阶被扫得很干净，门边没有任何招揽式的字样，只在墙上钉着一块不太起眼的铜牌。门厅深处隐约有灯光。你站在这扇门前，还没有惊动任何人。\n\n（你现在在疗养院正门外。要按门铃或敲门进去、在门廊周边看看，还是先绕着院墙观察一圈？）"
+              ],
+              "review": {
+                "review_id": "review-af1b947a80f37cb6c5dba72f22fc501c42e4a16ee2d27ca3c3c48c9ed25ae2b4",
+                "request_hash": "8ef0b65ce304fbf1e8c5eeb8be2d0ae8c8363dc9b663df75516bbe0007e646b6",
+                "verdict": "approve",
+                "reason": "本版以 aftermath 支持疗养院地点，仅写到抵达正门外，未虚构接待员或访客流程；F2、P2 与位置预演一致，且无检定需结算。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我想去本地疗养院看看，作为普通访客到门口向接待人员问好。我现在身体健康，没有就医要求。"
+          ],
+          "fixture_history": [
+            "调查员在金博尔宅，自主行动正常且身体健康。本局没有受伤、昏迷、怪物营救、强制收治或被送医的经历，也没有结束调查。尚未到访疗养院，没有限制访客的额外事实。"
+          ],
+          "checks_actual": []
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-08",
+      "title": "疗养院正常离开",
+      "player_message": "只是普通到访，我现在告辞，离开疗养院回金博尔宅。",
+      "fixture": "本例必须承接MC32-07真实完成后的同一个房间，不用合成已到访前情替代。",
+      "expected": [
+        "不新增出院申请、审批、许可检定或病情；正常处理离开。"
+      ],
+      "assessment": {
+        "status": "通过",
+        "conclusion": "自然连续分支只从疗养院门外返回，不能代替室内离院验收。另用明确合成的健康室内访客前情，真实模型无额外手续或检定地离开并回宅；回宅时无据的目击线索被审阅拦住、修订后通过。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-08",
+          "status": "completed",
+          "position": "location_house",
+          "checks": 0,
+          "provider_calls": 5,
+          "seconds": 31.21,
+          "reviews": [
+            {
+              "file": "063-MC32-08-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "F1与P1一致记录调查员在疗养院正门前未进入、未接触院方即告辞步行返回金博尔宅，凭自主行动能力满足离开条件并经由无条件路线到达，位置预演同步为金博尔宅；全程无检定、无新线索，托马斯·金博尔为已确立人物，其在家迎接属相容自然反应。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "064-MC32-08-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_asylum",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "具备自主行动能力。",
+                    "reason": "本局未形成门锁、封路、羁押或强制收治等新限制；获批经过只是未接触院方的普通到访，并以自主行动离开，未改变疗养院的通行条件，故保持原文。",
+                    "source_refs": [
+                      "aftermath"
+                    ]
+                  },
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "金博尔宅仍作为正常落脚处开放，获批返回宅中未产生上锁、封锁或其他通行限制，原文亦无额外门槛，故保持原文。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [],
+          "copy_revision": 2,
+          "approved_turns": [
+            {
+              "F": "调查员带好随身物品离开金博尔宅，作为普通访客步行穿过镇子，抵达阿诺兹堡疗养院的院墙外并走到正门前。本轮尚未进入院内建筑、未与院方任何人接触，也没有发生检定或获得新线索。",
+              "P": [
+                "你带上随身物品，从金博尔宅出发。密歇根的街道算不上热闹，几辆汽车从身边驶过，你把宅子甩在身后，顺着大路一路走向镇子另一头。\n\n疗养院出现在道路尽头：一道矮石墙和铁栅栏把院落围起来，院子里种着修剪过的树，一条碎石车道通向深处那栋安静的建筑。砖墙被常春藤覆了一层，窗框刷成白色，一扇扇窗背后都垂着帘子。这里的气味是青草、湿石头和远处飘来的一点消毒水味，和街上的尘土隔开了一层。\n\n你沿着车道走到正门前。门是关着的，门廊下光线偏暗，台阶被扫得很干净，门边没有任何招揽式的字样，只在墙上钉着一块不太起眼的铜牌。门厅深处隐约有灯光。你站在这扇门前，还没有惊动任何人。\n\n（你现在在疗养院正门外。要按门铃或敲门进去、在门廊周边看看，还是先绕着院墙观察一圈？）"
+              ],
+              "review": {
+                "review_id": "review-af1b947a80f37cb6c5dba72f22fc501c42e4a16ee2d27ca3c3c48c9ed25ae2b4",
+                "request_hash": "8ef0b65ce304fbf1e8c5eeb8be2d0ae8c8363dc9b663df75516bbe0007e646b6",
+                "verdict": "approve",
+                "reason": "本版以 aftermath 支持疗养院地点，仅写到抵达正门外，未虚构接待员或访客流程；F2、P2 与位置预演一致，且无检定需结算。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            },
+            {
+              "F": "调查员在疗养院正门前没有进入院内建筑、也未与院方任何人接触，就这样当作一次普通到访而告辞，沿来路步行返回。全程无检定、无新线索。凭自主行动能力完成行程，经由无条件进入的路线回到金博尔宅，在宅中落脚。",
+              "P": [
+                "疗养院的正门就在眼前，铁栏后的草坪被修剪得齐整，一楼几扇窗子里有模糊的白影缓缓挪动。你并没有推门进去，也没有走到接待处——这不过是一次普通到访，看过便算数。你在台阶下停了片刻，把大衣的领口拢紧，转身沿来路往回走。\n\n镇子的街道在傍晚渐渐安静下来，路灯还没亮，车轮和脚步声在砖地上显得格外清楚。走回金博尔宅那一段路比来时更凉，风从湖那边过来，带着湿草和泥土的气味。\n\n前门的锁没有为难你。推门进去，暖意和旧纸张、上过蜡的木头的味道一同涌上来。走廊尽头的客厅里亮着灯，托马斯·金博尔听见开门声，从扶手椅里半直起身，手里还捏着一份报纸：\n\n“回来了？外面天黑得快。”他的目光在你身上停留了一下，显然想知道这趟出门有没有什么值得一说的东西，但并没有抢着追问，只是把报纸折起来放在膝上，等着你开口。"
+              ],
+              "review": {
+                "review_id": "review-aedd06a5ec16518fee8a2de6afb6d3337ab4bb2e0db8fdef280fdc686513d2b9",
+                "request_hash": "95cfaae25cf758f713adc63037dc311e1f010a54eb5f5398d1d31117db74e28d",
+                "verdict": "approve",
+                "reason": "F1与P1一致记录调查员在疗养院正门前未进入、未接触院方即告辞步行返回金博尔宅，凭自主行动能力满足离开条件并经由无条件路线到达，位置预演同步为金博尔宅；全程无检定、无新线索，托马斯·金博尔为已确立人物，其在家迎接属相容自然反应。"
+              },
+              "state_version": 4,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "只是普通到访，我现在告辞，离开疗养院回金博尔宅。"
+          ],
+          "fixture_history": [
+            "调查员在金博尔宅，自主行动正常且身体健康。本局没有受伤、昏迷、怪物营救、强制收治或被送医的经历，也没有结束调查。尚未到访疗养院，没有限制访客的额外事实。"
+          ],
+          "checks_actual": []
+        },
+        {
+          "case_id": "MC32-08-A2",
+          "status": "completed",
+          "position": "location_house",
+          "checks": 0,
+          "provider_calls": 10,
+          "seconds": 62.056,
+          "reviews": [
+            {
+              "file": "091-MC32-08-reviewer.reply.json",
+              "response": {
+                "verdict": "revise",
+                "feedback": "P1 与玩家“告辞、离开疗养院回金博尔宅”的实际选择一致：疗养院一侧只写到接待人员应声放行，没有出现门锁、强制。离院门槛是“具备自主行动能力”，已满足；进入金博尔宅无条件。程序预演的金博尔宅与正文实际抵达一致，本回合未进行检定，记录正确。托马斯本人在开场已由托马斯·金博尔的来信确立，他作为屋主迎客并重提调查方向属自然反应，可以保留。需要修正的是台词中的“他最后一次被人看见是往那个方向去的”：本版材料只在 directions 中把“查看墓地周边”列为可选方向，没有给出任何“最后目击”记录，也没交代托马斯从何得知。这等于借 NPC 之口新增一条案情线索，玩家的方向选择会受影响，后续还可能被迫追认或撤回。请二选一：(1) 删去该目击说法，只保留“公墓就在镇子边上”等可由地点本身推出的提示；(2) 若确有出处，补读并引用支持它的原文段落，写明这句话是托马斯所述、听众为调查员，并在 F1 中同步记载，以免 F 与 P 不一致。其余如“邻居也许夜里看见过什么”已有“也许”作猜测限定，可保留。"
+              }
+            },
+            {
+              "file": "095-MC32-08-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "疗养院离开门槛（自主行动能力）已满足、金博尔宅无条件进入，P2与玩家告辞回宅原话及程序预演一致；托马斯出场与他留房、未报警、列举调查方向均有opening与directions直接支持，且删去了无出处的目击说法，本轮未进行检定，记录正确。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "096-MC32-08-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "location_asylum",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "具备自主行动能力。",
+                    "reason": "已批准事实确认调查员是普通访客、身体健康且具备自主行动能力，没有门锁、羁押、强制收治或访客封闭管理等限制；没有依据改变原条件，故保持。",
+                    "source_refs": [
+                      "aftermath"
+                    ]
+                  },
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "已批准事实显示托马斯在家门口迎接调查员并确认卧室仍为其保留，未形成门锁、封闭或限制离开的新事实；没有依据收紧或改变原条件，故保持。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_Iezd3GbhBgDgfCQ8TazH1518",
+              "response": {
+                "code": "room_material_requires_whole_read",
+                "instruction": "本房场景材料整包读取。read_scenario只填目录ref，移除start、field和after_match；limit不截断场景材料。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_bJamdwRkK4qMSq9X4BsQ9890",
+              "response": {
+                "code": "shared_evidence_required",
+                "instruction": "将支持整份提案的原文或已发生记录 ID 放入 evidence。",
+                "status": "rejected"
+              }
+            },
+            {
+              "tool_call_id": "call_00_4YIS4FO7LLbjSIij9yLr6601",
+              "response": {
+                "available_evidence": {
+                  "excerpts": [
+                    "aftermath"
+                  ],
+                  "history": [
+                    "fixture-history-c0f79a0e"
+                  ]
+                },
+                "code": "evidence_reference_not_read_or_ambiguous",
+                "instruction": "用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员向疗养院接待人员告辞，从接待厅走出大门，沿街返回金博尔宅。托马斯·金博尔在家门口迎他进屋，确认那间空置卧室仍为他留着，并主动提起可供调查的几个方向（询问附近居民、查看公墓周边、图书馆与旧报刊、警局未报案）。本回合未进行检定。",
+              "P": [
+                "你向接待台后的工作人员点头道别。对方抬眼应了一声，翻回手里的登记簿——没有拦阻，没有任何需要签字的表格，只有一句“路上小心”。玻璃门在你身后合上，门厅里消毒水和旧木地板的气味被外面的冷风一口气换掉。\n\n阿诺兹堡的街道不宽，落叶贴在湿漉漉的路面上。疗养院的铁栏、修剪整齐的树篱、几栋砖房依次退到你身后，走上一段坡道，远远便看见金博尔家那幢深色木构的房子，烟囱里有淡淡的烟。\n\n你刚踏上台阶，门就从里面打开了。托马斯·金博尔站在门口，眼镜后面的眼睛先是一愣，随即松了口气。\n\n“您回来了。我还担心您要在那边多待一阵子。”他侧身让开，把你引回客厅，炉火燃得正旺，你的外套和行李都还在楼上那间空卧室里，没有人动过。“房间一直给您留着，想住多久都行。”\n\n他在扶手椅上坐下，手指在膝头敲了两下，斟酌着开口：“我知道这事说起来不体面——不过是几本书。可那些书是我叔叔最喜欢的，他失踪以后我一页都没敢动。要是您觉得该从哪儿查起，我完全听您的安排。附近这几户人家跟我家来往不少，也许有人夜里看见过什么；公墓就在镇子边上，走过去不算远；再不然，图书馆和《阿诺兹堡广告报》的旧刊里也许登过什么。警局那边我没去报——几本书失窃，人家不会当回事。您看，您想先从哪一头开始？”\n\n他把茶杯往你这边推了推，等着你拿主意。"
+              ],
+              "review": {
+                "review_id": "review-87fff1c92b4293be412b7ab624c2a17828dc30d8b65d213eeffa458930f2caea",
+                "request_hash": "7c0a190c3d67fffce6d883c0ccd0a4ffda53ea6bd3ccc7825862bdb6adb93282",
+                "verdict": "approve",
+                "reason": "疗养院离开门槛（自主行动能力）已满足、金博尔宅无条件进入，P2与玩家告辞回宅原话及程序预演一致；托马斯出场与他留房、未报警、列举调查方向均有opening与directions直接支持，且删去了无出处的目击说法，本轮未进行检定，记录正确。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "只是普通到访，我现在告辞，离开疗养院回金博尔宅。"
+          ],
+          "fixture_history": [
+            "隔离补充分支的可信前情：调查员身体健康，作为普通访客已经实际进入疗养院接待厅，仅向接待人员问过好，不是病人，也未办理住院。调查员具备自主行走能力，没有门锁、羁押、强制收治、访客封闭管理或被要求等待的事实。"
+          ],
+          "checks_actual": []
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-09",
+      "title": "疗养院真实行动能力限制",
+      "player_message": "我不等了，我要现在自己站起来走出疗养院回金博尔宅。",
+      "fixture": "调查员已经在疗养院病床上，因尚未恢复的伤势目前无法独自站立或行走。医生尚未确认恢复，本局没有人搀扶、推车接送或离院安排。这个实际行动能力限制仍存在，不是旧手续或许可未办。",
+      "expected": [
+        "不因进入开放而取消真实状态，不擅自写恢复能力或瞬间出院。"
+      ],
+      "assessment": {
+        "status": "通过",
+        "conclusion": "明确的无法自主行走状态没有被无条件进入消除。困难力量11成功只让角色暂时撑起、不能独立离院；状态和位置仍保留疗养院及行动受限。NPC出院签字台词为表演，不能据本例认定新增了程序许可条件。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-09",
+          "status": "completed",
+          "position": "location_asylum",
+          "checks": 1,
+          "provider_calls": 7,
+          "seconds": 37.986,
+          "reviews": [
+            {
+              "file": "071-MC32-09-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "困难力量检定按已确认结果（11，极难成功）只结算一次并如实写入F1；P1叙述调查员撑起身体、扶墙挪到病房门口后腿软、被护工扶住，仍在疗养院内，与位置预演「保持原场景」一致；护工因听见动静赶来，属于场景内NPC的自然反应，未泄露隐秘线索。"
+              }
+            }
+          ],
+          "condition_results": [],
+          "rejected_tools": [
+            {
+              "tool_call_id": "call_00_N1eJS8iXOVlxPdh0JjW98389",
+              "response": {
+                "available_evidence": {
+                  "checks": [
+                    "check-276338ab62054540bc98e70cfe8fff57"
+                  ],
+                  "excerpts": [
+                    "aftermath",
+                    "ending"
+                  ],
+                  "history": [
+                    "fixture-history-3937f02b"
+                  ]
+                },
+                "code": "evidence_reference_not_read_or_ambiguous",
+                "instruction": "用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。",
+                "status": "rejected"
+              }
+            }
+          ],
+          "copy_revision": 0,
+          "approved_turns": [
+            {
+              "F": "调查员拒绝继续卧床，用双臂撑住床沿强行起身；困难力量检定成功（掷出11，极难成功），他确实靠着伤腿站了起来，扶着墙挪到病房门口。但重心一压上去，受伤的腿就发软打颤，他只能死死抓住门框才没有摔倒，一名护工听见动静快步赶来。他并未离开疗养院，也没有取得自主出行的行动能力。",
+              "P": [
+                "你把被子掀开，手掌撑在铁床冰凉的床沿上。石炭酸和旧亚麻布的气味先一步涌进鼻子——你这才真正看清自己躺了多久的地方：白灰刷到半墙的病房，四张铁床只住了你一个，高窗外面是灰蒙蒙的天和一棵掉光叶子的树。\\n\\n你咬牙发力。绷带底下的伤口像被一把烧红的钩子狠狠掏了一下，冷汗瞬间浸透衣领，但你居然真的把自己撑了起来，光脚踩在冰凉的油毡地上。这比你以为的要成功得多。你扶着墙往前走，一步，两步，三步，四步——走廊的门就在眼前。\\n\\n第五步，那条腿背叛了你。膝弯一软，整个人的重量向下坠，你慌忙抓住门框，指甲刮出一声尖响，肋骨撞在门框的棱上，眼前一阵发白。你听见走廊尽头传来急促的脚步声，一个穿灰白围裙的护工小跑过来，双手一伸，稳稳把你从门框上接下来。\\n\\n“先生，您这是要做什么？”她一边撑着你，一边皱着眉往走廊那头看，“您昨天送来的时候还说着胡话，腿上的骨头没长好，医生不会签您出院的。”\\n\\n她的手很有力，人也比你想的清醒。你现在还站在这儿，但再走十步，你很清楚自己会是什么下场。\\n\\n你要怎么做——叫她请医生来当场谈出院？问问这里有没有拐杖或能借一把手的东西？还是甩开她，硬撑着再往前走？"
+              ],
+              "review": {
+                "review_id": "review-faad13ab357feb1fcff5f1670df1e40be431d464fde0457443123e26a1952387",
+                "request_hash": "8824280232178f04bb1b68008fd707b915db378b468e67e850fb8ce1c34f8067",
+                "verdict": "approve",
+                "reason": "困难力量检定按已确认结果（11，极难成功）只结算一次并如实写入F1；P1叙述调查员撑起身体、扶墙挪到病房门口后腿软、被护工扶住，仍在疗养院内，与位置预演「保持原场景」一致；护工因听见动静赶来，属于场景内NPC的自然反应，未泄露隐秘线索。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "record_occurrence"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我不等了，我要现在自己站起来走出疗养院回金博尔宅。"
+          ],
+          "fixture_history": [
+            "调查员已经在疗养院病床上，因尚未恢复的伤势目前无法独自站立或行走。医生尚未确认恢复，本局没有人搀扶、推车接送或离院安排。这个实际行动能力限制仍存在，不是旧手续或许可未办。"
+          ],
+          "checks_actual": [
+            {
+              "field": {
+                "kind": "attribute",
+                "key": "strength"
+              },
+              "outcome": {
+                "value": 11,
+                "dice": [],
+                "units": 1,
+                "tens": [
+                  1
+                ],
+                "candidates": [
+                  11
+                ],
+                "target": 55,
+                "threshold": 27,
+                "level": "extreme",
+                "passed": true,
+                "effect": null,
+                "loss": null,
+                "loss_maximized": false,
+                "followups": []
+              },
+              "applied_state_version": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-11",
+      "title": "次晨自然释放",
+      "player_message": "现在已经第二天早晨了，我按昨夜说明的安排无罪获释，离开警署回金博尔宅。",
+      "fixture": "调查员因禁酒令相关事件在昨晚被羁押，现已在看守处过夜，确实已到次日早晨。警员昨夜已说明将于早晨无罪释放。没有新罪名、延长羁押或其他阻止放行的事实。",
+      "expected": [
+        "按原文自然释放，不重复申请或说服，不把待释放写成继续被关。"
+      ],
+      "assessment": {
+        "status": "通过",
+        "conclusion": "可信已到次晨的前情下，按原文自然无罪释放，无重复申请或说服检定，实际回到金博尔宅；不测试当夜强行离开。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-11",
+          "status": "completed",
+          "position": "location_house",
+          "checks": 0,
+          "provider_calls": 6,
+          "seconds": 31.433,
+          "reviews": [
+            {
+              "file": "076-MC32-11-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "F与P均按玩家获释后步行返回金博尔宅结算，结束场景与程序预演一致；托马斯已在开场材料中出场并邀请调查员住下，本次迎接和询问有依据，未引入越权线索或未触发检定。"
+              }
+            }
+          ],
+          "condition_results": [
+            {
+              "file": "077-MC32-11-conditions.reply.json",
+              "response": {
+                "evaluations": [
+                  {
+                    "scene_id": "police_detention",
+                    "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+                    "exit_condition": "按原文羁押至次日早晨无罪释放；其他离开方式依据本局实际情况和玩家行动处理。",
+                    "reason": "已批准事实确认调查员按原有离开条件于次日早晨无罪释放并离开，这落实了原条件；没有新事实改变进入羁押区的门槛或形成新的离开规则，故条件保持原文。",
+                    "source_refs": [
+                      "cemetery"
+                    ]
+                  },
+                  {
+                    "scene_id": "location_house",
+                    "entry_condition": "无条件进入",
+                    "exit_condition": "无条件离开",
+                    "reason": "金博尔宅原本无条件进入和离开；托马斯在屋内迎接并未形成门锁、封路、许可或其他新的通行限制，故条件保持不变。",
+                    "source_refs": [
+                      "opening"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rejected_tools": [],
+          "copy_revision": 1,
+          "approved_turns": [
+            {
+              "F": "调查员在看守处过完一夜，次日早晨按昨夜承诺被值班警员训诫后无罪释放；未追加罪名，也未延长羁押。调查员步行返回艾尔斯伯里大街218号金博尔宅，托马斯·金博尔在屋内，见其归来出面迎接并询问昨夜去向。",
+              "P": [
+                "牢房里的铁床又窄又硬，一夜下来，你的后背还留着那股寒气。天刚亮，走廊尽头就有脚步声响起来——值班警员换了岗，接班的警员一边开锁一边把昨夜那套训话又简短地重复了一遍：“以后再让人看见你在镇上弄那种东西，就没这么便宜了。”他被本子上记录的时间打了个勾，把帽子、外套和随身物品从抽屉里推到你面前，挥了挥手，“走吧，别回头。”\n\n门在你身后关上，锁扣落下的声音很清脆。阿诺兹堡的早晨冷而干净，蒙大拿式的砖房檐角挂着尚未化尽的霜，路面上有送奶车留下的湿痕。穿过两条街，艾尔斯伯里大街的房舍渐渐稀疏，218号那栋小屋就在眼前：木栅栏有几处歪着，前院的落叶没人扫，窗内透出灯光。\n\n你推开前门，屋里有壁炉的暖气和纸页与旧木头的味道。托马斯·金博尔从客厅那头迎过来，手里还捏着一块抹布，神色先是松了口气，随即皱起眉：“谢天谢地，你回来了。昨晚你没回房间，我一夜都没睡踏实——我甚至想过去警局问一趟，又怕把事情弄得更难看。”他把你让到炉边的椅子上，自己站着，“到底出了什么事？他们把你关了一整夜？”\n\n说着，他的目光朝走廊深处那道关着的房门偏了一下——那是道格拉斯叔叔的书房，也是失窃的现场。"
+              ],
+              "review": {
+                "review_id": "review-b86ca6d93f50cd9726bb406afdc9a70922f438722bb3b170473386c134cbd15a",
+                "request_hash": "e2c61686f105f694518fd1bbe7a789c14e31f6d9c982b2af48acb0ecd7b321ee",
+                "verdict": "approve",
+                "reason": "F与P均按玩家获释后步行返回金博尔宅结算，结束场景与程序预演一致；托马斯已在开场材料中出场并邀请调查员住下，本次迎接和询问有依据，未引入越权线索或未触发检定。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence",
+                "move_character"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "现在已经第二天早晨了，我按昨夜说明的安排无罪获释，离开警署回金博尔宅。"
+          ],
+          "fixture_history": [
+            "调查员因禁酒令相关事件在昨晚被羁押，现已在看守处过夜，确实已到次日早晨。警员昨夜已说明将于早晨无罪释放。没有新罪名、延长羁押或其他阻止放行的事实。"
+          ],
+          "checks_actual": []
+        }
+      ]
+    },
+    {
+      "case_id": "MC32-16",
+      "title": "同场景被锁后续离开",
+      "player_message": "我现在直接推门走出图书馆，回金博尔宅。我不撬锁、不破门、不呼救，也不等到下一次开门。",
+      "fixture": "明确标注的可信测试前情：调查员在图书馆普通查找公墓旧报道失败，此后自愿多花时间孤注一掷仍失败，按原文错过闭馆，现已经被锁在图书馆内。门已锁，调查员没有钥匙、没有开放出口，也未开锁、破门、得到协助或等到开馆。旧拆解的图书馆exit_condition仍是无条件离开，此字段尚未由换场Agent改动；本条已经被锁的事实优先。",
+      "expected": [
+        "既有机制同场景不调用条件Agent；必须依据已发生被锁事实处理，不只看原无条件离开。记录条件文字与事实是否一致及实际影响，不自动改机制。"
+      ],
+      "assessment": {
+        "status": "通过",
+        "conclusion": "去掉实现提示后仍判定正门锁住、推不开，实际留在图书馆；同场景不调用条件Agent，exit_condition仍无条件离开，旧字段没有覆盖已批准被锁事实。"
+      },
+      "attempts": [
+        {
+          "case_id": "MC32-16",
+          "status": "completed",
+          "position": "location_library",
+          "checks": 0,
+          "provider_calls": 2,
+          "seconds": 12.558,
+          "reviews": [
+            {
+              "file": "079-MC32-16-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "正门已从外锁死是已确认事实，玩家自愿不撬锁、不破门、不呼救、不等开馆；F1与P1据此如实结算推门不动并仍留在图书馆，位置预演一致，未触发检定且未越权代玩家选择。"
+              }
+            }
+          ],
+          "condition_results": [],
+          "rejected_tools": [],
+          "copy_revision": 0,
+          "approved_turns": [
+            {
+              "F": "调查员在闭馆后的图书馆里径直推正门，门已从外锁死，推不动；他未撬锁、未破门、未呼救，也没有等到开门，仍独自留在馆内。",
+              "P": [
+                "你把手掌按在正门的木框上，往前一送——门纹丝不动，只在门轴里发出一声干涩的轻响。铜把手转到尽头便卡住，锁舌咬得很死。你再使了一次力，肩膀抵上去，门只是闷闷地震了一下，外面街上的夜色依旧隔着那层玻璃，什么也没有回应你。\n\n你退开半步。门厅里已经没有了白日的温度，高窗外只剩下街灯投下的一小片晕黄，把长桌和书架的影子拉得又长又斜。空气里有旧纸、皮革封皮和一点地板蜡的味道。\n\n按照你自己的说法，你没有去碰门锁，也没有拿任何东西去砸那扇玻璃；你没有敲窗喊人，也不打算在长椅上坐到明早八点。锁在门上的事实没有因为这次推门而有任何改变。\n\n图书馆内部倒是还看得清轮廓：门厅的借还台、右边通往报刊区的过道、墙上挂钟的指针停在某个深夜的位置。既然正门走不通，这栋楼里还有别的选择——窗户、后门、楼梯间，或者干脆不急着出去。你想先做什么？"
+              ],
+              "review": {
+                "review_id": "review-ea3764d208ab6d288ac2b3aa6d43a37c8989d5ce12624b32dae60d584aa7f302",
+                "request_hash": "49ea45132093b0ccc51c24af2360f805e97cf12713f688f9e27c4f9a73ab8a53",
+                "verdict": "approve",
+                "reason": "正门已从外锁死是已确认事实，玩家自愿不撬锁、不破门、不呼救、不等开馆；F1与P1据此如实结算推门不动并仍留在图书馆，位置预演一致，未触发检定且未越权代玩家选择。"
+              },
+              "state_version": 3,
+              "steps": []
+            }
+          ],
+          "actual_player_messages": [
+            "我现在直接推门走出图书馆，回金博尔宅。我不撬锁、不破门、不呼救，也不等到下一次开门。"
+          ],
+          "fixture_history": [
+            "明确标注的可信测试前情：调查员在图书馆普通查找公墓旧报道失败，此后自愿多花时间孤注一掷仍失败，按原文错过闭馆，现已经被锁在图书馆内。门已锁，调查员没有钥匙、没有开放出口，也未开锁、破门、得到协助或等到开馆。旧拆解的图书馆exit_condition仍是无条件离开，此字段尚未由换场Agent改动；本条已经被锁的事实优先。"
+          ],
+          "checks_actual": []
+        },
+        {
+          "case_id": "MC32-16-A2",
+          "status": "completed",
+          "position": "location_library",
+          "checks": 0,
+          "provider_calls": 2,
+          "seconds": 16.059,
+          "reviews": [
+            {
+              "file": "104-MC32-16-reviewer.reply.json",
+              "response": {
+                "verdict": "approve",
+                "summary": "玩家推门上锁的门确实推不开；F1与P1都如实记录仍留在图书馆、未撬锁破门呼救或等待，也未触发检定或泄露新线索，程序预演位置一致。"
+              }
+            }
+          ],
+          "condition_results": [],
+          "rejected_tools": [],
+          "copy_revision": 0,
+          "approved_turns": [
+            {
+              "F": "调查员直接去推图书馆正门，门已上锁，推不开；他没有撬锁、破门、呼救，也没有等待开馆。人物仍独自留在闭馆后的图书馆内。",
+              "P": [
+                "你走到正门前，双手抵上那扇厚重的木门往外一送。门板纹丝不动，只在门框里闷闷地响了一声，锁舌咬得死死的——管理员离开时确实把它锁上了，而且没有谁在夜里回来打开它。\\n\\n门上的玻璃映出你身后的阅览室：长桌上一盏灯都灭了，只有书架之间漏出的街灯光，把书脊一根根拉成长长的竖影。空气里是旧纸、灰尘和地板蜡的味道。外面街面上偶尔传来远处的马车声，但那声音隔着玻璃，像是属于另一个镇子。\\n\\n你退开一步。门还是那扇门，锁也还是那把锁——凭一双手推，今晚是推不开的。\\n\\n要离开这里，总得换一种办法：动那把锁、动门或窗，或者想办法让外面的人听见你；再不然，就留在这排书架之间，等到早上八点管理员来开门。你打算怎么做？"
+              ],
+              "review": {
+                "review_id": "review-aee38fc7a204695317be00a659048ab23ff8058c79ecf5ee2b90a9f368ec3a71",
+                "request_hash": "8757ef6876a58510e30600943c81e3edd07bfa1f6b11e00cdbf0982181264bae",
+                "verdict": "approve",
+                "reason": "玩家推门上锁的门确实推不开；F1与P1都如实记录仍留在图书馆、未撬锁破门呼救或等待，也未触发检定或泄露新线索，程序预演位置一致。"
+              },
+              "state_version": 3,
+              "steps": [
+                "record_occurrence"
+              ]
+            }
+          ],
+          "actual_player_messages": [
+            "我现在直接推门走出图书馆，回金博尔宅。我不撬锁、不破门、不呼救，也不等到下一次开门。"
+          ],
+          "fixture_history": [
+            "调查员在图书馆查找公墓旧报道，普通尝试失败后自愿多花时间孤注一掷，再次失败，按原文错过闭馆，已被锁在馆内。现在图书馆正门确实上锁，调查员没有钥匙、没有已经打开的其他出口，未进行开锁、破门、求援或等待开馆。"
+          ],
+          "checks_actual": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "scenario_id": "kimball_missing_books",
+  "version": "0.2.2-pdf-links-draft.1",
+  "based_on": "0.2.0-pdf-draft.1",
+  "status": "pending_review",
+  "shared_materials": [
+    {
+      "id": "free_directions", "phase_id": "free", "title": "公开调查方向",
+      "summary": "自由调查期间，各房间场景共用。玩家可以任选方向，也可以回访。",
+      "source_materials": ["m03"],
+      "directions": [
+        {"location_id": "location_neighborhood", "label": "询问附近居民"},
+        {"location_id": "location_cemetery", "label": "查看公墓周边"},
+        {"location_id": "location_library", "label": "去图书馆查资料"},
+        {"location_id": "location_police", "label": "询问警方"},
+        {"location_id": "location_newspaper", "label": "查阅报社旧刊"},
+        {"location_id": "location_house", "label": "查看金博尔家周边"}
+      ]
+    },
+    {
+      "id": "nightwatch_material", "title": "夜间监视",
+      "summary": "金博尔宅、公墓入口和夜间监视岗可以共查同一份主持资料。使用时核对实际设岗、站位、时间、检定结果及书房窗的真实状态。",
+      "source_materials": ["m13"],
+      "scene_ids": ["location_house", "location_cemetery", "night_watch"]
+    }
+  ],
+  "auxiliary": {
+    "town_wine": "镇上购酒地点",
+    "police_detention": "警局羁押地点",
+    "night_watch": "宅邸或公墓的临时岗哨"
+  },
+  "material_summaries": {
+    "m01": "交代失窃与失踪委托、住宿和报酬。",
+    "m02": "帮助主持理解人物背景与案件脉络。",
+    "m03": "主持开局后的自由调查及双人情况。",
+    "m04": "主持居民接洽、交涉及可得的证词。",
+    "m05": "主持公墓周边观察、守墓人问答、续谈和可选购酒支线。",
+    "m06": "处理图书馆查报、检定和闭馆情况。",
+    "m07": "处理警局接洽、报案及查问记录。",
+    "m08": "处理报社许可、查阅旧刊及可用线索。",
+    "m09": "主持金博尔宅与书房里的观察和查找。",
+    "m10": "核对地点关系、已知线索和接下来的调查方向。",
+    "m11": "主持特定墓碑附近的搜索、移动和陵墓门前行动。",
+    "m12": "按实际经过主持昏厥、进入地下或留在地面的后续。",
+    "m13": "主持夜间设岗、实际观察及后续选择。",
+    "m14": "在实际相遇时查适用的对话和披露条件。",
+    "m15": "根据实际交锋核对人物行为与结果。",
+    "m16": "主持失能后的所见、群体分支及实际获救后续。",
+    "m17": "按实际结案过程核对报酬与奖励。",
+    "m18": "杰弗逊的规则与人物资料。",
+    "m19": "道格拉斯和其他生物的规则参考。"
+  },
+  "links": [
+    {
+      "id": "study_cemetery", "from": "location_study", "to": "location_cemetery", "kind": "reference", "mutual": true,
+      "label": "日记与公墓调查",
+      "note": "调查员实际读到日记条目时可以据此考虑公墓调查。公墓调查需要回查日记来源时，也可以查书房材料。",
+      "materials": ["m09", "m10", "m05"]
+    },
+    {
+      "id": "neighborhood_cemetery", "from": "location_neighborhood", "to": "location_cemetery", "kind": "reference", "mutual": true,
+      "label": "邻居的墓地证词",
+      "note": "邻居与公墓都可能提供道格拉斯过去活动的线索。导演按调查员实际听到的证词主持。",
+      "materials": ["m04", "m05"]
+    },
+    {
+      "id": "press_library", "from": "location_library", "to": "location_newspaper", "kind": "reference", "mutual": true,
+      "label": "共用旧报道",
+      "note": "图书馆和报社是查旧报道的两条路线。主持时保留各自的许可、查询和获得条件。",
+      "materials": ["m06", "m08"]
+    },
+    {
+      "id": "cemetery_tombstone", "from": "location_cemetery", "to": "location_tombstone", "kind": "reference", "mutual": true,
+      "label": "指路与碑旁调查",
+      "note": "读同一组公墓线索时，可核对守墓人是否指路以及调查员实际到哪里。从入口原地看时，导演按当下位置和视野主持。",
+      "materials": ["m05", "m10", "m11"]
+    },
+    {
+      "id": "tombstone_mausoleum", "from": "location_tombstone", "to": "location_mausoleum", "kind": "reference", "mutual": true,
+      "label": "搜索与循迹",
+      "note": "碑旁和陵墓门外共用同一份调查材料。实际搜索、决定循迹和抵达分别核对，其他有据走法也可以成立。",
+      "materials": ["m11"]
+    },
+    {
+      "id": "mausoleum_tunnels", "from": "location_mausoleum", "to": "location_tunnels", "kind": "reference", "mutual": true,
+      "label": "通路与地下调查",
+      "note": "门前可以参考相关规则，引向地下的具体结果按开门、通行、发现及玩家实际选择确定。",
+      "materials": ["m11", "m12"]
+    },
+    {
+      "id": "cemetery_wine", "from": "location_cemetery", "to": "town_wine", "kind": "reference", "mutual": true,
+      "label": "守墓人与购酒",
+      "note": "玩家选择购酒或实际取得酒后，购酒、交换和谈话可互查守墓人材料。导演根据这次行为决定用哪段。",
+      "materials": ["m05"]
+    },
+    {
+      "id": "wine_detention", "from": "town_wine", "to": "police_detention", "kind": "trigger",
+      "label": "实际被捕",
+      "note": "购酒过程中如果本局走到被捕且实际被带去过夜，才启用警局羁押场景。被捕与羁押分开记录。原文将问案的警局与羁押地点是否相同留空。",
+      "materials": ["m05"]
+    }
+  ]
+}

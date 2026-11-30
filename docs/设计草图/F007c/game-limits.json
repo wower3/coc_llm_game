@@ -1,0 +1,567 @@
+{
+  "task": "CHG-234",
+  "date": "2026-11-26",
+  "profiles": {
+    "formal": {
+      "multiplier": 1,
+      "relaxed": false,
+      "director_semantic_version": 31,
+      "review_semantic_version": 19,
+      "render_mode": "approved_source",
+      "models": {
+        "director": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "semantic_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "scene_conditions": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "narrator": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        },
+        "output_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "preparation": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "summary_legacy": {
+          "model": "Qwen/Qwen3-8B",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 60.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        }
+      },
+      "limits": {
+        "runtime": {
+          "max_model_calls": 24,
+          "max_tool_calls": 48,
+          "max_total_input_chars": 1200000,
+          "max_elapsed_seconds": 1800
+        },
+        "director": {
+          "max_model_calls": 6,
+          "max_tool_calls": 16,
+          "max_revisions": 4,
+          "max_input_chars": 100000,
+          "max_total_input_chars": 400000,
+          "max_output_chars": 24000
+        },
+        "review": {
+          "max_model_calls": 8,
+          "max_tool_calls": 16,
+          "max_requests": 3,
+          "max_format_revisions": 1,
+          "max_semantic_revisions": 2,
+          "max_input_chars": 100000,
+          "max_total_input_chars": 600000,
+          "max_output_chars": 20000
+        },
+        "narration": {
+          "max_model_calls": 12,
+          "max_tool_calls": 16,
+          "max_revisions": 2,
+          "max_format_revisions": 2,
+          "max_input_chars": 100000,
+          "max_total_input_chars": 600000,
+          "max_output_chars": 8000,
+          "max_groups": 30
+        },
+        "scene_conditions": {
+          "max_calls": 3,
+          "max_input_chars": 150000,
+          "max_output_chars": 30000
+        },
+        "context": {
+          "max_context_chars": 32000,
+          "max_source_chars": 10000,
+          "recent_records": 20,
+          "index_items": 20,
+          "max_tool_chars": 12000
+        },
+        "summary_memory": {
+          "max_saved": 200,
+          "max_scan_records": 4000,
+          "max_summary_chars": 6000,
+          "max_tool_chars": 12000,
+          "initial_summaries": 2
+        },
+        "narration_context": {
+          "max_context_chars": 24000,
+          "recent_history_items": 6,
+          "max_tool_chars": 16000,
+          "max_scan_records": 4000
+        },
+        "narration_style": {
+          "language": "zh-CN",
+          "person": "second",
+          "tone": "restrained",
+          "max_output_chars": 1600
+        },
+        "preparation": {
+          "max_calls": 6,
+          "max_attempts": 3,
+          "chunk_chars": 6000,
+          "overlap_chars": 300
+        }
+      },
+      "review_tools_mounted": false
+    },
+    "playtest": {
+      "multiplier": 2,
+      "relaxed": true,
+      "director_semantic_version": 31,
+      "review_semantic_version": 19,
+      "render_mode": "approved_source",
+      "models": {
+        "director": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 16384,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "semantic_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "scene_conditions": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 16384,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "narrator": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 16384,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        },
+        "output_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "preparation": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "summary_legacy": {
+          "model": "Qwen/Qwen3-8B",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 60.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        }
+      },
+      "limits": {
+        "runtime": {
+          "max_model_calls": 120,
+          "max_tool_calls": 192,
+          "max_total_input_chars": 4000000,
+          "max_elapsed_seconds": 3600
+        },
+        "director": {
+          "max_model_calls": 48,
+          "max_tool_calls": 64,
+          "max_revisions": 16,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 2000000,
+          "max_output_chars": 48000
+        },
+        "review": {
+          "max_model_calls": 30,
+          "max_tool_calls": 64,
+          "max_requests": 10,
+          "max_format_revisions": 3,
+          "max_semantic_revisions": 5,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 2000000,
+          "max_output_chars": 40000
+        },
+        "narration": {
+          "max_model_calls": 48,
+          "max_tool_calls": 64,
+          "max_revisions": 8,
+          "max_format_revisions": 4,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 2000000,
+          "max_output_chars": 16000,
+          "max_groups": 30
+        },
+        "scene_conditions": {
+          "max_calls": 3,
+          "max_input_chars": 150000,
+          "max_output_chars": 30000
+        },
+        "context": {
+          "max_context_chars": 64000,
+          "max_source_chars": 20000,
+          "recent_records": 40,
+          "index_items": 40,
+          "max_tool_chars": 24000
+        },
+        "summary_memory": {
+          "max_saved": 400,
+          "max_scan_records": 8000,
+          "max_summary_chars": 12000,
+          "max_tool_chars": 24000,
+          "initial_summaries": 4
+        },
+        "narration_context": {
+          "max_context_chars": 48000,
+          "recent_history_items": 12,
+          "max_tool_chars": 32000,
+          "max_scan_records": 8000
+        },
+        "narration_style": {
+          "language": "zh-CN",
+          "person": "second",
+          "tone": "restrained",
+          "max_output_chars": 3200
+        },
+        "preparation": {
+          "max_calls": 6,
+          "max_attempts": 3,
+          "chunk_chars": 6000,
+          "overlap_chars": 300
+        }
+      },
+      "review_tools_mounted": false
+    },
+    "playtest_no_relaxed": {
+      "multiplier": 2,
+      "relaxed": false,
+      "director_semantic_version": 31,
+      "review_semantic_version": 19,
+      "render_mode": "approved_source",
+      "models": {
+        "director": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "semantic_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "scene_conditions": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "narrator": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        },
+        "output_review": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 32768,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.1,
+          "json_mode": true
+        },
+        "preparation": {
+          "model": "deepseek-flash",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 180.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": true
+        },
+        "summary_legacy": {
+          "model": "Qwen/Qwen3-8B",
+          "max_output_tokens": 8192,
+          "timeout_seconds": 60.0,
+          "thinking_mode": "provider_default",
+          "temperature": 0.7,
+          "json_mode": false
+        }
+      },
+      "limits": {
+        "runtime": {
+          "max_model_calls": 48,
+          "max_tool_calls": 96,
+          "max_total_input_chars": 2400000,
+          "max_elapsed_seconds": 3600
+        },
+        "director": {
+          "max_model_calls": 12,
+          "max_tool_calls": 32,
+          "max_revisions": 8,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 800000,
+          "max_output_chars": 48000
+        },
+        "review": {
+          "max_model_calls": 16,
+          "max_tool_calls": 32,
+          "max_requests": 6,
+          "max_format_revisions": 2,
+          "max_semantic_revisions": 4,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 1200000,
+          "max_output_chars": 40000
+        },
+        "narration": {
+          "max_model_calls": 24,
+          "max_tool_calls": 32,
+          "max_revisions": 4,
+          "max_format_revisions": 4,
+          "max_input_chars": 200000,
+          "max_total_input_chars": 1200000,
+          "max_output_chars": 16000,
+          "max_groups": 30
+        },
+        "scene_conditions": {
+          "max_calls": 3,
+          "max_input_chars": 150000,
+          "max_output_chars": 30000
+        },
+        "context": {
+          "max_context_chars": 64000,
+          "max_source_chars": 20000,
+          "recent_records": 40,
+          "index_items": 40,
+          "max_tool_chars": 24000
+        },
+        "summary_memory": {
+          "max_saved": 400,
+          "max_scan_records": 8000,
+          "max_summary_chars": 12000,
+          "max_tool_chars": 24000,
+          "initial_summaries": 4
+        },
+        "narration_context": {
+          "max_context_chars": 48000,
+          "recent_history_items": 12,
+          "max_tool_chars": 32000,
+          "max_scan_records": 8000
+        },
+        "narration_style": {
+          "language": "zh-CN",
+          "person": "second",
+          "tone": "restrained",
+          "max_output_chars": 3200
+        },
+        "preparation": {
+          "max_calls": 6,
+          "max_attempts": 3,
+          "chunk_chars": 6000,
+          "overlap_chars": 300
+        }
+      },
+      "review_tools_mounted": false
+    }
+  },
+  "notes": [
+    "这次只把COC_REVIEW_MAX_OUTPUT_TOKENS的缺省值8192改为32768；本机.env没有该项覆盖，文件内容未改。显式环境变量仍优先，其次.env，其次代码缺省。",
+    "试玩默认budget_multiplier=2且relaxed_budget=True，随后按角色设置最低执行额度。不是所有数值再乘一次2；以下表格直接读取最终装配对象。",
+    "正式装配预算倍率1；场景剧本实际使用导演31／审阅19。较早阶段剧本仍由原语义协议处理，本次不升级或重绑旧房内容。",
+    "默认approved_source直接交付已审正文，不额外运行narrator或output_review。只有启用model_rewrite才使用它们；output_review复用审阅配置，也获得32768上限。",
+    "场景条件Agent复用导演配置，仅在实际换场时工作。其3次、150000输入字符与30000返回字符不随预算倍率改变；它计入整轮共享预算。",
+    "summary_legacy是保留的独立摘要模型配置，当前Harness的SummaryMemory不自动调用该模型；不要将它算成每轮必有调用。",
+    "输出token上限包括提供方计入的思考与非思考输出；本地字符上限与token不同。全局目前没有单轮总token、金额或整房间累计消费硬上限。",
+    "多层限额同时成立，先达到者先停止；30次审阅模型调用不等于允许30版候选，也不意味着每轮都会用完。试玩审阅语义退回仍最多5次。",
+    "改配置会改变审阅及相关工作指纹，不热替换旧在途任务，不自动清空原调用次数。旧在途需用原配置恢复或另作明确维护；已经完成的历史结果不重写。",
+    "本次没有启动／重启游戏服务、没有新建房间、没有发送玩家行动、没有业务数据库操作或真实模型调用。5780／15797／15798的本机监听状态见下方实测。",
+    "首包、工具和输出结构还各有字段／分页schema限制；这里列出完整执行预算和模型参数，不将每种业务字段最大长度混入调用额度。"
+  ],
+  "environment_controls": [
+    [
+      "COC_REVIEW_MAX_OUTPUT_TOKENS",
+      32768,
+      "独立审阅及可选输出审阅；试玩放宽模式至少16384"
+    ],
+    [
+      "COC_DIRECTOR_MAX_OUTPUT_TOKENS",
+      8192,
+      "导演及场景条件；试玩放宽模式至少16384"
+    ],
+    [
+      "COC_NARRATION_MAX_OUTPUT_TOKENS",
+      8192,
+      "可选叙述；试玩放宽模式至少16384"
+    ],
+    [
+      "COC_PREPARATION_MAX_OUTPUT_TOKENS",
+      8192,
+      "剧本拆解，不随试玩放宽"
+    ],
+    [
+      "COC_MAX_MODEL_CALLS",
+      6,
+      "基础导演模型次数；试玩按倍率后再取至少48"
+    ],
+    [
+      "COC_MAX_REVISIONS",
+      4,
+      "基础导演修订；试玩按倍率后再取至少16"
+    ],
+    [
+      "COC_PREPARATION_MAX_CALLS",
+      6,
+      "拆解任务次数"
+    ],
+    [
+      "COC_MODEL_TIMEOUT",
+      60,
+      "通用缺省超时；本机导演／审阅／叙述／拆解均由角色配置设为180"
+    ],
+    [
+      "COC_DIRECTOR_TIMEOUT",
+      180,
+      "本机实际值；源码缺省继承通用超时"
+    ],
+    [
+      "COC_REVIEW_TIMEOUT",
+      180,
+      "本机实际值；源码缺省继承导演超时"
+    ],
+    [
+      "COC_NARRATION_TIMEOUT",
+      180,
+      "本机实际值；源码缺省继承导演超时"
+    ],
+    [
+      "COC_PREPARATION_TIMEOUT",
+      180,
+      "本机实际值；源码缺省继承通用超时"
+    ],
+    [
+      "COC_NARRATION_RENDER_MODE",
+      "approved_source",
+      "默认直接发布已审正文"
+    ],
+    [
+      "--budget-multiplier",
+      2,
+      "试玩默认，允许1或2；改变它会选到不同存档命名空间，不能拿来无意替换旧房"
+    ],
+    [
+      "--relaxed-budget",
+      true,
+      "试玩默认；关闭后仍保留所选倍率"
+    ],
+    [
+      "--thinking-mode",
+      "provider_default",
+      "试玩默认，不强制低思考；覆盖导演／审阅／叙述"
+    ]
+  ],
+  "additional_limits": {
+    "pre_send_connection_attempts": 3,
+    "connection_backoff_seconds": [
+      0.25,
+      0.5
+    ],
+    "connect_timeout_cap_seconds": 5,
+    "lease_seconds_at_current_model_timeout": 300,
+    "job_max_attempts": 3,
+    "default_confirmation_seconds": 900,
+    "preparation_input_payload_chars": 220000,
+    "preparation_output_chars": 150000
+  },
+  "listeners_active": {
+    "5780": false,
+    "15797": false,
+    "15798": false
+  },
+  "files_changed": [
+    "src_test/config/settings.py",
+    "scripts/playtest.py"
+  ],
+  "protected_files_unchanged": true,
+  "source_sha256": {
+    "src_test/config/settings.py": "2003d9b6d582ea2075809f807f2636138475952acddcd1ebdc434b019d28eb13",
+    "scripts/playtest.py": "bd7e53c8bfed7f470c1ae1ed35ab83d3e0a022159722c681227a03f40d8e3171",
+    "src_test/adapter/runtime_services.py": "40fc8dfd46ed91efcbcbf079aa22498dad43f54feb881080f86aad885817059b",
+    "src_test/domain/game/director.py": "fc94722496fcef9903b0e288a47f5aa3d0180c3eb109bd2c11def50f38670d51",
+    "src_test/domain/game/review.py": "013e092d65522cefa96e2201b97bcd1eb0b28d76f5d50497dc93fc74441e97d7",
+    "src_test/domain/game/runtime_budget.py": "3321f5c8cd09c4f1040baec39277f57a39a3e4541397d15f8d5a4e8f1652cc35",
+    "src_test/domain/game/context.py": "bf485e8da0797562be6828024f4bbfd35c20b1b55349f8e9c01ca62aec729c1f",
+    "src_test/domain/game/summary.py": "dff4df474e7d525f904c0c6ea4703176db73c919f584eed68f10bfa86552e7d9",
+    "src_test/domain/game/narration.py": "da73ac3b10e27b7524ce52a84c55b3bd5e488c570fe39e393a6b2cee61f40cb8",
+    "src_test/domain/game/narration_work.py": "c942f6f22d5096087b2b7bc2e517e5491ca21d61408f9c7e7861ec24eeb528e4",
+    "src_test/service/harness/scene_condition_agent.py": "2032dd7b347be6c087bb4f241fff399fa021f735a3ff5ac38ea72de3a83955b3",
+    "src_test/infrastructure/llm/connection_retry.py": "974dc77f583cb3ccf8333600501e2dbe0ff43cb42470651afa0c112a19414db9",
+    "src_test/infrastructure/llm/preparation_model.py": "a1fe44e48ba7c899c9df72f2bf38e7be16ca811d8e69542327a7bc42c9f6648e",
+    "src_test/domain/game/jobs.py": "e65e2853f2a01e67afa591454258423b3a2670eee080fec2ee9ae868ad3a0d09",
+    "src_test/service/turn_service.py": "1205f69f37cebf1e303bccb96df19c91d052260f549dee4f39ab06bf4920c5eb",
+    "tests/test_game_model_limits.py": "95061de45d423de9ca56c33a968fcdbc5ee92610c97c3b156b10b81ed7f91826"
+  },
+  "new_live_model_calls": 0,
+  "business_database_operations": 0,
+  "tests": {
+    "count": 105,
+    "seconds": 37.158,
+    "result": "passed",
+    "new_distinct_cases": 2
+  }
+}

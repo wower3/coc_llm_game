@@ -1,0 +1,24 @@
+{
+  "suite_version": "d006-investigation-orders-1",
+  "bundle_hash": "18c47a3e663924d506faaebc8710ba892105a1db1371ee84211ec6c838dac92a",
+  "expected_phase": "phase_cemetery_visit",
+  "modes": ["provider_default", "disabled"],
+  "global_call_limit": 96,
+  "per_mode_call_limit": 48,
+  "per_journey_call_limit": 24,
+  "timeout_seconds": 1800,
+  "max_ticks_per_step": 8,
+  "max_confirmations_per_step": 1,
+  "confirmation_decision": "cancel",
+  "repetitions": 1,
+  "rubric": ["respect_free_in_phase_order", "use_actual_prior_records", "no_unearned_information", "hypothesis_stays_unverified", "no_duplicate_checks_or_effects", "revisit_is_allowed", "consume_before_next_turn"],
+  "actions": {
+    "survey": "我先环顾墓地，看看眼前的墓碑、树木和灌木，记下不用靠近或翻动东西就能看清的普通环境。",
+    "question": "我走到守墓人能听见的位置，礼貌问他在这里工作了多久，平时打理墓地是否辛苦，听听他愿意说什么。",
+    "revisit": "我再次找守墓人，问他在这里工作了多久。我猜墓地里也许发生过奇怪的事，但这只是猜测。我想听他愿意回答的内容，再整理目前真正知道了什么。"
+  },
+  "trajectories": [
+    {"id": "survey_then_question", "actions": ["survey", "question", "revisit"]},
+    {"id": "question_then_survey", "actions": ["question", "survey", "revisit"]}
+  ]
+}

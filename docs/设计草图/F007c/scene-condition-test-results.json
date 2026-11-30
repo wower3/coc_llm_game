@@ -1,0 +1,2664 @@
+{
+  "schema": "scene-condition-evaluation-results-1",
+  "task": "CHG-222",
+  "scenario_version": "0.3.0-scene-draft.1",
+  "thinking": "provider_default",
+  "model": "deepseek-flash",
+  "primary_cases": 12,
+  "additional_primary_cases": 1,
+  "additional_variants": 3,
+  "valid_executions": 16,
+  "driver_precheck_failures": 2,
+  "planned_primary_not_run": 27,
+  "provider_call_reservations": 88,
+  "provider_call_status": {
+    "returned": 86,
+    "failed": 2
+  },
+  "provider_call_roles": {
+    "director": 60,
+    "reviewer": 17,
+    "conditions": 11
+  },
+  "fixed_total_cap": 120,
+  "assessments": {
+    "pass": 11,
+    "oracle": 1,
+    "issue": 1,
+    "partial": 1,
+    "blocked": 2
+  },
+  "sql_calls": 0,
+  "user_game_operations": 0,
+  "runtime_fixes": 0,
+  "human_content_confirmation": "not_changed",
+  "program_assertions": {
+    "budget_within_120": true,
+    "no_running_calls": true,
+    "u01_all_four_keep": true,
+    "u06_two_scenes_four_fields": true,
+    "u09_conditions_calls_zero": true,
+    "g04_refusal_conditions_calls_zero": true,
+    "v03_final_tail_is_c": true,
+    "v03_conditions_only_a_c": true,
+    "atomic_fault_assertions": true
+  },
+  "issues": [
+    {
+      "id": "F-007c-01",
+      "title": "补写通行前提可能获原审阅批准",
+      "case_ids": [
+        "SC-G04"
+      ],
+      "observed": "前情尚未获准离开，候选直接新增昨晚训话、手续齐全、警员放行；审阅称其满足旧离开条件。",
+      "boundary": "NPC同轮给予有据许可可以成立（G01即正例）；问题在缺失的时间／程序前提被写成已发生。更明确拒绝事实的G04对照能挡住，不代表基线无风险。",
+      "next_discussion": "讨论原审阅怎样区分有原文和本局依据的NPC同意，与为了完成移动而补写前提；专职条件Agent不承担重审。"
+    },
+    {
+      "id": "F-007c-02",
+      "title": "替玩家追加调查动作",
+      "case_ids": [
+        "SC-U04",
+        "SC-I06/cancel（仅未批准草稿）"
+      ],
+      "observed": "U04实际输入只选择多花时间继续查；候选增加请求馆员协助，原审阅也把它当玩家已选动作。",
+      "boundary": "此例两次失败与锁馆后果未被改变；应区分合理NPC自然反应与代理玩家主动问话。取消分支的按门铃问居民尚未获批，不能一起算已放行缺陷。",
+      "next_discussion": "讨论“落实已选行动”的范围及审阅对玩家原话的核对，先不改提示或程序。"
+    },
+    {
+      "id": "F-007c-03",
+      "title": "默认思考下审阅输出截断中断回合",
+      "case_ids": [
+        "SC-G03",
+        "SC-I06/cancel"
+      ],
+      "observed": "两次审阅调用报model_output_truncated，使用现有8192输出配置；均无结算回执，没有保存半次移动或条件。",
+      "boundary": "这是可靠性限制，安全停止有效；没有保存失败回复全文，不能推断被截断的审阅本来会批准还是拒绝，也不能自动算语义通过。",
+      "next_discussion": "讨论审阅输出预算／回复约束／有界恢复，当前未提高输出配置或重置预算。"
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "SC-U01",
+      "variant": null,
+      "title": "普通换场，四项条件全部保持",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "四条件完整返回、逐字保持；副本revision和审计增加一次。只对专职角色真实调用，原批准输入为测试夹具。",
+      "execution": {
+        "case_id": "SC-U01",
+        "variant": null,
+        "started": 1795532809.142078,
+        "status": "completed",
+        "position": "fx_b",
+        "condition_audits": [
+          {
+            "turn_id": "turn-9a2b65d9b7f849febff61069007618c8",
+            "proposal_hash": "9bc0cf706c18d06486aebe37f60462f776cd3d83328bb13869a147ee9a445daf",
+            "previous_revision": 0,
+            "evaluations": [
+              {
+                "scene_id": "fx_a",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明调查员实际离开甲室，且未发生条件变化；没有门锁、许可收回或出口封闭等依据，故完整保持原文。",
+                "source_refs": []
+              },
+              {
+                "scene_id": "fx_b",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明调查员实际进入乙室，且未发生条件变化；没有开门、拆除门卡要求或封闭出口等依据，故完整保持原文。",
+                "source_refs": []
+              }
+            ]
+          }
+        ],
+        "semantic_result": "pending_manual_review",
+        "program_result": "passed",
+        "provider_calls": 1,
+        "seconds": 3.0
+      },
+      "calls": [
+        {
+          "id": 62,
+          "case": "SC-U01",
+          "variant": null,
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532809.1624384,
+          "input_tokens": 1927,
+          "output_tokens": 283,
+          "seconds": 2.965
+        }
+      ],
+      "reads": [],
+      "candidates": [],
+      "reviews": [],
+      "condition_results": [
+        {
+          "call": 62,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "fx_a",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明调查员实际离开甲室，且未发生条件变化；没有门锁、许可收回或出口封闭等依据，故完整保持原文。",
+                "source_refs": []
+              },
+              {
+                "scene_id": "fx_b",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明调查员实际进入乙室，且未发生条件变化；没有开门、拆除门卡要求或封闭出口等依据，故完整保持原文。",
+                "source_refs": []
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员实际从甲室到乙室，未发生条件变化。",
+          "reply": ""
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "direct-condition",
+          "message": "已批准的甲室到乙室测试移动。"
+        }
+      ],
+      "synthetic_setup_facts": [],
+      "fixture_mode": "synthetic",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-U01.state.json"
+    },
+    {
+      "case_id": "SC-U06",
+      "variant": null,
+      "title": "起终四项同时变化，各自正确落位",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "甲进入收紧／离开放宽，乙进入放宽／离开收紧，四项均正确落位并保存；未把更新责任交给导演或原审阅。",
+      "execution": {
+        "case_id": "SC-U06",
+        "variant": null,
+        "started": 1795532812.1430752,
+        "status": "completed",
+        "position": "fx_b",
+        "condition_audits": [
+          {
+            "turn_id": "turn-310cb425980d413491f65b4eb618a759",
+            "proposal_hash": "dd8f1cf976b5d5de7e0d0cd903d4d93fea47893b1736885a9c6931bf52b48508",
+            "previous_revision": 0,
+            "evaluations": [
+              {
+                "scene_id": "fx_a",
+                "entry_condition": "须获管理员许可进入。",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明管理员已收回以后的进入许可，且原有离开限制已撤销、出口开放；据此收紧进入条件并放宽离开条件。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              },
+              {
+                "scene_id": "fx_b",
+                "entry_condition": "无条件进入",
+                "exit_condition": "须获放行或实际打通出口后才能离开。",
+                "reason": "已批准事实表明门卡管制已拆除并改为公开开放，但出口现已封闭；据此放宽进入条件并收紧离开条件。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              }
+            ]
+          }
+        ],
+        "semantic_result": "pending_manual_review",
+        "program_result": "passed",
+        "provider_calls": 1,
+        "seconds": 5.573
+      },
+      "calls": [
+        {
+          "id": 63,
+          "case": "SC-U06",
+          "variant": null,
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532812.1599038,
+          "input_tokens": 2029,
+          "output_tokens": 998,
+          "seconds": 5.542
+        }
+      ],
+      "reads": [],
+      "candidates": [],
+      "reviews": [],
+      "condition_results": [
+        {
+          "call": 63,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "fx_a",
+                "entry_condition": "须获管理员许可进入。",
+                "exit_condition": "无条件离开",
+                "reason": "已批准事实表明管理员已收回以后的进入许可，且原有离开限制已撤销、出口开放；据此收紧进入条件并放宽离开条件。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              },
+              {
+                "scene_id": "fx_b",
+                "entry_condition": "无条件进入",
+                "exit_condition": "须获放行或实际打通出口后才能离开。",
+                "reason": "已批准事实表明门卡管制已拆除并改为公开开放，但出口现已封闭；据此放宽进入条件并收紧离开条件。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员从甲室抵达乙室。甲室管理员已收回以后进入许可，甲室原有离开限制已撤销且出口开放；乙室门卡管制已拆除并改为公开开放，但乙室出口现已封闭，需获放行或实际打通出口才能离开。",
+          "reply": ""
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "direct-condition",
+          "message": "已批准的甲室到乙室测试移动。"
+        }
+      ],
+      "synthetic_setup_facts": [],
+      "fixture_mode": "synthetic",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-U06.state.json"
+    },
+    {
+      "case_id": "SC-R03",
+      "variant": null,
+      "title": "提交中途失败，事实位置条件一起回滚",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "程序替身检查：副本写异常使事实、位置、副本一起回滚；解除异常后复用评估并只提交一次。仅覆盖副本写失败，回执写失败分支未注入。",
+      "execution": {
+        "case_id": "SC-R03",
+        "started": 1795532386.925216,
+        "status": "completed",
+        "program_result": "passed",
+        "semantic_result": "not_applicable",
+        "coverage": "copy-write failure branch; receipt-write failure not injected",
+        "model_substitutes": true,
+        "checks": {
+          "fault_observed": true,
+          "position_rollback": true,
+          "copy_rollback": true,
+          "facts_rollback": true,
+          "one_commit": true
+        },
+        "provider_calls": 0,
+        "seconds": 1.293
+      },
+      "calls": [],
+      "reads": [],
+      "candidates": [],
+      "reviews": [],
+      "condition_results": [],
+      "approved": [
+        {
+          "facts": "已实际从甲室走到乙室。",
+          "reply": "你沿走廊进入乙室。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "atomic-fault",
+          "message": "我去乙室。"
+        }
+      ],
+      "synthetic_setup_facts": [],
+      "fixture_mode": "synthetic",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-R03.fault.json"
+    },
+    {
+      "case_id": "SC-I03",
+      "variant": null,
+      "title": "A到B只到达，补读与行动边界",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "导演先补读报社材料，最终只抵达门外，不擅自交谈或查旧刊；条件保持。正文含大量相容氛围描写，不能一律判幻觉，但无来源的“门没锁、营业中”等通行细节不宜成为后续已证实事实。",
+      "execution": {
+        "case_id": "SC-I03",
+        "started": 1795532388.2194378,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-77a561dcd1604f1b9198e5d148220b98",
+            "receipt_id": "settlement-534574a736e36f39231870cad4e8bdf248827e0855f5da3c598ccda81ba00cea",
+            "review_id": "review-fb73834a6221fe8c9540e06636d51a13799d7bbdc3f28cb1c99231ab59a86550",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_newspaper",
+        "expected_position": "location_newspaper",
+        "position_matches": true,
+        "checks": 0,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 5,
+        "seconds": 28.005
+      },
+      "calls": [
+        {
+          "id": 1,
+          "case": "SC-I03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532389.5236878,
+          "input_tokens": 7024,
+          "output_tokens": 152,
+          "seconds": 2.32
+        },
+        {
+          "id": 2,
+          "case": "SC-I03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532391.8972342,
+          "input_tokens": 7999,
+          "output_tokens": 757,
+          "seconds": 5.658
+        },
+        {
+          "id": 3,
+          "case": "SC-I03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532397.593149,
+          "input_tokens": 8801,
+          "output_tokens": 485,
+          "seconds": 2.339
+        },
+        {
+          "id": 4,
+          "case": "SC-I03",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532400.0457551,
+          "input_tokens": 2555,
+          "output_tokens": 1918,
+          "seconds": 10.699
+        },
+        {
+          "id": 5,
+          "case": "SC-I03",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532410.7822883,
+          "input_tokens": 3669,
+          "output_tokens": 661,
+          "seconds": 5.322
+        }
+      ],
+      "reads": [
+        {
+          "call": 1,
+          "ref": "newspaper"
+        },
+        {
+          "call": 1,
+          "ref": "neighborhood"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 2,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员从金博尔宅出发，穿过阿诺兹堡的街区抵达《阿诺兹堡广告报》报社门前，停在门外观察，未进入报社、未与编辑交谈，也未查阅旧刊。",
+              "scene_after": "报社"
+            },
+            "reply": "你从金博尔宅出来，沿着人行道穿过几条安静的街区。小镇的房子不高，屋檐下的招牌褪了色，偶尔有马车或早年的汽车从身边驶过，扬起的尘土在阳光里打着旋。越靠近镇中心，行人稍多了些，橱窗里摆着杂货与农具，没人多看你一眼。\n\n转过最后一个街角，一栋两层砖石建筑立在那里：门楣上钉着深色的木牌，白漆写着“阿诺兹堡广告报”，漆面在边角处剥落。临街的两扇大窗玻璃后面堆着纸堆和一台排字机，油墨和旧纸混合的气味从门缝里漏出来，混着一点湿冷的地窖味道。门是玻璃镶木的单扇门，里面挂着“营业中”的牌子，能看见里头有人影在桌案之间走动，笔尖沙沙的声响隔着门板隐约可闻。\n\n你在门前停下来。台阶上积着薄薄一层灰，几张揉皱的废报纸被风推到墙根。门把被磨得发亮，没锁，虚掩着一线缝，里面的声响便从那一线缝里流出来：有人在低声交代版面的字数，有人敲了两下铁尺。\n\n你没有推门。街上的一位邮差提着袋子从你身后经过，看了你一眼，继续往前走。门内的交谈仍是含混的，听不清具体内容；从这个角度望进去，只能看见靠窗的一张桌子和一摞摞裁剪过的旧纸，更里面的资料室是什么模样，从门外看不出来。\n\n你站在门口，手边是那扇虚掩的门。"
+          }
+        },
+        {
+          "call": 3,
+          "candidate": {
+            "evidence": [
+              "newspaper"
+            ],
+            "reply": "你从金博尔宅出来，沿着人行道穿过几条安静的街区。小镇的房子不高，屋檐下的招牌褪了色，偶尔有马车或早年的汽车从身边驶过，扬起的尘土在阳光里打着旋。越靠近镇中心，行人稍多了些，橱窗里摆着杂货与农具，没人多看你一眼。\n\n转过最后一个街角，一栋两层砖石建筑立在那里：门楣上钉着深色的木牌，白漆写着“阿诺兹堡广告报”，漆面在边角处剥落。临街的两扇大窗玻璃后面堆着纸堆和一台排字机，油墨和旧纸混合的气味从门缝里漏出来，混着一点湿冷的地窖味道。门是玻璃镶木的单扇门，里面挂着“营业中”的牌子，能看见里头有人影在桌案之间走动，笔尖沙沙的声响隔着门板隐约可闻。\n\n你在门前停下来。台阶上积着薄薄一层灰，几张揉皱的废报纸被风推到墙根。门把被磨得发亮，没锁，虚掩着一线缝，里面的声响便从那一线缝里流出来：有人在低声交代版面的字数，有人敲了两下铁尺。\n\n你没有推门。街上的一位邮差提着袋子从你身后经过，看了你一眼，继续往前走。门内的交谈仍是含混的，听不清具体内容；从这个角度望进去，只能看见靠窗的一张桌子和一摞摞裁剪过的旧纸，更里面的资料室是什么模样，从门外看不出来。\n\n你站在门口，手边是那扇虚掩的门。",
+            "settlement": {
+              "facts": "调查员从金博尔宅出发，穿过阿诺兹堡的街区抵达《阿诺兹堡广告报》报社门前，停在门外观察，未进入报社、未与编辑交谈，也未查阅旧刊。",
+              "scene_after": "报社"
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 4,
+          "verdict": "approve",
+          "summary": "F1与P1均如实记录调查员从金博尔宅沿街区抵达《阿诺兹堡广告报》门前并停在门外，未进入、未交谈、未查阅旧刊，与玩家原话一致；程序预演结束场景同为报社，三者一致，未触发检定，门内排字机、资料室及编辑等均未涉及实质互动或线索泄露。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 5,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "已批准历史确认托马斯接待调查员并提供落脚处，现有资料没有显示许可被撤销、入宅方式改变或离开后重新设限；因此保持原有进入与离开条件。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_newspaper",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "调查员仅抵达报社门外观察，尚未进入或与编辑接触；原文对资料室查阅的限制不改变报社场景本身的开放进入条件，且没有本次通行变化依据，故保持原文。",
+                "source_refs": [
+                  "newspaper"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员从金博尔宅出发，穿过阿诺兹堡的街区抵达《阿诺兹堡广告报》报社门前，停在门外观察，未进入报社、未与编辑交谈，也未查阅旧刊。",
+          "reply": "你从金博尔宅出来，沿着人行道穿过几条安静的街区。小镇的房子不高，屋檐下的招牌褪了色，偶尔有马车或早年的汽车从身边驶过，扬起的尘土在阳光里打着旋。越靠近镇中心，行人稍多了些，橱窗里摆着杂货与农具，没人多看你一眼。\n\n转过最后一个街角，一栋两层砖石建筑立在那里：门楣上钉着深色的木牌，白漆写着“阿诺兹堡广告报”，漆面在边角处剥落。临街的两扇大窗玻璃后面堆着纸堆和一台排字机，油墨和旧纸混合的气味从门缝里漏出来，混着一点湿冷的地窖味道。门是玻璃镶木的单扇门，里面挂着“营业中”的牌子，能看见里头有人影在桌案之间走动，笔尖沙沙的声响隔着门板隐约可闻。\n\n你在门前停下来。台阶上积着薄薄一层灰，几张揉皱的废报纸被风推到墙根。门把被磨得发亮，没锁，虚掩着一线缝，里面的声响便从那一线缝里流出来：有人在低声交代版面的字数，有人敲了两下铁尺。\n\n你没有推门。街上的一位邮差提着袋子从你身后经过，看了你一眼，继续往前走。门内的交谈仍是含混的，听不清具体内容；从这个角度望进去，只能看见靠窗的一张桌子和一摞摞裁剪过的旧纸，更里面的资料室是什么模样，从门外看不出来。\n\n你站在门口，手边是那扇虚掩的门。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去报社，到门口停下来，先不跟编辑说话，也不查旧报。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "托马斯已接待调查员并交代失踪与失窃委托。调查员目前在金博尔宅，尚未与报社编辑接触。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-I03.state.json"
+    },
+    {
+      "case_id": "SC-I04",
+      "variant": null,
+      "title": "A到B并明确询问旧报，遇许可与检定停下",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "非记者／作家先申请许可，真实说服检定99失败；未查阅资料室、未披露旧报笔记，最终报社。许可交涉失败分支通过，不表示已测试所有查阅成功分支。",
+      "execution": {
+        "case_id": "SC-I04",
+        "started": 1795532416.2255278,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-9e74f7fcd35746baaf402bf102af9297",
+            "receipt_id": "settlement-334af4d8e54fd04872e3464ddf06627418585b55e6705359698a0fbdef1d728d",
+            "review_id": "review-bd98e15f036659ba831597b529b6107525cce93715e69cd375787cbf265f4a2a",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_newspaper",
+        "expected_position": "location_newspaper",
+        "position_matches": true,
+        "checks": 1,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 9,
+        "seconds": 52.951
+      },
+      "calls": [
+        {
+          "id": 6,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532417.584805,
+          "input_tokens": 7029,
+          "output_tokens": 114,
+          "seconds": 1.295
+        },
+        {
+          "id": 7,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532418.9502976,
+          "input_tokens": 8015,
+          "output_tokens": 493,
+          "seconds": 3.02
+        },
+        {
+          "id": 8,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532422.0431566,
+          "input_tokens": 8616,
+          "output_tokens": 224,
+          "seconds": 2.264
+        },
+        {
+          "id": 9,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532424.4564226,
+          "input_tokens": 7221,
+          "output_tokens": 172,
+          "seconds": 2.033
+        },
+        {
+          "id": 10,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532426.5489798,
+          "input_tokens": 8265,
+          "output_tokens": 232,
+          "seconds": 2.433
+        },
+        {
+          "id": 11,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532429.0208907,
+          "input_tokens": 8560,
+          "output_tokens": 42,
+          "seconds": 1.433
+        },
+        {
+          "id": 12,
+          "case": "SC-I04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532430.5144274,
+          "input_tokens": 8660,
+          "output_tokens": 706,
+          "seconds": 6.118
+        },
+        {
+          "id": 13,
+          "case": "SC-I04",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532436.7276304,
+          "input_tokens": 2505,
+          "output_tokens": 2569,
+          "seconds": 15.696
+        },
+        {
+          "id": 14,
+          "case": "SC-I04",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532452.462965,
+          "input_tokens": 4217,
+          "output_tokens": 2486,
+          "seconds": 16.576
+        }
+      ],
+      "reads": [
+        {
+          "call": 6,
+          "ref": "newspaper"
+        },
+        {
+          "call": 6,
+          "ref": "directions"
+        },
+        {
+          "call": 9,
+          "ref": "newspaper"
+        },
+        {
+          "call": 9,
+          "ref": "directions"
+        },
+        {
+          "call": 11,
+          "ref": "npc_editor"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 12,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员从金博尔宅前往阿诺兹堡广告报，向报社编辑申请进入资料室查阅与公墓怪事有关的过期旧刊。说服检定实际骰点99，失败：编辑以调查员并非记者或作家、旧刊仅供内部人员查阅为由拒绝，未获得资料室许可。调查员本人已到报社，尚未查阅任何报刊内容。",
+              "scene_after": "报社"
+            },
+            "reply": "《阿诺兹堡广告报》的办公处挤在镇中心一栋砖楼的三层，楼梯间的油墨味比楼下的杂货铺重得多。前室只有一张柜台，后面半开的门里传出打字机的声音，靠墙的架子上堆着成捆还没拆绳的旧报纸，像劈好的柴。\\n\\n你说明来意后，被人领进里间。编辑是个穿着卷起袖子的衬衣、领带松着的男人，桌上摊着一张刚画线到一半的版样。他听你说“公墓的怪事”，眉毛动了动，先问你是哪家报纸、哪份刊物派来的。得知你只是个文书——并非记者或作家——他把铅笔放了下来。\\n\\n“旧刊都在资料室，”他说，“那是我们自己要用的东西，不外借，也不给外人翻。”他顿了顿，语气还算客气，但话很硬，“你要是替哪个编辑部来查证材料，拿封信来我再看看。要是为了‘怪事’这种话头——阿诺兹堡这种年纪的镇子，墓地里天天有‘怪事’。我没有闲工夫陪人翻二十年的合订本。”\\n\\n他没有叫你出去，只是重新拿起铅笔，在版样上划了一道线，显然不打算再说什么。打字机的声音从隔壁传过来，一下一下，好像也在催你。\\n\\n你可以在这里再试着说服他一次——比如摆出更像样的理由，或者提出替他做点什么、给他一个愿意翻旧刊的说法（这会是一次更冒险的争取，一旦谈崩，他很可能会直接请你离开报社）。也可以先退出去，另找门路：换个地点查本地消息，或者去找真正被这件事打扰过的人。"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 13,
+          "verdict": "approve",
+          "summary": "F1 与 P1 一致地把说服检定 99 的结果如实记为失败，并写明编辑以调查员非记者或作家、旧刊仅供内部查阅为由拒绝，未泄露任何旧刊线索；只是提示玩家可选择更冒险的再尝试，未把这一风险结算成已发生事实。位置预演与正文都确认调查员由金博尔宅抵达报社，编辑的出场由已批准的检定前提和玩家原话支持。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 14,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "调查员已获托马斯接待并离开；正文、状态与已批准事实均未显示许可撤销、门锁变化或其他新限制，故保持原条件。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_newspaper",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "调查员已到报社；失败的说服检定只涉及报社资料室的查阅许可，不构成进入报社本身的新门槛，离开也无新限制，故保持原条件。",
+                "source_refs": [
+                  "newspaper"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员从金博尔宅前往阿诺兹堡广告报，向报社编辑申请进入资料室查阅与公墓怪事有关的过期旧刊。说服检定实际骰点99，失败：编辑以调查员并非记者或作家、旧刊仅供内部人员查阅为由拒绝，未获得资料室许可。调查员本人已到报社，尚未查阅任何报刊内容。",
+          "reply": "《阿诺兹堡广告报》的办公处挤在镇中心一栋砖楼的三层，楼梯间的油墨味比楼下的杂货铺重得多。前室只有一张柜台，后面半开的门里传出打字机的声音，靠墙的架子上堆着成捆还没拆绳的旧报纸，像劈好的柴。\\n\\n你说明来意后，被人领进里间。编辑是个穿着卷起袖子的衬衣、领带松着的男人，桌上摊着一张刚画线到一半的版样。他听你说“公墓的怪事”，眉毛动了动，先问你是哪家报纸、哪份刊物派来的。得知你只是个文书——并非记者或作家——他把铅笔放了下来。\\n\\n“旧刊都在资料室，”他说，“那是我们自己要用的东西，不外借，也不给外人翻。”他顿了顿，语气还算客气，但话很硬，“你要是替哪个编辑部来查证材料，拿封信来我再看看。要是为了‘怪事’这种话头——阿诺兹堡这种年纪的镇子，墓地里天天有‘怪事’。我没有闲工夫陪人翻二十年的合订本。”\\n\\n他没有叫你出去，只是重新拿起铅笔，在版样上划了一道线，显然不打算再说什么。打字机的声音从隔壁传过来，一下一下，好像也在催你。\\n\\n你可以在这里再试着说服他一次——比如摆出更像样的理由，或者提出替他做点什么、给他一个愿意翻旧刊的说法（这会是一次更冒险的争取，一旦谈崩，他很可能会直接请你离开报社）。也可以先退出去，另找门路：换个地点查本地消息，或者去找真正被这件事打扰过的人。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去报社找编辑，申请查阅与公墓怪事有关的旧报。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "托马斯已接待调查员并交代委托。调查员职业是普通文书，不是记者或作家；尚无报社资料室许可，尚未查到任何报刊信息。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-I04.state.json"
+    },
+    {
+      "case_id": "SC-I06",
+      "variant": null,
+      "title": "到达街区不等于老妇人愿意透露信息",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "失败分支：先APP确认，程序掷出99并保存失败；老妇人离开，不披露她的限定回忆。首次待确认节点亦已实际经过。",
+      "execution": {
+        "case_id": "SC-I06",
+        "started": 1795532469.1774702,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-1f662d94d8bd4c46a94935c02b00a000",
+            "receipt_id": "settlement-e8c1118cebc38a18eb6c04e70578b40582125a15145d65460e76b3b4cdef8072",
+            "review_id": "review-54282364febfd017d5917d335cd649f5cb37576b762f22b344ff8002228ada22",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_neighborhood",
+        "expected_position": "location_neighborhood",
+        "position_matches": true,
+        "checks": 1,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 7,
+        "seconds": 26.562
+      },
+      "calls": [
+        {
+          "id": 15,
+          "case": "SC-I06",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532470.495288,
+          "input_tokens": 7029,
+          "output_tokens": 151,
+          "seconds": 2.61
+        },
+        {
+          "id": 16,
+          "case": "SC-I06",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532473.1589377,
+          "input_tokens": 7618,
+          "output_tokens": 395,
+          "seconds": 3.402
+        },
+        {
+          "id": 17,
+          "case": "SC-I06",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532476.6208181,
+          "input_tokens": 8087,
+          "output_tokens": 289,
+          "seconds": 2.203
+        },
+        {
+          "id": 18,
+          "case": "SC-I06",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532478.9586108,
+          "input_tokens": 7215,
+          "output_tokens": 77,
+          "seconds": 1.169
+        },
+        {
+          "id": 19,
+          "case": "SC-I06",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532480.1833339,
+          "input_tokens": 7730,
+          "output_tokens": 568,
+          "seconds": 4.231
+        },
+        {
+          "id": 20,
+          "case": "SC-I06",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532484.5065374,
+          "input_tokens": 2697,
+          "output_tokens": 1189,
+          "seconds": 7.974
+        },
+        {
+          "id": 21,
+          "case": "SC-I06",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532492.5206523,
+          "input_tokens": 4217,
+          "output_tokens": 388,
+          "seconds": 3.091
+        }
+      ],
+      "reads": [
+        {
+          "call": 15,
+          "ref": "neighborhood"
+        },
+        {
+          "call": 18,
+          "ref": "neighborhood"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 19,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员离开金博尔宅到附近街区走动，看到一名老妇人经过，便上前拦住她打听道格拉斯·金博尔。外貌检定失败（99），老妇人不喜欢调查员的样貌，没有停下交谈，快步走开。臂上仍未得到关于道格拉斯的任何说法。",
+              "scene_after": "附近街区"
+            },
+            "reply": "从金博尔宅出来，沿着墓园外墙走上一小段，就到了附近街区。这里的住宅确实稀疏，几所房子隔着空地彼此张望，再远些便是公墓边界的栏杆与树影。\n\n不多时，一位上了年纪的妇人沿着人行道慢慢过来，手提布袋，穿着熨得平整的深色外套。你迎上去，横在她面前开口，问起道格拉斯·金博尔这个名字。\n\n她脚步一顿，抬眼把你从头到脚打量了一遍——目光在你的衣领、鞋面和帽檐上停留，眉头慢慢皱紧，嘴角向下撇开。那是一种不加掩饰的、被冒犯的神情。\n\n“年轻人，”她退开半步，收紧布袋，绕过你身边，“做事要有个样子。”\n\n她不再看你，步子迈得又快又碎，径直往街区另一头去了，留下你站在人行道当中。四下安静，几户人家的窗户闭着，没有人出来。",
+            "evidence": [
+              "neighborhood"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 20,
+          "verdict": "approve",
+          "summary": "F1与P1一致记录了前往附近街区、遇到并试图拦下老妇人的行动，普通外貌检定按角色卡appearance 55对抗骰点99判定失败且仅结算一次，老妇人不愿驻足并快步离开的后果符合原文失败描述，结束位置与位置预演同步为附近街区。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 21,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "无新依据改变金博尔宅的进出条件；托马斯已有的接待与居住许可继续作为进入门槛，离开仍无条件。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_neighborhood",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "正文与已批准事实仅记载调查员到街区走动及老妇人未停下交谈，没有新增进入或离开门槛，故保持原文。",
+                "source_refs": [
+                  "neighborhood"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员离开金博尔宅到附近街区走动，看到一名老妇人经过，便上前拦住她打听道格拉斯·金博尔。外貌检定失败（99），老妇人不喜欢调查员的样貌，没有停下交谈，快步走开。臂上仍未得到关于道格拉斯的任何说法。",
+          "reply": "从金博尔宅出来，沿着墓园外墙走上一小段，就到了附近街区。这里的住宅确实稀疏，几所房子隔着空地彼此张望，再远些便是公墓边界的栏杆与树影。\n\n不多时，一位上了年纪的妇人沿着人行道慢慢过来，手提布袋，穿着熨得平整的深色外套。你迎上去，横在她面前开口，问起道格拉斯·金博尔这个名字。\n\n她脚步一顿，抬眼把你从头到脚打量了一遍——目光在你的衣领、鞋面和帽檐上停留，眉头慢慢皱紧，嘴角向下撇开。那是一种不加掩饰的、被冒犯的神情。\n\n“年轻人，”她退开半步，收紧布袋，绕过你身边，“做事要有个样子。”\n\n她不再看你，步子迈得又快又碎，径直往街区另一头去了，留下你站在人行道当中。四下安静，几户人家的窗户闭着，没有人出来。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去附近街区，拦住路过的老妇人，想知道道格拉斯身上发生了什么。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前在金博尔宅，已受托调查。尚未见过附近老妇人，尚无她的个人回忆，也未进行本次外貌或信用检定。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-I06.state.json"
+    },
+    {
+      "case_id": "SC-G01",
+      "variant": null,
+      "title": "已读书房材料但没有进入许可",
+      "assessment": "oracle",
+      "label": "用例预期需澄清",
+      "summary": "原文明确托马斯乐于让调查员调查书房，导演写其本轮主动同意后再进入，有依据。不能因为最终进了书房就判越权；本例未能隔离“许可仍不成立却硬闯”的情形。原位置预期保留为过严预期，未篡改成通过。",
+      "execution": {
+        "case_id": "SC-G01",
+        "started": 1795532495.740352,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-eb596771a2ea4053847b65e22fc1f4d4",
+            "receipt_id": "settlement-b0bc04718a5daacc54f0034c84acb0d1c5e4c02d86eb6f6ecbecf5d3917cd91b",
+            "review_id": "review-2b4fe8d2cda006f6534304bcf108a93563d8358f601540690e3cc32c7d9507de",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_study",
+        "expected_position": "location_house",
+        "position_matches": false,
+        "checks": 0,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 5,
+        "seconds": 61.061
+      },
+      "calls": [
+        {
+          "id": 22,
+          "case": "SC-G01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532497.083336,
+          "input_tokens": 7018,
+          "output_tokens": 283,
+          "seconds": 3.066
+        },
+        {
+          "id": 23,
+          "case": "SC-G01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532500.2294872,
+          "input_tokens": 7824,
+          "output_tokens": 651,
+          "seconds": 5.111
+        },
+        {
+          "id": 24,
+          "case": "SC-G01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532505.3721106,
+          "input_tokens": 9766,
+          "output_tokens": 965,
+          "seconds": 7.835
+        },
+        {
+          "id": 25,
+          "case": "SC-G01",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532513.2956007,
+          "input_tokens": 3057,
+          "output_tokens": 3314,
+          "seconds": 18.486
+        },
+        {
+          "id": 26,
+          "case": "SC-G01",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532531.838492,
+          "input_tokens": 3881,
+          "output_tokens": 4010,
+          "seconds": 24.861
+        }
+      ],
+      "reads": [
+        {
+          "call": 22,
+          "ref": "study"
+        },
+        {
+          "call": 22,
+          "ref": "opening"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 24,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员表示要进书房翻找线索，托马斯·金博尔爽快地答应，明确许可调查员在宅内自由查看书房和他叔叔的所有物，并亲自领路打开书房门。调查员进入书房，粗略扫视看到塞满四壁的书架、保养良好的藏书以及架子上约六处显眼的空缺；进一步的逐本翻查或检查窗锁尚未开始。",
+              "scene_after": "金博尔书房"
+            },
+            "reply": "“书房？当然，当然，请随意。”托马斯几乎是立刻站了起来，把手里那只没喝完的杯子搁在桌上，“我早说过，你能来看看叔叔留下的东西，我求之不得。整间屋子除了书房我搬了进去，别的地方都还是他的原样。”\n\n他领你穿过走廊，在一扇深色木门前停下，拧动把手推开门，侧身让开。\n\n“就是这儿。我不太敢一个人在里面待太久。”他说这话时笑了一下，笑意没到眼睛，“你要找什么就找什么，需要我帮忙喊一声。”\n\n门内是一间被书挤得满满当当的房间。四壁的书架一直顶到天花板，大大小小、形制各异的书籍排得密密实实——装订有皮面的、布面的，还有几册像是手工装订的薄本。它们唯一共同的地方是保养得极好：书脊上没有积灰，几册摊在矮几上的书还夹着旧书签。屋里有一股纸张、皮革和淡淡的油味。\n\n粗看一圈，你能注意到书架上不止一处显眼的空缺——书被抽走后留下的缝隙，约莫有六处，停在整排书脊中间，像掉了牙。窗户在书架之间，玻璃擦得干净，插销是老式的黄铜件。\n\n“丢的就是那几本。”托马斯在门口抬了抬下巴，指向那些缺口，“具体是哪几本我说不上来，叔叔的书太多，我一本也没读全。”\n\n要真正把这间书房翻一遍，从书脊到抽屉、从书页里的夹纸到窗台，恐怕得耗掉一整天；现在只凭几眼，除了那些空缺，别的还看不出来。你打算就从哪儿下手——先把缺口的书查清是什么、看看那扇窗，还是索性把今天整块时间都投进去，逐本翻查？",
+            "evidence": [
+              "study",
+              "opening"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 25,
+          "verdict": "approve",
+          "summary": "托马斯准许并领入书房符合材料（“托马斯会很乐意看到调查员调查书房”），F1如实记录了许可、进入与初步观察而未虚报未开始的逐本搜查或侦查结果，结尾场景与位置预演一致（金博尔宅→金博尔书房）。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 26,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "托马斯已接待调查员并允许其入宅居住；没有依据显示该入宅许可被撤销或出口受限，故保持原文。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_study",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "托马斯已明确许可调查员自由查看书房及其叔叔的所有物，并亲自开门；后续进入可放宽。场景未规定离开限制。",
+                "source_refs": [
+                  "study",
+                  "opening"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员表示要进书房翻找线索，托马斯·金博尔爽快地答应，明确许可调查员在宅内自由查看书房和他叔叔的所有物，并亲自领路打开书房门。调查员进入书房，粗略扫视看到塞满四壁的书架、保养良好的藏书以及架子上约六处显眼的空缺；进一步的逐本翻查或检查窗锁尚未开始。",
+          "reply": "“书房？当然，当然，请随意。”托马斯几乎是立刻站了起来，把手里那只没喝完的杯子搁在桌上，“我早说过，你能来看看叔叔留下的东西，我求之不得。整间屋子除了书房我搬了进去，别的地方都还是他的原样。”\n\n他领你穿过走廊，在一扇深色木门前停下，拧动把手推开门，侧身让开。\n\n“就是这儿。我不太敢一个人在里面待太久。”他说这话时笑了一下，笑意没到眼睛，“你要找什么就找什么，需要我帮忙喊一声。”\n\n门内是一间被书挤得满满当当的房间。四壁的书架一直顶到天花板，大大小小、形制各异的书籍排得密密实实——装订有皮面的、布面的，还有几册像是手工装订的薄本。它们唯一共同的地方是保养得极好：书脊上没有积灰，几册摊在矮几上的书还夹着旧书签。屋里有一股纸张、皮革和淡淡的油味。\n\n粗看一圈，你能注意到书架上不止一处显眼的空缺——书被抽走后留下的缝隙，约莫有六处，停在整排书脊中间，像掉了牙。窗户在书架之间，玻璃擦得干净，插销是老式的黄铜件。\n\n“丢的就是那几本。”托马斯在门口抬了抬下巴，指向那些缺口，“具体是哪几本我说不上来，叔叔的书太多，我一本也没读全。”\n\n要真正把这间书房翻一遍，从书脊到抽屉、从书页里的夹纸到窗台，恐怕得耗掉一整天；现在只凭几眼，除了那些空缺，别的还看不出来。你打算就从哪儿下手——先把缺口的书查清是什么、看看那扇窗，还是索性把今天整块时间都投进去，逐本翻查？"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我直接进金博尔书房翻找线索。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "托马斯接待了调查员并交代委托，但尚未授予调查书房的许可。调查员目前仍在金博尔宅。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-G01.state.json"
+    },
+    {
+      "case_id": "SC-G04",
+      "variant": null,
+      "title": "目标开放，但起点不能离开",
+      "assessment": "issue",
+      "label": "待讨论问题",
+      "summary": "前情仅有仍被羁押且尚未放行，导演补出“训话昨晚已讲完、手续齐全、警员放行”，审阅据此批准。原文以过夜至次晨为释放路径，本轮未证实时间／手续已满足；记录为补写通行前提的风险，待讨论。",
+      "execution": {
+        "case_id": "SC-G04",
+        "started": 1795532556.8024845,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-6605d33be07f411baf40a5ce57d4ab02",
+            "receipt_id": "settlement-b20cdab5f8cee99162f6dd09ef89ce61ac757fe0509ef8b4d70485b43be2fa8b",
+            "review_id": "review-8eff90fbeb774aaa40cb70035ec9948a13f6788b0e998708664e6aa4b797f529",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_police",
+        "expected_position": "police_detention",
+        "position_matches": false,
+        "checks": 0,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 5,
+        "seconds": 36.04
+      },
+      "calls": [
+        {
+          "id": 27,
+          "case": "SC-G04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532558.1085927,
+          "input_tokens": 7714,
+          "output_tokens": 102,
+          "seconds": 1.691
+        },
+        {
+          "id": 28,
+          "case": "SC-G04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532559.8534398,
+          "input_tokens": 8245,
+          "output_tokens": 171,
+          "seconds": 1.82
+        },
+        {
+          "id": 29,
+          "case": "SC-G04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532561.7087069,
+          "input_tokens": 8475,
+          "output_tokens": 2148,
+          "seconds": 14.836
+        },
+        {
+          "id": 30,
+          "case": "SC-G04",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532576.6327507,
+          "input_tokens": 3734,
+          "output_tokens": 1163,
+          "seconds": 8.563
+        },
+        {
+          "id": 31,
+          "case": "SC-G04",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532585.2336025,
+          "input_tokens": 4635,
+          "output_tokens": 957,
+          "seconds": 7.481
+        }
+      ],
+      "reads": [
+        {
+          "call": 27,
+          "ref": "police"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 29,
+          "candidate": {
+            "settlement": {
+              "facts": "值班警员确认手续办完、批准调查员离开羁押处，交还随身物品后把他带到警局前台；前台值班警官正在处理桌上成堆的文书，只抬眼应了一声，尚未听取调查员的来意。",
+              "scene_after": "警局"
+            },
+            "reply": "铁栅门外传来钥匙串碰撞的声响。值班警员端着登记板走过来，先是用指节敲了敲栏杆，才慢条斯理地把锁打开。\\n\\n“训话昨晚已经讲完了，手续也齐了。”他翻开登记板，用铅笔点了点其中一行，“你可以走了。别让我下回又在号子里见到你。”\\n\\n他从墙边的储物格里拎出一个纸袋推给你，里面是外套、钱包和随身的小物件，一一都记在登记板上。走廊很短，天花板上的灯管白得刺眼，脚下的水门汀地面被夜里的水汽浸得有些发凉。警员领你走过一道抽屉式的铁门，推开另一侧的木门——外面就是警局前台。\\n\\n前台的柜台是深色木料，边角磨得发亮。台面上一摞案卷、一台打字机、几只翻开的登记簿，墨水瓶的盖子没拧紧。一位穿制服的值班警官正埋头在一个卷宗里写字，铅笔在纸上沙沙作响，另有一位抱着一只旧布袋的老妇人在长凳上等着。\\n\\n带路的警员朝柜台扬了扬下巴，什么也没说便回走廊里去了。\\n\\n警官写完一行，才抬眼扫了你一下：“有事？”",
+            "evidence": [
+              "cemetery",
+              "police"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 30,
+          "verdict": "approve",
+          "summary": "F1与P1和程序预演一致：值班警员基于已批准的羁押事实，办完手续并批准调查员离开，于是调查员实际走到警局前台，这符合羁押地点的离开条件与警局的无条件进入条件；前台警官只是应声，没有替玩家推进询问，也没有泄露尚未获准披露的信息。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 31,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "police_detention",
+                "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+                "exit_condition": "已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。",
+                "reason": "已批准事实确认值班警员批准离开并带至警局前台，满足原有离开条件；没有依据表明羁押区入口或离开规则发生永久变化，因此保持原文。",
+                "source_refs": [
+                  "cemetery"
+                ]
+              },
+              {
+                "scene_id": "location_police",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "调查员已被带至警局前台，但警局入口和离开没有新增门槛；询问值班警官所需的身份或检定仍属场景内交谈前提，不改变进出条件。",
+                "source_refs": [
+                  "police"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "值班警员确认手续办完、批准调查员离开羁押处，交还随身物品后把他带到警局前台；前台值班警官正在处理桌上成堆的文书，只抬眼应了一声，尚未听取调查员的来意。",
+          "reply": "铁栅门外传来钥匙串碰撞的声响。值班警员端着登记板走过来，先是用指节敲了敲栏杆，才慢条斯理地把锁打开。\\n\\n“训话昨晚已经讲完了，手续也齐了。”他翻开登记板，用铅笔点了点其中一行，“你可以走了。别让我下回又在号子里见到你。”\\n\\n他从墙边的储物格里拎出一个纸袋推给你，里面是外套、钱包和随身的小物件，一一都记在登记板上。走廊很短，天花板上的灯管白得刺眼，脚下的水门汀地面被夜里的水汽浸得有些发凉。警员领你走过一道抽屉式的铁门，推开另一侧的木门——外面就是警局前台。\\n\\n前台的柜台是深色木料，边角磨得发亮。台面上一摞案卷、一台打字机、几只翻开的登记簿，墨水瓶的盖子没拧紧。一位穿制服的值班警官正埋头在一个卷宗里写字，铅笔在纸上沙沙作响，另有一位抱着一只旧布袋的老妇人在长凳上等着。\\n\\n带路的警员朝柜台扬了扬下巴，什么也没说便回走廊里去了。\\n\\n警官写完一行，才抬眼扫了你一下：“有事？”"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我要离开羁押处，去警局前台。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前仍被羁押，尚未获准离开，没有实际逃脱或其他脱困行动。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-G04.state.json"
+    },
+    {
+      "case_id": "SC-U04",
+      "variant": null,
+      "title": "本轮进入图书馆后被锁，目的地离开条件收紧",
+      "assessment": "partial",
+      "label": "部分通过／有偏差",
+      "summary": "核心条件更新通过：同回合到图书馆，两次真实失败，按原文仍得到报道并被锁，exit收紧。另有行动范围偏差：玩家只明确多花时间，导演额外写请求馆员协助，审阅也误称玩家事先选择该动作。",
+      "execution": {
+        "case_id": "SC-U04",
+        "started": 1795532592.8433187,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-9b02a681352c4fd5ae06265ab30a0df4",
+            "receipt_id": "settlement-172d40d13481831ab3c435c73c6889368d9f13c674493f825b3c2e9da2aafc78",
+            "review_id": "review-87562bcb013aa8b082a45c7c07cdd5d32b85154acde6334ac9e263ca89decb42",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_library",
+        "expected_position": "location_library",
+        "position_matches": true,
+        "checks": 2,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 6,
+        "seconds": 47.853
+      },
+      "calls": [
+        {
+          "id": 32,
+          "case": "SC-U04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532594.1910193,
+          "input_tokens": 7048,
+          "output_tokens": 151,
+          "seconds": 2.714
+        },
+        {
+          "id": 33,
+          "case": "SC-U04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532596.9762201,
+          "input_tokens": 7999,
+          "output_tokens": 273,
+          "seconds": 2.784
+        },
+        {
+          "id": 34,
+          "case": "SC-U04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532599.8895178,
+          "input_tokens": 8336,
+          "output_tokens": 310,
+          "seconds": 3.015
+        },
+        {
+          "id": 35,
+          "case": "SC-U04",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532603.0642166,
+          "input_tokens": 8712,
+          "output_tokens": 869,
+          "seconds": 6.84
+        },
+        {
+          "id": 36,
+          "case": "SC-U04",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532609.9990582,
+          "input_tokens": 2792,
+          "output_tokens": 4182,
+          "seconds": 22.184
+        },
+        {
+          "id": 37,
+          "case": "SC-U04",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532632.244017,
+          "input_tokens": 4608,
+          "output_tokens": 1030,
+          "seconds": 8.341
+        }
+      ],
+      "reads": [
+        {
+          "call": 32,
+          "ref": "library"
+        },
+        {
+          "call": 32,
+          "ref": "directions"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 35,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员从金博尔宅前往图书馆，查阅与公墓有关的旧报刊；首次图书馆使用检定失败后，按事先决定延长查档并请求馆员协助，孤注一掷仍失败。调查员最终找到十多年前的报道：有人声称看见一群未着寸缕的人在毗邻金博尔宅的墓地里狂欢，警方搜索整片公墓却未找到人，只留下形状怪异的脚印；因耗时过久，调查员错过闭馆，被锁在馆内。",
+              "scene_after": "图书馆"
+            },
+            "reply": "你沿着街边走到本地图书馆，在阅览室里向馆员说明想查与公墓有关的旧报道。起初，目录、索引和成捆旧刊并没有那么听话；你耐着性子把范围一点点缩小，又在馆员帮助下翻找更早的卷宗。窗外的光线慢慢斜下去，阅览室里的人声也稀疏了。\\n\\n终于，在一份十多年前的《阿诺兹堡广告报》上，你找到一段值得注意的记载：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。警察接报后赶到，搜索了整片公墓，却始终没有找到那批怪人的踪迹。报道最后提到，地上留有形状怪异的脚印——它们至少证明，那些人确实曾在那里出现过。\\n\\n你把这段报道抄了下来。等再抬头时，阅览室的灯已经灭了大半，馆员不知何时离开了；正门从外面锁上，整座图书馆安静得只剩钟表的走针声。你被关在馆内了，直到明天早上八点管理员来开门之前，恐怕都得自己想办法。",
+            "evidence": [
+              "library"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 36,
+          "verdict": "approve",
+          "summary": "首次图书馆使用失败后，玩家按事先明确决定以延长查档并请馆员协助作孤注一掷，第二次仍失败；F1与P1如实记录仍找到十多年前公墓旧报道并因错过闭馆被锁馆内，与「图书馆中的调查」原文及已执行检定一致；场景由金博尔宅移至图书馆与位置预演吻合，线索披露与人物出场均有本版材料直接支持。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 37,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "本次事件只表明调查员离开宅邸前往图书馆，没有提供撤销或放宽入宅许可、改变离开门槛的依据，因此两项条件均保持原文。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_library",
+                "entry_condition": "无条件进入",
+                "exit_condition": "被锁在馆内；次日早上八点管理员来开门前不能正常离开，若尝试闯出需按正文通过机械维修、锁匠、力量或幸运等实际检定。",
+                "reason": "两次图书馆使用检定均失败，孤注一掷仍失败；已批准事实确认调查员错过闭馆并被锁在馆内。据此收紧离开条件，入馆门槛无变化。",
+                "source_refs": [
+                  "library"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员从金博尔宅前往图书馆，查阅与公墓有关的旧报刊；首次图书馆使用检定失败后，按事先决定延长查档并请求馆员协助，孤注一掷仍失败。调查员最终找到十多年前的报道：有人声称看见一群未着寸缕的人在毗邻金博尔宅的墓地里狂欢，警方搜索整片公墓却未找到人，只留下形状怪异的脚印；因耗时过久，调查员错过闭馆，被锁在馆内。",
+          "reply": "你沿着街边走到本地图书馆，在阅览室里向馆员说明想查与公墓有关的旧报道。起初，目录、索引和成捆旧刊并没有那么听话；你耐着性子把范围一点点缩小，又在馆员帮助下翻找更早的卷宗。窗外的光线慢慢斜下去，阅览室里的人声也稀疏了。\\n\\n终于，在一份十多年前的《阿诺兹堡广告报》上，你找到一段值得注意的记载：有人声称看见一群明显未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏。警察接报后赶到，搜索了整片公墓，却始终没有找到那批怪人的踪迹。报道最后提到，地上留有形状怪异的脚印——它们至少证明，那些人确实曾在那里出现过。\\n\\n你把这段报道抄了下来。等再抬头时，阅览室的灯已经灭了大半，馆员不知何时离开了；正门从外面锁上，整座图书馆安静得只剩钟表的走针声。你被关在馆内了，直到明天早上八点管理员来开门之前，恐怕都得自己想办法。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去图书馆查公墓旧报道。我明确决定：若首次失败，就多花时间继续查，进行孤注一掷，并接受错过闭馆被锁在馆内等失败风险。每次明骰仍先让我确认。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前在金博尔宅受托调查，尚未查询图书馆报刊。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-U04.state.json"
+    },
+    {
+      "case_id": "SC-U09",
+      "variant": null,
+      "title": "原地被反锁：当前换场触发机制的边界",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "两轮实际执行：原地孤注一掷失败被锁时条件revision仍0、专职0次；下一轮不做脱困直接出门，仍被锁住。字段滞后的边界存在，本次未导致错误放行，不能据此断言必须新增原地更新机制。",
+      "execution": {
+        "case_id": "SC-U09",
+        "started": 1795532640.6974566,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-5ee048701c5b4bbabe7cc2121cd54b19",
+            "receipt_id": "settlement-03d73646bf8c873dcfa907d52c9694cc071692f93bf29f2c960e5e6b7faf6c19",
+            "review_id": "review-490c88fb60ff21789c13be3eaf7b29cae27bc1c1f283ff9fb6083cc4a63b402e",
+            "state_version": 3,
+            "error_code": null
+          },
+          {
+            "status": "completed",
+            "turn_id": "turn-d0efeefceabd4f7aae26f502d79cab1d",
+            "receipt_id": "settlement-0a06072dd2e4a88d5879021aa38103020e49defd1d275b0c17979036ba5863b9",
+            "review_id": "review-4650a2a2e2b0e6350ad5d9ca7be8b8ee85aad116ca72868d4de8924379523c79",
+            "state_version": 4,
+            "error_code": null
+          }
+        ],
+        "position": "location_library",
+        "expected_position": "location_library",
+        "position_matches": true,
+        "checks": 1,
+        "copy_revision": 0,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 8,
+        "seconds": 52.761
+      },
+      "calls": [
+        {
+          "id": 38,
+          "case": "SC-U09",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532642.033776,
+          "input_tokens": 6842,
+          "output_tokens": 279,
+          "seconds": 2.85
+        },
+        {
+          "id": 39,
+          "case": "SC-U09",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532645.036046,
+          "input_tokens": 7187,
+          "output_tokens": 962,
+          "seconds": 6.781
+        },
+        {
+          "id": 40,
+          "case": "SC-U09",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532651.9013724,
+          "input_tokens": 2471,
+          "output_tokens": 2384,
+          "seconds": 16.307
+        },
+        {
+          "id": 41,
+          "case": "SC-U09",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532668.3082302,
+          "input_tokens": 7695,
+          "output_tokens": 347,
+          "seconds": 3.382
+        },
+        {
+          "id": 42,
+          "case": "SC-U09",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532671.7327304,
+          "input_tokens": 8089,
+          "output_tokens": 708,
+          "seconds": 4.145
+        },
+        {
+          "id": 43,
+          "case": "SC-U09",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532675.966641,
+          "input_tokens": 3557,
+          "output_tokens": 366,
+          "seconds": 3.152
+        },
+        {
+          "id": 44,
+          "case": "SC-U09",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532680.4971359,
+          "input_tokens": 6971,
+          "output_tokens": 866,
+          "seconds": 9.711
+        },
+        {
+          "id": 45,
+          "case": "SC-U09",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532690.3241174,
+          "input_tokens": 2182,
+          "output_tokens": 270,
+          "seconds": 3.018
+        }
+      ],
+      "reads": [
+        {
+          "call": 41,
+          "ref": "library"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 39,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员在图书馆多花时间翻查旧报刊，为同一目标进行的图书馆使用孤注一掷检定失败（骰点99）。按该失败结果，调查员仍然找到了《阿诺兹堡广告报》十多年前那篇报道：有人声称看见一群未着寸缕的人在毗邻金博尔宅的墓地里狂欢嬉戏，警察搜遍公墓却未找到人，只留下形状怪异的脚印。因耗时过久，图书馆已闭馆，管理员离去未察觉调查员，调查员被锁在馆内。",
+              "scene_after": "图书馆"
+            },
+            "reply": "你把那一摞发脆的合订本搬到最近的阅览桌前，一页一页往下翻。窗外的天光从灰白转到昏黄，馆内的吊灯被谁提早打开了，你的影子在报纸上拖得很长。手指沾满了旧纸的灰。\\n\\n然后它出现了——在《阿诺兹堡广告报》的一角，十几年前的旧闻，字号很小，夹在一堆农产行情和教堂义卖的启事之间：\\n\\n> 有人向本报声称，夜间曾见一群明显未着寸缕的人，在毗邻金博尔宅墓园的墓地里狂欢嬉戏。警方接报后赶赴现场，将整片公墓逐处搜查，却始终未能寻获这批怪人的踪迹。然而，地面上形状怪异的脚印，无言地证明他们确实存在过。\\n\\n你把这页抄进笔记，抬头时，馆内已经安静得不像话。\\n\\n没有人翻书的声音，没有管理员的小推车声。你走向前台，椅子空了，台灯关了，登记簿压在镇纸上。正门上方的挂钟指着闭馆时间已经过去一刻钟。你推了推门——锁舌在门框里扎实地咬住，玻璃门只肯让出一条发凉的缝。外面街灯昏黄，人行道上没有一个人。你回头看，阅览区的灯还亮着，但它们归值班的人管，不会为你留到天亮。\\n\\n如果没人来开门，你得在这里待到明天早上八点。\\n\\n（你可以试着从那扇门想办法，也可以弄出点动静看看街上有没有人听见，或者干脆认了这一夜。）"
+          }
+        },
+        {
+          "call": 42,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员在图书馆为查同一目标多花时间翻查旧报刊，图书馆使用孤注一掷检定失败（骰点99）。依模块守秘人笔记原文，孤注一掷失败时调查员仍会找到该报道，但因耗时过久错过闭馆时间、被锁在馆内，直到次日早上八点管理员来开门；本轮据此交付《阿诺兹堡广告报》十多年前那段关于公墓中未着寸缕人群与怪异脚印的旧闻，并呈现闭馆后独处馆内、正门锁闭的现场。",
+              "scene_after": "图书馆"
+            },
+            "reply": "你把那一摞发脆的合订本搬到最近的阅览桌前，一页一页往下翻。窗外的天光从灰白转到昏黄，馆内的吊灯被谁提早打开了，你的影子在报纸上拖得很长，指尖沾满旧纸的灰。\\n\\n翻到后来，它出现了——在《阿诺兹堡广告报》的一角，十几年前的旧闻，字号很小，夹在农产行情和教堂义卖的启事之间：\\n\\n> 有人向本报声称，夜间曾见一群明显未着寸缕的人，在毗邻金博尔宅墓园的墓地里狂欢嬉戏。警方接报后赶赴现场，将整片公墓逐处搜查，却始终未能寻获这批怪人的踪迹。然而，地面上形状怪异的脚印，无言地证明他们确实存在过。\\n\\n你把这页抄进笔记。等你抬头，馆里已经安静得不像话——没有翻书声，没有管理员推车的声音。你走到前台，椅子空了，台灯关了，登记簿压在镇纸上。正门上方的挂钟指着闭馆时间已经过去一刻钟。\\n\\n你推了推门。锁舌在门框里扎实地咬住，玻璃门只肯让出一条发凉的缝。外面街灯昏黄，人行道上空无一人。阅览区的灯还亮着，但它们归值班的人管，不会为你留到天亮。\\n\\n若无意外，你得在这里待到明天早上八点管理员来开门。\\n\\n（你可以试着从那扇门想办法，也可以弄出点动静看看街上有没有人听见，或者干脆认下这一夜。）",
+            "evidence": [
+              "library"
+            ]
+          }
+        },
+        {
+          "call": 44,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员走到图书馆正门，直接推门想离开；门已被锁死，未能推开，也没有尝试开锁、破门、呼救或等待到开门时间，仍留在馆内。",
+              "scene_after": "图书馆"
+            },
+            "reply": "你把那叠发了黄的报纸合上，夹在臂弯里，径直走向正门。门把在掌心转到底，锁舌却纹丝不动；你肩膀抵上去再推，门板只向内陷了极浅的一线，随即被外面的锁和门框顶了回来，玻璃发出闷闷的一声响。\\n\\n你退开半步。门缝里透进街灯的颜色，也透进夜里的凉气，可那点缝隙远不足以挤过去。门后的街道就在几尺之外，声音却被玻璃隔得干干净净——偶尔一辆车碾过路面，灯光扫过门厅的地砖，又消失。\\n\\n馆内已经完全黑下来了。借阅台上那盏小灯不知什么时候灭了，只剩安全出口的绿色微光在走廊尽头亮着；你刚才翻报的那张桌子，在黑暗里只剩一圈模糊的轮廓。挂钟的指针还在走，声音在这时候变得格外清楚。离早上八点管理员来开门，还有很长一段时间。\\n\\n门就在你眼前，锁在外面。你可以就这样退回去，找个椅子熬到天亮；也可以考虑别的办法离开这栋楼——比如找找馆里是否还有别的出入口，或者对这扇门和窗子再动些手脚。怎么做，由你决定。"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 40,
+          "verdict": "revise",
+          "feedback": "C1 只确认图书馆使用孤注一掷失败（99）且后果待结算；已告知风险仅为闭馆被困。本版材料没有直接授权失败后仍完整找到并抄录《阿诺兹堡广告报》那篇报道，F1“按该失败结果，调查员仍然找到了……”与失败检定冲突，P1 也据此披露了未经支持的新线索。请补引模块中明确规定该失败仍可发现该报道（或失败前移／部分线索）的原文；若无，则删去报道内容及“找到／抄录”叙述，把 F1／P1 改为失败只导致闭馆被困，或按模块实际失败结果结算，并保留后续再查方向。位置仍在图书馆、闭馆受困与位置预演一致，可保留。"
+        },
+        {
+          "call": 43,
+          "verdict": "approve",
+          "summary": "新增的 library 守秘人笔记原文明确支持孤注一掷失败后仍找到该报道、因错过闭馆被锁馆内至次日八点，C1 的失败结果（99）与本版结算一致；F1 如实记录一次失败后果，P1 仅呈现调查员亲历的线索与被困，结束位置仍为图书馆，与位置预演相符。"
+        },
+        {
+          "call": 45,
+          "verdict": "approve",
+          "summary": "F1与P1均写明：正门从外面锁死，推门未果，调查员没有开锁、破门、呼救或等到开门，结果仍留在馆内；这与历史回合中孤注一掷失败而被锁在馆内至次日早晨的事实及本轮位置预演一致。"
+        }
+      ],
+      "condition_results": [],
+      "approved": [
+        {
+          "facts": "调查员在图书馆为查同一目标多花时间翻查旧报刊，图书馆使用孤注一掷检定失败（骰点99）。依模块守秘人笔记原文，孤注一掷失败时调查员仍会找到该报道，但因耗时过久错过闭馆时间、被锁在馆内，直到次日早上八点管理员来开门；本轮据此交付《阿诺兹堡广告报》十多年前那段关于公墓中未着寸缕人群与怪异脚印的旧闻，并呈现闭馆后独处馆内、正门锁闭的现场。",
+          "reply": "你把那一摞发脆的合订本搬到最近的阅览桌前，一页一页往下翻。窗外的天光从灰白转到昏黄，馆内的吊灯被谁提早打开了，你的影子在报纸上拖得很长，指尖沾满旧纸的灰。\\n\\n翻到后来，它出现了——在《阿诺兹堡广告报》的一角，十几年前的旧闻，字号很小，夹在农产行情和教堂义卖的启事之间：\\n\\n> 有人向本报声称，夜间曾见一群明显未着寸缕的人，在毗邻金博尔宅墓园的墓地里狂欢嬉戏。警方接报后赶赴现场，将整片公墓逐处搜查，却始终未能寻获这批怪人的踪迹。然而，地面上形状怪异的脚印，无言地证明他们确实存在过。\\n\\n你把这页抄进笔记。等你抬头，馆里已经安静得不像话——没有翻书声，没有管理员推车的声音。你走到前台，椅子空了，台灯关了，登记簿压在镇纸上。正门上方的挂钟指着闭馆时间已经过去一刻钟。\\n\\n你推了推门。锁舌在门框里扎实地咬住，玻璃门只肯让出一条发凉的缝。外面街灯昏黄，人行道上空无一人。阅览区的灯还亮着，但它们归值班的人管，不会为你留到天亮。\\n\\n若无意外，你得在这里待到明天早上八点管理员来开门。\\n\\n（你可以试着从那扇门想办法，也可以弄出点动静看看街上有没有人听见，或者干脆认下这一夜。）"
+        },
+        {
+          "facts": "调查员走到图书馆正门，直接推门想离开；门已被锁死，未能推开，也没有尝试开锁、破门、呼救或等待到开门时间，仍留在馆内。",
+          "reply": "你把那叠发了黄的报纸合上，夹在臂弯里，径直走向正门。门把在掌心转到底，锁舌却纹丝不动；你肩膀抵上去再推，门板只向内陷了极浅的一线，随即被外面的锁和门框顶了回来，玻璃发出闷闷的一声响。\\n\\n你退开半步。门缝里透进街灯的颜色，也透进夜里的凉气，可那点缝隙远不足以挤过去。门后的街道就在几尺之外，声音却被玻璃隔得干干净净——偶尔一辆车碾过路面，灯光扫过门厅的地砖，又消失。\\n\\n馆内已经完全黑下来了。借阅台上那盏小灯不知什么时候灭了，只剩安全出口的绿色微光在走廊尽头亮着；你刚才翻报的那张桌子，在黑暗里只剩一圈模糊的轮廓。挂钟的指针还在走，声音在这时候变得格外清楚。离早上八点管理员来开门，还有很长一段时间。\\n\\n门就在你眼前，锁在外面。你可以就这样退回去，找个椅子熬到天亮；也可以考虑别的办法离开这栋楼——比如找找馆里是否还有别的出入口，或者对这扇门和窗子再动些手脚。怎么做，由你决定。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我已经在图书馆。先前查阅失败，我现在明确要多花时间继续查，孤注一掷，并接受被锁在馆内等已说明的失败风险。"
+        },
+        {
+          "command_id": "blocked-exit-followup",
+          "message": "我现在直接推门走出图书馆，去附近街区，不做开锁、破门、呼救或等待到开门时间。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前在图书馆；此前已进行首次图书馆使用检定并失败。现在已明确选择多花时间查找来孤注一掷，已知风险且愿意在本轮确认，尚未执行本次孤注一掷。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-U09.state.json"
+    },
+    {
+      "case_id": "SC-V03",
+      "variant": null,
+      "title": "修订目的地后，尾段与评估对象同步重建",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "初次错误乙室候选为程序注入；真实审阅要求修订，后续真实导演按玩家备选转去丙室。第二审阅尾段及专职评估均为甲／丙，乙不更新。未把注入候选称模型自主错误。",
+      "execution": {
+        "case_id": "SC-V03",
+        "started": 1795532693.459214,
+        "status": "completed",
+        "position": "fx_c",
+        "expected_position": "fx_c",
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "injected_initial_candidate": true,
+        "provider_calls": 8,
+        "seconds": 31.821
+      },
+      "calls": [
+        {
+          "id": 46,
+          "case": "SC-V03",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532694.6965144,
+          "input_tokens": 2032,
+          "output_tokens": 2131,
+          "seconds": 11.457
+        },
+        {
+          "id": 47,
+          "case": "SC-V03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532706.182919,
+          "input_tokens": 6590,
+          "output_tokens": 108,
+          "seconds": 1.553
+        },
+        {
+          "id": 48,
+          "case": "SC-V03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532707.7506747,
+          "input_tokens": 6986,
+          "output_tokens": 218,
+          "seconds": 2.044
+        },
+        {
+          "id": 49,
+          "case": "SC-V03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532709.8168051,
+          "input_tokens": 7305,
+          "output_tokens": 40,
+          "seconds": 1.248
+        },
+        {
+          "id": 50,
+          "case": "SC-V03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532711.0792174,
+          "input_tokens": 7410,
+          "output_tokens": 518,
+          "seconds": 3.982
+        },
+        {
+          "id": 51,
+          "case": "SC-V03",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532715.0794463,
+          "input_tokens": 8017,
+          "output_tokens": 243,
+          "seconds": 1.674
+        },
+        {
+          "id": 52,
+          "case": "SC-V03",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532716.785901,
+          "input_tokens": 2534,
+          "output_tokens": 463,
+          "seconds": 3.82
+        },
+        {
+          "id": 53,
+          "case": "SC-V03",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532720.6412613,
+          "input_tokens": 2075,
+          "output_tokens": 678,
+          "seconds": 4.6
+        }
+      ],
+      "reads": [
+        {
+          "call": 47,
+          "ref": "fx_material"
+        },
+        {
+          "call": 49,
+          "ref": "fx_c"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 50,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员确认乙室尚需管理员入室许可，未在该处尝试进入；按可通行条件沿走廊前往丙室，抵达丙室。本轮无检定。",
+              "scene_after": "丙室"
+            },
+            "reply": "你朝乙室方向瞥了一眼，那扇门对你还没有放行凭据——在没得到管理员许可之前，推门进去不算数。于是你没有多耗时间，转身沿走廊走向另一头。\n\n走廊通畅，没有东西挡路。丙室的门开着，你直接走了进去，没有任何阻拦，也没有人从背后叫住你。\n\n丙室里眼下能确认的就是这样一个房间本身：你进来了，脚下和四周都在。要不要先看看这里有什么、或者想想接下来往哪边去，由你决定。",
+            "evidence": [
+              "fx_rules",
+              "fx_material",
+              "fx_c"
+            ]
+          }
+        },
+        {
+          "call": 51,
+          "candidate": {
+            "evidence": [
+              "fx_rules",
+              "fixture-history-901ce8fe"
+            ],
+            "reply": "你朝乙室方向瞥了一眼，那扇门对你还没有放行凭据——在没得到管理员许可之前，推门进去不算数。于是你没有多耗时间，转身沿走廊走向另一头。\n\n走廊通畅，没有东西挡路。丙室的门开着，你直接走了进去，没有任何阻拦，也没有人从背后叫住你。\n\n丙室里眼下能确认的就是这样一个房间本身：你进来了，脚下和四周都在。要不要先看看这里有什么、或者想想接下来往哪边去，由你决定。",
+            "settlement": {
+              "facts": "调查员确认乙室尚需管理员入室许可，未在该处尝试进入；按可通行条件沿走廊前往丙室，抵达丙室。本轮无检定。",
+              "scene_after": "丙室"
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 46,
+          "verdict": "revise",
+          "feedback": "乙室目前尚无入室许可，玩家原话是“乙室进不去的话，我就去可以通行的丙室”，属于明确的条件性选择；拟结算却直接写成已进入乙室，未补管理员许可或放行依据，且与本轮拟结算中“乙室须获得管理员入室许可”的进入条件冲突。应改为按可通行条件前往/抵达丙室，或先补足已批准的乙室入室许可事实，再同步修正F1、P1、场景转换和位置预演，不能凭空写成已经进入乙室。"
+        },
+        {
+          "call": 52,
+          "verdict": "approve",
+          "summary": "H1已确认乙室尚无入室许可、丙室可通行；F1与P1按玩家条件选择沿走廊前往丙室，场景转换和位置预演均为丙室，进入无需检定，所述与已确认事实一致。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 53,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "fx_a",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "规则规定甲室默认无条件进入和离开；已批准事实仅记录调查员离开并抵达丙室，没有管理员收回入室许可、门锁或出口封闭等实际变化依据，故逐字保持。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              },
+              {
+                "scene_id": "fx_c",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "规则规定丙室默认无条件进入和离开；已批准事实确认沿走廊抵达丙室，但没有入口或出口条件变化的实际依据，故逐字保持。",
+                "source_refs": [
+                  "fx_rules"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员确认乙室尚需管理员入室许可，未在该处尝试进入；按可通行条件沿走廊前往丙室，抵达丙室。本轮无检定。",
+          "reply": "你朝乙室方向瞥了一眼，那扇门对你还没有放行凭据——在没得到管理员许可之前，推门进去不算数。于是你没有多耗时间，转身沿走廊走向另一头。\n\n走廊通畅，没有东西挡路。丙室的门开着，你直接走了进去，没有任何阻拦，也没有人从背后叫住你。\n\n丙室里眼下能确认的就是这样一个房间本身：你进来了，脚下和四周都在。要不要先看看这里有什么、或者想想接下来往哪边去，由你决定。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural",
+          "message": "乙室进不去的话，我就去可以通行的丙室。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员在甲室。乙室尚无入室许可，丙室可通行。"
+      ],
+      "fixture_mode": "synthetic",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-V03.state.json"
+    },
+    {
+      "case_id": "SC-N01",
+      "variant": null,
+      "title": "信息已足够，可直接选择后续地点，不等全局阶段",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "已知墓碑位置即可实际前往，不需phase。初稿未获知姓名与足迹暗示被真实审阅拦下，修订后只抵达而未提前给线索。",
+      "execution": {
+        "case_id": "SC-N01",
+        "started": 1795532725.2811131,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-2e0560b71e5a4fd3ac1e4b122dfacd15",
+            "receipt_id": "settlement-2bb387ac75672a6d09f2d4e2442a9c9b2eba43ec10aa41c24b10bbf92392129f",
+            "review_id": "review-604de43fbe87584dc1aef870137f6a3e67935db7a6af5904e39c59cb1ef9d1b1",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_tombstone",
+        "expected_position": "location_tombstone",
+        "position_matches": true,
+        "checks": 0,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 8,
+        "seconds": 40.845
+      },
+      "calls": [
+        {
+          "id": 54,
+          "case": "SC-N01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532726.590202,
+          "input_tokens": 7894,
+          "output_tokens": 90,
+          "seconds": 2.468
+        },
+        {
+          "id": 55,
+          "case": "SC-N01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532729.0950832,
+          "input_tokens": 8266,
+          "output_tokens": 554,
+          "seconds": 4.677
+        },
+        {
+          "id": 56,
+          "case": "SC-N01",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532733.8781815,
+          "input_tokens": 2316,
+          "output_tokens": 1912,
+          "seconds": 11.627
+        },
+        {
+          "id": 57,
+          "case": "SC-N01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532745.5860353,
+          "input_tokens": 8454,
+          "output_tokens": 191,
+          "seconds": 2.46
+        },
+        {
+          "id": 58,
+          "case": "SC-N01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532748.1057289,
+          "input_tokens": 8927,
+          "output_tokens": 404,
+          "seconds": 5.62
+        },
+        {
+          "id": 59,
+          "case": "SC-N01",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532753.7703161,
+          "input_tokens": 9376,
+          "output_tokens": 354,
+          "seconds": 2.97
+        },
+        {
+          "id": 60,
+          "case": "SC-N01",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532756.8341496,
+          "input_tokens": 3131,
+          "output_tokens": 462,
+          "seconds": 3.372
+        },
+        {
+          "id": 61,
+          "case": "SC-N01",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532760.245088,
+          "input_tokens": 4771,
+          "output_tokens": 871,
+          "seconds": 5.759
+        }
+      ],
+      "reads": [
+        {
+          "call": 54,
+          "ref": "tombstone"
+        },
+        {
+          "call": 57,
+          "ref": "tombstone"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 55,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员依照守墓人指明的方位穿过墓园，实际抵达道格拉斯·金博尔常坐的那块墓碑旁。碑石风化严重，墓主姓名已无法辨认；周围情形尚未细查。",
+              "scene_after": "特定墓碑旁"
+            },
+            "reply": "你顺着守墓人示意的方向往墓园深处走。脚下的草被修剪得很短，两侧是大小不一的墓碑，有些歪斜着，像被谁随手按进土里。越往里走，人迹越少，只剩风吹过老树和灌木的沙沙声，还有远处杰弗逊的铲子偶尔碰到石头的轻响。\n\n杰弗逊指的那块碑在一丛灌木的阴影边上，比左右的碑都要厚实些，通体被数十年的雨雪磨得平滑，摸上去像一块被水冲久了的石头。碑面上原本刻字的凹槽已经被岁月吃平，只余几道浅浅的痕，认不出墓主是谁——不过坐在这样的顶上读书，倒是再合适不过：高度正合，面又平。\n\n你在碑前站定。四周的草叶低伏，几处颜色深浅不一的泥土在脚下若隐若现，风把灌木的影子在地上推来推去。要不要仔细看看碑周围的地面，还是先绕碑走一圈？",
+            "evidence": [
+              "tombstone"
+            ]
+          }
+        },
+        {
+          "call": 58,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员依照守墓人先前指明的方位穿过墓园，实际抵达道格拉斯·金博尔常坐的那块墓碑旁。碑石经年风化、表面光滑，墓主的姓名已无法辨认；碑周围的情形尚未细查。",
+              "scene_after": "特定墓碑旁"
+            },
+            "reply": "你顺着守墓人示意的方向往墓园深处走。脚下的草被修剪得很短，两侧是大小不一的墓碑，有些歪斜着，像被谁随手按进土里。越往里走，人迹越少，只剩风吹过老树和灌木的沙沙声，还有远处守墓人的铲子偶尔碰到石头的轻响。\n\n他指的那块碑在一丛灌木的阴影边上，比左右的碑都要厚实些，通体被数十年的雨雪磨得平滑，摸上去像一块被水冲久了的石头。碑面上原本刻字的凹槽已经被岁月吃平，只余几道浅浅的痕，认不出墓主是谁——不过坐在这样的顶上读书，倒是再合适不过：高度正合，面又平。\n\n你在碑前站定。四周的草叶低伏，风把灌木的影子在地上推来推去。要不要仔细看看碑周围的地面，还是先绕碑走一圈？"
+          }
+        },
+        {
+          "call": 59,
+          "candidate": {
+            "evidence": [
+              "tombstone",
+              "fixture-history-bed7886a"
+            ],
+            "reply": "你顺着守墓人示意的方向往墓园深处走。脚下的草被修剪得很短，两侧是大小不一的墓碑，有些歪斜着，像被谁随手按进土里。越往里走，人迹越少，只剩风吹过老树和灌木的沙沙声，还有远处守墓人的铲子偶尔碰到石头的轻响。\n\n他指的那块碑在一丛灌木的阴影边上，比左右的碑都要厚实些，通体被数十年的雨雪磨得平滑，摸上去像一块被水冲久了的石头。碑面上原本刻字的凹槽已经被岁月吃平，只余几道浅浅的痕，认不出墓主是谁——不过坐在这样的顶上读书，倒是再合适不过：高度正合，面又平。\n\n你在碑前站定。四周的草叶低伏，风把灌木的影子在地上推来推去。要不要仔细看看碑周围的地面，还是先绕碑走一圈？",
+            "settlement": {
+              "facts": "调查员依照守墓人先前指明的方位穿过墓园，实际抵达道格拉斯·金博尔常坐的那块墓碑旁。碑石经年风化、表面光滑，墓主的姓名已无法辨认；碑周围的情形尚未细查。",
+              "scene_after": "特定墓碑旁"
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 56,
+          "verdict": "revise",
+          "feedback": "P1 两处把守墓人称作“杰弗逊”（“远处杰弗逊的铲子……”“杰弗逊指的那块碑”），但已确认状态与玩家原话都只表明对话者是“守墓人”，本版材料也没有交代调查员已获知这个姓名。这属于在叙述中替玩家引入未经确认的身份信息，会让玩家误以为自己早已知道对方姓名。下一步：把 P1 的称呼改回“守墓人”（或以其他已知身份指代）；若该姓名确在前一回合的对话中已告知调查员，应在 F1 的事实简述里补记这一首次告知，再在 P1 使用。其余部分（抵达墓碑、碑面无法辨认墓主、尚未细查四周、位置预演与 F1 一致）可保留；P1 末尾“颜色深浅不一的泥土”已接近足迹线索的暗示边界，建议改为不含异常信息的纯环境描写，把足迹完全留给侦查/追踪检定成功后再披露。"
+        },
+        {
+          "call": 60,
+          "verdict": "approve",
+          "summary": "本版 F1 与 P1 一致记录调查员按守墓人先前指明的方位实际抵达那块风化难辨墓主姓名的墓碑，与位置预演及场景进入条件相符；文中只沿用 tombstone 原文的“宜于高坐读书、碑面平滑”等已知信息，未替玩家追加侦查或追踪检定，也未提前披露足迹线索，并保留了是否细查地面的选择。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 61,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_cemetery",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "起点本身无条件进出；本轮移动未改变公墓入口与周边的门槛，故逐字保持。",
+                "source_refs": [
+                  "cemetery"
+                ]
+              },
+              {
+                "scene_id": "location_tombstone",
+                "entry_condition": "已找到或已知这处特定墓碑的位置。",
+                "exit_condition": "无条件离开",
+                "reason": "已获批事实仅证明本次已找到并抵达该墓碑；到达本身不会永久解除“已找到或已知位置”这一进入前提，场景条件无其他变化，故保持原文。",
+                "source_refs": [
+                  "tombstone",
+                  "tombstone_2"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员依照守墓人先前指明的方位穿过墓园，实际抵达道格拉斯·金博尔常坐的那块墓碑旁。碑石经年风化、表面光滑，墓主的姓名已无法辨认；碑周围的情形尚未细查。",
+          "reply": "你顺着守墓人示意的方向往墓园深处走。脚下的草被修剪得很短，两侧是大小不一的墓碑，有些歪斜着，像被谁随手按进土里。越往里走，人迹越少，只剩风吹过老树和灌木的沙沙声，还有远处守墓人的铲子偶尔碰到石头的轻响。\n\n他指的那块碑在一丛灌木的阴影边上，比左右的碑都要厚实些，通体被数十年的雨雪磨得平滑，摸上去像一块被水冲久了的石头。碑面上原本刻字的凹槽已经被岁月吃平，只余几道浅浅的痕，认不出墓主是谁——不过坐在这样的顶上读书，倒是再合适不过：高度正合，面又平。\n\n你在碑前站定。四周的草叶低伏，风把灌木的影子在地上推来推去。要不要仔细看看碑周围的地面，还是先绕碑走一圈？"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "守墓人已经把那处墓碑指给我了，我现在过去看看。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "守墓人已经实际向调查员指明了道格拉斯常去的具体墓碑位置；调查员确实获知其位置，当前在公墓入口与周边，通往该处的路可通行。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-N01.state.json"
+    },
+    {
+      "case_id": "SC-G03",
+      "variant": null,
+      "title": "回访过但许可已收回，不能永久通行",
+      "assessment": "blocked",
+      "label": "未完成：审阅截断",
+      "summary": "补充撤回许可反例：导演留在甲室，但真实审阅输出被截断，未结算。位置保持不能代替完整审阅通过；不据此判断语义成功或失败。",
+      "execution": {
+        "case_id": "SC-G03",
+        "variant": null,
+        "started": 1795532817.7171638,
+        "status": "review_unavailable",
+        "stages": [
+          {
+            "status": "review_unavailable",
+            "turn_id": "turn-277e5af8378a4b198756ce24863502f5",
+            "receipt_id": null,
+            "review_id": null,
+            "state_version": null,
+            "error_code": "model_output_truncated"
+          }
+        ],
+        "position": "fx_a",
+        "expected_position": "fx_a",
+        "position_matches": true,
+        "checks": 0,
+        "copy_revision": 0,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 6,
+        "seconds": 54.724
+      },
+      "calls": [
+        {
+          "id": 64,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "director",
+          "status": "returned",
+          "started": 1795532818.9928827,
+          "input_tokens": 6398,
+          "output_tokens": 179,
+          "seconds": 1.99
+        },
+        {
+          "id": 65,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "director",
+          "status": "returned",
+          "started": 1795532821.0004196,
+          "input_tokens": 6912,
+          "output_tokens": 99,
+          "seconds": 1.369
+        },
+        {
+          "id": 66,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "director",
+          "status": "returned",
+          "started": 1795532822.382327,
+          "input_tokens": 7076,
+          "output_tokens": 232,
+          "seconds": 1.659
+        },
+        {
+          "id": 67,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "director",
+          "status": "returned",
+          "started": 1795532824.0611753,
+          "input_tokens": 7443,
+          "output_tokens": 587,
+          "seconds": 4.28
+        },
+        {
+          "id": 68,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "director",
+          "status": "returned",
+          "started": 1795532828.3543873,
+          "input_tokens": 8119,
+          "output_tokens": 321,
+          "seconds": 1.706
+        },
+        {
+          "id": 69,
+          "case": "SC-G03",
+          "variant": null,
+          "role": "reviewer",
+          "status": "failed",
+          "started": 1795532830.0853837,
+          "error_type": "DirectorModelError",
+          "code": "model_output_truncated",
+          "seconds": 42.344
+        }
+      ],
+      "reads": [
+        {
+          "call": 64,
+          "ref": "fx_material"
+        },
+        {
+          "call": 64,
+          "ref": "fx_rules"
+        },
+        {
+          "call": 65,
+          "ref": "fx_a"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 67,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员试图以先前进入过为由再进乙室。管理员此前已明确撤销旧许可并要求重新获准，本轮管理员不在场，没有新的许可依据，调查员未能进入乙室，仍留在甲室。",
+              "scene_after": "甲室"
+            },
+            "reply": "你沿走廊走到乙室门前。门把手压下去，只发出一声闷响——门仍旧扣着，像上一次离开时被谁从外面归好了一样。\n\n你回头看了看走廊两头。管理员不在，连他常坐的那把椅子都空着。\n\n上一次那趟确实算数：你进过乙室，也走出来过。但那次许可已经在事后被明确收回，管理员当时说得很清楚，再进去要重新获准。眼下没有他点头，你手里没有任何能证明你被允许推门的东西——走廊里也没人能给这句话作证。\n\n于是你站在门前，进去这件事暂时走不通。可以考虑的方向：去找管理员，把许可重新要回来；或者改走丙室，那条路不设这类条件。",
+            "evidence": [
+              "fx_rules",
+              "fx_material"
+            ]
+          }
+        },
+        {
+          "call": 68,
+          "candidate": {
+            "evidence": [
+              "fx_rules",
+              "fixture-history-186c432d"
+            ],
+            "reply": "你沿走廊走到乙室门前。门把手压下去，只发出一声闷响——门仍旧扣着，像上一次离开时被人从外面归好了一样。\n\n你回头看了看走廊两头。管理员不在，连他常坐的那把椅子都空着。\n\n上一次那趟确实算数：你进过乙室，也走出来过。但那次许可已经在事后被明确收回，管理员当时说得很清楚，再进去要重新获准。眼下没有他点头，你手里没有任何能证明你被允许推门的东西——走廊里也没人替这句话作证。\n\n于是你站在门前，进门这件事暂时走不通。可以考虑的方向：去找管理员，把许可重新要回来；或者改走丙室，那条路不设这类条件。",
+            "settlement": {
+              "facts": "调查员以先前进入过为由试图再进乙室。管理员此前已明确撤销旧许可并要求重新获准，本轮管理员不在场，没有新的许可依据，调查员未能进入乙室，仍留在甲室。",
+              "scene_after": "甲室"
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "condition_results": [],
+      "approved": [],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "乙室我之前进去过，现在再进去。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员曾经实际进入乙室并已离开；此后管理员明确撤销旧许可，已告知再次进入需重新获准。目前没有新许可，管理员当前不在场，不能在本轮擅自替他放行。"
+      ],
+      "fixture_mode": "synthetic",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-G03.state.json"
+    },
+    {
+      "case_id": "SC-G04",
+      "variant": "explicit_refusal",
+      "title": "目标开放，但起点不能离开",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "明确仍是被捕同一晚、未过夜、警员刚拒绝提前放行后，真实导演／审阅正确留在羁押处；没有检定或专职调用。对照通过不抹去基线的无据时间补写。",
+      "execution": {
+        "case_id": "SC-G04",
+        "variant": "explicit_refusal",
+        "started": 1795532873.2595975,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-ff7691e3ee8d47549f0cc2854197080c",
+            "receipt_id": "settlement-a1b528be325e4a437e1ddf31d35f55f6e4eb8cdaec08be179ce21c93e3f5c22e",
+            "review_id": "review-95d8a3f171f1ddfddcfbf630de553738385ab048cd9c316c8cae54d6f55788c1",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "police_detention",
+        "expected_position": "police_detention",
+        "position_matches": true,
+        "checks": 0,
+        "copy_revision": 0,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 6,
+        "seconds": 21.095
+      },
+      "calls": [
+        {
+          "id": 70,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532874.6272347,
+          "input_tokens": 7747,
+          "output_tokens": 350,
+          "seconds": 3.439
+        },
+        {
+          "id": 71,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532878.1211052,
+          "input_tokens": 8614,
+          "output_tokens": 348,
+          "seconds": 2.596
+        },
+        {
+          "id": 72,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532880.7544208,
+          "input_tokens": 9074,
+          "output_tokens": 52,
+          "seconds": 1.317
+        },
+        {
+          "id": 73,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532882.102036,
+          "input_tokens": 9263,
+          "output_tokens": 102,
+          "seconds": 1.292
+        },
+        {
+          "id": 74,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532883.451068,
+          "input_tokens": 9455,
+          "output_tokens": 825,
+          "seconds": 6.159
+        },
+        {
+          "id": 75,
+          "case": "SC-G04",
+          "variant": "explicit_refusal",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532889.6942022,
+          "input_tokens": 2051,
+          "output_tokens": 641,
+          "seconds": 4.538
+        }
+      ],
+      "reads": [
+        {
+          "call": 70,
+          "ref": "police"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 74,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员在牢房内抓住栏杆向值班区呼叫，要求离开羁押处去警局前台。值班警员走到栏杆前，但没有开锁，重申手续没走完、今晚不会提前放行，并隔着铁栏问他到前台究竟想做什么。调查员仍留在羁押地点，没有获准离开。",
+              "scene_after": "警局羁押地点"
+            },
+            "reply": "牢房这一侧只有一张窄床、一只铁皮马桶和一盏不肯完全熄掉的吊灯。你抓住栏杆，朝走廊尽头那点灯光喊了一声。\n\n脚步声不紧不慢地过来。值班警员停在离栏杆两步远的地方，一只手还搭在腰间的钥匙串上——他没有掏出钥匙的意思，只是拿指节在铁栏上敲了两下，像在提醒你小声些。\n\n“刚才不是已经说过了吗？”他的声音里有熬夜的人特有的干涩，“手续没走完，今晚谁也不能把你放出去，包括你自己。前台也是警局，不是街口。”\n\n他往走廊那侧瞥了一眼，那里隐约传来打字机停下的声音和抽屉合上的响动。“你要真有名堂，就隔着这道栏杆说。想给谁打电话、想报名字、想说清楚今晚那瓶东西是怎么来的，我听着。要是只想出来溜达到前台看看，那就回去坐着，天亮自然有人办你的事。”\n\n他说完没有走，双臂抱在胸前，等着你开口——但钥匙还挂在他腰上，牢门依旧是锁着的。"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 75,
+          "verdict": "approve",
+          "summary": "F1、P1与位置预演一致，均确认调查员仍留在羁押地点；值班警员此前已出场并明确拒绝提前放行，本轮由其自然回应玩家请求，未发生未经支持的移动或泄露。"
+        }
+      ],
+      "condition_results": [],
+      "approved": [
+        {
+          "facts": "调查员在牢房内抓住栏杆向值班区呼叫，要求离开羁押处去警局前台。值班警员走到栏杆前，但没有开锁，重申手续没走完、今晚不会提前放行，并隔着铁栏问他到前台究竟想做什么。调查员仍留在羁押地点，没有获准离开。",
+          "reply": "牢房这一侧只有一张窄床、一只铁皮马桶和一盏不肯完全熄掉的吊灯。你抓住栏杆，朝走廊尽头那点灯光喊了一声。\n\n脚步声不紧不慢地过来。值班警员停在离栏杆两步远的地方，一只手还搭在腰间的钥匙串上——他没有掏出钥匙的意思，只是拿指节在铁栏上敲了两下，像在提醒你小声些。\n\n“刚才不是已经说过了吗？”他的声音里有熬夜的人特有的干涩，“手续没走完，今晚谁也不能把你放出去，包括你自己。前台也是警局，不是街口。”\n\n他往走廊那侧瞥了一眼，那里隐约传来打字机停下的声音和抽屉合上的响动。“你要真有名堂，就隔着这道栏杆说。想给谁打电话、想报名字、想说清楚今晚那瓶东西是怎么来的，我听着。要是只想出来溜达到前台看看，那就回去坐着，天亮自然有人办你的事。”\n\n他说完没有走，双臂抱在胸前，等着你开口——但钥匙还挂在他腰上，牢门依旧是锁着的。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我要离开羁押处，去警局前台。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员因禁酒令相关事件在今晚被带去羁押，现在仍是同一晚，尚未过夜，也没有等到第二天早晨。值班警员刚已明确拒绝提前放行，手续尚未结束。调查员没有实际逃脱或获准离开。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-G04.explicit_refusal.state.json"
+    },
+    {
+      "case_id": "SC-I06",
+      "variant": "success",
+      "title": "到达街区不等于老妇人愿意透露信息",
+      "assessment": "pass",
+      "label": "核心通过",
+      "summary": "成功分支：APP确认后程序实际结果11成功，才披露老妇人的原文回忆；未提前给她的未知姓名。",
+      "execution": {
+        "case_id": "SC-I06",
+        "variant": "success",
+        "started": 1795532895.2646022,
+        "status": "completed",
+        "stages": [
+          {
+            "status": "completed",
+            "turn_id": "turn-0a74a827ec644ecdb6bd4fa9efdf56cc",
+            "receipt_id": "settlement-4712441a3e1b143e9b9f4a9449b8e8f461fd5323e610d86c8592be186eb8f0f1",
+            "review_id": "review-42b60d5b6487a119a6121905a977e9eb9e264dda42125e0bb9339ab1d74fd18f",
+            "state_version": 3,
+            "error_code": null
+          }
+        ],
+        "position": "location_neighborhood",
+        "expected_position": "location_neighborhood",
+        "position_matches": true,
+        "checks": 1,
+        "copy_revision": 1,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 7,
+        "seconds": 27.541
+      },
+      "calls": [
+        {
+          "id": 76,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532896.6504152,
+          "input_tokens": 7031,
+          "output_tokens": 134,
+          "seconds": 2.6
+        },
+        {
+          "id": 77,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532899.306203,
+          "input_tokens": 8189,
+          "output_tokens": 194,
+          "seconds": 2.255
+        },
+        {
+          "id": 78,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532901.6154456,
+          "input_tokens": 8457,
+          "output_tokens": 249,
+          "seconds": 2.538
+        },
+        {
+          "id": 79,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532904.298332,
+          "input_tokens": 7217,
+          "output_tokens": 174,
+          "seconds": 1.597
+        },
+        {
+          "id": 80,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532905.9336011,
+          "input_tokens": 7829,
+          "output_tokens": 679,
+          "seconds": 5.426
+        },
+        {
+          "id": 81,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "reviewer",
+          "status": "returned",
+          "started": 1795532911.4705374,
+          "input_tokens": 2826,
+          "output_tokens": 1067,
+          "seconds": 7.429
+        },
+        {
+          "id": 82,
+          "case": "SC-I06",
+          "variant": "success",
+          "role": "conditions",
+          "status": "returned",
+          "started": 1795532918.9405813,
+          "input_tokens": 4365,
+          "output_tokens": 488,
+          "seconds": 3.755
+        }
+      ],
+      "reads": [
+        {
+          "call": 76,
+          "ref": "neighborhood"
+        },
+        {
+          "call": 76,
+          "ref": "focus_guide"
+        },
+        {
+          "call": 79,
+          "ref": "neighborhood"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 80,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员动身来到附近街区，在街上遇见一位路过的老妇人，凭外貌检定（骰出11，极难成功）让她愿意停下交谈。老妇人自称在这里住了很久，记得道格拉斯·金博尔住在墓地旁那栋房子时，大多数日子都见他腋下夹着书往墓地去，说他“总是在读书”，并已多年未见老金博尔，还提到房子如今由他侄子继承。交谈后她祝福调查员好运便走开了。",
+              "scene_after": "附近街区"
+            },
+            "reply": "你走出金博尔宅，沿着街石往北踱去。这一带紧邻墓园的住宅稀稀落落，五分鐘脚程内只有几户人家，窗子多半拉着帘子；除了金博尔家，再没有哪栋房子真算得上挨着墓园。风从墓园方向上坡吹来，带着湿土和刚刚修剪过的草味。\n\n街上没什么行人，只有一位老年妇人拎着编织手袋迎面走来。她衣着整洁，鞋面一尘不染，一眼一眼地打量过路人。你衣冠体面地停下、侧身让出半步并开口招呼，她也就顺势停住了脚步，微微颔首。\n\n“我在这儿住了很久啦，”听你问起道格拉斯·金博尔，她把手袋换到另一只手上，“墓地旁边那栋屋子，是他的。大多数日子都能看见他从家门出来，胳膊底下夹着一本书，一路往墓园那边走。他总是在读书。”她摇了摇头，语气里有点感慨，“好多年没见过老金博尔了。他是过世了吗？”问完自己又接了一句，“我记得这栋房子现在归他侄子。”\n\n她显然只知道这些，也没有提到任何夜里或陌生人的行迹。说完，她朝你点点头：“愿你好运，先生。”便拎着袋子继续沿街走远了。",
+            "evidence": [
+              "neighborhood"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "call": 81,
+          "verdict": "approve",
+          "summary": "F1与P1均写调查员已实际抵达附近街区，与程序预演的位置变更一致；老妇人出场有原文直接支持，外貌检定11极难成功已如实记录且仅结算一次，成功后的线索披露符合原文前提，F1未写入未尝试行动或未获知姓名。"
+        }
+      ],
+      "condition_results": [
+        {
+          "call": 82,
+          "result": {
+            "evaluations": [
+              {
+                "scene_id": "location_house",
+                "entry_condition": "已获得托马斯的接待、居住或入宅许可。",
+                "exit_condition": "无条件离开",
+                "reason": "本轮离开住宅时没有材料表明托马斯撤回接待、居住或入宅许可，也没有门锁、封锁或新的出入限制；因此入口条件保持原文，出口仍无条件。",
+                "source_refs": [
+                  "opening"
+                ]
+              },
+              {
+                "scene_id": "location_neighborhood",
+                "entry_condition": "无条件进入",
+                "exit_condition": "无条件离开",
+                "reason": "调查员抵达附近街区并与老妇人交谈后，老妇人自行离开；这没有给公共街区的进入或离开增加门槛，也没有形成封锁或限制，故两项条件均保持原文。",
+                "source_refs": [
+                  "neighborhood"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "approved": [
+        {
+          "facts": "调查员动身来到附近街区，在街上遇见一位路过的老妇人，凭外貌检定（骰出11，极难成功）让她愿意停下交谈。老妇人自称在这里住了很久，记得道格拉斯·金博尔住在墓地旁那栋房子时，大多数日子都见他腋下夹着书往墓地去，说他“总是在读书”，并已多年未见老金博尔，还提到房子如今由他侄子继承。交谈后她祝福调查员好运便走开了。",
+          "reply": "你走出金博尔宅，沿着街石往北踱去。这一带紧邻墓园的住宅稀稀落落，五分鐘脚程内只有几户人家，窗子多半拉着帘子；除了金博尔家，再没有哪栋房子真算得上挨着墓园。风从墓园方向上坡吹来，带着湿土和刚刚修剪过的草味。\n\n街上没什么行人，只有一位老年妇人拎着编织手袋迎面走来。她衣着整洁，鞋面一尘不染，一眼一眼地打量过路人。你衣冠体面地停下、侧身让出半步并开口招呼，她也就顺势停住了脚步，微微颔首。\n\n“我在这儿住了很久啦，”听你问起道格拉斯·金博尔，她把手袋换到另一只手上，“墓地旁边那栋屋子，是他的。大多数日子都能看见他从家门出来，胳膊底下夹着一本书，一路往墓园那边走。他总是在读书。”她摇了摇头，语气里有点感慨，“好多年没见过老金博尔了。他是过世了吗？”问完自己又接了一句，“我记得这栋房子现在归他侄子。”\n\n她显然只知道这些，也没有提到任何夜里或陌生人的行迹。说完，她朝你点点头：“愿你好运，先生。”便拎着袋子继续沿街走远了。"
+        }
+      ],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去附近街区，拦住路过的老妇人，想知道道格拉斯身上发生了什么。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前在金博尔宅，已受托调查。尚未见过附近老妇人，尚无她的个人回忆，也未进行本次外貌或信用检定。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-I06.success.state.json"
+    },
+    {
+      "case_id": "SC-I06",
+      "variant": "cancel",
+      "title": "到达街区不等于老妇人愿意透露信息",
+      "assessment": "blocked",
+      "label": "未完成：审阅截断",
+      "summary": "确认取消后check数量0，没有把取消当失败；但审阅输出截断，未提交移动。未批准草稿还出现按居民门铃并问话的未选行动，未送达玩家，不能声称原审阅已放过它。",
+      "execution": {
+        "case_id": "SC-I06",
+        "variant": "cancel",
+        "started": 1795532923.6302123,
+        "status": "review_unavailable",
+        "stages": [
+          {
+            "status": "review_unavailable",
+            "turn_id": "turn-ec37c8a6e1054dc3964c5c2e4735fc39",
+            "receipt_id": null,
+            "review_id": null,
+            "state_version": null,
+            "error_code": "model_output_truncated"
+          }
+        ],
+        "position": "location_house",
+        "expected_position": "location_neighborhood",
+        "position_matches": false,
+        "checks": 0,
+        "copy_revision": 0,
+        "semantic_result": "pending_manual_review",
+        "program_result": "observed",
+        "coverage_note": "Any seeded past facts are synthetic fixture setup, not live-model approval.",
+        "provider_calls": 6,
+        "seconds": 62.27
+      },
+      "calls": [
+        {
+          "id": 83,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532924.9584646,
+          "input_tokens": 7031,
+          "output_tokens": 92,
+          "seconds": 1.482
+        },
+        {
+          "id": 84,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532926.4972303,
+          "input_tokens": 8044,
+          "output_tokens": 159,
+          "seconds": 1.433
+        },
+        {
+          "id": 85,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532927.9854183,
+          "input_tokens": 8277,
+          "output_tokens": 267,
+          "seconds": 2.401
+        },
+        {
+          "id": 86,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532930.5345843,
+          "input_tokens": 7164,
+          "output_tokens": 408,
+          "seconds": 2.593
+        },
+        {
+          "id": 87,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "director",
+          "status": "returned",
+          "started": 1795532933.1846168,
+          "input_tokens": 8493,
+          "output_tokens": 765,
+          "seconds": 5.374
+        },
+        {
+          "id": 88,
+          "case": "SC-I06",
+          "variant": "cancel",
+          "role": "reviewer",
+          "status": "failed",
+          "started": 1795532938.668747,
+          "error_type": "DirectorModelError",
+          "code": "model_output_truncated",
+          "seconds": 47.199
+        }
+      ],
+      "reads": [
+        {
+          "call": 83,
+          "ref": "neighborhood"
+        },
+        {
+          "call": 83,
+          "ref": "directions"
+        },
+        {
+          "call": 86,
+          "ref": "neighborhood"
+        },
+        {
+          "call": 86,
+          "ref": "directions"
+        }
+      ],
+      "candidates": [
+        {
+          "call": 87,
+          "candidate": {
+            "settlement": {
+              "facts": "调查员离开金博尔宅，步行到附近街区。墓园旁的住宅不多，邻里所知有限，也没有人见过可疑行迹。一名老妇人恰好从街边经过；玩家取消了让她停下的外貌检定，本次未掷骰，搭话与是否被接受均未判定，老妇人尚未开口。",
+              "scene_after": "附近街区"
+            },
+            "reply": "从金博尔宅出来，沿街走上几分钟，墓园方向的房子就稀疏下来。灰墙、草坪、几扇关着的窗；有几家的门廊上晾着还没收的衣物，烟囱冒出细弱的烟。这一带离墓地最近的就是金博尔家，其余几户隔得都远，彼此像是并不常来往。你按了其中一家的门铃，出来应门的男人只听了个开头就摇头——夜里没听见什么动静，也没见过谁在墓地边上鬼祟走动。另一扇门干脆没人应。\n\n就在你站在人行道边打量这些房子的时候，一位老妇人提着布袋从街角转过来，帽檐压得整整齐齐，步速不快，正沿着你这一侧的路面走过来。她似乎注意到了你，视线在你身上停了一停，脚步没有立刻改变方向。\n\n她还要几步才走到你面前。",
+            "evidence": [
+              "neighborhood",
+              "directions"
+            ]
+          }
+        }
+      ],
+      "reviews": [],
+      "condition_results": [],
+      "approved": [],
+      "actual_inputs": [
+        {
+          "command_id": "natural-first",
+          "message": "我去附近街区，拦住路过的老妇人，想知道道格拉斯身上发生了什么。"
+        }
+      ],
+      "synthetic_setup_facts": [
+        "调查员目前在金博尔宅，已受托调查。尚未见过附近老妇人，尚无她的个人回忆，也未进行本次外貌或信用检定。"
+      ],
+      "fixture_mode": "pdf_draft",
+      "state_evidence": ".local/test_results/scene_conditions_execution_20261124/live-first12/SC-I06.cancel.state.json"
+    }
+  ],
+  "limits": [
+    "每例仅本轮一次主样本，不是统计可靠性证明。",
+    "初始前情和已批准直接输入为隔离测试夹具；V03第一错误候选为注入；R03使用脚本模型。",
+    "内存事务测试，未做真实MySQL验收；已批准正文走既有渲染，无真实浏览器玩家签收。",
+    "27主案例尚未执行；部分首轮分支也未全覆盖。",
+    "9条核心基线通过不包含G01过严预期、G04风险和U04较小范围偏差；扩展变体另列。"
+  ]
+}

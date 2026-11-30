@@ -1,0 +1,213 @@
+{
+  "scenario_id": "kimball_missing_books",
+  "base_version": "0.1.0-draft.1",
+  "base_package_content_sha256": "d90add98751dd7e764f9e2869144effdc102f78e1b6117fe54da75c514c6d73d",
+  "review_version": "0.1.0-rules-draft.1",
+  "status": "proposal_not_confirmed",
+  "combat_review": {
+    "event_id": "event_combat_exchange",
+    "status": "proposed_for_rule_review",
+    "source_refs": ["ex_combat_melee", "ex_combat_gun", "ex_combat_initiative", "ex_combat_response", "ex_combat_hp"],
+    "official_reference": "https://cthulhuwiki.chaosium.com/rules/combat.html",
+    "duel_parameters": {
+      "npc_hp": 12,
+      "npc_dodge": 30,
+      "npc_claw": 50,
+      "fist_damage": "1d3",
+      "claw_damage": "1d6",
+      "fist_knockout_at": 6,
+      "npc_zero_hp": "dead",
+      "investigator_first": true,
+      "cover_forfeits_attack": true,
+      "fight_back_deals_damage": false
+    },
+    "handgun": {"definition_id": "item_investigator_handgun", "damage": "1d10"},
+    "provenance": {
+      "cover_forfeits_attack": "apply_general_rule_where_scenario_is_silent",
+      "fight_back_deals_damage": "proposed_scenario_ruling_keep_only_stated_avoidance"
+    },
+    "director_guidance": "当实际选择寻找掩体时先做闪避；成功给射击一颗惩罚骰。建议无论掩体成功与否都耗掉下一次攻击机会，仍可脱离交锋。调查员以反击应对爪击时，必须严格胜出才规避伤害，该反应不另掷伤害。是否追击、捡书、反攻或逃走由在场行为和结果决定。手枪只在实际持有且已绑定时适用。"
+  },
+  "time_review": {
+    "issue_id": "Q-04",
+    "status": "proposed_for_rule_review",
+    "source_refs": ["ex_watch_luck", "ex_talk_truth", "ex_tombstone_faint", "ex_tunnels", "ex_meet_adaptation", "ex_crowd", "ex_crowd_choice", "ex_library_push", "ex_guardian_full", "ex_newspaper_search", "ex_house_diary"],
+    "night_clock": {"night_start": 1080, "night_end": 360},
+    "night_watch": {
+      "id": "night_watch",
+      "cadence": "night",
+      "scope": "character",
+      "limit": 1,
+      "fields": [{"kind": "luck", "key": "luck"}],
+      "source_refs": ["ex_watch_luck"]
+    },
+    "provenance": {"night_clock": "proposed_bookkeeping_boundary", "night_watch": "ex_watch_luck"},
+    "director_guidance": "开局显式绑定实际起始时刻。18:00至次日06:00归同一夜，每名调查员实际监视宅邸或墓地共用一次幸运机会。最后一晚是实际交谈中得知的安排，按本局当晚或接下来那一晚的上下文理解，不从开局倒计时。白天发生失能时，先保留当下时间和玩家选择；入夜后仍须有实际行动与现场依据，才提出群体逼近。场景变化及耗时经审阅后写入。"
+  },
+  "proposed_entities": [
+    {
+      "id": "item_investigator_handgun",
+      "kind": "item",
+      "name": "调查员实际持有的手枪",
+      "description": "模组允许调查员用手枪交锋。此定义用于绑定角色实际持有的物品，发放或购买须另有依据。",
+      "source_refs": ["ex_combat_gun"]
+    }
+  ],
+  "sanity_decisions": [
+    {
+      "issue_id": "Q-02",
+      "event_id": "event_ghoul_crowd",
+      "status": "selected_for_next_rule_review",
+      "source_refs": ["ex_crowd_choice", "ex_crowd_failure"],
+      "loss": {"kind": "checked", "success": "0", "failure": "6"},
+      "provenance": {"success": "user_selected_table_rule", "failure": "ex_crowd_failure"},
+      "review_request_reference": "call_98c477f0f6ed49bd9fae1152d95d5228"
+    },
+    {
+      "issue_id": "Q-03",
+      "event_id": "event_ghoul_crowd",
+      "status": "proposed_for_rule_review",
+      "source_refs": ["ex_crowd_failure", "ex_crowd_choice"],
+      "source_facts": "原文写明群体SAN失败的损失为6。达到INT检定条件时，INT失败保持理智，INT成功触发临时疯狂、尖叫和昏倒。原文未写INT失败后下一步具体行动。",
+      "director_guidance": "保留已经结算的SAN损失和现场威胁。INT失败后，将下一步交回玩家，由导演根据其选择和当前事实继续主持。短暂惊吓可以表现；疗养院、救助和护理依据已发生的后果与本局证据审阅。",
+      "provenance": "scenario_facts_and_proposed_keeper_guidance"
+    },
+    {
+      "issue_id": "Q-05",
+      "status": "proposed_for_rule_review",
+      "source_refs": ["ex_talk_recognition", "ex_body_san", "ex_body_insanity", "ex_talk_cost", "ex_crowd_failure", "ex_crowd_choice"],
+      "cause_profiles": [
+        {
+          "event_id": "event_identity_recognized",
+          "cause": {
+            "id": "peaceful_recognition",
+            "exposure_groups": ["douglas_form", "douglas_identity"],
+            "loss": {"kind": "checked", "success": "0", "failure": "1d4"},
+            "bout": "keeper_choice",
+            "source_refs": ["ex_talk_recognition"]
+          }
+        },
+        {
+          "event_id": "event_body_examined",
+          "cause": {
+            "id": "body_form",
+            "exposure_groups": ["douglas_form"],
+            "loss": {"kind": "checked", "success": "0", "failure": "1d6"},
+            "bout": "scream",
+            "source_refs": ["ex_body_san", "ex_body_insanity"]
+          }
+        },
+        {
+          "event_id": "event_body_examined",
+          "cause": {
+            "id": "body_identity",
+            "exposure_groups": ["douglas_identity"],
+            "loss": {"kind": "checked", "success": "1", "failure": "1d4"},
+            "bout": "keeper_choice",
+            "source_refs": ["ex_body_san"]
+          }
+        },
+        {
+          "event_id": "event_truth_learned",
+          "cause": {
+            "id": "truth",
+            "exposure_groups": ["truth"],
+            "loss": {"kind": "fixed", "expression": "1d4"},
+            "bout": "keeper_choice",
+            "source_refs": ["ex_talk_cost"]
+          }
+        },
+        {
+          "event_id": "event_ghoul_crowd",
+          "loss_decision_id": "Q-02",
+          "cause": {
+            "id": "ghoul_crowd",
+            "exposure_groups": ["ghoul_crowd"],
+            "bout": "keeper_choice",
+            "source_refs": ["ex_crowd_failure", "ex_crowd_choice"]
+          }
+        }
+      ],
+      "director_guidance": "按本角色实际见到、认出、听到和遭遇的内容选择来源匹配的原因。成功扣0也已结算。部分重叠时，仅在当前场景有独立来源且刺激实际新发生时才单独申请；若没有依据，记录新获知的事实，将该部分损失留空，不重掷组合检定或按已知事实补扣。群体逼近以实际新的威胁为据，不能由食尸鬼名称或单个个体的形态推断。",
+      "provenance": "scenario_loss_values_and_proposed_exposure_grouping"
+    }
+  ],
+  "proposed_events": [
+    {
+      "id": "event_no_return_learned",
+      "title": "实际获知道格拉斯不会再回来",
+      "phase_id": "phase_contact",
+      "entity_ids": ["npc_douglas"],
+      "description": "调查员在实际交谈中听到或通过实际答复确认道格拉斯不再回来。一般性交谈、见到人影或自行猜测不构成获知。",
+      "critical": false,
+      "occurrence": "once",
+      "source_refs": ["ex_talk_truth", "ex_talk_departure", "ex_reward_talk"]
+    },
+    {
+      "id": "event_task_completed",
+      "title": "本局确实完成委托",
+      "phase_id": "phase_aftermath",
+      "entity_ids": ["npc_thomas"],
+      "description": "依据已经发生的行动及结果，确认委托达到可支付酬金的结果。可以是原文以外的合理办法。停止调查、托马斯暂时无新消息或玩家单方面声称成功均不能单独确认完成。",
+      "critical": false,
+      "occurrence": "once",
+      "source_refs": ["ex_main_end", "ex_reward_fee", "ex_crowd_failure", "ex_crowd_choice"]
+    }
+  ],
+  "proposed_order": [
+    {
+      "id": "order_dialogue_before_no_return",
+      "kind": "event",
+      "before_id": "event_dialogue",
+      "after_id": "event_no_return_learned",
+      "rationale": "本定义记录交谈中实际得知的特定回答。",
+      "source_refs": ["ex_reward_talk"]
+    },
+    {
+      "id": "order_close_before_task_check",
+      "kind": "event",
+      "before_id": "event_case_closed",
+      "after_id": "event_task_completed",
+      "rationale": "结案先明确实际结果，再确认该结果是否完成委托。未解结案不要求这项确认。",
+      "source_refs": ["ex_main_end", "ex_reward_fee"]
+    }
+  ],
+  "unavailable_conditions": ["missing", "dead"],
+  "policies": [
+    {
+      "id": "truth_mythos",
+      "source_refs": ["ex_talk_cost"],
+      "required_events": ["event_truth_learned"],
+      "disqualifying_events": ["event_follow_underground"],
+      "required_exposure_group": "truth",
+      "effect": {"kind": "mythos", "points": 3}
+    },
+    {
+      "id": "insanity_mythos",
+      "source_refs": ["ex_reward_insanity", "ex_main_end"],
+      "required_events": ["event_case_closed"],
+      "disqualifying_events": ["event_follow_underground"],
+      "requires_insanity": true,
+      "effect": {"kind": "mythos", "points": 5}
+    },
+    {
+      "id": "reassurance_san",
+      "source_refs": ["ex_reward_talk", "ex_main_end"],
+      "required_events": ["event_case_closed", "event_no_return_learned"],
+      "disqualifying_events": ["event_follow_underground"],
+      "effect": {"kind": "sanity", "expression": "1d6"}
+    },
+    {
+      "id": "commission_fee",
+      "source_refs": ["ex_reward_fee", "ex_house_push"],
+      "required_events": ["event_case_closed", "event_task_completed"],
+      "disqualifying_events": ["event_follow_underground"],
+      "effect": {
+        "kind": "cash",
+        "from_account": "commission_escrow",
+        "cents": 1000,
+        "deduction": {"event_id": "event_property_damaged", "cents": 500}
+      }
+    }
+  ]
+}

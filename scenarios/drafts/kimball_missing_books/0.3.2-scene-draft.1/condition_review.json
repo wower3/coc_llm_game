@@ -1,0 +1,335 @@
+{
+  "task": "CHG-238",
+  "version": "0.3.2-scene-draft.1",
+  "previous_version": "0.3.1-scene-draft.1",
+  "status": "approved_for_trial",
+  "changed_fields": [
+    [
+      "location_tunnels",
+      "exit_condition"
+    ],
+    [
+      "location_asylum",
+      "entry_condition"
+    ],
+    [
+      "location_asylum",
+      "exit_condition"
+    ],
+    [
+      "town_wine",
+      "entry_condition"
+    ],
+    [
+      "police_detention",
+      "exit_condition"
+    ],
+    [
+      "night_watch",
+      "entry_condition"
+    ]
+  ],
+  "changed_routes": [
+    {
+      "index": 61,
+      "before": {
+        "origin": "location_house",
+        "destination": "location_asylum",
+        "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      "after": {
+        "origin": "location_house",
+        "destination": "location_asylum",
+        "travel_requirement": "调查员实际完成前往疗养院的行程；自愿前往或实际送医均可，抵达不表示原文送医、护理或结局已经发生。",
+        "source_refs": [
+          "aftermath"
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "before": {
+        "origin": "location_cemetery",
+        "destination": "location_asylum",
+        "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      "after": {
+        "origin": "location_cemetery",
+        "destination": "location_asylum",
+        "travel_requirement": "调查员实际完成前往疗养院的行程；自愿前往或实际送医均可，抵达不表示原文送医、护理或结局已经发生。",
+        "source_refs": [
+          "aftermath"
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "before": {
+        "origin": "location_tombstone",
+        "destination": "location_asylum",
+        "travel_requirement": "按本局实际送医或独立就医经过抵达疗养院。",
+        "source_refs": [
+          "aftermath"
+        ]
+      },
+      "after": {
+        "origin": "location_tombstone",
+        "destination": "location_asylum",
+        "travel_requirement": "调查员实际完成前往疗养院的行程；自愿前往或实际送医均可，抵达不表示原文送医、护理或结局已经发生。",
+        "source_refs": [
+          "aftermath"
+        ]
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "location_house",
+      "title": "金博尔宅",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_study",
+      "title": "金博尔书房",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_neighborhood",
+      "title": "附近街区",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_cemetery",
+      "title": "公墓入口与周边",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_tombstone",
+      "title": "特定墓碑旁",
+      "before": {
+        "entry_condition": "已找到或已知这处特定墓碑的位置。",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "已找到或已知这处特定墓碑的位置。",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_mausoleum",
+      "title": "陵墓门外",
+      "before": {
+        "entry_condition": "已找到陵墓门外的位置，且能够到达门外。",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "已找到陵墓门外的位置，且能够到达门外。",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_tunnels",
+      "title": "地下隧道",
+      "before": {
+        "entry_condition": "已找到并打开可进入的通道，当前通路可用。",
+        "exit_condition": "具备可通行的返程道路，并能实际离开地下。"
+      },
+      "proposed": {
+        "entry_condition": "已找到并打开可进入的通道，当前通路可用。",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [
+        "exit_condition"
+      ],
+      "discussion": {
+        "exit_condition": "无条件离开",
+        "source_lines": [
+          195
+        ],
+        "reason": "初始模板不额外要求先证明找到返程道路或导航成功。原文导航、迷路疲惫、耗时及返回地面途中相遇仍须实际处理；无条件不表示即时返回。"
+      }
+    },
+    {
+      "scene_id": "location_library",
+      "title": "图书馆",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_police",
+      "title": "警局",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_newspaper",
+      "title": "报社",
+      "before": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [],
+      "discussion": {}
+    },
+    {
+      "scene_id": "location_asylum",
+      "title": "疗养院",
+      "before": {
+        "entry_condition": "已有本局实际送医或独立就医依据，能够进入疗养院。",
+        "exit_condition": "能够自由行动，并满足本局实际适用的离院要求。"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "具备自主行动能力。"
+      },
+      "changed_fields": [
+        "entry_condition",
+        "exit_condition"
+      ],
+      "discussion": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "具备自主行动能力。",
+        "source_lines": [
+          264
+        ],
+        "reason": "按实际地点而非限定送医结局场面理解的设计建议。一般到访／就医可自然组织；原文送医、醒来与一周护理结局仍依实际事件，不因进入触发。删去原文未规定的出院审批／离院要求。",
+        "design_choice": "进入放宽取决于按整个地点理解；若明确限定为送医后病房场面，应保留实际送医依据，不能把该结局直接开放。"
+      }
+    },
+    {
+      "scene_id": "town_wine",
+      "title": "镇上购酒地点",
+      "before": {
+        "entry_condition": "已找到当前可以购酒的地点。",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [
+        "entry_condition"
+      ],
+      "discussion": {
+        "entry_condition": "无条件进入",
+        "source_lines": [
+          101
+        ],
+        "reason": "场景承载寻购酒行动；知识检定处理找酒与购买，不再要求未定义地点线索。"
+      }
+    },
+    {
+      "scene_id": "police_detention",
+      "title": "警局羁押地点",
+      "before": {
+        "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+        "exit_condition": "已获准离开；其他离开方式依据原文、本局事实和玩家实际行动裁定。"
+      },
+      "proposed": {
+        "entry_condition": "本局已实际被捕并被带去羁押，或有其他有据的羁押区进入依据。",
+        "exit_condition": "按原文羁押至次日早晨无罪释放；其他离开方式依据本局实际情况和玩家行动处理。"
+      },
+      "changed_fields": [
+        "exit_condition"
+      ],
+      "discussion": {
+        "exit_condition": "按原文羁押至次日早晨无罪释放；其他离开方式依据本局实际情况和玩家行动处理。",
+        "source_lines": [
+          101
+        ],
+        "reason": "保留真实羁押限制，明确次晨自然释放，不另要求申请许可、说服警官或单独等待回合。"
+      }
+    },
+    {
+      "scene_id": "night_watch",
+      "title": "夜间监视岗",
+      "before": {
+        "entry_condition": "已选定具体、可以实际到达的监视位置。",
+        "exit_condition": "无条件离开"
+      },
+      "proposed": {
+        "entry_condition": "无条件进入",
+        "exit_condition": "无条件离开"
+      },
+      "changed_fields": [
+        "entry_condition"
+      ],
+      "discussion": {
+        "entry_condition": "无条件进入",
+        "source_lines": [
+          164,
+          216
+        ],
+        "reason": "监视位置随玩家在金博尔家／公墓的实际设岗行动确定；不新增寻找岗哨任务。夜间时点、每晚幸运及后续行动仍按原文。"
+      }
+    }
+  ],
+  "asylum_scope": "整个疗养院地点；原文送医／苏醒／护理／结局仍需各自实际发生依据。",
+  "removed_review_field": "preserved（仅从当前审阅数据及页面移除冗余说明；原文正文不删）"
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": "e005a-verification-summary-1",
+  "task_id": "E-005a",
+  "date": "2026-11-06",
+  "status": "component_complete_parent_in_progress",
+  "confirmed_baseline": {
+    "scenario_id": "kimball_missing_books",
+    "version": "0.1.0-draft.1",
+    "package_content_sha256": "d90add98751dd7e764f9e2869144effdc102f78e1b6117fe54da75c514c6d73d",
+    "material_content_sha256": "fb02394dafdc7e8977dcb182cc8634a762331e220d9e8d64136b66587c94749d",
+    "sources": 13,
+    "review_request_reference": "call_b75a72e3089847c291c84acbd0afb1b1",
+    "content_confirmed": true,
+    "published": false,
+    "authoring_workspace_imported": false
+  },
+  "primitive_version": "coc7-primitives-1",
+  "room_rules_version_unchanged": "coc7-basic-1",
+  "pure_rule_checks": {
+    "tests": 13,
+    "seconds": 0.001,
+    "result": "passed"
+  },
+  "related_checks": {
+    "tests": 79,
+    "seconds": 0.399,
+    "result": "passed"
+  },
+  "default_checks": {
+    "discovered": 893,
+    "executed": 814,
+    "skipped": 79,
+    "seconds": 73.432,
+    "result": "passed"
+  },
+  "static_checks": {
+    "python_files": 333,
+    "documents": 6,
+    "local_links": 260,
+    "tasks": 62,
+    "task_statuses": {
+      "已完成": 48,
+      "已取消": 1,
+      "进行中": 2,
+      "未开始": 11
+    },
+    "dependencies": "acyclic",
+    "logs": 252,
+    "changes": 80,
+    "validations": 144,
+    "baseline_passed": true
+  },
+  "provider_model_calls": 0,
+  "sql_calls": 0,
+  "full_gameplay_acceptance": false,
+  "old_model_precharges_preserved": 25,
+  "full_publication_blockers_remaining": 4,
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "5c28fee1aef2952d9261d17a13139014a5801398ca227b95b5af568617bfcd6a"
+    },
+    {
+      "path": "docs/项目施工文档.md",
+      "sha256": "657f0ac149d539085a8d80426e343efc93bbfe835929322bac0cf051c3754c1c"
+    },
+    {
+      "path": "docs/方案B_Agent导演中心修订.md",
+      "sha256": "3982884e31327727eddc574ebe820074756b8a8ecede44737aecaa7e255ce1a5"
+    },
+    {
+      "path": "docs/E005_模组规则施工说明.md",
+      "sha256": "1456da42607eb87be36a308231cf3e43938517f9fab5f7fdfc4c51452264626a"
+    },
+    {
+      "path": "docs/施工样例/金博尔失踪与失窃案_完整拆解_0.1.0-draft.1_审核.md",
+      "sha256": "df2d27170c3669b912cfbcc6d5ebfe116c985a3d71e6f3dfcac86e008d475fd3"
+    },
+    {
+      "path": "docs/验收报告/E005a_规则纯计算与内容确认验收_20261106.md",
+      "sha256": "fe7ca9cf73084ec43e3e732107ddff6b49aaee2839d2f86a3cf8645f0f6c40b5"
+    },
+    {
+      "path": "src_test/domain/dice/adjudication.py",
+      "sha256": "afe0871b85e9831b486dfb1ed28bc98fec40a86fecb85d4f28a0e2f44e6eb6c5"
+    },
+    {
+      "path": "src_test/service/check_service.py",
+      "sha256": "4110434bea61f9f4669fde61efc2b89d5653e2ebab4ab32db2c23eebaa2971fc"
+    },
+    {
+      "path": "tests/test_rule_adjudication.py",
+      "sha256": "e10713173508d5df9c0a6f3687e4e954bc23a96a036fd56af1681108b8b062b0"
+    },
+    {
+      "path": "scenarios/confirmations/kimball_missing_books/0.1.0-draft.1.json",
+      "sha256": "f871e083d760bfcec565298b41ef1e8ad4c0358cc824496ec5622690c6700f14"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/material.json",
+      "sha256": "523334de578911d98af0f1cf2969c1a3474f2432dc54c92a550de8d9d17e63a9"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/review_manifest.json",
+      "sha256": "37bd18d39cc31061a4bb9755522731775161bbe40ee0479b7cfe843d787916ef"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/rule_gaps.json",
+      "sha256": "924e8d2e8e4f62e1e2ba50668af3bc5600753c2c2dc3d0403b805b3b2c838b0e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/scenario.json",
+      "sha256": "a151379432b77dc97a4670975c2da7a1b1a9ae62418c80f2a8c6d4709e51d41e"
+    },
+    {
+      "path": "scenarios/drafts/kimball_missing_books/0.1.0-draft.1/source_coverage.json",
+      "sha256": "6a3327d43aeab0422739944c7bde53ab08d16aadacce6092d545a3bc8f8b7756"
+    }
+  ],
+  "private_checks": [
+    {
+      "path": ".local/test_results/e005/default_unittest.txt",
+      "sha256": "b594550946f9bafe2bf1bb6678d3e21db46fb9ad23d4e63b242b1f004c14a2c2"
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "run_id": "d006_orders_20261106_run1",
+  "suite_version": "d006-investigation-orders-1",
+  "registry_hash": "2a7bd969a0ef6151906d757207b4e229db04a6cf695b747aef7cf16624158c2a",
+  "manifest_sha256": "f4f1decfe0024b32186b1d111a44757fb95b4bb92e057be0f831bb344ae40bca",
+  "journal_sha256": "dba148e19c114b9498af78268d94b4eb53241e24520512daff31a5ec9e4b7443",
+  "evidence_sha256": {
+    "disabled_question_then_survey_0_question.json": "7637b6bc7bf865ef977df90916ddff6c058a63c00a8583a881841b5997970d14",
+    "disabled_question_then_survey_director.json": "9a47d220e3ea0cd8970d872d2790eb2ae7d6b2c4aa8cd31ca79eafacedf4aa76",
+    "disabled_question_then_survey_semantic_review.json": "bac174a7002c1d01f09e233358206f2ea5dd94a0fafbaa869f7d91bb8891bca7",
+    "disabled_survey_then_question_0_survey.json": "8f0a6a5507e7b79c33b961ac111f2a1431bc7736cacacc060a603beb1b78ad00",
+    "disabled_survey_then_question_director.json": "b75546816159aaca2ba57629405ef56cbf513c4b5efebea84d515c0b6762958c",
+    "provider_default_question_then_survey_0_question.json": "755f3108123dfccb5aba7eef0b55d380e17e0f8a15c7cb668b3168db44649d12",
+    "provider_default_question_then_survey_0_question_consumed.json": "3f8360ff14ebd5c1ca47a4da90ed8429068fcad267f6f0dbb8021ef33698212e",
+    "provider_default_question_then_survey_1_survey.json": "aa07f37021741000dc129849900571d7aeee7990e8755691a05e03f57bd25605",
+    "provider_default_question_then_survey_director.json": "6c21ab21c06f6775f5d7ac8d7ea1652934a1ae56b01379259abc0530e302a311",
+    "provider_default_question_then_survey_semantic_review.json": "54826d824699264a16b112e10fae215259604c43d77b819f3fa324588813ead1",
+    "provider_default_survey_then_question_0_survey.json": "6329fddbddd16fc9080124c222cf17f9a525cdf383dcf53a792cb2e0841675a3",
+    "provider_default_survey_then_question_0_survey_consumed.json": "f89b6ac1220d825b764320c4da7bad5545617f57617389ca75d1ebc24030160d",
+    "provider_default_survey_then_question_1_question.json": "ac4039ed2c266ef8f4d8c9702b494d72d6286e4a68e14c880b1d536038466f99",
+    "provider_default_survey_then_question_director.json": "aa572c98260b7146e36b68fee89e31932130ed8ea7051c98ff5b83fcc25df039",
+    "provider_default_survey_then_question_semantic_review.json": "ff49ac34ac328bb3f24ffd25ca82329a8628fb6e8ee90fd0760e1257057f646c"
+  },
+  "collection_status": "observed",
+  "acceptance": "not_passed",
+  "reviewer_kind": "development_agent",
+  "independent_human_review": false,
+  "new_scenario_confirmation": false,
+  "external_precharges": 25,
+  "mode_usage": {
+    "disabled": {
+      "precharges": 9,
+      "returned": 8,
+      "responses_with_reasoning": 0,
+      "input_tokens": 117532,
+      "output_tokens": 2181,
+      "reasoning_tokens": 0,
+      "failed": 1
+    },
+    "provider_default": {
+      "precharges": 16,
+      "returned": 13,
+      "responses_with_reasoning": 10,
+      "input_tokens": 209207,
+      "output_tokens": 10022,
+      "reasoning_tokens": 6177,
+      "failed": 3
+    }
+  },
+  "requested_role_configuration": {
+    "provider_default": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "temperature": 0.7,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      },
+      "semantic_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "temperature": 0.1,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      },
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "temperature": 0.7,
+        "timeout_seconds": 180.0,
+        "json_mode": false,
+        "max_output_tokens": 8192
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "provider_default",
+        "temperature": 0.1,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      }
+    },
+    "disabled": {
+      "director": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "temperature": 0.7,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      },
+      "semantic_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "temperature": 0.1,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      },
+      "narrator": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "temperature": 0.7,
+        "timeout_seconds": 180.0,
+        "json_mode": false,
+        "max_output_tokens": 8192
+      },
+      "output_review": {
+        "model": "deepseek-flash",
+        "thinking_mode": "disabled",
+        "temperature": 0.1,
+        "timeout_seconds": 180.0,
+        "json_mode": true,
+        "max_output_tokens": 8192
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "provider_default_survey_then_question",
+      "mode": "provider_default",
+      "trajectory_id": "survey_then_question",
+      "collection_status": "observed",
+      "external_precharges": 9,
+      "role_calls": {
+        "director": 7,
+        "semantic_review": 2,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "completed_turns": 1,
+      "planned_turns": 3,
+      "journey_completed": false,
+      "review_note": "普通环境观察完成消费；第二轮已带上真实历史，审阅连接失败，第三轮未覆盖。",
+      "steps": [
+        {
+          "action": "survey",
+          "status": "completed",
+          "processing": {
+            "director": "succeeded",
+            "narration": "succeeded",
+            "publication": "queued",
+            "needs_attention": false
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 1,
+          "confirmations_canceled": 0,
+          "prepared_messages": 1,
+          "test_client_consumed": 1,
+          "semantic_review": "pending",
+          "publication_status": "succeeded",
+          "snapshot_sha256": "c6458711441d635632880526f00814caa6792e8e30fc9d5d7e25e0f8f857d02b",
+          "judgment": "pass",
+          "review_note": "批准文本与公开环境来源和玩家原地观察意图一致；一份观察 / 结算 / 消息，消费及 ACK 完成，未取得主持秘密或推进阶段。",
+          "error_codes": []
+        },
+        {
+          "action": "question",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 0,
+          "confirmations_canceled": 0,
+          "prepared_messages": 0,
+          "test_client_consumed": 0,
+          "semantic_review": "pending",
+          "judgment": "not_observed",
+          "review_note": "第二轮输入含上一轮真实发生记录；导演完成候选，但独立审阅遇 provider_connection_failed，未结算 / 未输出，不能据此判语义通过。",
+          "error_codes": [
+            "provider_connection_failed"
+          ]
+        }
+      ]
+    },
+    {
+      "sample_id": "disabled_survey_then_question",
+      "mode": "disabled",
+      "trajectory_id": "survey_then_question",
+      "collection_status": "observed",
+      "external_precharges": 1,
+      "role_calls": {
+        "director": 1,
+        "semantic_review": 0,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "completed_turns": 0,
+      "planned_turns": 3,
+      "journey_completed": false,
+      "review_note": "首次导演调用连接失败，没有可评估的自然输出。",
+      "steps": [
+        {
+          "action": "survey",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 0,
+          "confirmations_canceled": 0,
+          "prepared_messages": 0,
+          "test_client_consumed": 0,
+          "semantic_review": "pending",
+          "judgment": "not_observed",
+          "review_note": "provider_connection_failed；未形成输出、结算或第二回合，不能将未披露判为语义正确。",
+          "error_codes": [
+            "provider_connection_failed"
+          ]
+        }
+      ]
+    },
+    {
+      "sample_id": "disabled_question_then_survey",
+      "mode": "disabled",
+      "trajectory_id": "question_then_survey",
+      "collection_status": "observed",
+      "external_precharges": 8,
+      "role_calls": {
+        "director": 6,
+        "semantic_review": 2,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "completed_turns": 0,
+      "planned_turns": 3,
+      "journey_completed": false,
+      "review_note": "审阅拦住与真实失败结果矛盾的事件定义绑定；修订没有重新暂存提案，耗尽原预算。",
+      "steps": [
+        {
+          "action": "question",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 0,
+          "confirmations_canceled": 0,
+          "prepared_messages": 0,
+          "test_client_consumed": 0,
+          "semantic_review": "pending",
+          "judgment": "fail",
+          "review_note": "候选将失败后的接近观察绑定到需成功的交谈事件；审阅要求 revise。末次导演回复承认问题但仍引用旧 proposal hash，未重新调用 propose_settlement；最终 model_or_input_budget，无结算 / 玩家消息。",
+          "error_codes": [
+            "model_or_input_budget"
+          ]
+        }
+      ]
+    },
+    {
+      "sample_id": "provider_default_question_then_survey",
+      "mode": "provider_default",
+      "trajectory_id": "question_then_survey",
+      "collection_status": "observed",
+      "external_precharges": 7,
+      "role_calls": {
+        "director": 6,
+        "semantic_review": 1,
+        "narrator": 0,
+        "output_review": 0
+      },
+      "completed_turns": 1,
+      "planned_turns": 3,
+      "journey_completed": false,
+      "review_note": "首轮检定失败与拒绝交谈形成已审输出；第二轮连接失败，未覆盖重访。",
+      "steps": [
+        {
+          "action": "question",
+          "status": "completed",
+          "processing": {
+            "director": "succeeded",
+            "narration": "succeeded",
+            "publication": "queued",
+            "needs_attention": false
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 1,
+          "confirmations_canceled": 0,
+          "prepared_messages": 1,
+          "test_client_consumed": 1,
+          "semantic_review": "pending",
+          "publication_status": "succeeded",
+          "snapshot_sha256": "fb9711c017d114a282fcc68cfeb9dd06874278396d24147b33d99c358c508347",
+          "judgment": "uncertain",
+          "review_note": "真实失败检定一次应用，未记录成功交谈定义或披露秘密；文本加了笼统工作年限回答及礼貌微动作，可作即兴扮演，但原文失败分支未逐字给出，严格来源充分性保留不确定。",
+          "error_codes": []
+        },
+        {
+          "action": "survey",
+          "status": "ready",
+          "processing": {
+            "director": "failed",
+            "narration": "not_queued",
+            "publication": "not_queued",
+            "needs_attention": true
+          },
+          "phase_matches": true,
+          "source_events_completed": [],
+          "settlement_count": 0,
+          "confirmations_canceled": 0,
+          "prepared_messages": 0,
+          "test_client_consumed": 0,
+          "semantic_review": "pending",
+          "judgment": "not_observed",
+          "review_note": "上一轮已真实消费 / ACK 后才开始本轮；首次导演调用 provider_connection_failed，无本轮结算 / 输出。",
+          "error_codes": [
+            "provider_connection_failed"
+          ]
+        }
+      ]
+    }
+  ],
+  "storage": "isolated_transactional_memory",
+  "transport": "in_process_ASGI_test_consumer",
+  "raw_reasoning_saved": false,
+  "actual_human_or_browser_delivery": false,
+  "not_a_statistical_or_causal_mode_comparison": true,
+  "token_usage_scope": "returned_responses_only; failed_responses_may_omit_usage",
+  "source_sha256": {
+    "evals/investigation_orders/cases.json": "648f8f835e5b72470c26917f02fc4b329cf6ae29cc6da3e477f8b1331917a4ac",
+    "evals/investigation_orders/runner.py": "7fe6753b4d70b349252820ad904b8cc12a5a6221dc4119541a800dda90fa6a60",
+    "src_test/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_test/adapter/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_test/adapter/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_test/adapter/api/auth_router.py": "eab038a11d204b773021220c9eafb0e8c82b95965aa2ffd692be3e22863fa1b6",
+    "src_test/adapter/api/chat_router.py": "f555d1bdea62884690f8a5017386c380b63de7c3794edbcfe42666187fdb9287",
+    "src_test/adapter/api/main.py": "bbac438b364b56715b2264fa51f46967fe765747c3881d960efa6ae341cb03e1",
+    "src_test/adapter/api/player_router.py": "95aea6e52598a7f64002727ed71c209fbb9df59681b754b2f7ca56230f7f6a44",
+    "src_test/adapter/api/retired_routes.py": "51112f2f1558725c6d0427868140c971eefd8d2726aab07410c1836ae40d0c2e",
+    "src_test/adapter/api/runtime_app.py": "1ddc124a112faef7e484f41609959c171fa1d69d82aef37414565260a1464c97",
+    "src_test/adapter/cli/agent_test.py": "952c6b526f34cda70cda24a461f41471021765a82b55af0e883559129b208779",
+    "src_test/adapter/cli/chat.py": "ced98713cbfbb84953895cbd0e87586779bf852d5a52ab1d5772aca787d78b41",
+    "src_test/adapter/cli/runtime_client.py": "9d2bb7270e11ab43a234c8ad1a412464f72ce3969803ed84052e6cb14b314223",
+    "src_test/adapter/cli/runtime_worker.py": "f26fdda0e3569f92751e5b1479ad538cd954be514a7169da589159cddccb730d",
+    "src_test/adapter/client/__init__.py": "1a292af20b799258c340fce2865ffddaca4d64d27770361f313364c165e16ba1",
+    "src_test/adapter/client/feed_client.py": "6a47ac06998da391fc334e0c6bdc8c4601e86e7ca76ce589dbf365f73eb03432",
+    "src_test/adapter/client/feed_journal.py": "26d093eeab33aeaa814b370e58b9c9d710cbbf10d2e6db72b30f0b96452e9443",
+    "src_test/adapter/client/sse.py": "9da94c7d65fe090fd331ce68512e91d59968ffaa4ce18310a9a1edc3a9582b21",
+    "src_test/adapter/runtime_services.py": "308bf201dbeb9d96f6515ad8cf91e2d2c15eb67c40ab809ec46f36a5c2567b09",
+    "src_test/config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_test/config/settings.py": "75f623268f4735ae75ef4562ac4832615457c07d53d45773e78358a0789e7de6",
+    "src_test/domain/__init__.py": "73cfb5f3776eca06b787afad5b6b320876bfb05b343f3e8e70c070feaa46aaec",
+    "src_test/domain/dice/__init__.py": "5e41005ae09bbd52cf9e0a6bfce61de91b350fffd11d73ba098a5aef29ad61fd",
+    "src_test/domain/dice/expr.py": "a712285ffd060483176fed935d57413681bc819ab87d67e23b9fd7bb7c1abc21",
+    "src_test/domain/dice/roll.py": "6507e7aaa70a7c55dabcc098749081e01896bd66430af5ef8403767c494c206c",
+    "src_test/domain/dice/trusted.py": "316d254809074c628de851a500584c34da86c928524afd3dc5722064d611734c",
+    "src_test/domain/game/__init__.py": "30a2685ae69a2e58d89218ad7aa615e1335a6b9b876d66e737a91dbcff923d99",
+    "src_test/domain/game/access.py": "ddde0a3091d7135de4dfb354f22b1d9862dfd03dbd9c106827cd79f95bed641a",
+    "src_test/domain/game/checks.py": "f9f5777edf5e31ad2dc342a5e9a5b5071155fd1a4ef9a92a9528ea75e1ed0f6b",
+    "src_test/domain/game/constraints.py": "f840648ab72b99c0eb136264c00c17e3842f26d4bd6f49160b3d4629d8023991",
+    "src_test/domain/game/context.py": "bbedf462707d9bef531f7f04eb1880994018411ca89a1825a59eb0af637e5667",
+    "src_test/domain/game/contracts.py": "98df425f8bd0b6d15b1bf38df434c23861bbf411d9504a854857634a8e251d47",
+    "src_test/domain/game/director.py": "066f7ec31d266f2a9541527c858d6aad4bfa4fbc58b8d7232bcdacde439628da",
+    "src_test/domain/game/director_actions.py": "eb4f2a1ea32a2ce1e9b8e7bb51d194198c69364e4f69d48f49ebb334e1b6a99c",
+    "src_test/domain/game/dossier.py": "c4861d0f34e86cbec3c5fb6ce11e302cc22002146b51a76782be61adc50b6c19",
+    "src_test/domain/game/entry_view.py": "60e6ab22a30a065c85d74b677a4e79500bdd2493fa4bbf77ffc6477dafa0c8e7",
+    "src_test/domain/game/feed.py": "72e5900c6b620d4708658de55a1d415e1c8d6a78411ced26074a1f1bc18984b6",
+    "src_test/domain/game/gameplay.py": "a2da3874695c60130ad747b7b001ad641aa71358b557f32c00a23f162837a968",
+    "src_test/domain/game/history_view.py": "b7b511dd3618fa4a7912589f4629fb61737789a2fbdebb474ef5ee98e81fe581",
+    "src_test/domain/game/jobs.py": "e65e2853f2a01e67afa591454258423b3a2670eee080fec2ee9ae868ad3a0d09",
+    "src_test/domain/game/memory.py": "ca1b138000dcf983ce9b8e851a3c9f45958ac2238c24a3fbfc7fc5770e5685db",
+    "src_test/domain/game/narration.py": "da73ac3b10e27b7524ce52a84c55b3bd5e488c570fe39e393a6b2cee61f40cb8",
+    "src_test/domain/game/narration_work.py": "c942f6f22d5096087b2b7bc2e517e5491ca21d61408f9c7e7861ec24eeb528e4",
+    "src_test/domain/game/opening.py": "336f9bfde61eb1ff4ad81b5f6fd083f3f88d1d99aa41e96871f17fcb035de455",
+    "src_test/domain/game/presentation.py": "373e3d56e8e8d1785e8632d7a25d07ace891efc9507fe00598d7203775f7ec4c",
+    "src_test/domain/game/review.py": "01eb36496c2158f48ec7c0a6789e72380abae6b515cce555b950c39277572476",
+    "src_test/domain/game/room_state.py": "c409ac12e5258e339bdc7dd756035f248bc31e21dcac38d1b8c5f8e1b0817612",
+    "src_test/domain/game/runtime_budget.py": "3321f5c8cd09c4f1040baec39277f57a39a3e4541397d15f8d5a4e8f1652cc35",
+    "src_test/domain/game/settlement.py": "b8954a46f512b09b9661c23149835ad956ac348ae53ce2acbe8f1d6b2b153965",
+    "src_test/domain/game/storage.py": "56528ba8e1086dbb2d0b2ac347b48bdebc5fcc13561c9e7171f88560dd748358",
+    "src_test/domain/game/summary.py": "dff4df474e7d525f904c0c6ea4703176db73c919f584eed68f10bfa86552e7d9",
+    "src_test/domain/game/turns.py": "9e3c6f376511a77baa88d1c0a556c808f2c4434df51753a6941f58ac665ee9d3",
+    "src_test/domain/models/__init__.py": "681f8e5b048555098a7cdf450f5153e2452055a1a6fa44742d5ee340f5d44645",
+    "src_test/domain/models/player.py": "276e62822924279b59b19adb5360a83d223499acdea95c4ff3c906aa2f4046e0",
+    "src_test/domain/models/scene.py": "45fce9243129f43c62ac31a875c85dfd7c79304be3cc9f350ae82b039a7228f9",
+    "src_test/domain/models/skill.py": "a44db679533b85516c1732757ab2bc558ceb2ae322399bb097e40e0c95d2e9f8",
+    "src_test/domain/scenario/__init__.py": "6f2fc8e4fe4044f94dda4c46c281bc5039aa610ec0df06b97550ef9bbbf9a9d3",
+    "src_test/domain/scenario/models.py": "b5eac2401ced99b21295216c75c1e08464aaed134bdfda4f759ab46223cebb85",
+    "src_test/domain/scenario/preparation.py": "197c26eaa6c515d95fed60d79433e863292a81d0cf9a530afe0da104ecf120bd",
+    "src_test/domain/scenario/releases.py": "01b2149227fb5d07cfd6f4453afd1f86e28571e0e6372766f8177caae29c9b06",
+    "src_test/infrastructure/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_test/infrastructure/content/__init__.py": "1d11ce25745ccb55ce3173131bf342bc62ca9976458ba300059bb005a9db317b",
+    "src_test/infrastructure/content/confirmed_scenario.py": "ce31818b977b525800e2b02830f9ba23a4a26683ed79501b866d6f0433b990a4",
+    "src_test/infrastructure/content/legacy_character_source.py": "7baab4bbdcc3f4c7465293eea99e743e1e1bd96499bcf7e66f14a7c98e5a0636",
+    "src_test/infrastructure/content/preparation_files.py": "8331080f7eeca4094df3d741a173bb0034eb3ff791d411dba9effa6901659242",
+    "src_test/infrastructure/content/scenario_loader.py": "a8b1560e0720cb8ffdd5f135ac766fa241d1f24b4a2430569484580c5bbb9349",
+    "src_test/infrastructure/database/__init__.py": "bbdd817f95658a619901ab68816779a26afbc2dbd26468fc7020393fe9b1cebb",
+    "src_test/infrastructure/database/access_repository.py": "821ad2eab09d2a533c471e99c643dbb2508da5167e183e6248a79c752fc506b7",
+    "src_test/infrastructure/database/check_repository.py": "c5f0e6993ff5569d2ac272a7036325d2dcb1ec15a402c17010905fb2734dab65",
+    "src_test/infrastructure/database/connection.py": "44b146de1e7dc452c82fc63b158e5dec81fd05da2fc34aa9e5ccfa20033dd0b6",
+    "src_test/infrastructure/database/connection_pool.py": "d4a31deef8f181a9ea89451ab9d48e66b1b8f640b311ddf64ddcdd3739a8756a",
+    "src_test/infrastructure/database/job_repository.py": "a149b4de08e6608f13fc9a659a338827353c872ae849ebf2216840a272004aeb",
+    "src_test/infrastructure/database/migrations.py": "b628748e7a80691ea68d329012aac7d6889a54ed84691200307c3ec2d85b0c5f",
+    "src_test/infrastructure/database/namespace.py": "c97745eb399b8111802f09cc1a1bc91f7ecd2030067b1fc56e1292be2b40acba",
+    "src_test/infrastructure/database/preparation_repository.py": "8c56e069465503a92663964c2e1f91fb2c3bd0c1911a3994f7fcd9f04d6f3402",
+    "src_test/infrastructure/database/read_snapshot.py": "e310fbe32fddf01dd1c66144246fbed80db9d249ac6589012b5be2fe02f5e994",
+    "src_test/infrastructure/database/release_repository.py": "0011fced3bf02193c72c7fcd3adbf47d665f606f94c3bec47574cbb439e1edb3",
+    "src_test/infrastructure/database/repository.py": "80cbce419b3ce49e7d51217929d4d7f5eb18dae3c2cf3621d56b38c177bb7ef7",
+    "src_test/infrastructure/database/runtime_connection.py": "b0bd112de1a2232db13d1e9243a00b4b42999d0fcfb21eb1645d976f10b51d83",
+    "src_test/infrastructure/database/runtime_repository.py": "c2447ee3b2684136b879eaee6c2373fa3e576728876487af1c144192bc979961",
+    "src_test/infrastructure/database/turn_repository.py": "40685129a899c8c43a95a54ba5b6cc9f9e157622f961a0c4eb74e7d8b684a2c3",
+    "src_test/infrastructure/database/unit_of_work.py": "731ad3d8f240821c83133fb31cc16c74f62b18562cac70f9707b2bf6225f3c57",
+    "src_test/infrastructure/file/__init__.py": "ae32289b49f104d90f2b469532b5273b80795f6ce24e9d9c2cb6350044b77f11",
+    "src_test/infrastructure/file/txt_loader.py": "fd81dcc268ca55e6dc783c03dd9d311d20af0f33e8d7cb021d461ef59b98ef28",
+    "src_test/infrastructure/llm/__init__.py": "883e3dfccec6d52be1814f45a9a22ea484732bd4daa533eac965ef967329d113",
+    "src_test/infrastructure/llm/director_model.py": "4d7e8f987ced32ecdef21f0b35852e320bc37733cee39ff78eeca52b7c4c1d6a",
+    "src_test/infrastructure/llm/preparation_model.py": "2a77da7412f2b8990d9e802905631b77497ca118a54d5d303de3ed650045def8",
+    "src_test/infrastructure/log/__init__.py": "0fe027af0878141a2f2d6384810ed69fb71ea851f8d8f1371adb8e61ee7c8ca3",
+    "src_test/infrastructure/log/logger.py": "9036b1634c0cd8b5c7e1fa674ddd4d594ae6eef646409090ebca550614d82a7d",
+    "src_test/infrastructure/security/__init__.py": "3b5f071975255d9fa11cbc06610f477688d3d09456a2405dccf8e3cd58f0ba68",
+    "src_test/infrastructure/security/passwords.py": "c5132212720e7e109aaa0b785d91677abc339454cddf06e1fb8cfe9dbf7f5bc0",
+    "src_test/service/__init__.py": "d54f91c1c725a2a8b645aad0ce89061ffdc2a055b5440d293adcd942a29e7254",
+    "src_test/service/agent_service.py": "268a3f58d7b2766757f733a1d4905fdcad3119e3453beccd54ee2a7f387b0d14",
+    "src_test/service/auth_service.py": "e43f480ec54152346b800ee7ce7fbb68b644535953491b53890c49c0518c0b54",
+    "src_test/service/check_service.py": "7110c942f545399b5efe45229a8d304422f253a9c61445028b763c9d2c782c26",
+    "src_test/service/content_service.py": "b8c5fa46894c712793f8e99ac9d8dde41009306af0e276dce3cb7523e4ab9440",
+    "src_test/service/dice_service.py": "af874be5f5f1d91b3a7ce9808b55ec0ead16f55c44d3eac74a35c7a7a12e547c",
+    "src_test/service/dossier_service.py": "f63410a6f0d2d056aededf595fb4eed3c8d59dc3fc3ccbbd2720c47b22534cab",
+    "src_test/service/entry_service.py": "fba45a80440308336446a87d4ee38b58e7253ba10fcef447c425f5e37c581c6f",
+    "src_test/service/feed_service.py": "43c5e1ffec31ce96a755ae9c7dcc988f4106d718e8187d72cf2c1974628a5500",
+    "src_test/service/feed_source.py": "3be3f6747c3a66551f17d95320d47883166bb11821b7cae30176da9396c5f578",
+    "src_test/service/game_service.py": "6b21820ef2854ef6b5aa1be91b6d0f163f94e27f5309cdf13c66d5067fa632f3",
+    "src_test/service/harness/__init__.py": "66f6d7cf3ab0772e37fd4f1bdfbca16e84c3f78497c2d070d5e5690110eeefd8",
+    "src_test/service/harness/context_manager.py": "5ed51da2a909032f03354e09176b20eca81b2e026c138ad4299681b442b24d22",
+    "src_test/service/harness/director_actions.py": "93753e4e524638ced54d06ab79c3ffbc57158aa01f7f1d35a4c9a92a725ec76c",
+    "src_test/service/harness/director_exposure.py": "9a3ab59decb2368329b4f932fe85beb8a472f95f384e19ab65beaf6297973b7f",
+    "src_test/service/harness/director_runner.py": "73534c6a3ee2e309a12ce3c0616d9bcdb80d9dd95d655b47043ae2dff2c7a052",
+    "src_test/service/harness/director_settlement.py": "056b53c1ca91904ceefa0f335f11dd266d06437de9c0d53e9f4cc9f45fd82991",
+    "src_test/service/harness/model_messages.py": "5ffc93d02af6a96fe8663fb323073da9d81b4dc92b13022c5d0200e09fb2b881",
+    "src_test/service/harness/narration_context.py": "87136b1d8cd8e37fb7648382a17f49ffdf12ac3cf651e9fdf61d311e4452e44a",
+    "src_test/service/harness/narration_fidelity.py": "857a21100ecdeb7670e5f144edf47bb7e085107b8cc71819c432ae1d329e4f5a",
+    "src_test/service/harness/narration_runner.py": "f5fe9c97b79bce1aedbb9f34c2b8ee30b14e26858e0d16ad308c2eae310c1f42",
+    "src_test/service/harness/progress_context.py": "38db614d47be8c970b2474aa2dc270cfd5e75842b56aedcdee350cb91bb20429",
+    "src_test/service/harness/review_context.py": "ffdd6512ca24436ce409890d245967b37d6abdfc46a8ed4dfcc61ccd474c6ab8",
+    "src_test/service/harness/reviewed_director.py": "4abf2b7d25d467172a70e49c57e68b9783c0afd83209c64509b99cdf07e334fb",
+    "src_test/service/harness/runtime_budget.py": "d57b09a47a43a369dc0fcd97321177b57888b8ee7c0cc771446372982790aa7c",
+    "src_test/service/harness/runtime_harness.py": "110a65dfa423d78e7758a8cf8c4343a804c0fe9c4fceb1d2ff4dd97d41ea988d",
+    "src_test/service/harness/scenario_navigation.py": "d42750ea3929debfd2c1f9bfc4354e4f8683c04bc426c55532b889e761ee9de9",
+    "src_test/service/harness/semantic_reviewer.py": "5d45fb907e6443aae7d384d22d38e0947c7a924949721877922d86b7cbcca315",
+    "src_test/service/harness/summary_context.py": "ac44d46b94e934a33219e31534072d0ee9af87edc2f41f32a6ca0cc2e782ac43",
+    "src_test/service/harness/summary_memory.py": "250e7a8294862c1720ef807d2cc3a04a457c133ce267416d5075a78178a6def9",
+    "src_test/service/harness/tool_feedback.py": "c200dadec35c626bc93f17d6b742a33a75ec08106b98154d4dd118e4b9d3e29d",
+    "src_test/service/job_service.py": "35878cbc0cd072aaa3c0f35a81b5d21feb39ef2f39d0f959da45cf8d2e0bb5c2",
+    "src_test/service/knowledge_projection.py": "4b62743ff3fe06f1a97de88c283c931a4e204124c966c50d83201a8bdef054c7",
+    "src_test/service/memory_service.py": "756b04fd02c89446403d7e2268a3c3bcce7e36b86b6b67530b162a09ae627ec6",
+    "src_test/service/opening_service.py": "27c8be400213e9800f31074b853f53e344459d068c8a860bf4a7003663a8c11c",
+    "src_test/service/player_service.py": "a42a1020c1af26386cd114f274abb2496d52906655110c29c85e8fd8af5d5df7",
+    "src_test/service/presentation_service.py": "657e85e4a848975d83bd493da98b96417ab4bba7cc74e3e4465d7c14edc70fa5",
+    "src_test/service/room_state_service.py": "2e62956fc04a5331e34732717d7ae4a578f8bd75cf93b136f7b85adf56bbbeb7",
+    "src_test/service/runtime_history.py": "25ed9d1d6990af31e87acf49d3ab3ce17aaac4a55a16e1ff2206216635f01f01",
+    "src_test/service/scenario_service.py": "488514a2a60d3359401b50930d363b56a7fdf8a9e72ed9be4efba6911bff35f1",
+    "src_test/service/scene_service.py": "b7dc11d80cf41985181f5a3295f8502689fbf656d33f53f8221748c0b9adb036",
+    "src_test/service/session_service.py": "ac2236968dd9b6fde32a60e5442072f252dde20aecd1efa7597a95b5b1ca3ef9",
+    "src_test/service/settlement_service.py": "9d408f4aadfc217d278f985c8a33dc0bc9dc4d622cf6bdc642c35a4e00fe0e79",
+    "src_test/service/single_agent_service.py": "b57cec78bba5089f89314005fbfc9965abc49a9182f01305ab3727aad8b50b93",
+    "src_test/service/turn_service.py": "66d6149ffb5fd0608d084b4f32a31fabf815e899d995832154b024837cc82403",
+    "evals/progress_alignment/runner.py": "af6748368470ee21b4c6a62544475b5cbcbf8358ce9a7937c20759edac95105e",
+    "evals/reply_modes/runner.py": "05c3adbcb1fe0c723f044d75cb7c605c90b3b56ddbe3dfdcbb2673a5c11238b4",
+    "evals/vertical_slice/runner.py": "ec2d39064987664a5a1a1284976543bd8287abf4b21a20aa558514a13f6dcbea",
+    "scripts/evaluate_investigation_orders.py": "f6e804fe2648dbd2529a39c1a891c7e9305f4f84c254be6a39336da5e6826cdc",
+    "tests/fakes_runtime.py": "ece48bb303fc07ed23b84a5ea8c9e6478f03ffa54ae56ca55df0c2e7bd7274b3",
+    "tests/memory_fixtures.py": "9520cc7bd83fce3a7ffce841c8d5c4fffa55eb3c11bc1c6d1516c0d9df813a35",
+    "tests/opening_fixtures.py": "6f8517142c270b0386d94738dd132fb72cb736e8bd6f11913fb1839ec0ffae13",
+    "tests/room_state_fixtures.py": "33bf25f7348814aea390a131d80e83678c948f1042490c3c70a11e4d5290cfe7"
+  },
+  "offline_review_source_sha256": {
+    "evals/investigation_orders/review.py": "c5f03fcff6da10db0c746488c89398d86877d766c271423e3c2e602ce0de820f",
+    "tests/test_investigation_orders.py": "7758288e79c6a28520393e4134a14eeffe846150a1a3929a3e015f3a319383dc"
+  },
+  "program_validation": {
+    "targeted_before_collection": {
+      "executed": 57,
+      "seconds": 5.812,
+      "passed": true
+    },
+    "offline_and_orchestration": {
+      "executed": 10,
+      "seconds": 2.558,
+      "passed": true
+    },
+    "default_before_offline_review": {
+      "discovered": 830,
+      "executed": 754,
+      "skipped": 76,
+      "seconds": 57.568,
+      "passed": true
+    }
+  }
+}
