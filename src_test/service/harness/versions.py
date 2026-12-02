@@ -98,3 +98,14 @@ def storage_version_for(director_version):
         if director_version >= floor:
             return storage
     return director_version
+
+
+def savepoint_versions():
+    """Scene profiles compatible with the savepoint storage line.
+
+    A newer prompt version can use existing savepoints on the same storage
+    line. A new storage line needs an explicit migration before cloning.
+    """
+    storage = storage_version_for(SCENE_PACKAGE_FROM)
+    return tuple(version for version in SUPPORTED_DIRECTOR_VERSIONS
+                 if version >= SCENE_PACKAGE_FROM and storage_version_for(version) == storage)

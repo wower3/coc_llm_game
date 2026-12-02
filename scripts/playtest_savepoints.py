@@ -17,10 +17,6 @@ from src_test.service.harness import versions
 STORE = ROOT / ".local/test_results/savepoints"
 STORAGE = ROOT / ".local/test_results/playtest"
 
-# Savepoints live on the v31 storage line, which every version from 31 up
-# shares; the choices follow the version table rather than a frozen pair.
-SAVEPOINT_VERSIONS = tuple(range(31, versions.CURRENT_DIRECTOR_VERSION + 1))
-
 
 def database_factory(args):
     import pymysql
@@ -50,7 +46,7 @@ def parser():
     save.add_argument("--instance", required=True)
     save.add_argument("--id", required=True, dest="savepoint")
     save.add_argument("--label", required=True)
-    save.add_argument("--harness-version", type=int, choices=SAVEPOINT_VERSIONS, required=True,
+    save.add_argument("--harness-version", type=int, choices=versions.savepoint_versions(), required=True,
                       help="Declare the source service version; this does not change the running service.")
     save.add_argument("--thinking-mode", choices=("provider_default", "disabled"), default="provider_default")
     save.add_argument("--budget-multiplier", type=int, choices=(1, 2), default=2)
@@ -64,7 +60,8 @@ def parser():
     clone.add_argument("savepoint", nargs="?", default="default")
     clone.add_argument("--instance", required=True, help="New instance beginning with sp, e.g. spcase01.")
     clone.add_argument("--port", type=int, default=15800)
-    clone.add_argument("--harness-version", type=int, choices=SAVEPOINT_VERSIONS, help="Default: saved reference version.")
+    clone.add_argument("--harness-version", type=int, choices=versions.savepoint_versions(),
+                       default=versions.CURRENT_DIRECTOR_VERSION, help="Default: current Director version.")
     return command
 
 
@@ -87,7 +84,8 @@ def run(args, store=None, factory=None):
         "relaxed_budget": args.relaxed_budget, "director_runtime_knowledge_mounted": args.director_runtime_knowledge,
         "director_memory_mounted": args.director_memory, "director_knowledge_sharing_mounted": args.director_knowledge_sharing,
         "director_investigator_value_tool": True}
-    options = clone_options({"source_instance": config}, instance=args.instance)
+    # Saving describes the source; it must not inherit the new-clone default.
+    options = clone_options({"source_instance": config}, instance=args.instance, harness_version=args.harness_version)
     directory = STORAGE / (args.database + "-" + options["prefix"])
     require(directory.is_dir() and (directory / "turns.sqlite3").is_file(), "source_storage_missing")
     factory = factory or database_factory(args)

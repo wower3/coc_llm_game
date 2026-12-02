@@ -14,6 +14,7 @@ from scripts.savepoint_storage import (DATA_TABLES, MIGRATIONS, SavepointError, 
     clone_bundle, clone_options, clone_savepoint, decode, digest, encode, file_hash, position, read_json, restore_database)
 from src_test.infrastructure.database.namespace import RuntimeNamespace
 from src_test.domain.scenario.session_copy import COPY_KEY
+from src_test.service.harness import versions
 
 
 def snapshot():
@@ -161,11 +162,77 @@ class SavepointTests(unittest.TestCase):
 
     def test_version_selection_changes_test_profile_without_changing_saved_state(self):
         self.capture(); before = (self.store.resolve("SP-test") / "manifest.json").read_bytes()
-        old = clone_options(self.reference, instance="spold")
-        new = clone_options(self.reference, instance="spnew", harness_version=32)
-        self.assertEqual((old["harness_version"], new["harness_version"]), (31, 32))
-        self.assertNotEqual(old["prefix"], new["prefix"])
+        old = clone_options(self.reference, instance="spcase", harness_version=31)
+        new = clone_options(self.reference, instance="spcase")
+        self.assertEqual((old["harness_version"], new["harness_version"]), (31, versions.CURRENT_DIRECTOR_VERSION))
+        self.assertEqual(old["prefix"], new["prefix"])
+        self.assertEqual(self.reference["source_instance"]["director_semantic_version"], 31)
         self.assertEqual((self.store.resolve("SP-test") / "manifest.json").read_bytes(), before)
+
+    def test_savepoint_cli_and_storage_accept_the_same_scene_versions(self):
+        for version in versions.SUPPORTED_DIRECTOR_VERSIONS:
+            if version < versions.SCENE_PACKAGE_FROM:
+                continue
+            with self.subTest(version=version):
+                for args in (["clone", "--instance", "spcase"],
+                             ["save", "--instance", "spcase", "--id", "SP-case", "--label", "test"]):
+                    parsed = cli.parser().parse_args([*args, "--harness-version", str(version)])
+                    options = clone_options(self.reference, instance="spcase", harness_version=parsed.harness_version)
+                    self.assertEqual(options["harness_version"], version)
+                    self.assertEqual(options["prefix"], "coc_pt_pdf_spcase_rd31def2_")
+
+    def test_new_central_version_reaches_cli_defaults_choices_and_storage(self):
+        future = versions.CURRENT_DIRECTOR_VERSION + 1
+        with patch.object(versions, "CURRENT_DIRECTOR_VERSION", future), \
+                patch.object(versions, "SUPPORTED_DIRECTOR_VERSIONS", (*versions.SUPPORTED_DIRECTOR_VERSIONS, future)):
+            parser = cli.parser()
+            for extra in ([], ["--harness-version", str(future)]):
+                args = parser.parse_args(["clone", "--instance", "spcase", *extra])
+                self.assertEqual(args.harness_version, future)
+                self.assertEqual(clone_options(self.reference, instance=args.instance,
+                                              harness_version=args.harness_version)["harness_version"], future)
+
+    def test_save_uses_declared_source_version_instead_of_new_clone_default(self):
+        for version in (31, versions.CURRENT_DIRECTOR_VERSION):
+            with self.subTest(version=version):
+                directory = self.root / "runtime" / "test_db-coc_pt_pdf_source_rd31def2_"
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / "turns.sqlite3").write_bytes(self.trace.read_bytes())
+                args = cli.parser().parse_args(["--database", "test_db", "save", "--instance", "source",
+                    "--id", f"SP-save{version}", "--label", "test", "--harness-version", str(version)])
+                with patch.object(cli, "STORAGE", self.root / "runtime"), \
+                        patch.object(cli, "snapshot_database", return_value=deepcopy(self.data)):
+                    result = cli.run(args, store=self.store, factory=lambda: self.fail("unexpected database connection"))
+                reference = read_json(self.store.resolve(result["saved"]) / "runtime-reference.json")
+                self.assertEqual(reference["source_instance"]["director_semantic_version"], version)
+                self.assertFalse(result["default_changed"])
+
+    def test_default_clone_plan_selects_current_version_and_copies_history_unchanged(self):
+        self.capture()
+        manifest_before = (self.store.resolve("SP-test") / "manifest.json").read_bytes()
+        with patch("scripts.savepoint_storage.restore_database", return_value="owner") as restore:
+            args = cli.parser().parse_args(["--database", "test_db", "clone", "SP-test", "--instance", "spcase"])
+            with patch.object(cli, "STORAGE", self.root / "runtime"):
+                plan = cli.run(args, store=self.store, factory=lambda: self.fail("unexpected database connection"))
+        self.assertEqual(plan["runtime_options"]["harness_version"], versions.CURRENT_DIRECTOR_VERSION)
+        launch = plan["launch_arguments"]
+        self.assertEqual(int(launch[launch.index("--harness-version") + 1]), versions.CURRENT_DIRECTOR_VERSION)
+        self.assertEqual(restore.call_args.args[1], self.data)
+        self.assertEqual(restore.call_args.kwargs["target_prefix"], "coc_pt_pdf_spcase_rd31def2_")
+        self.assertEqual((plan["inherited_model_calls"], plan["new_model_calls"]), (1, 0))
+        self.assertEqual((self.store.resolve("SP-test") / "manifest.json").read_bytes(), manifest_before)
+
+    def test_unsupported_or_new_storage_line_stops_before_creating_clone(self):
+        self.capture()
+        for version in (9, 30, versions.CURRENT_DIRECTOR_VERSION + 1):
+            with self.subTest(version=version), self.assertRaisesRegex(SavepointError, "interactive_clone_requires_scene_profile"):
+                clone_savepoint(self.store, "SP-test", factory=lambda: self.fail("must not connect"),
+                    database="test_db", instance="spcase", storage_root=self.root / "runtime", harness_version=version)
+        with patch.object(versions, "STORAGE_LADDER", ((versions.CURRENT_DIRECTOR_VERSION, 99), *versions.STORAGE_LADDER)):
+            with self.assertRaisesRegex(SavepointError, "interactive_clone_requires_scene_profile"):
+                clone_savepoint(self.store, "SP-test", factory=lambda: self.fail("must not connect"),
+                    database="test_db", instance="spcase", storage_root=self.root / "runtime")
+        self.assertFalse((self.root / "runtime").exists())
 
 
 if __name__ == "__main__":

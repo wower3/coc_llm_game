@@ -1,20 +1,22 @@
 """Read one harness version from the frozen snapshot under ``assembled/``.
 
-The version ladder inside :mod:`director_runner` and :mod:`semantic_reviewer` composes every
-prompt and identity in code.  A snapshot directory holds the same result, frozen to disk by
-``scripts/snapshot_prompts.py``.  Both sources coexist until the ladder is removed, and
-``HARNESS_PROMPT_SOURCE`` decides which one a process reads:
+The historical generators in ``legacy_*_assembly`` produce prompts and identities for
+independent verification and compatibility. Snapshot directories hold those frozen results;
+scene supplements add mounting variants and recovery maps. ``HARNESS_PROMPT_SOURCE`` selects:
 
-    code       (default) compose in code, exactly as before this module existed
-    snapshot   read the frozen directory; composing code is never executed
+    auto       (default) scene versions read frozen data; legacy/unversioned work keeps its adapter
+    code       explicit historical generator / compatibility comparison
+    snapshot   explicitly read the frozen directory, including supported legacy snapshots
 
 Two kinds of digest live in each ``manifest.json`` and they are not interchangeable:
 
 * ``*_sha256`` -- over the file text, recomputable at any time, proves the file was not edited;
-* ``prompt_hash`` / ``tools_hash`` / ``schema_hash`` / ``configuration_hash`` -- the identity the
-  room recorded when it opened.  For v31+ that identity can be recomputed from the files, but
-  older versions chain the previous revision's digest into the next one, so it is only ever
-  read back from the manifest.
+* ``prompt_hash`` / ``tools_hash`` / ``schema_hash`` -- the static composition identity.
+  For v31+ the prompt/tools identities can be recomputed from the files, but older versions
+  chain previous revisions into them and retain the recorded values.
+* ``configuration_hash`` -- the model configuration used by the snapshot-generation fixture.
+  It is historical sample metadata, never the running adapter's configuration identity.
+  Runners use their actual model configuration and verify it separately when resuming work.
 
 Files are read in text mode on purpose: the writer stores LF, and universal-newline reading
 turns a CRLF checkout back into LF, so ``git`` line-ending settings cannot change the digests.
@@ -26,6 +28,7 @@ import hashlib
 import json
 import os
 import sys
+from . import versions
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -45,14 +48,15 @@ class SnapshotMismatch(RuntimeError):
 
 
 def mode():
-    value = (os.environ.get(MODE_ENV) or "code").strip().lower()
-    if value not in ("code", "snapshot"):
-        raise ValueError(f"{MODE_ENV} must be 'code' or 'snapshot', not {value!r}")
+    value = (os.environ.get(MODE_ENV) or "auto").strip().lower()
+    if value not in ("auto", "code", "snapshot"):
+        raise ValueError(f"{MODE_ENV} must be 'auto', 'code' or 'snapshot', not {value!r}")
     return value
 
 
-def using_snapshot():
-    return mode() == "snapshot"
+def using_snapshot(version=None):
+    source = mode()
+    return source == "snapshot" or (source == "auto" and version is not None and version >= versions.SCENE_PACKAGE_FROM)
 
 
 @dataclass(frozen=True)
@@ -236,6 +240,89 @@ def available():
 
 
 @lru_cache(maxsize=None)
+def _scene_variants():
+    path = ROOT / 'variants' / 'index.json'
+    if not path.is_file():
+        raise SnapshotUnavailable('scene mounting variants are missing; generate them with scripts/snapshot_variants.py')
+    table = json.loads(path.read_text(encoding='utf-8'))
+    if table.get('schema') != 'harness-scene-variants-1':
+        raise SnapshotMismatch('unsupported scene mounting variant schema')
+    return table
+
+
+def _variant_binding(version):
+    table = _scene_variants()
+    path = ROOT / f'v{version}' / 'manifest.json'
+    if not path.is_file() or _digest(path.read_text(encoding='utf-8')) != table['source_manifests'].get(str(version)):
+        raise SnapshotMismatch(f'v{version}: scene variants do not match the released manifest')
+    return table
+
+
+@lru_cache(maxsize=1024)
+def _variant_text(key):
+    if not isinstance(key, str) or len(key) != 64 or any(char not in '0123456789abcdef' for char in key):
+        raise SnapshotMismatch('invalid scene variant object reference')
+    path = ROOT / 'variants' / 'objects' / (key + '.json')
+    if not path.is_file():
+        raise SnapshotMismatch(f'missing scene variant object {key}')
+    content = path.read_text(encoding='utf-8')
+    if _digest(content) != key:
+        raise SnapshotMismatch(f'scene variant object {key} has changed')
+    return content
+
+
+def _variant_payload(entry):
+    return {key: (value if key == 'profile' else json.loads(_variant_text(value))) for key, value in entry.items()}
+
+
+def director_variant(version, *, progress, contracts, mounts):
+    table = _variant_binding(version)
+    key = f'{version}:{int(progress)}:{int(contracts)}:' + ''.join(str(int(flag)) for flag in mounts)
+    entry = table['directors'].get(key)
+    if entry is None:
+        raise SnapshotUnavailable(f'v{version}: requested scene mounting combination was not frozen')
+    return _variant_payload(entry)
+
+
+def review_variant(review_version, guidance, snapshot_version):
+    table = _scene_variants()
+    version = snapshot_version
+    if version is None:
+        candidates = [int(v) for v in table['source_manifests'] if snapshot(int(v)).review_version == review_version]
+        if not candidates:
+            raise SnapshotUnavailable(f'no scene variant for reviewer {review_version}')
+        version = max(candidates)
+    _variant_binding(version)
+    entry = table['reviews'].get(f'{review_version}:{int(guidance)}')
+    if entry is None or snapshot(version).review_version != review_version:
+        raise SnapshotUnavailable(f'v{version}: reviewer {review_version} variant was not frozen')
+    return _variant_payload(entry)
+
+
+def scene_options_for_profile(profile, *, prefer_mounts):
+    """Locate a saved scene composition; prefer its unchanged instance mounting flags.
+
+    Some original scene identities did not distinguish the sharing flag. Those records
+    need their original instance options, rather than a guessed new mounting policy.
+    """
+    table = _scene_variants()
+    wanted = {name: getattr(profile, name) for name in ('prompt_hash', 'tools_hash', 'schema_hash')}
+    matches = [(key.split(':'), entry) for key, entry in table['directors'].items() if entry['profile'] == wanted]
+    if len({parts[0] for parts, _ in matches}) != 1:
+        return None
+    same = [(parts, entry) for parts, entry in matches if tuple(char == '1' for char in parts[3]) == prefer_mounts]
+    matches = same or [(parts, entry) for parts, entry in matches if parts[3] == '1110']
+    if not matches:
+        return None
+    # Progress is cleared by scene profiles; prefer the normal runtime construction.
+    parts, _ = max(matches, key=lambda item: (item[0][2] == '1', item[0][1] == '1'))
+    version = int(parts[0])
+    _variant_binding(version)
+    return {'version': version, 'progress': parts[1] == '1', 'contracts': parts[2] == '1',
+            'mounts': tuple(char == '1' for char in parts[3])}
+
+
+@lru_cache(maxsize=None)
 def review(review_version: int, snapshot_version: int | None = None) -> ReviewSnapshot:
     """The reviewer side, either pinned to a directory or looked up by reviewer version.
 
@@ -260,26 +347,32 @@ def review(review_version: int, snapshot_version: int | None = None) -> ReviewSn
 
 
 @lru_cache(maxsize=None)
-def version_for_profile(prompt_hash, tools_hash, schema_hash, configuration_hash):
-    """The frozen version whose recorded identity matches this profile, or None.
+def version_for_profile(prompt_hash, tools_hash, schema_hash, configuration_hash, *, model_configuration_hash):
+    """Resolve static composition only after validating the actual running model configuration.
 
-    Four hashes, not the prompt hash alone: a prompt is often unchanged across versions that only
-    added a tool or a schema, so the prompt hash names a family. Reads each manifest's recorded
-    values instead of loading every snapshot -- this runs on the resume path, and verifying 36
-    versions file by file to answer one question would cost more than the ladder it replaced.
+    The manifest's configuration hash belongs to the generation fixture, not a player's model.
+    The caller supplies both the stored configuration and the current adapter's configuration;
+    a changed configuration is refused before looking at static identities. Prompt/tools/schema
+    jointly locate one version; ambiguous identities are not guessed. The selected snapshot is
+    fully checked when its runner is reconstructed.
     """
-    wanted = (prompt_hash, tools_hash, schema_hash, configuration_hash)
+    if configuration_hash != model_configuration_hash:
+        return None
+    wanted = (prompt_hash, tools_hash, schema_hash)
+    matches = []
     for version in available():
         path = ROOT / f"v{version}" / "manifest.json"
         if not path.is_file():
             continue
         director = json.loads(path.read_text(encoding="utf-8")).get("director", {})
-        if (director.get("prompt_hash"), director.get("tools_hash"), director.get("schema_hash"),
-                director.get("configuration_hash")) == wanted:
-            return version
-    return None
+        if (director.get("prompt_hash"), director.get("tools_hash"), director.get("schema_hash")) == wanted:
+            matches.append(version)
+    return matches[0] if len(matches) == 1 else None
 
 
 def clear_cache():
     snapshot.cache_clear()
+    review.cache_clear()
     version_for_profile.cache_clear()
+    _scene_variants.cache_clear()
+    _variant_text.cache_clear()

@@ -72,7 +72,7 @@ class SceneConditionAgent:
         self.prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v2.md").read_text(encoding="utf-8")
         self.legacy_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent.md").read_text(encoding="utf-8")
         self.path_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v3.md").read_text(encoding="utf-8")
-        if prompt_source.using_snapshot():
+        if prompt_source.using_snapshot(snapshot_version):
             # The three prompts are frozen per director version; the profiles are still derived,
             # because they fold in the reviewer profile of the room actually being played.
             frozen = prompt_source.condition(snapshot_version)

@@ -28,11 +28,14 @@ v35/
 
 ## 运行期怎么读
 
+CHG-287（2026-12-02）已完成当前场景装配收尾：导演/审阅构造器中的逐版拼接已提取到`legacy_director_runner_assembly.py`、`legacy_semantic_reviewer_assembly.py`，供离线生成、显式code对照及旧阶段兼容使用。正常场景运行直接读冻结内容，不再临时把版本停车到0后穿过拼接阶梯；实际执行规则的版本判断仍保留。
+
 `src_test/service/harness/prompt_source.py` 是唯一的读取入口，开关是环境变量：
 
 ```bash
-HARNESS_PROMPT_SOURCE=code       # 默认：按代码装配（改造前的行为，逐字不变）
-HARNESS_PROMPT_SOURCE=snapshot   # 读本目录，装配代码整段跳过
+HARNESS_PROMPT_SOURCE=auto       # 默认：场景版本读快照，旧阶段/未编号工作保留兼容装配
+HARNESS_PROMPT_SOURCE=code       # 显式调用历史生成器，用于对照/兼容
+HARNESS_PROMPT_SOURCE=snapshot   # 显式读快照；旧版本仍须满足原快照边界
 ```
 
 加载时会做三件事，任何一件不成立就拒绝启动，而不是带着可疑内容跑：
@@ -43,13 +46,13 @@ HARNESS_PROMPT_SOURCE=snapshot   # 读本目录，装配代码整段跳过
 | manifest 的 `version` 与请求的版本相同、`schema` 相同 | `SnapshotMismatch` |
 | 请求的版本存在目录 | `SnapshotUnavailable`，报出缺哪个版本 |
 
-三条边界，都是有意的：
+当前补充数据与边界：
 
-1. **非默认挂载组合会被拒绝。** `mount_runtime_knowledge` / `mount_memory` / `mount_knowledge_sharing` 关掉、或 `direct_investigator_value` 打开时，运行期挂的工具和身份都会变，而快照只冻了默认组合。这时会明确要求改用 `code`，而不是拿正确的提示词配错的身份。
+1. **场景版本31—35支持全部16种挂载。** `variants/index.json`及内容寻址对象由原生成器独立产生，绑定原manifest，覆盖progress/contract构造开关和完整兼容映射。当前`--public-room-directory`的0001组合可直接使用；早期显式snapshot仍只支持原标准组合。
 2. **审阅版本单独不足以定位。** 目录按导演版本编号，审阅版本由它派生，所以一个审阅版本会出现在多个目录里（v33、v34 都是 21）。通常他们一致，加载器会断言这一点；v9 是例外——它在审阅版本 6 上多开了工具契约指引，此时必须由调用方传入导演版本，否则报错而不是猜。
-3. **续跑不再预建兄弟，改为按需装一次。** 以前每开一个 Runner 会顺带构造 13 个历史版本的 Runner，只为"万一有旧记录要续"。现在不建了：读到身份不同的记录时，拿四个哈希去 manifest 反查版本（`prompt_source.version_for_profile`），命中就当场装一台该版本的 Runner 继续跑；装出来的那台不再转交（`resume=False`），避免自我递归。历史版本因此仍能续，代价是每次续跑多一次装配（约 20ms），而每回合省掉 13 次。同版本中间态（`pre_*` 那批"装配中途的指纹"）在快照模式下依然空着，这类记录仍会抛 `DirectorConflict`，需要切回 `code` 续。
-4. **v30 及更早已入 `prompt_hash` 的上下文，只认冻结时的那份预算。** `context` 末尾带着摘要上限的数值，执行预算翻倍会让它多一个字符，于是旧版 `prompt_hash` 再也对不上。所以：请求 v31+ 时任何预算都能跑；请求 v30 及更早时必须用 `--budget-multiplier 1`，否则拒绝（启动器默认是当前版 35 + 倍率 2，所以只有显式选旧版时才会撞上这条）。这种情况现在是直接拒绝，不再"逐个跳过兄弟"——没有兄弟可跳，也不会拿错预算去跑。
-5. **`--public-room-directory` 那套挂载组合不认。** 它关掉 runtime knowledge／memory／sharing 并打开调查员价值工具（见第 1 条），属于“只冻了默认组合”的另一面。用 `--room-materials` 不带该开关即可。
+3. **续跑不预建兄弟，按需装一次。** 先核对实际模型/配置，再按静态身份定位版本及挂载，用原限额比较完整profile后累计。场景补充已冻结pre_*与挂载映射；旧阶段仍按原适配器兼容，未知/歧义/配置改变不猜测。旧场景哈希未区分部分共享开关，须承接原实例挂载，不能声称仅凭哈希还原未记录的旗标。
+4. **显式snapshot的v30及更早仍受原上下文预算限制。** auto对旧阶段保留兼容装配，当前场景预算不受这项早期冻结限制。不能通过改上下文后沿用旧hash来绕过检查。
+5. **缺失或篡改场景补充直接拒绝。** 不自动退回code；旧v0—35冻结目录和基线保持不变。公共目录的两个真实中断接续案例已通过，见CHG-287报告。
 
 开关状态由 `tests/test_prompt_source.py` 锁定：两种来源产出的提示词、工具、schema、三侧 profile 必须逐字段相同，否则测试红。
 
@@ -61,7 +64,11 @@ HARNESS_PROMPT_SOURCE=snapshot   # 读本目录，装配代码整段跳过
 |---|---|---|
 | `*.md`、`*.tools.json`、`*.skills.json` | **数据**：当时逐字喂给模型的内容 | 运行期直接读 |
 | `*_sha256` | **完整性**：由上面的文件算出 | 加载时重算并比对，不一致就报错 |
-| `prompt_hash` / `tools_hash` / `schema_hash` / `configuration_hash` | **身份**：当时记下的事实 | 用于比对（续跑、领取、自校验） |
+| `prompt_hash` / `tools_hash` / `schema_hash` | **静态装配身份**：当前版本的内容/结构 | 定位版本，重建后核对完整运行profile |
+| manifest的 `configuration_hash` | **生成样本元信息**：来自冻结夹具 | 保留作历史对照，不注入运行身份、不用于识别实际模型配置 |
+| 运行profile的 `configuration_hash` | **实际配置身份**：来自当前模型适配器 | 与存档严格核对，改变配置不静默接续 |
+
+CHG-283没有改写旧manifest、基线或房间记录。若旧快照模式已保存错误的样本配置身份，不能从该值推断当时的真实参数；修复后拒绝自动重签或按当前配置猜测接续，需要另外核实原配置及恢复依据。code与snapshot两种新装配在同一真实配置下保持相同profile。
 
 身份哈希分两代，这一点必须分清（`manifest.json` 里的 `prompt_hash_tag` 就是分界线）：
 
@@ -83,9 +90,15 @@ python scripts/snapshot_prompts.py --write src_test/service/harness/assembled --
 
 # 校验：逐版与实时装配比对，有不一致就非零退出
 python scripts/snapshot_prompts.py --verify src_test/service/harness/assembled
+
+# 场景挂载/兼容补充；只新增补充数据，不改上述已定版目录
+python scripts/snapshot_variants.py --write src_test/service/harness/assembled/variants
+python scripts/snapshot_variants.py --verify src_test/service/harness/assembled/variants
 ```
 
 重写是确定性的：同一份装配代码连跑两次，产物逐字节相同（不含时间戳、JSON 键已排序、换行固定 LF）。
+
+两个生成器均显式调用独立code生成口径，不拿待核验文件与自己比较。新增运行版本须同时登记离线生成规则、生成对应冻结目录并更新/核验variants；下文手工复制示意不能代替完整运行发布。S4片段归档尚未实施，基础兼容身份及上下文仍使用部分原文件，不按本次构造器清理擅自删除它们。
 
 ## 已定版目录只读
 

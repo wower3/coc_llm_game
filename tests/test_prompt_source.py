@@ -201,7 +201,7 @@ class CompositionEquivalenceTests(SourceSwitchMixin):
     def test_runtime_switches_restored_after_loading(self):
         self.use("snapshot")
         frozen = compose()
-        # Parked during the ladder so its version gates skip, restored before the object is used.
+        # Direct loading preserves the version and behavior flags used by execution.
         self.assertEqual(frozen.director.semantic_version, CURRENT)
         self.assertTrue(frozen.director.tool_contracts_v2)
         self.assertTrue(frozen.director.semantic_view)
@@ -212,10 +212,8 @@ class CompositionEquivalenceTests(SourceSwitchMixin):
         self.assertTrue(ninth.reviewer.contract_guidance)
 
     def test_no_resume_ladder_is_built(self):
-        # History is kept in git, not in live objects: a record written by another composition is
-        # planned again instead of being handed to a sibling Runner built for that version. So
-        # there is nothing version-shaped to construct here, and nothing for a scaled budget to
-        # drop — the one Runner always reports the current identity.
+        # Construction creates one runner. A known historical composition is reconstructed only
+        # when a stored record needs it; scaling the current budget must not prebuild siblings.
         for mode in ("code", "snapshot"):
             self.use(mode)
             runner = compose(budget_multiplier=2, max_revisions=4).director
@@ -225,16 +223,18 @@ class CompositionEquivalenceTests(SourceSwitchMixin):
             self.assertEqual(runner.profile.prompt_hash,
                              baseline()[str(CURRENT)]["director"]["prompt_hash"])
 
-    def test_non_default_mounting_is_refused_by_name(self):
-        self.use("snapshot")
-        with self.assertRaises(prompt_source.SnapshotUnavailable) as caught:
-            assemble_harness(
+    def test_non_default_scene_mounting_matches_the_code_source(self):
+        values=[]
+        for source in ('code','snapshot'):
+            self.use(source)
+            reviewed=assemble_harness(
                 MemoryDatabase().work, settings(),
                 director_model=ScriptedDirectorModel([]), review_model=ScriptedDirectorModel([]),
                 narration_model=ScriptedDirectorModel([]), output_model=ScriptedDirectorModel([]),
                 condition_model=ScriptedDirectorModel([]), director_semantic_version=CURRENT,
-                mount_memory=False)
-        self.assertIn(prompt_source.MODE_ENV, str(caught.exception))
+                mount_memory=False).reviewed_director
+            values.append((reviewed.director.prompt,reviewed.director.tools,reviewed.director.profile))
+        self.assertEqual(*values)
 
 
 if __name__ == "__main__":

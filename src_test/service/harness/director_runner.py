@@ -27,7 +27,7 @@ from src_test.domain.game.turns import TurnConflict
 from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
 from src_test.service.confirmed_rolls import RollExplanation
-from . import prompt_source
+from . import prompt_source, versions
 from .atomic_tools import ATOMIC_PREPARATIONS, BASIC_ATOMIC, RESOURCE_ACTIONS
 from .confirmation_prefix import ConfirmationPrefix, ConfirmationPrefixes, confirmation_signature
 from .context_manager import ContextManager
@@ -95,6 +95,7 @@ class DirectorRunner:
                  mount_knowledge_sharing=True, direct_investigator_value=False, tool_contracts_v2=None,
                  resume=True):
         self.resume = resume
+        self._progress_skill_enabled = enable_progress_skill
         from .runtime_budget import RuntimeBudget
         self.runtime_budget=runtime_budget or RuntimeBudget()
         self.work_factory,self.model=work_factory,model
@@ -155,399 +156,36 @@ class DirectorRunner:
         self.skill_packages = None
         self.scripts = None
         self.confirmation_prefixes = None
-        # A frozen directory already holds the prompt, tools, skills and identity that the ladder
-        # below produces, so under the snapshot source the ladder is not run at all: it is kept
-        # out of reach by parking the version at 0 for its duration and restored past it.
-        if semantic_view and prompt_source.using_snapshot():
+        if semantic_view and prompt_source.using_snapshot(self.semantic_version):
             self._from_snapshot(reuse_confirmation_prefix=reuse_confirmation_prefix,
                                 mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
                                 mount_knowledge_sharing=mount_knowledge_sharing,
                                 direct_investigator_value=direct_investigator_value)
-            self._frozen_version = (self.semantic_version, self.tool_contracts_v2)
-            self.semantic_version = 0
-            self.tool_contracts_v2 = False
-            semantic_view = False
-        if semantic_view:
-            self.pre_view_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "director_semantic.md").read_text(encoding="utf-8")
-            if self.progress_skill is not None:
-                self.prompt += "\n" + PROGRESS_CHECK_PROMPT
-            self.profile = self.profile.model_copy(update={
-                "prompt_hash": digest({"view": "director-semantic-1", "prompt": self.prompt,
-                                       "progress_skill": self.progress_skill}),
-            })
-            if self.semantic_version >= 2:
-                self.previous_semantic_profile = self.profile
-                guidance = Path(__file__).with_name("prompts") / "semantic_input.md"
-                self.prompt += "\n" + guidance.read_text(encoding="utf-8")
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest({"view": "director-semantic-2", "prompt": self.prompt,
-                                           "progress_skill": self.progress_skill}),
-                })
-            if self.semantic_version >= 3:
-                self.pre_actor_profile = self.profile
-                guidance = Path(__file__).with_name("prompts") / "investigator_input.md"
-                self.prompt += "\n" + guidance.read_text(encoding="utf-8")
-                self.tools = scoped_record_tools(self.tools)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest({"view": "director-semantic-3", "prompt": self.prompt,
-                                           "progress_skill": self.progress_skill}),
-                    "tools_hash": digest(self.tools),
-                })
-            if self.semantic_version >= 4:
-                self.pre_compact_profile = self.profile
-                guidance = Path(__file__).with_name("prompts") / "compact_input.md"
-                self.prompt += "\n" + guidance.read_text(encoding="utf-8")
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest({"view": "director-semantic-4", "prompt": self.prompt,
-                                           "progress_skill": self.progress_skill}),
-                })
-            if self.semantic_version >= 5:
-                self.pre_short_profile = self.profile
-                self.prompt = (Path(__file__).with_name("prompts") / "director_short_tools.md").read_text(encoding="utf-8")
-                self.tools = specs(BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest([self.prompt, self.progress_skill, SKILL_GUIDANCE]),
-                    "tools_hash": digest([self.tools, {name: specs(group) for name, group in EXTRA.items()},
-                                          specs(LIMITED_RESOURCE_TOOLS)]),
-                    "schema_hash": digest("compact_propose_turn_terminal"),
-                })
-            if self.semantic_version >= 6:
-                self.pre_material_profile = self.profile
-                guidance = Path(__file__).with_name("prompts") / "material_input.md"
-                self.prompt += "\n" + guidance.read_text(encoding="utf-8")
-                self.tools = specs(MATERIAL_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-material-6", self.prompt, self.progress_skill, SKILL_GUIDANCE]),
-                    "tools_hash": digest([self.tools, {name: specs(group) for name, group in MATERIAL_EXTRA.items()},
-                                          specs(LIMITED_RESOURCE_TOOLS)]),
-                })
-            if self.semantic_version >= 7:
-                self.pre_confirm_profile = self.profile
-                guidance = Path(__file__).with_name("prompts")
-                self.prompt = (guidance / "director_confirmed_rolls.md").read_text(encoding="utf-8")
-                self.prompt += "\n" + (guidance / "material_input.md").read_text(encoding="utf-8")
-                self.tools = specs(CONFIRM_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-confirm-7", self.prompt, self.progress_skill, SKILL_GUIDANCE]),
-                    "tools_hash": digest([self.tools, specs(HIDDEN_TOOL), PublicMagicCheck.model_json_schema(),
-                                          {name: specs(group) for name, group in CONFIRM_EXTRA.items()},
-                                          specs(LIMITED_RESOURCE_TOOLS)]),
-                })
-            if self.semantic_version >= 8:
-                from .director_skills import WORKFLOW_SKILLS
-                self.pre_workflow_profile = self.profile
-                self.prompt += ("\n根据 references.skills 中的触发描述选择本轮所需指引。"
-                                "已有材料足以主持时直接继续。加载后按主持流程判断，调用参数以当次工具声明为准。")
-                self.tools = specs(WORKFLOW_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-workflow-8", self.prompt, WORKFLOW_SKILLS]),
-                    "tools_hash": digest([self.tools, self.pre_workflow_profile.tools_hash]),
-                })
-            if self.semantic_version >= 9:
-                self.pre_packaged_profile = self.profile
-                self.skill_packages = load_skill_packages()
-                self.prompt = self.prompt.replace("critical_progress_check", "critical-progress-check")
-                self.prompt += ("\n用 references.skills 中的名称加载对应 Skill 正文。"
-                                "遇到正文标出的特殊情况时，再读取相关参考资料。")
-                self.tools = specs(PACKAGED_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-packaged-9", self.prompt, self.skill_packages]),
-                    "tools_hash": digest([self.tools, specs(SKILL_REFERENCE), self.pre_packaged_profile.tools_hash]),
-                })
-            if self.semantic_version >= 10:
-                self.pre_atomic_profile = self.profile
-                self.skill_packages = atomic_skill_packages(self.skill_packages)
-                self.prompt += ("\n按本轮任务选择交易、线索分享、场景状态或规则资源的 Skill。"
-                                "属于同一笔已达成交易的付款和交付放在同一提案中。")
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-atomic-10", self.prompt, self.skill_packages]),
-                    "tools_hash": digest([self.pre_atomic_profile.tools_hash,
-                                          {name: specs(group) for name, group in ATOMIC_EXTRA.items()},
-                                          specs(BASIC_ATOMIC)]),
-                })
-            if self.semantic_version >= 11:
-                self.pre_stable_profile = self.profile
-                skill_base_prompt = self.prompt
-                self.skill_packages = load_skill_packages(STABLE_SKILL_ROOT)
-                self.prompt += ("\nSkill 正文提供程序操作的用法。收到 load_skill 的结果后，"
-                                "通过 run_skill_action 调用其中的 available_actions。需要正文链接的资料时，"
-                                "给 load_skill 填 name 和 ref。")
-                self.tools = specs(STABLE_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-stable-11", self.prompt, self.skill_packages]),
-                    "tools_hash": digest([self.pre_stable_profile.tools_hash, self.tools,
-                                          specs({str(expanded): entry for expanded, entry in TIME_ACTIONS.items()})]),
-                })
-            if self.semantic_version >= 12:
-                from .memory_script import MEMORY_SCRIPT
-                from .script_capabilities import ScriptRegistry
-
-                self.pre_script_profile = self.profile
-                self.skill_packages.update(load_skill_packages(SCRIPT_SKILL_ROOT))
-                self.scripts = ScriptRegistry(SCRIPT_SKILL_ROOT, self.skill_packages, (MEMORY_SCRIPT,))
-                self.prompt += ("\nSkill 正文会说明何时需要运行脚本。加载后，通过 run_script 调用 "
-                                "available_scripts 中的名称。检定工具返回真实结果后，直接处理结果。")
-                self.tools = specs({**STABLE_BASE, **SCRIPT_TOOL})
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-script-12", self.prompt, self.skill_packages]),
-                    "tools_hash": digest([self.pre_script_profile.tools_hash, self.tools, self.scripts.manifest()]),
-                })
-                if reuse_confirmation_prefix:
-                    self.confirmation_prefixes = ConfirmationPrefixes()
-            if self.semantic_version >= 13:
-                self.pre_dsh_skill_profile = self.profile
-                self.skill_packages = dsh_skill_packages(self.skill_packages)
-                self.prompt = (skill_base_prompt.replace("load_skill", "skill").replace("references.skills", "<available_skills>")
-                               + "\n按 <available_skills> 的触发描述选择需要的指引。用 skill 传入准确名称，"
-                               "收到 <skill_content> 后按完整指引判断。按需用 read_skill_reference 读取正文链接。"
-                               "需要执行时，使用已提供的常驻工具，或根据指引调用 run_action、run_script。"
-                               "检定工具返回真实结果后，直接处理结果。")
-                self.tools = specs(DSH_SKILL_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-dsh-skill-13", self.prompt, self.skill_packages]),
-                    "tools_hash": digest([self.pre_dsh_skill_profile.tools_hash, self.tools]),
-                })
-            if self.semantic_version >= 14:
-                self.pre_all_skills_profile = self.profile
-                self.prompt += ("\n目录中的主持指引均可按需读取。执行游戏操作或脚本时，以 Skill 回包列出的"
-                                "本房间可用能力为准。")
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-all-skills-14", self.prompt, self.skill_packages]),
-                })
-            if self.semantic_version >= 15:
-                self.pre_separate_prompt_profile = self.profile
-                self.prompt = (Path(__file__).with_name("prompts") / "director_v15.md").read_text(encoding="utf-8").strip()
-                self.tools = specs(SEPARATE_PROMPT_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-separate-prompt-15", self.prompt, SKILL_CATALOG_REMINDER,
-                                           self.skill_packages]),
-                    "tools_hash": digest([self.pre_separate_prompt_profile.tools_hash, self.tools]),
-                })
-            if self.semantic_version >= 16:
-                self.pre_ordered_input_profile = self.profile
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-ordered-input-16", self.profile.prompt_hash]),
-                })
-            if self.semantic_version >= 17:
-                self.pre_semantic_input_profile = self.profile
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-semantic-input-17", self.profile.prompt_hash]),
-                })
-            if self.semantic_version >= 18:
-                self.pre_review_evidence_profile = self.profile
-                self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_review_evidence.md").read_text(
-                    encoding="utf-8").strip()
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-review-evidence-18", self.profile.prompt_hash, self.prompt]),
-                })
-            if self.semantic_version >= 19:
-                self.pre_grouped_proposal_profile = self.profile
-                self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_grouped_proposal.md").read_text(
-                    encoding="utf-8").strip()
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-grouped-proposal-19", self.profile.prompt_hash, self.prompt]),
-                })
-            if self.semantic_version >= 20:
-                self.pre_single_settlement_profile = self.profile
-                self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_settlement.md").read_text(
-                    encoding="utf-8").strip()
-                self.tools = specs(SETTLEMENT_PROMPT_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-settlement-20", self.profile.prompt_hash, self.prompt]),
-                    "tools_hash": digest([self.profile.tools_hash, self.tools]),
-                })
-            if self.semantic_version >= 21:
-                self.pre_shared_settlement_profile = self.profile
-                prompts = Path(__file__).with_name("prompts")
-                for name in ("director_review_evidence.md", "director_grouped_proposal.md", "director_settlement.md"):
-                    self.prompt = self.prompt.replace("\n\n" + (prompts / name).read_text(encoding="utf-8").strip(), "", 1)
-                self.prompt += "\n\n" + (prompts / "director_shared_evidence.md").read_text(encoding="utf-8").strip()
-                self.tools = specs(SHARED_SETTLEMENT_PROMPT_BASE)
-                self.profile = self.profile.model_copy(update={
-                    "prompt_hash": digest(["director-shared-evidence-21", self.profile.prompt_hash, self.prompt]),
-                    "tools_hash": digest([self.profile.tools_hash, self.tools]),
-                })
-        knowledge_unmounted_profile = self.profile.model_copy(update={
-            "tools_hash": digest([self.profile.tools_hash, "director-without-runtime-knowledge-1"]),
-        })
-        self.tool_profiles = {
-            (True, True, True, False): self.profile,
-            (False, True, True, False): knowledge_unmounted_profile,
-        }
-        if self.semantic_version >= 12:
-            if self.semantic_version >= 13:
-                unmounted_prompt = self.prompt.replace("调用 run_action、run_script。", "调用 run_action。", 1)
-            else:
-                unmounted_prompt = self.prompt.replace(
-                    "Skill 正文会说明何时需要运行脚本。加载后，通过 run_script 调用 available_scripts 中的名称。",
-                    "", 1,
-                )
-            for knowledge, profile in ((True, self.profile), (False, knowledge_unmounted_profile)):
-                self.tool_profiles[knowledge, False, True, False] = profile.model_copy(update={
-                    "prompt_hash": digest([profile.prompt_hash, unmounted_prompt]),
-                    "tools_hash": digest([profile.tools_hash, "director-without-memory-skill-and-script-1"]),
-                })
-        if self.semantic_version >= 10:
-            for (knowledge, memory, _, _), profile in tuple(self.tool_profiles.items()):
-                self.tool_profiles[knowledge, memory, False, False] = profile.model_copy(update={
-                    "tools_hash": digest([profile.tools_hash, "director-without-knowledge-sharing-skill-1"]),
-                })
-        if self.semantic_version >= 11:
-            value_tool_specs = specs(INVESTIGATOR_VALUE_TOOL)
-            for (knowledge, memory, sharing, _), profile in tuple(self.tool_profiles.items()):
-                self.tool_profiles[knowledge, memory, sharing, True] = profile.model_copy(update={
-                    "tools_hash": digest([profile.tools_hash, "director-investigator-value-tool-1", value_tool_specs]),
-                })
-        self.mount_runtime_knowledge, self.mount_memory = mount_runtime_knowledge, mount_memory
-        self.mount_knowledge_sharing = mount_knowledge_sharing or self.semantic_version < 10
-        self.direct_investigator_value = direct_investigator_value and self.semantic_version >= 11
-        mounts = (mount_runtime_knowledge, mount_memory, self.mount_knowledge_sharing, self.direct_investigator_value)
-        self.profile = self.tool_profiles[mounts]
-        self.brief_tool_profiles = {}
-        self.short_reference_profiles = {}
-        self.paced_profiles = {}
-        self.required_check_profiles = {}
-        self.agent_push_profiles = {}
-        if self.semantic_version >= 22:
-            brief_file = ("director_finished_scene.md" if self.semantic_version >= 28 else
-                          "director_named_settlement.md" if self.semantic_version >= 27 else "director_brief_settlement.md")
-            brief_prompt = (prompts / brief_file).read_text(encoding="utf-8").strip()
-            self.prompt = self.prompt.replace((prompts / "director_shared_evidence.md").read_text(encoding="utf-8").strip(),
-                                              brief_prompt, 1)
-            brief_specs = specs(MARKDOWN_FINISHED_SCENE_TOOL if self.semantic_version >= 32 else
-                                FINISHED_SCENE_TOOL if self.semantic_version >= 28 else
-                                NAMED_SETTLEMENT_TOOL if self.semantic_version >= 27 else BRIEF_SETTLEMENT_TOOL)
-            self.brief_tool_profiles = {flags: profile.model_copy(update={
-                "prompt_hash": digest([profile.prompt_hash, self.prompt]),
-                "tools_hash": digest([profile.tools_hash, brief_specs]),
-            }) for flags, profile in self.tool_profiles.items()}
-            self.profile = self.brief_tool_profiles[mounts]
-        if self.semantic_version >= 23:
-            self.short_reference_profiles = {flags: profile.model_copy(update={
-                "prompt_hash": digest([profile.prompt_hash, "director-event-references-12-23"]),
-            }) for flags, profile in self.brief_tool_profiles.items()}
-            self.profile = self.short_reference_profiles[mounts]
-        if self.semantic_version >= 24:
-            self.prompt += "\n\n" + (prompts / "director_pacing.md").read_text(encoding="utf-8").strip()
-            self.paced_profiles = {flags: profile.model_copy(update={
-                "prompt_hash": digest([profile.prompt_hash, self.prompt, "director-pacing-24"]),
-                "tools_hash": digest([profile.tools_hash, specs(EXPLAINED_CHECK_TOOL)]),
-            }) for flags, profile in self.short_reference_profiles.items()}
-            self.profile = self.paced_profiles[mounts]
-        if self.semantic_version >= 25:
-            self.prompt += "\n\n" + (prompts / "director_required_checks.md").read_text(encoding="utf-8").strip()
-            self.required_check_profiles = {flags: profile.model_copy(update={
-                "prompt_hash": digest([profile.prompt_hash, self.prompt, "director-required-checks-25"]),
-                "tools_hash": digest([profile.tools_hash, specs(REQUIRED_CHECK_TOOL)]),
-            }) for flags, profile in self.paced_profiles.items()}
-            self.profile = self.required_check_profiles[mounts]
-        if self.semantic_version >= 26:
-            self.prompt = self.prompt.replace(
-                (prompts / "director_pacing.md").read_text(encoding="utf-8").strip(),
-                (prompts / "director_pacing_v26.md").read_text(encoding="utf-8").strip(), 1)
-            self.agent_push_profiles = {flags: profile.model_copy(update={
-                "prompt_hash": digest([profile.prompt_hash, self.prompt, "director-agent-push-26"]),
-                "tools_hash": digest([profile.tools_hash, specs(AGENT_CHECK_TOOL)]),
-            }) for flags, profile in self.required_check_profiles.items()}
-            self.profile = self.agent_push_profiles[mounts]
-        if self.semantic_version >= 30:
-            guidance = (prompts / "director_history_and_scenes.md").read_text(encoding="utf-8").strip()
-            self.prompt = self.prompt.replace("## 检定与披露", guidance + "\n\n## 检定与披露", 1)
-            self.profile = self.profile.model_copy(update={
-                "prompt_hash": digest([self.profile.prompt_hash, self.prompt, "director-history-and-scenes-30"]),
-            })
-        excluded = set()
-        if not mount_runtime_knowledge:
-            excluded.add("runtime_knowledge")
-        if not mount_memory:
-            if self.semantic_version < 22:
-                self.prompt = unmounted_prompt
-            excluded.add("run_script")
-        self.tools = tuple(tool for tool in self.tools if tool["name"] not in excluded)
-        if self.direct_investigator_value:
-            self.tools += value_tool_specs
-        if self.semantic_version >= 22:
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "propose_turn") + brief_specs
-        if self.semantic_version >= 24:
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "check") + specs(EXPLAINED_CHECK_TOOL)
-        if self.semantic_version >= 25:
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "check") + specs(REQUIRED_CHECK_TOOL)
-        if self.semantic_version >= 26:
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "check") + specs(AGENT_CHECK_TOOL)
-        if self.tool_contracts_v2:
-            from .tool_contracts import CHECK, REQUEST_CHECK, ROOM_FIND, action_declarations, declarations, skill_text
-            prompts = Path(__file__).with_name("prompts")
-            if self.semantic_version >= 28:
-                self.skill_packages = {key: {**package, "instructions": skill_text(package["instructions"]),
-                    "references": {ref: skill_text(body) for ref, body in package["references"].items()}}
-                    for key, package in self.skill_packages.items()}
-            guide = "director_tool_contracts.md" if self.semantic_version >= 28 else "director_tool_reads.md"
-            self.prompt += "\n\n" + (prompts / guide).read_text(encoding="utf-8").strip()
-            entries = declarations(SEPARATE_PROMPT_BASE if self.semantic_version >= 15 else PACKAGED_BASE,
-                                   history_references=self.semantic_version >= 30)
-            if self.semantic_version >= 28:
-                entries["propose_turn"] = (MARKDOWN_FINISHED_SCENE_TOOL if self.semantic_version >= 32 else
-                                           FINISHED_SCENE_TOOL)["propose_turn"]
-            entries["check"] = CHECK if self.semantic_version >= 26 else REQUEST_CHECK
-            if self.direct_investigator_value:
-                entries.update(declarations(INVESTIGATOR_VALUE_TOOL))
-            entries = {name: entry for name, entry in entries.items() if name not in excluded}
-            self.tools = specs(entries)
-            self.profile = self.profile.model_copy(update={
-                "prompt_hash": digest([self.profile.prompt_hash, self.prompt, self.skill_packages, "tool-contracts-29"]),
-                "tools_hash": digest([self.profile.tools_hash, self.tools, specs({"find_scenario": ROOM_FIND}),
-                    {name: specs(action_declarations(group)) for name, group in
-                        (ATOMIC_EXTRA if self.semantic_version >= 10 else CONFIRM_EXTRA).items()},
-                    specs(action_declarations(BASIC_ATOMIC)), specs(action_declarations(LIMITED_RESOURCE_TOOLS)),
-                    "skill-parameter-schemas-and-argument-paths-2"]),
-            })
-        if self.semantic_version >= 31:
-            from .tool_contracts import SCENE_FIND
-            self.progress_skill = None
-            self.skill_packages = {key:package for key,package in self.skill_packages.items()
-                if "prepare_progress" not in package.get("operations",{}) and key not in ("critical_progress_check","critical-progress-check")}
-            self.prompt = "\n\n".join((prompts/name).read_text(encoding="utf-8").strip() for name in (
-                "director_scene.md","director_scene_history.md","director_finished_scene.md","director_scene_pacing.md",
-                "director_tool_contracts.md"))
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "find_scenario") + specs({"find_scenario":SCENE_FIND})
-            self.profile = self.profile.model_copy(update={"prompt_hash":digest([self.prompt,self.skill_packages,"scene-director-31"]),
-                "schema_hash":digest(SceneDirectorDraft.model_json_schema()),"tools_hash":digest([self.tools,self.skill_packages])})
-        if self.semantic_version >= 33:
-            route_base_prompt = self.prompt
-            self.prompt += "\n\n" + (prompts / "director_scene_routes.md").read_text(encoding="utf-8").strip()
-            self.tools = tuple(tool for tool in self.tools if tool["name"] != "propose_turn") + specs(ROUTED_SCENE_TOOLS)
-            self.profile = self.profile.model_copy(update={"prompt_hash": digest([self.prompt, self.skill_packages, "scene-director-routes-33"]),
-                "tools_hash": digest([self.tools, self.skill_packages])})
-        if self.semantic_version >= 34:
-            self.prompt = route_base_prompt + "\n\n" + (prompts / "director_visited_scene_routes.md").read_text(encoding="utf-8").strip()
-            self.profile = self.profile.model_copy(update={"prompt_hash": digest([
-                self.prompt, self.skill_packages, "scene-director-visited-routes-34"])})
-        if self.semantic_version >= 35:
-            self.prompt = route_base_prompt + "\n\n" + (prompts / "director_scene_routes_user.md").read_text(encoding="utf-8").strip()
-            self.profile = self.profile.model_copy(update={"prompt_hash": digest([
-                self.prompt, self.skill_packages, "scene-director-user-routes-35"])})
-        if getattr(self, "_frozen_version", None) is not None:
-            self.semantic_version, self.tool_contracts_v2 = self._frozen_version
-            del self._frozen_version
-        self.ttl_seconds=max(300,math.ceil(model.timeout_seconds)+60)
-        if self.ttl_seconds>3600:raise ValueError("Director timeout leaves no bounded lease margin")
-        # No resume ladder. Recognising a record by a profile other than this one used to mean
-        # keeping one Runner alive per historical version here; history is kept in git instead,
-        # so a record written by another composition is planned again rather than resumed.
+            self.ttl_seconds=max(300,math.ceil(model.timeout_seconds)+60)
+            if self.ttl_seconds>3600:raise ValueError("Director timeout leaves no bounded lease margin")
+            return
+        from .legacy_director_runner_assembly import initialize_director
+        initialize_director(self, work_factory, model, contexts=contexts, limits=limits, actions=actions,
+            runtime_budget=runtime_budget, enable_progress_skill=enable_progress_skill,
+            semantic_view=semantic_view, semantic_version=semantic_version, protect_actor_data=protect_actor_data,
+            reuse_confirmation_prefix=reuse_confirmation_prefix, mount_runtime_knowledge=mount_runtime_knowledge,
+            mount_memory=mount_memory, mount_knowledge_sharing=mount_knowledge_sharing,
+            direct_investigator_value=direct_investigator_value, tool_contracts_v2=tool_contracts_v2, resume=resume)
+        # Historical compositions are restored on demand, never prebuilt on every turn.
 
     def _from_snapshot(self, *, reuse_confirmation_prefix, mount_runtime_knowledge, mount_memory,
                        mount_knowledge_sharing, direct_investigator_value):
         """Take prompt, tools, skills and identity from the frozen directory for this version.
 
-        What the ladder also *mounts* cannot be read off a text file, so those flags are decided
-        here from the same version number. Only the default mounting was frozen: accepting another
-        combination would pair correct prompt text with the wrong identity, which is worse than
-        refusing, so a non-default request is sent back to the code source by name.
+        Scene supplements carry mounting variants and intermediate identity maps.
+        Earlier explicit snapshots retain their canonical mounting restriction;
+        missing scene data never falls back to the historical generator.
         """
+        if self.semantic_version >= versions.SCENE_PACKAGE_FROM:
+            self.pre_view_profile = self.profile
         sharing = mount_knowledge_sharing or self.semantic_version < 10
         investigator = direct_investigator_value and self.semantic_version >= 11
-        if not (mount_runtime_knowledge and mount_memory and sharing) or investigator:
+        if self.semantic_version < versions.SCENE_PACKAGE_FROM and (not (mount_runtime_knowledge and mount_memory and sharing) or investigator):
             raise prompt_source.SnapshotUnavailable(
                 "快照只冻结了默认挂载组合（runtime knowledge、memory、knowledge sharing 全开，"
                 f" investigator value 关闭）；本次请求不同，请把 {prompt_source.MODE_ENV} 设为 code")
@@ -572,19 +210,36 @@ class DirectorRunner:
                     f"v{self.semantic_version} 的 prompt_hash 含上下文，而上下文随执行预算变化；"
                     f"当前上下文与快照不一致，请把 {prompt_source.MODE_ENV} 设为 code")
         self.profile = DirectorProfile(
-            model=self.model.model, configuration_hash=frozen.configuration_hash,
+            model=self.model.model, configuration_hash=self.model.configuration_hash,
             prompt_hash=frozen.identity["prompt_hash"], tools_hash=frozen.identity["tools_hash"],
             schema_hash=frozen.schema_hash, limits=self.limits)
-        # These maps exist so work stored under a same-version intermediate profile can still be
-        # resumed. A snapshot has no intermediate states, so they stay empty; `pre_*` stay None.
+        # Scene supplements preserve the old intermediate identities and mounting maps;
+        # canonical legacy snapshots retain their original narrower compatibility scope.
         self.tool_profiles = {}
         self.brief_tool_profiles = {}
         self.short_reference_profiles = {}
         self.paced_profiles = {}
         self.required_check_profiles = {}
         self.agent_push_profiles = {}
+        self.mount_runtime_knowledge = mount_runtime_knowledge
+        self.mount_memory = mount_memory
         self.mount_knowledge_sharing = sharing
         self.direct_investigator_value = investigator
+        if self.semantic_version >= versions.SCENE_PACKAGE_FROM:
+            variant = prompt_source.director_variant(self.semantic_version,
+                progress=self._progress_skill_enabled, contracts=self.tool_contracts_v2,
+                mounts=(mount_runtime_knowledge, mount_memory, sharing, investigator))
+            self.prompt, self.tools, self.skill_packages = variant['prompt'], tuple(variant['tools']), variant['skills']
+            expected = {'prompt_hash': digest([self.prompt, self.skill_packages, frozen.prompt_hash_tag]),
+                        'tools_hash': digest([self.tools, self.skill_packages]), 'schema_hash': frozen.schema_hash}
+            if variant['profile'] != expected:
+                raise prompt_source.SnapshotMismatch('scene variant identity differs from frozen content')
+            self.profile = self.profile.model_copy(update=variant['profile'])
+            for name, profile in variant['profiles'].items():
+                if name not in ('previous_profile', 'pre_view_profile'):
+                    setattr(self, name, self.profile.model_copy(update=profile))
+            for name, entries in variant['maps'].items():
+                setattr(self, name, {tuple(flags): self.profile.model_copy(update=profile) for flags, profile in entries})
         if self.semantic_version >= 12:
             from .memory_script import MEMORY_SCRIPT
             from .script_capabilities import ScriptRegistry
@@ -657,35 +312,65 @@ class DirectorRunner:
             return agent_push_mounts, 26
         return None, version
 
+    def _version_for_profile(self, profile):
+        if profile.model != self.model.model:
+            return None
+        version = prompt_source.version_for_profile(
+            profile.prompt_hash, profile.tools_hash, profile.schema_hash, profile.configuration_hash,
+            model_configuration_hash=self.model.configuration_hash)
+        if version is None and profile.configuration_hash == self.model.configuration_hash:
+            options = self._scene_options_for_profile(profile)
+            return options['version'] if options else None
+        return version
+
+    def _scene_options_for_profile(self, profile):
+        if (profile.model, profile.configuration_hash) != (self.model.model, self.model.configuration_hash):
+            return None
+        # Legacy-only temporary snapshot roots may not have a scene supplement.
+        if not (prompt_source.ROOT / 'variants' / 'index.json').is_file():
+            return None
+        return prompt_source.scene_options_for_profile(profile, prefer_mounts=(
+            self.mount_runtime_knowledge, self.mount_memory, self.mount_knowledge_sharing, self.direct_investigator_value))
+
     def _resume_runner(self, profile):
-        """The one Runner able to continue work recorded under another composition, or None.
+        """Build the one Runner able to continue the stored composition.
 
         Nothing is built ahead of time any more: keeping a sibling Runner per version cost one
         construction per version on every turn. The record is matched here instead, once, and a
         single Runner is built for it — from the same-version mounting maps, or, for a version
-        whose identity is frozen, from the version its prompt hash names.
+        whose static identity is frozen, after checking the actual model configuration.
         """
+        if (profile.model, profile.configuration_hash) != (self.model.model, self.model.configuration_hash):
+            raise DirectorConflict("stored Director work has another input or profile")
         compatible = self._profile_at_configured_revision_limit(profile)
-        # The whole identity, not the prompt hash: a prompt often survives several versions that
-        # only added a tool, so the prompt hash names a family. It also beats the mounting maps,
-        # which match against a profile whose revision limit has been raised and can land on a
-        # neighbouring version.
-        exact = prompt_source.version_for_profile(profile.prompt_hash, profile.tools_hash,
-                                                  profile.schema_hash, profile.configuration_hash)
+        # Static identity beats intermediate maps whose normalized limits can match a neighbour.
+        # The snapshot's fixture configuration never participates in identifying a real record.
+        exact = self._version_for_profile(profile)
         mounts, mapped_version = self._mounts_for(compatible)
-        previous_version = exact or mapped_version
-        flags = None if exact else mounts
+        previous_version = exact if exact is not None else mapped_version
+        flags = None if exact is not None else mounts
         knowledge, memory, sharing, direct_value = flags if flags is not None else (True, True, True, False)
+        if exact is not None:
+            # v35 clears progress_skill, so its current state cannot describe an older runner.
+            progress_enabled = prompt_source.snapshot(exact).director.progress_skill is not None
+            contracts = versions.tool_contracts_v2_for(exact)
+            options = self._scene_options_for_profile(profile)
+            if options:
+                knowledge, memory, sharing, direct_value = options['mounts']
+                progress_enabled, contracts = options['progress'], options['contracts']
+        else:
+            progress_enabled = self._progress_skill_enabled and (
+                compatible in (self.profile, self.pre_view_profile) or bool(previous_version))
+            contracts = None  # Preserve the original intermediate/pre-contract reconstruction.
         return DirectorRunner(self.work_factory, self.model, contexts=self.contexts,
                               limits=profile.limits, actions=self.actions, runtime_budget=self.runtime_budget,
-                              enable_progress_skill=self.progress_skill is not None and (
-                                  compatible in (self.profile, self.pre_view_profile) or bool(previous_version)),
+                              enable_progress_skill=progress_enabled,
                               semantic_view=bool(previous_version), semantic_version=previous_version,
                               protect_actor_data=self.protect_actor_data,
                               reuse_confirmation_prefix=self.confirmation_prefixes is not None,
                               mount_runtime_knowledge=knowledge, mount_memory=memory,
                               mount_knowledge_sharing=sharing, direct_investigator_value=direct_value,
-                              resume=False)
+                              tool_contracts_v2=contracts, resume=False)
 
     def _start(self,execution,frame,exposure,retry_failed):
         with self.work_factory() as work:
@@ -697,9 +382,8 @@ class DirectorRunner:
                         turn.session_id,turn.turn_id,turn.character_id,frame.binding.state_version,frame.binding.bundle_hash):
                     raise DirectorConflict("stored Director work has another input or profile")
                 if record.profile != self.profile:
-                    # Continued only when a Runner can be rebuilt for the stored composition: the
-                    # same-version mounting variants keep their maps, and a frozen version is found
-                    # by the prompt hash it recorded. Anything else is planned again, not resumed.
+                    # Only a known intermediate or an identified static composition can continue.
+                    # The rebuilt runner checks the complete stored profile before calling a model.
                     compatible = self._profile_at_configured_revision_limit(record.profile)
                     if compatible in (*self.tool_profiles.values(), *self.brief_tool_profiles.values(),
                                       *self.short_reference_profiles.values(), *self.agent_push_profiles.values(),
@@ -713,9 +397,7 @@ class DirectorRunner:
                                       self.pre_separate_prompt_profile, self.pre_ordered_input_profile,
                                       self.pre_semantic_input_profile, self.pre_review_evidence_profile,
                                       self.pre_grouped_proposal_profile, self.pre_single_settlement_profile,
-                                      self.pre_shared_settlement_profile) or prompt_source.version_for_profile(
-                                          record.profile.prompt_hash, record.profile.tools_hash,
-                                          record.profile.schema_hash, record.profile.configuration_hash) is not None:
+                                      self.pre_shared_settlement_profile) or self._version_for_profile(record.profile) is not None:
                         return record
                     raise DirectorConflict("stored Director work has another input or profile")
                 if record.status=="draft_ready" or record.status=="exhausted" or record.status=="failed" and not retry_failed:

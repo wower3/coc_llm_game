@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import sys
+from unittest.mock import patch
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO not in sys.path:
@@ -135,11 +136,13 @@ def probe(version):
     settings = Settings(director=model_settings, summary=model_settings,
                         database=DatabaseSettings("", 3306, "", "", ""), max_model_calls=48, max_revisions=16)
     database = MemoryDatabase()
-    harness = assemble_harness(
-        database.work, settings,
-        director_model=ScriptedDirectorModel([]), review_model=ScriptedDirectorModel([]),
-        narration_model=ScriptedDirectorModel([]), output_model=ScriptedDirectorModel([]),
-        condition_model=ScriptedDirectorModel([]), director_semantic_version=version)
+    # Compare against the independent generator, never against the files being verified.
+    with patch.dict(os.environ, {"HARNESS_PROMPT_SOURCE": "code"}):
+        harness = assemble_harness(
+            database.work, settings,
+            director_model=ScriptedDirectorModel([]), review_model=ScriptedDirectorModel([]),
+            narration_model=ScriptedDirectorModel([]), output_model=ScriptedDirectorModel([]),
+            condition_model=ScriptedDirectorModel([]), director_semantic_version=version)
     reviewed = harness.reviewed_director
     director, reviewer, condition = reviewed.director, reviewed.reviewer, reviewed.condition_agent
     narrator = harness.narrator
