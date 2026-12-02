@@ -3,7 +3,7 @@
   "basis": "用户PDF清理版；仅测试态连接，进入条件由Agent与审阅判断。未改拆解、发布或人工确认。",
   "topology": {
     "schema_version": "scene-connections-1",
-    "bundle_hash": "513b20e9d4ee655cc714fe461d855304599246f5886c491cb2c8e04b15a45b6b",
+    "bundle_hash": "ae455e1900856cbd26285f511b015840ad9e78243e8d2a8a702957d56321f6b0",
     "connections": [
       {
         "origin": "location_house",

@@ -134,7 +134,8 @@ class ReplyToolDescriptionTests(unittest.TestCase):
 
     def test_formal_scene_dispatch_uses_new_description(self):
         execution = self.start()
-        harness, model, _ = self.harness([self.candidate()], version=None)
+        # 老版本（<31）由 scene_factory 拔到当前版；默认版本已是 35，这里要显式钉住旧版才走得到那条路。
+        harness, model, _ = self.harness([self.candidate()], version=30)
         harness.director(execution, None)
         self.assertEqual(harness._scene_director.director.semantic_version, 35)
         self.assertIn("Markdown", self.reply_schema(model.tool_requests[0])["description"])

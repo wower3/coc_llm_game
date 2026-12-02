@@ -10,7 +10,10 @@ from typing import Annotated
 from pydantic import Field
 
 from scripts.review_pdf_room_materials import VERSION as ROOM_MATERIAL_VERSION, assemble as assemble_room_materials
-from src_test.domain.scenario.models import ScenarioPackage
+from src_test.domain.scenario.material_text import (
+    MATERIAL_DOCUMENT_ID, MATERIAL_KIND, apply_replacement, build_excerpts, check_materials, read_source,
+)
+from src_test.domain.scenario.models import ScenarioPackage, SourceDocument
 from src_test.domain.scenario.releases import (
     PDFRoomTrialBundle, PDFTrialBundle, SceneTrialBundle, ReleasedSource, ScenarioConflict, ScenarioRelease, TrialMaterial, TrialScene,
 )
@@ -20,6 +23,7 @@ from src_test.service.scenario_service import ScenarioService
 
 PDF_VERSION = "0.2.6-pdf-clean-draft.1"
 PDF_DRAFT = Path("scenarios/drafts/kimball_missing_books") / PDF_VERSION / "decomposition.json"
+MATERIAL_TEXT_PATH = Path("scenarios/materials/kimball_missing_books/ending.md")
 TRIAL_NAMESPACE = "coc_pt_pdf_"
 
 
@@ -137,7 +141,20 @@ def load_pdf_trial(root, source_dir):
             file_sha256=transcript_sha, text_sha256=sha256(text.encode()).hexdigest()),))
 
 
-def load_room_trial(root, source_dir, *, public_room_directory=False):
+def read_material_text(root, path=MATERIAL_TEXT_PATH):
+    """Optional summarised materials; a missing file leaves every material quoted from the transcript."""
+    root, path = Path(root), Path(path)
+    resolved = path if path.is_absolute() else root / path
+    if not resolved.exists():
+        return None, None
+    try:
+        relative = resolved.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        raise ValueError("material text file must live inside the repository") from None
+    return relative, read_source(resolved.read_bytes())
+
+
+def load_room_trial(root, source_dir, *, public_room_directory=False, material_text_path=MATERIAL_TEXT_PATH):
     base = load_pdf_trial(root, source_dir)
     path = root / PDF_DRAFT.parent.parent / ROOM_MATERIAL_VERSION / "materials.json"
     raw = path.read_bytes()
@@ -155,12 +172,27 @@ def load_room_trial(root, source_dir, *, public_room_directory=False):
         materials[key] = TrialMaterial(title=material["title"], description=material["description"], refs=refs,
                                        map_text=material.get("map", {}).get("text"))
 
+    definition = base.definition.model_dump(mode="json")
+    sources = base.sources
+    relative, summary = read_material_text(root, material_text_path)
+    if summary is not None:
+        # A summarised material replaces the quoted body as the material's text; the
+        # quoted excerpts stay in the release beside it as the verbatim layer.
+        extra, refs_by_material = build_excerpts(
+            summary.sections, titles={key: value["title"] for key, value in draft["materials"].items()})
+        check_materials(refs_by_material, draft["materials"])
+        document = SourceDocument(id=MATERIAL_DOCUMENT_ID, kind=MATERIAL_KIND, path=relative)
+        excerpts.extend(extra)
+        apply_replacement(materials, refs_by_material)
+        definition["sources"].append(document.model_dump(mode="json"))
+        sources = (*base.sources, ReleasedSource(document=document, text=summary.text,
+            file_sha256=summary.file_sha256, text_sha256=summary.text_sha256))
+
     def refs(keys):
         return tuple(dict.fromkeys(ref for key in keys for ref in materials[key].refs))
 
     scenes = {key: TrialScene(first_refs=refs(room["first"]), guidance=room["title"])
               for key, room in draft["rooms"].items()}
-    definition = base.definition.model_dump(mode="json")
     old_materials = json.loads((root / PDF_DRAFT).read_text(encoding="utf-8"))["materials"]
     ref_updates = {}
     for material in old_materials:
@@ -184,6 +216,6 @@ def load_room_trial(root, source_dir, *, public_room_directory=False):
         directions = next(item for item in catalog["shared_materials"] if item["id"] == "free_directions")
         public_rooms[directions["phase_id"]] = tuple(item["location_id"] for item in directions["directions"])
     return PDFRoomTrialBundle(pdf_sha256=base.pdf_sha256, decomposition_sha256=sha256(raw).hexdigest(),
-        definition=ScenarioPackage.model_validate(definition), sources=base.sources, scenes=scenes, materials=materials,
+        definition=ScenarioPackage.model_validate(definition), sources=sources, scenes=scenes, materials=materials,
         room_directory={key: room["directory"] for key, room in draft["rooms"].items()},
         phase_directory={key: phase["directory"] for key, phase in draft["phases"].items()}, public_rooms=public_rooms)

@@ -1,0 +1,2137 @@
+[
+  {
+    "description": "分页浏览本版本的资料目录；目录不是历史。",
+    "name": "scenario_index",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_id": {
+          "default": "",
+          "maxLength": 96,
+          "title": "After Id",
+          "type": "string"
+        },
+        "collection": {
+          "enum": [
+            "sources",
+            "phases",
+            "events",
+            "entities",
+            "excerpts",
+            "constraints"
+          ],
+          "title": "Collection",
+          "type": "string"
+        },
+        "kind": {
+          "const": "scenario_index",
+          "default": "scenario_index",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "collection"
+      ],
+      "title": "ScenarioIndexQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "按 ID 读取阶段、事件、实体或已确认约束，附阶段和发生状态。",
+    "name": "scenario_definition",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "definition_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Definition Id",
+          "type": "string"
+        },
+        "field_path": {
+          "default": [],
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Field Path",
+          "type": "array"
+        },
+        "kind": {
+          "const": "scenario_definition",
+          "default": "scenario_definition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 3000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "definition_id"
+      ],
+      "title": "DefinitionQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "分段读取模组背景或主持说明；资料不是已发生事实。",
+    "name": "scenario_overview",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "scenario_overview",
+          "default": "scenario_overview",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 2000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "note_index": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Note Index",
+          "type": "integer"
+        },
+        "section": {
+          "enum": [
+            "background",
+            "keeper_notes"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "ScenarioOverviewQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "读取原文摘录与候选位置；重复摘录不自动选择周边语境。",
+    "name": "scenario_excerpt",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_match": {
+          "default": -1,
+          "minimum": -1,
+          "title": "After Match",
+          "type": "integer"
+        },
+        "excerpt_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Excerpt Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "scenario_excerpt",
+          "default": "scenario_excerpt",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 2000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "excerpt_id"
+      ],
+      "title": "ExcerptQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "按来源 ID 和字符位置读取冻结原文，不接受文件路径。",
+    "name": "source_range",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "source_range",
+          "default": "source_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 3000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "SourceRangeQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "在指定原文做区分大小写的字面查找，仅用于定位资料。",
+    "name": "source_search",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "source_search",
+          "default": "source_search",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "text"
+      ],
+      "title": "SourceSearchQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "分页查询本房间已提交的实际发生，不返回提案、回执或审阅草稿。",
+    "name": "runtime_history",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_sequence": {
+          "default": 0,
+          "minimum": 0,
+          "title": "After Sequence",
+          "type": "integer"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Definition Id"
+        },
+        "kind": {
+          "const": "runtime_history",
+          "default": "runtime_history",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeHistoryQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "查已提供引用对应的房间记录。调查员状态见当前情境。仅在需要回答单项数值问题或核对明确门槛时用 investigator_value。普通检定由规则程序自行取值。",
+    "name": "runtime_record",
+    "parameters": {
+      "$defs": {
+        "InvestigatorValueQuery": {
+          "additionalProperties": false,
+          "properties": {
+            "collection": {
+              "const": "investigator_value",
+              "title": "Collection",
+              "type": "string"
+            },
+            "field_kind": {
+              "enum": [
+                "skill",
+                "attribute"
+              ],
+              "title": "Field Kind",
+              "type": "string"
+            },
+            "key": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Key",
+              "type": "string"
+            },
+            "kind": {
+              "const": "runtime_record",
+              "default": "runtime_record",
+              "title": "Kind",
+              "type": "string"
+            },
+            "minimum": {
+              "anyOf": [
+                {
+                  "description": "核对最低门槛时填写，只返回是否达标。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Minimum"
+            }
+          },
+          "required": [
+            "collection",
+            "field_kind",
+            "key"
+          ],
+          "title": "InvestigatorValueQuery",
+          "type": "object"
+        },
+        "ModelRuntimeRecordQuery": {
+          "additionalProperties": false,
+          "properties": {
+            "collection": {
+              "enum": [
+                "occurrence",
+                "check",
+                "world",
+                "npc",
+                "inventory",
+                "knowledge",
+                "confirmation",
+                "gameplay",
+                "opportunity"
+              ],
+              "title": "Collection",
+              "type": "string"
+            },
+            "field_path": {
+              "default": [],
+              "items": {
+                "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+                "type": "string"
+              },
+              "maxItems": 6,
+              "title": "Field Path",
+              "type": "array"
+            },
+            "kind": {
+              "const": "runtime_record",
+              "default": "runtime_record",
+              "title": "Kind",
+              "type": "string"
+            },
+            "max_chars": {
+              "default": 3000,
+              "maximum": 6000,
+              "minimum": 1,
+              "title": "Max Chars",
+              "type": "integer"
+            },
+            "record_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Record Id",
+              "type": "string"
+            },
+            "start": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Start",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "collection",
+            "record_id"
+          ],
+          "title": "ModelRuntimeRecordQuery",
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelRuntimeRecordQuery"
+        },
+        {
+          "$ref": "#/$defs/InvestigatorValueQuery"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "按角色分页回查本房间已批准的完整获知文字及来源类别；不是送达记录或新世界证据。",
+    "name": "runtime_knowledge",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_id": {
+          "default": "",
+          "maxLength": 128,
+          "title": "After Id",
+          "type": "string"
+        },
+        "character_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character Id"
+        },
+        "kind": {
+          "const": "runtime_knowledge",
+          "default": "runtime_knowledge",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeKnowledgeQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "分页读取可整理的正式发生和知识，返回完整文本、类别、受众及来源摘要。",
+    "name": "memory_sources",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_ref": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Ref"
+        },
+        "limit": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "SummarySourcesQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "保存带来源的导演派生摘要，不写世界或进度；不得把玩家主张和未来资料写成历史。",
+    "name": "memory_save",
+    "parameters": {
+      "$defs": {
+        "SummaryItem": {
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "maxLength": 1200,
+              "minLength": 1,
+              "title": "Note",
+              "type": "string"
+            },
+            "sources": {
+              "items": {
+                "$ref": "#/$defs/SummaryReference"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "title": "Sources",
+              "type": "array"
+            }
+          },
+          "required": [
+            "note",
+            "sources"
+          ],
+          "title": "SummaryItem",
+          "type": "object"
+        },
+        "SummaryReference": {
+          "additionalProperties": false,
+          "properties": {
+            "content_hash": {
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "Content Hash",
+              "type": "string"
+            },
+            "id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "occurrence",
+                "knowledge"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "content_hash"
+          ],
+          "title": "SummaryReference",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/SummaryItem"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "SummarySave",
+      "type": "object"
+    }
+  },
+  {
+    "description": "重建并回查来源绑定的导演摘要；未指定 ID 时只返回有界目录。",
+    "name": "memory_read",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_id": {
+          "default": "",
+          "maxLength": 128,
+          "title": "After Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "summary_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary Id"
+        }
+      },
+      "title": "SummaryReadQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "请求真实规则计算；同一行动必须复用 action_key。结果先保存、资源待审结算，不是剧情成功。",
+    "name": "calculate_check",
+    "parameters": {
+      "$defs": {
+        "AdvanceRoundPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "advance_combat_round",
+              "default": "advance_combat_round",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "title": "AdvanceRoundPlan",
+          "type": "object"
+        },
+        "CauseSanityPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "cause_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Cause Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "cause_sanity",
+              "default": "cause_sanity",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cause_id"
+          ],
+          "title": "CauseSanityPlan",
+          "type": "object"
+        },
+        "CombatPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "attack": {
+              "enum": [
+                "fist",
+                "claw",
+                "firearm"
+              ],
+              "title": "Attack",
+              "type": "string"
+            },
+            "duel_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Duel Id",
+              "type": "string"
+            },
+            "initiator": {
+              "enum": [
+                "investigator",
+                "npc"
+              ],
+              "title": "Initiator",
+              "type": "string"
+            },
+            "kind": {
+              "const": "combat_exchange",
+              "default": "combat_exchange",
+              "title": "Kind",
+              "type": "string"
+            },
+            "response": {
+              "enum": [
+                "dodge",
+                "fight_back",
+                "cover",
+                "none"
+              ],
+              "title": "Response",
+              "type": "string"
+            }
+          },
+          "required": [
+            "duel_id",
+            "initiator",
+            "attack",
+            "response"
+          ],
+          "title": "CombatPlan",
+          "type": "object"
+        },
+        "DicePlan": {
+          "additionalProperties": false,
+          "properties": {
+            "expression": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Expression",
+              "type": "string"
+            },
+            "kind": {
+              "const": "dice",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "expression"
+          ],
+          "title": "DicePlan",
+          "type": "object"
+        },
+        "FieldReference": {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Key",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "attribute",
+                "skill",
+                "luck"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "key"
+          ],
+          "title": "FieldReference",
+          "type": "object"
+        },
+        "MagicSpendPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "magic_spend",
+              "title": "Kind",
+              "type": "string"
+            },
+            "points": {
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "points"
+          ],
+          "title": "MagicSpendPlan",
+          "type": "object"
+        },
+        "PercentilePlan": {
+          "additionalProperties": false,
+          "properties": {
+            "bonus": {
+              "default": 0,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Bonus",
+              "type": "integer"
+            },
+            "difficulty": {
+              "default": "regular",
+              "enum": [
+                "regular",
+                "hard",
+                "extreme"
+              ],
+              "title": "Difficulty",
+              "type": "string"
+            },
+            "field": {
+              "$ref": "#/$defs/FieldReference"
+            },
+            "kind": {
+              "const": "percentile",
+              "title": "Kind",
+              "type": "string"
+            },
+            "penalty": {
+              "default": 0,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Penalty",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "title": "PercentilePlan",
+          "type": "object"
+        },
+        "RewardPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "claim_reward",
+              "default": "claim_reward",
+              "title": "Kind",
+              "type": "string"
+            },
+            "policy_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Policy Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "policy_id"
+          ],
+          "title": "RewardPlan",
+          "type": "object"
+        },
+        "SanityPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "failure_loss": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Failure Loss",
+              "type": "string"
+            },
+            "kind": {
+              "const": "sanity",
+              "title": "Kind",
+              "type": "string"
+            },
+            "success_loss": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Success Loss",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "success_loss",
+            "failure_loss"
+          ],
+          "title": "SanityPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action_key": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Action Key",
+          "type": "string"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "opportunity_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity Id"
+        },
+        "plan": {
+          "discriminator": {
+            "mapping": {
+              "advance_combat_round": "#/$defs/AdvanceRoundPlan",
+              "cause_sanity": "#/$defs/CauseSanityPlan",
+              "claim_reward": "#/$defs/RewardPlan",
+              "combat_exchange": "#/$defs/CombatPlan",
+              "dice": "#/$defs/DicePlan",
+              "magic_spend": "#/$defs/MagicSpendPlan",
+              "percentile": "#/$defs/PercentilePlan",
+              "sanity": "#/$defs/SanityPlan"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DicePlan"
+            },
+            {
+              "$ref": "#/$defs/PercentilePlan"
+            },
+            {
+              "$ref": "#/$defs/SanityPlan"
+            },
+            {
+              "$ref": "#/$defs/MagicSpendPlan"
+            },
+            {
+              "$ref": "#/$defs/CombatPlan"
+            },
+            {
+              "$ref": "#/$defs/CauseSanityPlan"
+            },
+            {
+              "$ref": "#/$defs/AdvanceRoundPlan"
+            },
+            {
+              "$ref": "#/$defs/RewardPlan"
+            }
+          ],
+          "title": "Plan"
+        }
+      },
+      "required": [
+        "action_key",
+        "plan"
+      ],
+      "title": "CalculateCheckQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "请求玩家确认一项绑定规则操作并暂停；不接收自由旁白，玩家取消不能当作成功。",
+    "name": "request_check_confirmation",
+    "parameters": {
+      "$defs": {
+        "AdvanceRoundPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "advance_combat_round",
+              "default": "advance_combat_round",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "title": "AdvanceRoundPlan",
+          "type": "object"
+        },
+        "CauseSanityPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "cause_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Cause Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "cause_sanity",
+              "default": "cause_sanity",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cause_id"
+          ],
+          "title": "CauseSanityPlan",
+          "type": "object"
+        },
+        "CombatPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "attack": {
+              "enum": [
+                "fist",
+                "claw",
+                "firearm"
+              ],
+              "title": "Attack",
+              "type": "string"
+            },
+            "duel_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Duel Id",
+              "type": "string"
+            },
+            "initiator": {
+              "enum": [
+                "investigator",
+                "npc"
+              ],
+              "title": "Initiator",
+              "type": "string"
+            },
+            "kind": {
+              "const": "combat_exchange",
+              "default": "combat_exchange",
+              "title": "Kind",
+              "type": "string"
+            },
+            "response": {
+              "enum": [
+                "dodge",
+                "fight_back",
+                "cover",
+                "none"
+              ],
+              "title": "Response",
+              "type": "string"
+            }
+          },
+          "required": [
+            "duel_id",
+            "initiator",
+            "attack",
+            "response"
+          ],
+          "title": "CombatPlan",
+          "type": "object"
+        },
+        "DicePlan": {
+          "additionalProperties": false,
+          "properties": {
+            "expression": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Expression",
+              "type": "string"
+            },
+            "kind": {
+              "const": "dice",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "expression"
+          ],
+          "title": "DicePlan",
+          "type": "object"
+        },
+        "FieldReference": {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Key",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "attribute",
+                "skill",
+                "luck"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "key"
+          ],
+          "title": "FieldReference",
+          "type": "object"
+        },
+        "MagicSpendPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "magic_spend",
+              "title": "Kind",
+              "type": "string"
+            },
+            "points": {
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "points"
+          ],
+          "title": "MagicSpendPlan",
+          "type": "object"
+        },
+        "PercentilePlan": {
+          "additionalProperties": false,
+          "properties": {
+            "bonus": {
+              "default": 0,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Bonus",
+              "type": "integer"
+            },
+            "difficulty": {
+              "default": "regular",
+              "enum": [
+                "regular",
+                "hard",
+                "extreme"
+              ],
+              "title": "Difficulty",
+              "type": "string"
+            },
+            "field": {
+              "$ref": "#/$defs/FieldReference"
+            },
+            "kind": {
+              "const": "percentile",
+              "title": "Kind",
+              "type": "string"
+            },
+            "penalty": {
+              "default": 0,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Penalty",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "title": "PercentilePlan",
+          "type": "object"
+        },
+        "RewardPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "claim_reward",
+              "default": "claim_reward",
+              "title": "Kind",
+              "type": "string"
+            },
+            "policy_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Policy Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "policy_id"
+          ],
+          "title": "RewardPlan",
+          "type": "object"
+        },
+        "SanityPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "failure_loss": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Failure Loss",
+              "type": "string"
+            },
+            "kind": {
+              "const": "sanity",
+              "title": "Kind",
+              "type": "string"
+            },
+            "success_loss": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Success Loss",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "success_loss",
+            "failure_loss"
+          ],
+          "title": "SanityPlan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action_key": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Action Key",
+          "type": "string"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "opportunity_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity Id"
+        },
+        "plan": {
+          "discriminator": {
+            "mapping": {
+              "advance_combat_round": "#/$defs/AdvanceRoundPlan",
+              "cause_sanity": "#/$defs/CauseSanityPlan",
+              "claim_reward": "#/$defs/RewardPlan",
+              "combat_exchange": "#/$defs/CombatPlan",
+              "dice": "#/$defs/DicePlan",
+              "magic_spend": "#/$defs/MagicSpendPlan",
+              "percentile": "#/$defs/PercentilePlan",
+              "sanity": "#/$defs/SanityPlan"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DicePlan"
+            },
+            {
+              "$ref": "#/$defs/PercentilePlan"
+            },
+            {
+              "$ref": "#/$defs/SanityPlan"
+            },
+            {
+              "$ref": "#/$defs/MagicSpendPlan"
+            },
+            {
+              "$ref": "#/$defs/CombatPlan"
+            },
+            {
+              "$ref": "#/$defs/CauseSanityPlan"
+            },
+            {
+              "$ref": "#/$defs/AdvanceRoundPlan"
+            },
+            {
+              "$ref": "#/$defs/RewardPlan"
+            }
+          ],
+          "title": "Plan"
+        }
+      },
+      "required": [
+        "action_key",
+        "plan"
+      ],
+      "title": "RequestCheckConfirmationQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "保存待审有序操作与披露。新记录 ID 使用局部别名，程序分配真实 ID；此工具不提交世界变化。",
+    "name": "propose_settlement",
+    "parameters": {
+      "$defs": {
+        "AdvanceTime": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "expected_elapsed": {
+              "minimum": 0,
+              "title": "Expected Elapsed",
+              "type": "integer"
+            },
+            "kind": {
+              "const": "advance_time",
+              "default": "advance_time",
+              "title": "Kind",
+              "type": "string"
+            },
+            "minutes": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "expected_elapsed",
+            "minutes",
+            "evidence"
+          ],
+          "title": "AdvanceTime",
+          "type": "object"
+        },
+        "EvidenceReference": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "source_excerpt",
+                "game_event",
+                "check_result"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "title": "EvidenceReference",
+          "type": "object"
+        },
+        "GrantKnowledge": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "grant_knowledge",
+              "default": "grant_knowledge",
+              "title": "Kind",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/KnowledgeInput"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "title": "GrantKnowledge",
+          "type": "object"
+        },
+        "ItemHolder": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Id",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "character",
+                "npc",
+                "location"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "title": "ItemHolder",
+          "type": "object"
+        },
+        "JsonValue": {},
+        "KnowledgeInput": {
+          "additionalProperties": false,
+          "properties": {
+            "character_ids": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Character Ids",
+              "type": "array"
+            },
+            "disclosed_text": {
+              "minLength": 1,
+              "title": "Disclosed Text",
+              "type": "string"
+            },
+            "knowledge_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Knowledge Id",
+              "type": "string"
+            },
+            "source_event_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Source Event Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "knowledge_id",
+            "source_event_id",
+            "disclosed_text",
+            "character_ids"
+          ],
+          "title": "KnowledgeInput",
+          "type": "object"
+        },
+        "MoveCharacter": {
+          "additionalProperties": false,
+          "properties": {
+            "character_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Character Id",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "from_location_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Location Id"
+            },
+            "kind": {
+              "const": "move_character",
+              "default": "move_character",
+              "title": "Kind",
+              "type": "string"
+            },
+            "to_location_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "To Location Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "character_id",
+            "from_location_id",
+            "to_location_id",
+            "evidence"
+          ],
+          "title": "MoveCharacter",
+          "type": "object"
+        },
+        "OccurrenceDisclosureQuery": {
+          "additionalProperties": false,
+          "description": "Ordinary settlement only: reply context is owned by propose_reply.",
+          "properties": {
+            "character_ids": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Character Ids",
+              "type": "array"
+            },
+            "source_event_ids": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Source Event Ids",
+              "type": "array"
+            },
+            "text": {
+              "minLength": 1,
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "character_ids",
+            "source_event_ids"
+          ],
+          "title": "OccurrenceDisclosureQuery",
+          "type": "object"
+        },
+        "OccurrenceInput": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "title": "Category",
+              "type": "string"
+            },
+            "definition_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Definition Id"
+            },
+            "description": {
+              "minLength": 1,
+              "title": "Description",
+              "type": "string"
+            },
+            "entity_ids": {
+              "default": [],
+              "items": {
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                "type": "string"
+              },
+              "title": "Entity Ids",
+              "type": "array"
+            },
+            "event_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Event Id",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            }
+          },
+          "required": [
+            "event_id",
+            "category",
+            "description",
+            "evidence"
+          ],
+          "title": "OccurrenceInput",
+          "type": "object"
+        },
+        "ProgressRevisionInput": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "open_questions": {
+              "default": [],
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": "Open Questions",
+              "type": "array"
+            },
+            "phase_id": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Phase Id",
+              "type": "string"
+            },
+            "rationale": {
+              "minLength": 1,
+              "title": "Rationale",
+              "type": "string"
+            },
+            "revision_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Revision Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "revision_id",
+            "phase_id",
+            "rationale",
+            "evidence"
+          ],
+          "title": "ProgressRevisionInput",
+          "type": "object"
+        },
+        "RecordOccurrence": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "record_occurrence",
+              "default": "record_occurrence",
+              "title": "Kind",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/OccurrenceInput"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "title": "RecordOccurrence",
+          "type": "object"
+        },
+        "ReviseProgress": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "revise_progress",
+              "default": "revise_progress",
+              "title": "Kind",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/ProgressRevisionInput"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "title": "ReviseProgress",
+          "type": "object"
+        },
+        "SetCondition": {
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Condition",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "expected_present": {
+              "title": "Expected Present",
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "set_condition",
+              "default": "set_condition",
+              "title": "Kind",
+              "type": "string"
+            },
+            "present": {
+              "title": "Present",
+              "type": "boolean"
+            },
+            "subject": {
+              "$ref": "#/$defs/ItemHolder"
+            },
+            "until_elapsed": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Until Elapsed"
+            }
+          },
+          "required": [
+            "subject",
+            "condition",
+            "expected_present",
+            "present",
+            "evidence"
+          ],
+          "title": "SetCondition",
+          "type": "object"
+        },
+        "TransferCash": {
+          "additionalProperties": false,
+          "properties": {
+            "cents": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Cents",
+              "type": "integer"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "expected_from_cents": {
+              "minimum": 0,
+              "title": "Expected From Cents",
+              "type": "integer"
+            },
+            "expected_to_cents": {
+              "minimum": 0,
+              "title": "Expected To Cents",
+              "type": "integer"
+            },
+            "from_account": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "From Account",
+              "type": "string"
+            },
+            "kind": {
+              "const": "transfer_cash",
+              "default": "transfer_cash",
+              "title": "Kind",
+              "type": "string"
+            },
+            "to_account": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "To Account",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from_account",
+            "to_account",
+            "expected_from_cents",
+            "expected_to_cents",
+            "cents",
+            "evidence"
+          ],
+          "title": "TransferCash",
+          "type": "object"
+        },
+        "TransferItem": {
+          "additionalProperties": false,
+          "properties": {
+            "destination": {
+              "$ref": "#/$defs/ItemHolder"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "expected_holder": {
+              "$ref": "#/$defs/ItemHolder"
+            },
+            "item_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Item Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "transfer_item",
+              "default": "transfer_item",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          "required": [
+            "item_id",
+            "expected_holder",
+            "destination",
+            "evidence"
+          ],
+          "title": "TransferItem",
+          "type": "object"
+        },
+        "TransferQuantity": {
+          "additionalProperties": false,
+          "properties": {
+            "destination": {
+              "$ref": "#/$defs/ItemHolder"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "expected_holder": {
+              "$ref": "#/$defs/ItemHolder"
+            },
+            "expected_quantity": {
+              "minimum": 0,
+              "title": "Expected Quantity",
+              "type": "integer"
+            },
+            "item_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Item Id",
+              "type": "string"
+            },
+            "kind": {
+              "const": "transfer_quantity",
+              "default": "transfer_quantity",
+              "title": "Kind",
+              "type": "string"
+            },
+            "new_item_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "New Item Id",
+              "type": "string"
+            },
+            "quantity": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Quantity",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "item_id",
+            "expected_holder",
+            "expected_quantity",
+            "quantity",
+            "destination",
+            "new_item_id",
+            "evidence"
+          ],
+          "title": "TransferQuantity",
+          "type": "object"
+        },
+        "UpdateNPC": {
+          "additionalProperties": false,
+          "properties": {
+            "conditions": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": "Conditions",
+              "type": "array"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "kind": {
+              "const": "update_npc",
+              "default": "update_npc",
+              "title": "Kind",
+              "type": "string"
+            },
+            "location_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            },
+            "npc_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Npc Id",
+              "type": "string"
+            },
+            "variables": {
+              "patternProperties": {
+                "^[a-z][a-z0-9_.-]{0,95}$": {
+                  "$ref": "#/$defs/JsonValue"
+                }
+              },
+              "title": "Variables",
+              "type": "object"
+            }
+          },
+          "required": [
+            "npc_id",
+            "location_id",
+            "conditions",
+            "evidence"
+          ],
+          "title": "UpdateNPC",
+          "type": "object"
+        },
+        "UpdateWorld": {
+          "additionalProperties": false,
+          "properties": {
+            "add_location_ids": {
+              "default": [],
+              "items": {
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                "type": "string"
+              },
+              "title": "Add Location Ids",
+              "type": "array"
+            },
+            "elapsed_minutes": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Elapsed Minutes",
+              "type": "integer"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/EvidenceReference"
+              },
+              "minItems": 1,
+              "title": "Evidence",
+              "type": "array"
+            },
+            "kind": {
+              "const": "update_world",
+              "default": "update_world",
+              "title": "Kind",
+              "type": "string"
+            },
+            "variables": {
+              "patternProperties": {
+                "^[a-z][a-z0-9_.-]{0,95}$": {
+                  "$ref": "#/$defs/JsonValue"
+                }
+              },
+              "title": "Variables",
+              "type": "object"
+            }
+          },
+          "required": [
+            "evidence"
+          ],
+          "title": "UpdateWorld",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "disclosures": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/OccurrenceDisclosureQuery"
+          },
+          "maxItems": 32,
+          "title": "Disclosures",
+          "type": "array"
+        },
+        "steps": {
+          "default": [],
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "advance_time": "#/$defs/AdvanceTime",
+                "grant_knowledge": "#/$defs/GrantKnowledge",
+                "move_character": "#/$defs/MoveCharacter",
+                "record_occurrence": "#/$defs/RecordOccurrence",
+                "revise_progress": "#/$defs/ReviseProgress",
+                "set_condition": "#/$defs/SetCondition",
+                "transfer_cash": "#/$defs/TransferCash",
+                "transfer_item": "#/$defs/TransferItem",
+                "transfer_quantity": "#/$defs/TransferQuantity",
+                "update_npc": "#/$defs/UpdateNPC",
+                "update_world": "#/$defs/UpdateWorld"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/RecordOccurrence"
+              },
+              {
+                "$ref": "#/$defs/ReviseProgress"
+              },
+              {
+                "$ref": "#/$defs/GrantKnowledge"
+              },
+              {
+                "$ref": "#/$defs/MoveCharacter"
+              },
+              {
+                "$ref": "#/$defs/TransferItem"
+              },
+              {
+                "$ref": "#/$defs/UpdateWorld"
+              },
+              {
+                "$ref": "#/$defs/UpdateNPC"
+              },
+              {
+                "$ref": "#/$defs/AdvanceTime"
+              },
+              {
+                "$ref": "#/$defs/TransferCash"
+              },
+              {
+                "$ref": "#/$defs/TransferQuantity"
+              },
+              {
+                "$ref": "#/$defs/SetCondition"
+              }
+            ]
+          },
+          "maxItems": 64,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "title": "ProposeSettlementQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "保存仅依据当前回合的解释、复盘或澄清回复，无新世界发生、无检定应用。仍须独立审阅，不能直接输出秘密或 NPC 新行为。受众由服务器固定为当前角色。",
+    "name": "propose_reply",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ProposeReplyQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "读取关键阶段推进核对指南，供可能满足关键条件或拟改变正式进度时使用。",
+    "name": "load_skill",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "critical_progress_check",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "LoadSkillQuery",
+      "type": "object"
+    }
+  }
+]

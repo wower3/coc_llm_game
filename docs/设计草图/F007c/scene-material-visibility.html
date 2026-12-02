@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>追书人 · 场景材料可见性设计稿</title>
+<style>
+:root{--paper:#f4f0e6;--ink:#20302a;--muted:#506259;--card:#fffdf7;--line:#d7d1c1;--moss:#315647;--soft:#e5eee5;--blue:#e5eff3;--blue-line:#688896;--rust:#875037;--amber:#b98b52;--dim:#c9c3b4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+h1,h2,h3{margin:0;font-family:Georgia,"Songti SC","SimSun",serif}
+header{background:#243b32;color:#fcf7ec;border-bottom:4px solid var(--amber);padding:22px clamp(16px,5vw,64px)}
+.header-inner{max-width:1400px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{color:#f0d0a1;font-size:13px;letter-spacing:.06em}
+h1{font-size:clamp(24px,3.4vw,40px);line-height:1.2;margin:6px 0 6px}
+header p{color:#dfe7dc;margin:0;font-size:14px}
+header a{color:#f0d0a1}
+main{max-width:1400px;margin:auto;padding:18px clamp(14px,4vw,48px) 48px}
+.mode-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.mode-bar .lbl{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--moss);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;background:var(--card);color:var(--ink);border:0;padding:7px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--moss)}
+.seg button[aria-pressed=true]{background:var(--moss);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+.mode-desc{font-size:13px;color:var(--muted);margin:0 0 12px;max-width:900px}
+.mode-desc b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+svg{width:100%;display:block;user-select:none}
+.zone{fill:#edf3e7;stroke:#a5b491;stroke-width:1.2;rx:14}
+.zone.town{fill:#eef2e4}
+.zone.deep{fill:#efe9dc}
+.zone.side{fill:#e8eeef;stroke-dasharray:5 4}
+.zone-label{font-size:12px;fill:#5a6b60;letter-spacing:.08em}
+.edge{stroke:#436b5a;stroke-width:1.6;fill:none;stroke-linecap:round;opacity:.55;transition:opacity .15s,stroke-width .15s}
+.edge.one-way{stroke-dasharray:5 4}
+.edge.lit{stroke:#315647;stroke-width:3;opacity:1}
+.edge.dim{opacity:.12}
+.arrow{fill:#436b5a;opacity:.55}
+.arrow.lit{fill:#315647;opacity:1}
+.node{cursor:pointer;outline:none}
+.node rect{fill:#fffef8;stroke:#627f73;stroke-width:1.4;transition:fill .15s,stroke-width .15s;filter:drop-shadow(0 1px 1px #0002)}
+.node text{pointer-events:none}
+.node .t{font-size:13px;font-weight:700;fill:#203b32}
+.node .s{font-size:10.5px;fill:#4f6258}
+.node.hover rect,.node:focus-visible rect{fill:#dcebe0;stroke:#315647;stroke-width:2.6}
+.node.self rect{fill:#cfe3d6;stroke:#1f4a3a;stroke-width:3}
+.node.near rect{fill:#dcebe0;stroke:#315647;stroke-width:2.2}
+.node.far rect{fill:#f3f1e8;stroke:#c9c3b4;stroke-width:1}
+.node.far text{opacity:.55}
+.node:focus-visible rect{outline:2px solid var(--rust)}
+.node.aux rect{stroke-dasharray:4 3}
+.badge{font-size:9.5px;fill:#fff;font-weight:700}
+.badge-bg{fill:#315647}
+.badge-bg.near{fill:#688896}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{width:14px;height:14px;border-radius:3px;border:1.5px solid #627f73;background:#fffef8}
+.key.self{background:#cfe3d6;border-color:#1f4a3a}
+.key.near{background:#dcebe0;border-color:#315647}
+.key.far{background:#f3f1e8;border-color:#c9c3b4}
+.key.l{width:20px;height:0;border:0;border-top:3px solid #315647;border-radius:0}
+.key.l.dim{border-top:1.5px solid #436b5a;opacity:.5}
+aside .panel{position:sticky;top:12px}
+.scene-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.scene-head h2{font-size:22px}
+.scene-head .id{font:11px "IBM Plex Mono",Consolas,monospace;color:var(--muted)}
+.layer{margin:12px 0 0}
+.layer h3{font-size:13px;letter-spacing:.05em;color:var(--muted);font-family:inherit;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.layer h3 .cnt{font-weight:400;color:var(--muted)}
+.layer h3::after{content:"";flex:1;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;border:1px solid var(--line);background:#f6f4ec;color:var(--muted);margin-left:6px;vertical-align:middle}
+.tag.self{background:#cfe3d6;border-color:#1f4a3a;color:#1f4a3a}
+.tag.near{background:#dcebe0;border-color:#315647;color:#284738}
+.tag.glob{background:#e5eff3;border-color:#688896;color:#284956}
+.mat{border:1px solid #d7ddd1;border-radius:6px;background:#fcfcf5;padding:7px 10px;margin:6px 0;display:flex;gap:10px;align-items:flex-start}
+.mat.self{background:#eef6ef;border-color:#9db3a5}
+.mat.near{background:#eef4ef}
+.mat.glob{background:#eef3f6;border-color:#b6c9d0}
+.mat.off{opacity:.45;background:#f3f1e8}
+.mat code{font:11px "IBM Plex Mono",Consolas,monospace;color:#456052;min-width:96px;padding-top:2px}
+.mat b{font-weight:650}
+.mat small{display:block;color:var(--muted);font-size:12px}
+.mat .why{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.empty{font-size:13px;color:var(--muted);padding:4px 0}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details summary{cursor:pointer;font-weight:650;font-size:14px}
+details ul{margin:6px 0 0 18px;padding:0;font-size:13.5px}
+details li{margin:3px 0}
+.mode-rules{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+.mode-rules b{color:var(--ink)}
+@media(max-width:960px){.layout{grid-template-columns:1fr}aside .panel{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="eyebrow">设计稿 · 基于 0.3.2-scene-draft.1 + 0.2.6 materials · 2026-12-01</div>
+      <h1>追书人 · 场景材料可见性设计稿</h1>
+      <p>悬停或点击场景，查看导演在该场景能读到哪些材料。切换模式对比"现状"与"按邻接限读"。只读设计稿，未改程序。</p>
+    </div>
+    <nav><a href="../../施工样例/追书人_剧本结构图.html">原结构图（0.2.3）</a></nav>
+  </div>
+</header>
+<main>
+  <div class="mode-bar">
+    <span class="lbl">可见性模式</span>
+    <div class="seg" role="group" aria-label="可见性模式">
+      <button type="button" data-mode="current" aria-pressed="true">现状 · 全部可读</button>
+      <button type="button" data-mode="adjacent" aria-pressed="false">方案A · 相邻正文+目录</button>
+      <button type="button" data-mode="adjacent-first" aria-pressed="false">方案B · 只相邻正文</button>
+    </div>
+    <span class="lbl">|</span>
+    <div class="seg" role="group" aria-label="显示范围">
+      <button type="button" data-filter="all" aria-pressed="true">全部材料</button>
+      <button type="button" data-filter="reachable" aria-pressed="false">只看可读</button>
+    </div>
+  </div>
+  <p class="mode-desc" id="modeDesc"></p>
+
+  <div class="layout">
+    <section class="panel" aria-label="场景关系图">
+      <h2>场景关系与材料可见性</h2>
+      <p class="hint">悬停场景节点预览；点击锁定。节点角标数字 = 该场景可读材料数。亮线 = 与当前场景直接相连。</p>
+      <svg id="map" viewBox="0 0 980 640" role="img" aria-label="追书人 14 个场景的关系图"></svg>
+      <div class="legend">
+        <span><i class="key self"></i>当前场景</span>
+        <span><i class="key near"></i>相邻场景</span>
+        <span><i class="key far"></i>远处场景（不可读）</span>
+        <span><i class="key l"></i>直接相连</span>
+        <span><i class="key l dim"></i>其他连接</span>
+      </div>
+    </section>
+    <aside>
+      <section class="panel" aria-label="场景详情">
+        <div class="scene-head"><h2 id="dTitle">—</h2><span class="id" id="dId"></span></div>
+        <p class="hint" id="dDesc"></p>
+        <div id="dLayers"></div>
+        <details>
+          <summary>连接与条件</summary>
+          <ul id="dLinks"></ul>
+        </details>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+// ---- 数据：0.3.2 场景包 + 0.2.6 材料（与运行时一致）----
+const SCENES = {
+  location_house:      {title:"金博尔宅",       first:["opening"],    directory:["study","focus_guide","watch","tunnels","tombstone","meeting"], x:250, y:150, zone:"town", desc:"托马斯的委托与住所。结局（报告/隐瞒）最常在此发生。"},
+  location_study:      {title:"金博尔书房",     first:["study"],      directory:["focus_guide","cemetery","watch"],                 x:120, y:70,  zone:"town", desc:"宅内房间，与宅子互通。"},
+  location_neighborhood:{title:"附近街区",      first:["neighborhood"],directory:["cemetery","focus_guide"],                    x:420, y:80,  zone:"town", desc:"向邻居打听道格拉斯。"},
+  location_library:    {title:"图书馆",        first:["library"],    directory:["newspaper"],                                  x:640, y:70,  zone:"town", desc:"旧报道；与报社互查同一则报道。"},
+  location_newspaper:  {title:"报社",          first:["newspaper"],  directory:["library"],                                     x:840, y:110, zone:"town", desc:"编辑、旧刊、未刊笔记。"},
+  location_police:     {title:"警局",          first:["police"],     directory:["cemetery"],                                    x:700, y:230, zone:"town", desc:"询问警方；购酒被捕后可能被羁押。"},
+  town_wine:           {title:"镇上购酒地点",   first:["cemetery"],   directory:["police"],                                      x:560, y:260, zone:"town", aux:true, desc:"购酒支线；被带走过夜进入羁押。"},
+  police_detention:    {title:"警局羁押地点",   first:["cemetery"],   directory:["police"],                                      x:700, y:360, zone:"side", aux:true, desc:"被羁押过夜；次日可回镇区任一地点。"},
+  night_watch:         {title:"夜间监视岗",     first:["watch"],      directory:["study","tombstone","meeting","attack","focus_guide"], x:340, y:300, zone:"side", aux:true, desc:"在宅邸或公墓设岗；人影现身。"},
+  location_cemetery:   {title:"公墓入口与周边", first:["cemetery"],   directory:["tombstone","watch","focus_guide","attack","aftermath"], x:420, y:420, zone:"town", desc:"守墓人杰弗逊；深入链的起点。"},
+  location_tombstone:  {title:"特定墓碑旁",     first:["tombstone"],  directory:["cemetery","focus_guide","tunnels","meeting","attack","aftermath"], x:300, y:500, zone:"deep", desc:"碑旁搜索、循迹到陵墓门前。"},
+  location_mausoleum:  {title:"陵墓门外",       first:["tombstone"],  directory:["tunnels","focus_guide","meeting"],            x:170, y:540, zone:"deep", desc:"开门或走隧道；道格拉斯会面。"},
+  location_tunnels:    {title:"地下隧道",       first:["tunnels"],    directory:["tombstone","focus_guide","meeting","ghouls"],  x:60,  y:470, zone:"deep", desc:"深入地下；食尸鬼群。"},
+  location_asylum:     {title:"疗养院",        first:["aftermath"],  directory:["ending","attack"],                             x:640, y:520, zone:"side", desc:"失能后苏醒；模组结束。"},
+};
+// 连接（去重的无向对 + 单向标记）。来源：scene_conditions.json connections
+const LINKS = [
+  // 镇区两两互通
+  ["location_house","location_neighborhood"],["location_house","location_cemetery"],["location_house","location_library"],["location_house","location_police"],["location_house","location_newspaper"],
+  ["location_neighborhood","location_cemetery"],["location_neighborhood","location_library"],["location_neighborhood","location_police"],["location_neighborhood","location_newspaper"],
+  ["location_cemetery","location_library"],["location_cemetery","location_police"],["location_cemetery","location_newspaper"],
+  ["location_library","location_police"],["location_library","location_newspaper"],["location_police","location_newspaper"],
+  // 支线
+  ["location_house","location_study"],
+  ["location_house","town_wine"],["location_neighborhood","town_wine"],["location_cemetery","town_wine"],["location_library","town_wine"],["location_police","town_wine"],["location_newspaper","town_wine"],
+  ["town_wine","police_detention",1],["police_detention","location_house",1],["police_detention","location_neighborhood",1],["police_detention","location_cemetery",1],["police_detention","location_library",1],["police_detention","location_police",1],["police_detention","location_newspaper",1],
+  ["location_house","night_watch"],["location_cemetery","night_watch"],
+  // 深入链
+  ["location_cemetery","location_tombstone"],["location_tombstone","location_mausoleum"],["location_mausoleum","location_tunnels"],
+  // 疗养院
+  ["location_house","location_asylum"],["location_cemetery","location_asylum",1],["location_tombstone","location_asylum",1],["night_watch","location_asylum",1],
+];
+const MATERIALS = {
+  intro:{title:"模组简介",desc:"故事年代与跑团人数",lines:12},
+  background:{title:"守秘人背景",desc:"案件真相与人物往事",lines:14},
+  opening:{title:"金博尔宅 · 委托",desc:"托马斯的委托、报酬和住宿",lines:14},
+  directions:{title:"公开调查方向",desc:"六个调查方向与两人游玩说明",lines:19},
+  neighborhood:{title:"附近街区",desc:"找邻居打听道格拉斯",lines:12},
+  cemetery:{title:"公墓入口与周边",desc:"公墓环境、守墓人和购酒支线",lines:35},
+  library:{title:"图书馆",desc:"旧报道、查找和闭馆",lines:6},
+  police:{title:"警局",desc:"向警方询问案情和旧记录",lines:18},
+  newspaper:{title:"报社",desc:"接洽编辑、查旧刊和未刊笔记",lines:15},
+  study:{title:"金博尔书房",desc:"书架、窗锁和搜索日记",lines:12},
+  focus_guide:{title:"地图与调查方向",desc:"宅邸、公墓地图及后续行动",lines:25},
+  tombstone:{title:"特定墓碑旁",desc:"碑旁搜索、循迹和陵墓门前",lines:10},
+  tunnels:{title:"地下隧道",desc:"深入隧道或留在地面的后续",lines:8},
+  meeting:{title:"道格拉斯会面",desc:"各路相遇使用的对话",lines:18},
+  ghouls:{title:"关于食尸鬼",desc:"生物外貌与背景",lines:7},
+  watch:{title:"夜间监视",desc:"在宅邸或公墓设岗",lines:12},
+  attack:{title:"与人影交锋",desc:"出手、闪避和反击",lines:24},
+  aftermath:{title:"失能与后果",desc:"近观、群体出现和疗养",lines:18},
+  ending:{title:"尾声与报酬",desc:"可能的结案方式、报酬和成长",lines:10},
+  jefferson:{title:"杰弗逊人物卡",desc:"守墓人的性格及规则数值",lines:27},
+  douglas:{title:"道格拉斯人物卡",desc:"道格拉斯的性格及规则数值",lines:30},
+};
+// 5 份不属于任何场景目录的全局材料（0.3.2 核对）
+const GLOBAL = ["intro","background","directions","douglas","jefferson"];
+
+// ---- 可见性规则 ----
+const neighbors = id => LINKS.filter(l=>l[0]===id||l[1]===id).map(l=>l[0]===id?l[1]:l[0]);
+function visibility(mode, id){
+  const self = new Set(SCENES[id].first.concat(SCENES[id].directory));
+  const near = neighbors(id);
+  // 方案A：相邻场景的正文+目录都可读；方案B：只相邻场景的正文
+  const nearScope = n => mode==="adjacent-first" ? SCENES[n].first : SCENES[n].first.concat(SCENES[n].directory);
+  const nearMats = new Set(); near.forEach(n=>nearScope(n).forEach(m=>{if(!self.has(m))nearMats.add(m);}));
+  const glob = new Set(mode==="current" ? Object.keys(MATERIALS).filter(m=>!self.has(m)&&!nearMats.has(m)) : GLOBAL.filter(m=>!self.has(m)&&!nearMats.has(m)));
+  return {
+    self, near, nearMats, glob,
+    reachable: mode==="current" ? new Set(Object.keys(MATERIALS)) : new Set([...self,...nearMats,...glob]),
+    layers: [
+      {key:"self", label:"当前场景 · 首包内嵌 + 目录", mats:[...self], tag:"self"},
+      {key:"near", label: mode==="adjacent-first" ? "相邻场景 · 仅正文" : "相邻场景 · 正文与目录", mats:near.map(n=>({scene:n, mats:nearScope(n)})), tag:"near"},
+      {key:"glob", label: mode==="current" ? "公开目录 · 其余全部" : "公共材料 · 整局", mats:[...glob], tag:"glob"},
+    ]
+  };
+}
+
+// ---- 渲染 ----
+const svg = document.getElementById("map");
+const NS = "http://www.w3.org/2000/svg";
+const el = (t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const NW=118, NH=44;
+let mode="current", filter="all", locked=null, hovered=null;
+
+function zoneRects(){
+  // 分区背景：镇区 / 深入链 / 支线
+  const zones=[
+    {cls:"town", x:40, y:30, w:930, h:300, label:"镇区 · 六地点两两互通"},
+    {cls:"deep", x:20, y:430, w:420, h:170, label:"公墓深入链"},
+    {cls:"side", x:560, y:320, w:380, h:260, label:"支线与终点"},
+  ];
+  zones.forEach(z=>{
+    svg.appendChild(el("rect",{class:"zone "+z.cls,x:z.x,y:z.y,width:z.w,height:z.h,rx:14}));
+    const t=el("text",{class:"zone-label",x:z.x+12,y:z.y+18}); t.textContent=z.label; svg.appendChild(t);
+  });
+}
+function edges(){
+  const g=el("g",{id:"edges"}); svg.appendChild(g);
+  LINKS.forEach(l=>{
+    const a=SCENES[l[0]], b=SCENES[l[1]];
+    const dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy);
+    const sx=a.x+dx/len*NW*0.5*0.9, sy=a.y+dy/len*NH*0.5*0.9, ex=b.x-dx/len*NW*0.5*0.9, ey=b.y-dy/len*NH*0.5*0.9;
+    const p=el("path",{class:"edge"+(l[2]?" one-way":""),d:`M${sx},${sy} L${ex},${ey}`,"data-a":l[0],"data-b":l[1]});
+    g.appendChild(p);
+    if(l[2]){ // 单向箭头
+      const ang=Math.atan2(ey-sy,ex-sx);
+      const ax=ex-Math.cos(ang)*6, ay=ey-Math.sin(ang)*6;
+      const tri=el("path",{class:"arrow","data-a":l[0],"data-b":l[1],d:`M${ax},${ay} L${ax-Math.cos(ang-0.4)*9},${ay-Math.sin(ang-0.4)*9} L${ax-Math.cos(ang+0.4)*9},${ay-Math.sin(ang+0.4)*9} Z`});
+      g.appendChild(tri);
+    }
+  });
+}
+function nodes(){
+  const g=el("g",{id:"nodes"}); svg.appendChild(g);
+  Object.entries(SCENES).forEach(([id,s])=>{
+    const n=el("g",{class:"node"+(s.aux?" aux":""),tabindex:0,role:"button","data-id":id,"aria-label":s.title});
+    n.appendChild(el("rect",{x:s.x-NW/2,y:s.y-NH/2,width:NW,height:NH,rx:7}));
+    const t=el("text",{class:"t",x:s.x,"text-anchor":"middle",y:s.y+1}); t.textContent=s.title; n.appendChild(t);
+    const sub=el("text",{class:"s",x:s.x,"text-anchor":"middle",y:s.y+15}); sub.id="sub-"+id; n.appendChild(sub);
+    const bg=el("rect",{class:"badge-bg",x:s.x+NW/2-22,y:s.y-NH/2-8,width:26,height:15,rx:7}); bg.id="bg-"+id; n.appendChild(bg);
+    const b=el("text",{class:"badge",x:s.x+NW/2-9,"text-anchor":"middle",y:s.y-NH/2+3}); b.id="badge-"+id; n.appendChild(b);
+    n.addEventListener("mouseenter",()=>{hovered=id;paint();});
+    n.addEventListener("mouseleave",()=>{hovered=null;paint();});
+    n.addEventListener("focus",()=>{hovered=id;paint();});
+    n.addEventListener("blur",()=>{hovered=null;paint();});
+    n.addEventListener("click",()=>{locked=locked===id?null:id;paint();});
+    n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();locked=locked===id?null:id;paint();}});
+    g.appendChild(n);
+  });
+}
+function classify(id){
+  const active = locked||hovered; if(!active) return "";
+  if(id===active) return "self";
+  if(neighbors(active).includes(id)) return "near";
+  return "far";
+}
+function paint(){
+  const active = locked||hovered;
+  document.querySelectorAll(".node").forEach(n=>{
+    const id=n.dataset.id; n.setAttribute("class","node"+(SCENES[id].aux?" aux":"")+" "+classify(id));
+    const v=visibility(mode,id); const r=v.reachable.size;
+    const b=document.getElementById("badge-"+id), bg=document.getElementById("bg-"+id);
+    b.textContent=r; bg.setAttribute("class","badge-bg"+(id===active?" near":(active&&neighbors(active).includes(id)?" near":"")));
+    const sub=document.getElementById("sub-"+id);
+    sub.textContent = id===active ? "当前" : (active ? (neighbors(active).includes(id)?"相邻":"远处") : "可读 "+r);
+  });
+  document.querySelectorAll(".edge,.arrow").forEach(e=>{
+    const a=e.dataset.a,b=e.dataset.b;
+    e.classList.toggle("lit", !!active && (a===active||b===active));
+    e.classList.toggle("dim", !!active && !(a===active||b===active));
+  });
+  renderDetail(active);
+}
+function matHtml(m,cls,why){
+  const d=MATERIALS[m]; if(!d) return "";
+  if(filter==="reachable" && cls==="off") return "";
+  return `<div class="mat ${cls}"><code>[${m}]</code><div><b>${d.title}</b><small>${d.desc}</small></div><span class="why">${why||""}</span></div>`;
+}
+function renderDetail(id){
+  const T=document.getElementById("dTitle"),I=document.getElementById("dId"),D=document.getElementById("dDesc"),L=document.getElementById("dLayers"),K=document.getElementById("dLinks");
+  if(!id){T.textContent="悬停或点击场景";I.textContent="";D.textContent="查看该场景下导演可读的材料分层。";L.innerHTML='<p class="empty">尚未选择场景。</p>';K.innerHTML="";return;}
+  const s=SCENES[id], v=visibility(mode,id);
+  T.textContent=s.title; I.textContent=id; D.textContent=s.desc;
+  let h="";
+  h+=`<div class="layer"><h3>当前场景 <span class="cnt">首包内嵌 ${s.first.length} · 目录 ${s.directory.length}</span></h3>`;
+  s.first.forEach(m=>h+=matHtml(m,"self","首包内嵌"));
+  s.directory.forEach(m=>h+=matHtml(m,"self","当轮目录"));
+  h+=`</div>`;
+  h+=`<div class="layer"><h3>${mode==="adjacent-first"?"相邻场景 · 仅正文":"相邻场景 · 正文与目录"} <span class="cnt">${v.near.length} 个</span></h3>`;
+  v.near.forEach(n=>{
+    const sn=SCENES[n];
+    const scope = mode==="adjacent-first" ? sn.first : sn.first.concat(sn.directory);
+    const mats=[...new Set(scope)].filter(m=>!v.self.has(m));
+    h+=`<div style="font-size:12.5px;color:var(--muted);margin-top:4px">↳ ${sn.title}</div>`;
+    mats.forEach(m=>h+=matHtml(m,"near",sn.first.includes(m)?"相邻正文":"相邻目录"));
+    if(!mats.length) h+=`<div class="empty" style="padding-left:14px">材料已含在当前场景中</div>`;
+  });
+  if(!v.near.length) h+='<p class="empty">无相邻场景。</p>';
+  h+=`</div>`;
+  h+=`<div class="layer"><h3>${mode==="current"?"公开目录（其余全部）":"公共材料（整局）"} <span class="cnt">${v.glob.size} 份</span></h3>`;
+  [...v.glob].sort().forEach(m=>h+=matHtml(m,"glob",mode==="current"?"公开目录":"全局"));
+  if(mode!=="current"){
+    const off=Object.keys(MATERIALS).filter(m=>!v.reachable.has(m));
+    h+=`<div class="layer"><h3>不可读 <span class="cnt">${off.length} 份</span></h3>`;
+    off.forEach(m=>h+=matHtml(m,"off","不相邻"));
+    h+=`</div>`;
+  }
+  L.innerHTML=h;
+  K.innerHTML = LINKS.filter(l=>l[0]===id||l[1]===id).map(l=>{
+    const o=l[0]===id?l[1]:l[0];
+    return `<li>${l[0]===id?"→":"←"} ${SCENES[o].title}${l[2]?(l[0]===id?"（单向）":"（单向，只能从那边过来）"):"（双向）"}</li>`;
+  }).join("");
+}
+const MODE_DESC={
+  current:'<b>现状</b>：每个场景首包 = 当前场景正文（内嵌）+ 当前场景目录 + 公开目录（其余全部）。三层并集恒等于 21 份，任何场景都能 <code>read_scenario</code> 读到全部材料和其他 13 个场景的正文。本局 24 轮实录：24/24 轮首包含公开目录，<code>douglas</code>×10、<code>aftermath</code>×4、<code>ending</code>×3 全靠公开目录读到。',
+  adjacent:'<b>方案A</b>：首包 = 当前场景正文+目录 + <b>相邻场景的正文与目录</b> + 5 份公共材料。镇区六地点两两互通，相邻场景的目录被级联带入，所以镇区仍可读 19–20 份——限读效果主要落在深入链和书房。',
+  'adjacent-first':'<b>方案B</b>：首包 = 当前场景正文+目录 + <b>仅相邻场景的正文</b> + 5 份公共材料。镇区降到 11–18 份，深入链 9–12 份。<b>功能缺口</b>：陵墓门外读不到 <code>aftermath</code>（开门昏倒后需要），隧道读不到 <code>attack</code>——规则类材料可能需要单独列为公共材料。<b>ending</b> 未处理，暂按公共材料显示。',
+};
+function setMode(m){mode=m;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));document.getElementById("modeDesc").innerHTML=MODE_DESC[m];paint();}
+function setFilter(f){filter=f;document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===f));paint();}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+
+zoneRects(); edges(); nodes(); setMode("current");
+</script>
+</body>
+</html>

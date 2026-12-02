@@ -66,5 +66,7 @@ logs/*
 .DS_Store
 # Claude Code
 .claude/
+# WorkBuddy 项目记忆与本地会话数据（仅本机保留）
+.workbuddy/
 
 nul

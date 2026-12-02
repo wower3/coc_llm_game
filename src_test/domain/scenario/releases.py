@@ -115,26 +115,32 @@ class TrialScene(Contract):
 
 
 class PDFTrialBundle(Contract):
-    """A source-bound draft for isolated playtesting."""
+    """A source-bound draft for isolated playtesting.
+
+    A bundle carries the pinned transcript plus at most one file of summarised
+    materials, so every body text stays checkable against the document it names.
+    """
 
     kind: Literal["pdf_playtest"] = "pdf_playtest"
     pdf_sha256: Digest
     decomposition_sha256: Digest
     definition: ScenarioPackage
-    sources: tuple[ReleasedSource, ...] = Field(repr=False, min_length=1, max_length=1)
+    sources: tuple[ReleasedSource, ...] = Field(repr=False, min_length=1, max_length=2)
     scenes: dict[Identifier, TrialScene]
 
     @property
     def bundle_hash(self):
-        return digest(self.model_dump(mode="json", exclude={"sources": {0: {"text"}}}))
+        return digest(self.model_dump(mode="json",
+                                      exclude={"sources": {index: {"text"} for index in range(len(self.sources))}}))
 
     @model_validator(mode="after")
     def bound_source_and_scenes(self):
-        source = self.sources[0]
-        if self.definition.sources != (source.document,):
+        if self.definition.sources != tuple(source.document for source in self.sources):
             raise ValueError("PDF trial source differs from saved transcript")
+        documents = {source.document.id: source.text for source in self.sources}
         excerpts = {item.id: item for item in self.definition.excerpts}
-        if any(item.text not in source.text for item in excerpts.values()):
+        if any(documents.get(item.document_id) is None or item.text not in documents[item.document_id]
+               for item in excerpts.values()):
             raise ValueError("PDF trial excerpt does not match saved transcript")
         locations = {item.id for item in self.definition.entities if item.kind == "location"}
         if set(self.scenes) != locations or any(not scene.first_refs or not set(scene.first_refs) <= excerpts.keys()
@@ -201,11 +207,12 @@ class SceneTrialBundle(Contract):
     pdf_sha256: Digest
     decomposition_sha256: Digest
     definition: SceneScenarioPackage
-    sources: tuple[ReleasedSource, ...] = Field(repr=False, min_length=1, max_length=1)
+    sources: tuple[ReleasedSource, ...] = Field(repr=False, min_length=1, max_length=2)
 
     @property
     def bundle_hash(self):
-        return digest(self.model_dump(mode="json",exclude={"sources":{0:{"text"}}}))
+        return digest(self.model_dump(mode="json",
+                                      exclude={"sources": {index: {"text"} for index in range(len(self.sources))}}))
 
     @property
     def scenes(self):
@@ -214,8 +221,11 @@ class SceneTrialBundle(Contract):
 
     @model_validator(mode="after")
     def bound_source(self):
-        source=self.sources[0]
-        if self.definition.sources != (source.document,) or any(e.text not in source.text for e in self.definition.excerpts):
+        if self.definition.sources != tuple(source.document for source in self.sources):
+            raise ValueError("scene trial does not match its saved transcript")
+        documents = {source.document.id: source.text for source in self.sources}
+        if any(documents.get(item.document_id) is None or item.text not in documents[item.document_id]
+               for item in self.definition.excerpts):
             raise ValueError("scene trial does not match its saved transcript")
         return self
 

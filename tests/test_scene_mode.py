@@ -186,8 +186,9 @@ class SceneModeOpening(unittest.TestCase):
         from tests.test_investigation_orders import settings
         f=self.f;f.prepare();self.assertEqual(f.initialize().status_code,200)
         execution=scene_execution(f);self.harness([self.conditions()])
+        # 这条测的是“老版本遇到场景包被 scene_factory 拔到当前版”，所以必须钉在老版本上。
         harness=assemble_harness(self.db.work,settings(),director_model=self.director_model,review_model=self.review_model,
-            condition_model=self.condition_model)
+            condition_model=self.condition_model, director_semantic_version=30)
         self.assertIsNotNone(harness.scene_factory)
         harness.director(execution,None)
         self.assertIsNotNone(harness._scene_director)

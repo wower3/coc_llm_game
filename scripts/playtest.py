@@ -34,7 +34,8 @@ from scripts.playtest_records import (
 )
 from scripts.playtest_pdf import TRIAL_NAMESPACE, import_pdf_trial, load_pdf_trial, load_room_trial, pdf_work
 from src_test.adapter.api.runtime_app import create_runtime_app
-from src_test.adapter.runtime_services import DIRECTOR_SEMANTIC_VERSION, assemble_harness
+from src_test.adapter.runtime_services import assemble_harness
+from src_test.service.harness import versions
 from src_test.config.settings import DatabaseSettings, load_settings
 from src_test.domain.game.access import Principal, Unauthenticated
 from src_test.domain.game.contracts import Contract, PlayerCommand, RecordID, Version
@@ -80,7 +81,7 @@ SCENE_OPENING_ACTION = ROOM_OPENING_ACTION.replace("地点、阶段和检定状�
 
 
 def opening_action(args):
-    if args.harness_version >= 31:
+    if args.harness_version >= versions.SCENE_PACKAGE_FROM:
         return SCENE_OPENING_ACTION
     return ROOM_OPENING_ACTION if args.room_materials else OPENING_ACTION
 
@@ -152,7 +153,7 @@ def build_app(args, directory, settings, pool, namespace, bundle):
     scenarios, opening = ScenarioService(work), OpeningService(work)
     game = GameService(work, read_work_factory=read, command_labels={OPENING_COMMAND: "开始调查"})
     owner, room_id, release, credentials = provision(directory, work, auth, rooms, opening, bundle)
-    if args.harness_version >= 28 and bundle.kind != "scene_playtest":
+    if args.harness_version >= versions.SCENE_CONNECTIONS_FROM and bundle.kind != "scene_playtest":
         from scripts.playtest_scene_connections import load_connections, install_connections
         topology = load_connections(ROOT, bundle)
         with work() as db:
@@ -160,7 +161,7 @@ def build_app(args, directory, settings, pool, namespace, bundle):
             db.commit()
     model_settings = {"director": settings.director, "semantic_review": settings.review or settings.director,
                       "narrator": settings.narration or settings.director, "output_review": settings.review or settings.director}
-    if args.harness_version >= 31:
+    if args.harness_version >= versions.SCENE_PACKAGE_FROM:
         model_settings["scene_conditions"] = settings.director
     records = TurnRecords(directory / "turns.sqlite3", (credentials["password"], settings.database.password,
         *(model.api_key for model in model_settings.values())))
@@ -391,13 +392,13 @@ def configure_playtest_models(settings, *, thinking_mode, relaxed_budget):
 
 def serve(args, listener):
     key = "def" if args.thinking_mode == "provider_default" else "off"
-    # Later prompt versions share the existing v17 PDF room storage.
-    storage_version = 31 if args.harness_version >= 31 else 17 if args.harness_version >= 17 else args.harness_version
+    # Storage lines, not versions: 17-30 share the v17 rooms, 31+ share v31.
+    storage_version = versions.storage_version_for(args.harness_version)
     edition = "rd" if args.public_room_directory else "r" if args.room_materials else ""
     namespace = RuntimeNamespace(f"{TRIAL_NAMESPACE}{args.instance}_{edition}{storage_version}{key}{args.budget_multiplier}_")
     loader = (partial(load_room_trial, public_room_directory=args.public_room_directory)
               if args.room_materials else load_pdf_trial)
-    if args.harness_version >= 31:
+    if args.harness_version >= versions.SCENE_PACKAGE_FROM:
         from scripts.playtest_scene_mode import load_scene_trial
         loader=load_scene_trial
     bundle = None if args.savepoint_clone else loader(ROOT, args.pdf_source_dir)
@@ -428,7 +429,7 @@ def serve(args, listener):
         pool.close()
 
 
-def main(argv=None):
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     launch = commands.add_parser("serve")
@@ -448,15 +449,22 @@ def main(argv=None):
     launch.add_argument("--director-knowledge-sharing", action=argparse.BooleanOptionalAction, default=None,
                         help="mount the Director's targeted disclosure Skill for comparison")
     launch.add_argument("--thinking-mode", choices=("provider_default", "disabled"), default="provider_default")
-    launch.add_argument("--harness-version", type=int, choices=(DIRECTOR_SEMANTIC_VERSION, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35), default=30)
+    launch.add_argument("--harness-version", type=int, choices=versions.SUPPORTED_DIRECTOR_VERSIONS,
+                        default=versions.CURRENT_DIRECTOR_VERSION)
     review_mode = launch.add_mutually_exclusive_group()
     review_mode.add_argument("--review-tools", action="store_true", help="use the v7 review tools for an isolated comparison")
     review_mode.add_argument("--structured-review", action="store_true", help="use v11 structured review with Director v21")
-    launch.add_argument("--budget-multiplier", type=int, choices=(1, 2), default=2)
+    launch.add_argument("--budget-multiplier", type=int, choices=versions.BUDGET_MULTIPLIERS,
+                        default=versions.DEFAULT_BUDGET_MULTIPLIER)
     launch.add_argument("--relaxed-budget", action=argparse.BooleanOptionalAction, default=True)
     export = commands.add_parser("render")
     export.add_argument("input", type=Path)
     export.add_argument("output", type=Path)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "render":
         with args.output.open("x", encoding="utf-8") as out:

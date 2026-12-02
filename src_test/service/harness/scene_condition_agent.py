@@ -14,6 +14,7 @@ from src_test.domain.game.settlement import SettlementConflict, SettlementReview
 from src_test.domain.scenario.preparation import digest
 from src_test.domain.scenario.session_copy import SceneConditionResult, PathSceneConditionResult
 from src_test.service.memory_service import MemoryReader
+from . import prompt_source
 from .runtime_budget import RuntimeBudget
 
 
@@ -62,7 +63,7 @@ def movement(context, proposal):
 
 class SceneConditionAgent:
     def __init__(self, work_factory, model, *, runtime_budget=None, max_calls=3, max_input_chars=150000,
-                 approval_profile=None, endpoint_only=True):
+                 approval_profile=None, endpoint_only=True, snapshot_version=None):
         self.work_factory, self.model = work_factory, model
         self.runtime_budget = runtime_budget or RuntimeBudget()
         self.max_calls, self.max_input_chars = max_calls, max_input_chars
@@ -71,6 +72,12 @@ class SceneConditionAgent:
         self.prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v2.md").read_text(encoding="utf-8")
         self.legacy_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent.md").read_text(encoding="utf-8")
         self.path_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v3.md").read_text(encoding="utf-8")
+        if prompt_source.using_snapshot():
+            # The three prompts are frozen per director version; the profiles are still derived,
+            # because they fold in the reviewer profile of the room actually being played.
+            frozen = prompt_source.condition(snapshot_version)
+            self.prompt, self.legacy_prompt, self.path_prompt = (
+                frozen.prompt, frozen.legacy_prompt, frozen.path_prompt)
         self.profile = self._profile_for_approval(approval_profile)
         self.legacy_profile = self._profile_for_approval(approval_profile,prompt=self.legacy_prompt)
         self.path_profile = self._profile_for_approval(approval_profile,prompt=self.path_prompt, result_schema=PathSceneConditionResult)

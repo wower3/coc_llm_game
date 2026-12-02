@@ -1,0 +1,503 @@
+[
+  {
+    "description": "分页浏览本版本的资料目录；目录不是历史。",
+    "name": "scenario_index",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_id": {
+          "default": "",
+          "maxLength": 96,
+          "title": "After Id",
+          "type": "string"
+        },
+        "collection": {
+          "enum": [
+            "sources",
+            "phases",
+            "events",
+            "entities",
+            "excerpts",
+            "constraints"
+          ],
+          "title": "Collection",
+          "type": "string"
+        },
+        "kind": {
+          "const": "scenario_index",
+          "default": "scenario_index",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 20,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "collection"
+      ],
+      "title": "ScenarioIndexQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "按 ID 读取阶段、事件、实体或已确认约束，附阶段和发生状态。",
+    "name": "scenario_definition",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "definition_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Definition Id",
+          "type": "string"
+        },
+        "field_path": {
+          "default": [],
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Field Path",
+          "type": "array"
+        },
+        "kind": {
+          "const": "scenario_definition",
+          "default": "scenario_definition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 3000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "definition_id"
+      ],
+      "title": "DefinitionQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "分段读取模组背景或主持说明；资料不是已发生事实。",
+    "name": "scenario_overview",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "scenario_overview",
+          "default": "scenario_overview",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 2000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "note_index": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Note Index",
+          "type": "integer"
+        },
+        "section": {
+          "enum": [
+            "background",
+            "keeper_notes"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "ScenarioOverviewQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "读取原文摘录与候选位置；重复摘录不自动选择周边语境。",
+    "name": "scenario_excerpt",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_match": {
+          "default": -1,
+          "minimum": -1,
+          "title": "After Match",
+          "type": "integer"
+        },
+        "excerpt_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Excerpt Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "scenario_excerpt",
+          "default": "scenario_excerpt",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 2000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "excerpt_id"
+      ],
+      "title": "ExcerptQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "按来源 ID 和字符位置读取冻结原文，不接受文件路径。",
+    "name": "source_range",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "source_range",
+          "default": "source_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 3000,
+          "maximum": 6000,
+          "minimum": 1,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id"
+      ],
+      "title": "SourceRangeQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "在指定原文做区分大小写的字面查找，仅用于定位资料。",
+    "name": "source_search",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "source_search",
+          "default": "source_search",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "text"
+      ],
+      "title": "SourceSearchQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "分页查询本房间已提交的实际发生，不返回提案、回执或审阅草稿。",
+    "name": "runtime_history",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_sequence": {
+          "default": 0,
+          "minimum": 0,
+          "title": "After Sequence",
+          "type": "integer"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Definition Id"
+        },
+        "kind": {
+          "const": "runtime_history",
+          "default": "runtime_history",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeHistoryQuery",
+      "type": "object"
+    }
+  },
+  {
+    "description": "查已提供引用对应的房间记录。调查员状态见当前情境。仅在需要回答单项数值问题或核对明确门槛时用 investigator_value。普通检定由规则程序自行取值。",
+    "name": "runtime_record",
+    "parameters": {
+      "$defs": {
+        "InvestigatorValueQuery": {
+          "additionalProperties": false,
+          "properties": {
+            "collection": {
+              "const": "investigator_value",
+              "title": "Collection",
+              "type": "string"
+            },
+            "field_kind": {
+              "enum": [
+                "skill",
+                "attribute"
+              ],
+              "title": "Field Kind",
+              "type": "string"
+            },
+            "key": {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "title": "Key",
+              "type": "string"
+            },
+            "kind": {
+              "const": "runtime_record",
+              "default": "runtime_record",
+              "title": "Kind",
+              "type": "string"
+            },
+            "minimum": {
+              "anyOf": [
+                {
+                  "description": "核对最低门槛时填写，只返回是否达标。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Minimum"
+            }
+          },
+          "required": [
+            "collection",
+            "field_kind",
+            "key"
+          ],
+          "title": "InvestigatorValueQuery",
+          "type": "object"
+        },
+        "ModelRuntimeRecordQuery": {
+          "additionalProperties": false,
+          "properties": {
+            "collection": {
+              "enum": [
+                "occurrence",
+                "check",
+                "world",
+                "npc",
+                "inventory",
+                "knowledge",
+                "confirmation",
+                "gameplay",
+                "opportunity"
+              ],
+              "title": "Collection",
+              "type": "string"
+            },
+            "field_path": {
+              "default": [],
+              "items": {
+                "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+                "type": "string"
+              },
+              "maxItems": 6,
+              "title": "Field Path",
+              "type": "array"
+            },
+            "kind": {
+              "const": "runtime_record",
+              "default": "runtime_record",
+              "title": "Kind",
+              "type": "string"
+            },
+            "max_chars": {
+              "default": 3000,
+              "maximum": 6000,
+              "minimum": 1,
+              "title": "Max Chars",
+              "type": "integer"
+            },
+            "record_id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Record Id",
+              "type": "string"
+            },
+            "start": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Start",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "collection",
+            "record_id"
+          ],
+          "title": "ModelRuntimeRecordQuery",
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelRuntimeRecordQuery"
+        },
+        {
+          "$ref": "#/$defs/InvestigatorValueQuery"
+        }
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "按角色分页回查本房间已批准的完整获知文字及来源类别；不是送达记录或新世界证据。",
+    "name": "runtime_knowledge",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_id": {
+          "default": "",
+          "maxLength": 128,
+          "title": "After Id",
+          "type": "string"
+        },
+        "character_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character Id"
+        },
+        "kind": {
+          "const": "runtime_knowledge",
+          "default": "runtime_knowledge",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeKnowledgeQuery",
+      "type": "object"
+    }
+  }
+]

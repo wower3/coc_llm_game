@@ -17,6 +17,7 @@ from src_test.domain.game.review import (
 from src_test.domain.game.settlement import SettlementReviewDecision
 from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
+from . import prompt_source
 from .context_manager import ContextManager
 from .director_exposure import Exposure
 from .director_runner import encoded
@@ -46,7 +47,7 @@ def candidate_number(record, proposal):
 
 class SemanticReviewer:
     def __init__(self,work_factory,model,*,limits=None,contexts=None,runtime_budget=None,semantic_view=False,
-                 semantic_version=4, protect_actor_data=False, contract_guidance=False):
+                 semantic_version=4, protect_actor_data=False, contract_guidance=False, snapshot_version=None):
         from .runtime_budget import RuntimeBudget
         self.runtime_budget=runtime_budget or RuntimeBudget()
         self.work_factory,self.model=work_factory,model
@@ -64,6 +65,9 @@ class SemanticReviewer:
         self.semantic_view = semantic_view
         self.semantic_version = semantic_version if semantic_view else 0
         self.contract_guidance = contract_guidance
+        # Director version that produced this reviewer payload; only the snapshot source needs it,
+        # because reviewer versions are derived and a few of them are shared between directories.
+        self.snapshot_version = snapshot_version
         self.pre_contract_guidance_profile = None
         self.protect_actor_data = protect_actor_data or self.semantic_version >= 3
         self.previous_profile = None
@@ -90,6 +94,15 @@ class SemanticReviewer:
         self.pre_user_routes_profile = None
         self.fact_summary_prompt = None
         self.schema = SemanticReviewResult.model_json_schema()
+        # Same two-switch trick as the Director: `semantic_view` covers the first half, while the
+        # version-gated tail sits at function level, and `contract_guidance` does not consult a
+        # version at all. Park them for the length of the ladder, restore right before the TTL.
+        if semantic_view and prompt_source.using_snapshot():
+            self._from_snapshot()
+            self._frozen_version = self.semantic_version
+            self.semantic_version = 0
+            contract_guidance = False
+            semantic_view = False
         if semantic_view:
             self.previous_profile = self.profile
             self.prompt = (Path(__file__).with_name("prompts") / "review_semantic.md").read_text(encoding="utf-8")
@@ -256,8 +269,26 @@ class SemanticReviewer:
             self.pre_contract_guidance_profile = self.profile
             self.prompt += "\n只读参数错误应按公开字段路径修正；当前读取范围或版本拒绝不是参数格式错误，也不代表新剧情事实。"
             self.profile = self.profile.model_copy(update={"prompt_hash":digest([self.profile.prompt_hash,self.prompt,"read-tool-feedback-2"])})
+        if getattr(self, "_frozen_version", None) is not None:
+            self.semantic_version = self._frozen_version
+            del self._frozen_version
         self.ttl_seconds=max(300,math.ceil(model.timeout_seconds)+60)
         if self.ttl_seconds>3600:raise ValueError("review timeout leaves no bounded lease margin")
+
+    def _from_snapshot(self):
+        """Take the reviewer's prompt, tools and identity from the frozen directory.
+
+        `fact_summary_prompt` is a separate input, not a slice of `prompt`, so it is read on its
+        own; leaving it live would let a frozen version feed current text to the model.
+        """
+        frozen = prompt_source.review(self.semantic_version, self.snapshot_version)
+        self.prompt = frozen.prompt
+        self.tools = frozen.tools
+        self.schema = frozen.schema
+        self.fact_summary_prompt = frozen.fact_summary
+        self.profile = ReviewProfile(model=self.model.model, configuration_hash=frozen.configuration_hash,
+            prompt_hash=frozen.identity["prompt_hash"], tools_hash=frozen.identity["tools_hash"],
+            schema_hash=frozen.schema_hash, rule_profile_hash=digest(VERIFIED_RULE_PROFILE), limits=self.limits)
 
     def bind(self,execution,*,retry_failed=False):return BoundReviewer(self,execution,retry_failed=retry_failed)
 

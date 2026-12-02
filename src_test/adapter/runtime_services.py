@@ -21,6 +21,7 @@ from src_test.service.scenario_service import ScenarioService
 from src_test.service.opening_service import OpeningService
 from src_test.service.feed_service import FeedService
 from src_test.infrastructure.llm.preparation_model import PreparationModel
+from src_test.service.harness import versions
 
 
 @lru_cache(maxsize=1)
@@ -86,11 +87,9 @@ def runtime_services() -> tuple[AuthService, SessionService, RoomStateService, G
             GameService(work,read_work_factory=work.read), CheckService(work, require_protocol=True), JobService(work), ContentService(work, preparation_model().profile),ScenarioService(work))
 
 
-DIRECTOR_SEMANTIC_VERSION = 9
-
-
 def assemble_harness(work, settings, *, director_model=None, review_model=None,
-                     narration_model=None, output_model=None, condition_model=None, director_semantic_version=DIRECTOR_SEMANTIC_VERSION,
+                     narration_model=None, output_model=None, condition_model=None,
+                     director_semantic_version=versions.CURRENT_DIRECTOR_VERSION,
                      reuse_confirmation_prefix=True, budget_multiplier=1, relaxed_execution_budget=False,
                      review_tools=False, single_review_feedback=True, mount_runtime_knowledge=True, mount_memory=True,
                      mount_knowledge_sharing=True, direct_investigator_value=False):
@@ -139,7 +138,7 @@ def assemble_harness(work, settings, *, director_model=None, review_model=None,
     budget = RuntimeBudget(execution_limits(RuntimeLimits(), {
         "max_model_calls": 120, "max_tool_calls": 192, "max_total_input_chars": 4_000_000}))
     actions = DirectorActions(work, checks=CheckService(work, require_protocol=director_semantic_version >= 7))
-    tool_contracts_v2 = director_semantic_version == DIRECTOR_SEMANTIC_VERSION or director_semantic_version >= 29
+    tool_contracts_v2 = versions.tool_contracts_v2_for(director_semantic_version)
     director = DirectorRunner(work, director_model, contexts=SummaryContextManager(work,
         budget=scaled(ContextBudget()), memory=SummaryMemory(scaled(SummaryLimits()))), actions=actions,
         limits=execution_limits(DirectorLimits(max_model_calls=settings.max_model_calls, max_revisions=settings.max_revisions),
@@ -149,47 +148,31 @@ def assemble_harness(work, settings, *, director_model=None, review_model=None,
         reuse_confirmation_prefix=reuse_confirmation_prefix, mount_runtime_knowledge=mount_runtime_knowledge,
         mount_memory=mount_memory, mount_knowledge_sharing=mount_knowledge_sharing,
         direct_investigator_value=direct_investigator_value, tool_contracts_v2=tool_contracts_v2)
-    review_version = 7 if director_semantic_version >= 17 else min(6, max(4, director_semantic_version - 1))
-    if director_semantic_version >= 18 and not review_tools:
-        review_version = 8
-    if director_semantic_version >= 19 and not review_tools:
-        review_version = 9
-    if director_semantic_version >= 20 and not review_tools:
-        review_version = 10
-    if director_semantic_version >= 21 and not review_tools:
-        review_version = 13 if single_review_feedback else 11
-    if director_semantic_version >= 26 and not review_tools and single_review_feedback:
-        review_version = 14
-    if director_semantic_version >= 28 and not review_tools and single_review_feedback:
-        review_version = 15
-    if director_semantic_version >= 30 and not review_tools and single_review_feedback:
-        review_version = 16
-    if director_semantic_version >= 31:
-        review_version = 20
-    if director_semantic_version >= 33:
-        review_version = 21
-    if director_semantic_version >= 35:
-        review_version = 22
+    review_version = versions.review_version_for(director_semantic_version,
+                                                 review_tools=review_tools, single_review_feedback=single_review_feedback)
     reviewer = SemanticReviewer(work, review_model, contexts=ContextManager(work, budget=scaled(ContextBudget())),
                                 limits=execution_limits(ReviewLimits(), {"max_model_calls": 30, "max_tool_calls": 64,
                                     "max_requests": 10, "max_format_revisions": 3, "max_semantic_revisions": 5,
                                     "max_total_input_chars": 2_000_000}), runtime_budget=budget, semantic_view=True,
-                                semantic_version=review_version, contract_guidance=tool_contracts_v2 and review_version<8)
+                                semantic_version=review_version, contract_guidance=tool_contracts_v2 and review_version<8,
+                                snapshot_version=director_semantic_version)
     narrator = NarrationRunner(work, narration_model, output_model, runtime_budget=budget,
         contexts=NarrationContextManager(work, budget=scaled(NarrationBudget()), style=scaled(NarrationStyle())),
         limits=execution_limits(NarrationLimits(), {"max_model_calls": 48, "max_tool_calls": 64,
             "max_revisions": 8, "max_total_input_chars": 2_000_000}, fixed=("max_groups",)),
         render_mode=settings.narration_render_mode, contract_guidance=tool_contracts_v2)
     conditions = None
-    if director_semantic_version >= 31:
+    if director_semantic_version >= versions.CONDITION_AGENT_FROM:
         from src_test.service.harness.scene_condition_agent import SceneConditionAgent
         conditions = SceneConditionAgent(work, condition_model or CompatibleDirectorModel(settings.director), runtime_budget=budget,
                                          approval_profile=digest(reviewer.profile.model_dump(mode="json")),
-                                         endpoint_only=director_semantic_version >= 35)
+                                         endpoint_only=director_semantic_version >= versions.ENDPOINT_ONLY_FROM,
+                                         snapshot_version=director_semantic_version)
     harness=RuntimeHarness(work, ReviewedDirector(work, director, reviewer,condition_agent=conditions), narrator)
-    if director_semantic_version < 31:
+    if director_semantic_version < versions.CONDITION_AGENT_FROM:
         harness.scene_factory=lambda: assemble_harness(work,settings,director_model=director_model,review_model=review_model,
-            narration_model=narration_model,output_model=output_model,condition_model=condition_model,director_semantic_version=35,
+            narration_model=narration_model,output_model=output_model,condition_model=condition_model,
+            director_semantic_version=versions.CURRENT_DIRECTOR_VERSION,
             reuse_confirmation_prefix=reuse_confirmation_prefix,budget_multiplier=budget_multiplier,
             relaxed_execution_budget=relaxed_execution_budget,review_tools=review_tools,single_review_feedback=single_review_feedback,
             mount_runtime_knowledge=mount_runtime_knowledge,mount_memory=mount_memory,mount_knowledge_sharing=mount_knowledge_sharing,

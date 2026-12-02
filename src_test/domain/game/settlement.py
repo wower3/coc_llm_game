@@ -132,6 +132,9 @@ class SettlementProposal(Contract):
     disclosures: Annotated[tuple[ApprovedDisclosure, ...], Field(max_length=32)] = ()
     action_label: Annotated[Text, Field(max_length=300)] | None = None
     fact_summary: Annotated[Text, Field(max_length=700)] | None = None
+    # Director's own declaration that this turn ends the case. Zero is dropped from
+    # serialisation so receipts written before the flag existed keep the same hash.
+    ending_flag: int = Field(default=0, ge=0, le=1, exclude_if=lambda value: not value)
     scene_path: tuple[DefinitionID, ...] = Field(default=(), max_length=64, exclude_if=lambda value: not value)
     shared_evidence: Annotated[tuple[EvidenceReference, ...], Field(max_length=32)] = ()
     investigator_value_evidence: tuple[InvestigatorValueEvidence, ...] = ()

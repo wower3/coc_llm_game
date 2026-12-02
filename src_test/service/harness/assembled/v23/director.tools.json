@@ -1,0 +1,526 @@
+[
+  {
+    "description": "查目录时按名称、标题或索引筛选。查原文正文时同时传 document 和 text。目录和搜索结果只供定位。",
+    "name": "find_scenario",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "collection": {
+          "default": "excerpts",
+          "enum": [
+            "phases",
+            "events",
+            "entities",
+            "constraints",
+            "excerpts",
+            "sources"
+          ],
+          "type": "string"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "按引用读同版正文。evidence 列出可引用摘录；文档 ID 供读取或搜索。按 next_start 续读。",
+    "name": "read_scenario",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_match": {
+          "default": -1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "field": {
+          "default": [],
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "limit": {
+          "default": 1800,
+          "maximum": 6000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ref": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "查已发生历史。after 是结果返回的分页位置。",
+    "name": "runtime_history",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "查调查员获准知道什么。默认当前角色。",
+    "name": "runtime_knowledge",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "character": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "读一条实际记录。ref 用现有 ID 或 collection/ID，例如 npc/guardian；角色状态在情境中。",
+    "name": "read_record",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "default": [],
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "ref": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "发起明骰确认。说明 goal 并从 skill、attribute、luck、dice、san 中选择一种。程序返回实际计算或取消。",
+    "name": "check",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bonus": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dice": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "difficulty": {
+          "default": "regular",
+          "enum": [
+            "regular",
+            "hard",
+            "extreme"
+          ],
+          "type": "string"
+        },
+        "goal": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "luck": {
+          "default": false,
+          "type": "boolean"
+        },
+        "opportunity": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "penalty": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "san": {
+          "anyOf": [
+            {
+              "description": "依次填写成功、失败时的损失骰式。",
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "goal"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "按准确名称加载 Skill 的完整主持指引。",
+    "name": "skill",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "填写可用 Skill 目录中的准确名称。",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "读取已加载 Skill 正文链接的参考资料。",
+    "name": "read_skill_reference",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "填写可用 Skill 目录中的准确名称。",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "ref": {
+          "description": "已加载 Skill 正文链接的 references/ 路径。",
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ref"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "执行已加载主持指引中的一项游戏操作。",
+    "name": "run_action",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "已加载 Skill 给出的程序操作名。",
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "type": "string"
+        },
+        "arguments": {
+          "description": "按该 Skill 的调用说明填写操作参数。",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "arguments"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "调用已加载 Skill 中注册的脚本。按 Skill 的调用说明填写。",
+    "name": "run_script",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "arguments": {
+          "description": "按该 Skill 的调用说明填写脚本参数。",
+          "type": "object"
+        },
+        "script": {
+          "description": "已加载 Skill 给出的脚本名。",
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "script",
+        "arguments"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "提交本轮事实简述和可选的换场目的地，以及独立的完整玩家正文。",
+    "name": "propose_turn",
+    "parameters": {
+      "$defs": {
+        "BriefSettlement": {
+          "additionalProperties": false,
+          "properties": {
+            "facts": {
+              "description": "用几句事实简述本回合发生了什么。",
+              "maxLength": 700,
+              "minLength": 1,
+              "type": "string"
+            },
+            "move_to": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "实际换场时填目的地 ID。"
+            }
+          },
+          "required": [
+            "facts"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "operations": {
+          "default": [],
+          "description": "仅填写 run_action 已准备的程序操作引用。普通检定由程序自动绑定。",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "reply": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scenario_event": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "确有已读的剧本事件发生时才填该事件 ID。"
+        },
+        "settlement": {
+          "$ref": "#/$defs/BriefSettlement"
+        }
+      },
+      "required": [
+        "settlement",
+        "reply"
+      ],
+      "type": "object"
+    }
+  }
+]

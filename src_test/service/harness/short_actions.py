@@ -231,6 +231,9 @@ def propose(actions, work, frame, record, scope, request):
     action_label = None
     shared = None
     fact_summary = None
+    # The scene settlement is rebuilt into a BriefSettlement below, which drops every
+    # field that is not facts/move_to. Read the director's ending declaration first.
+    ending_flag = getattr(getattr(request, "settlement", None), "ending_flag", 0) or 0
     requested_scene_id = None
     actual_path = None
     if isinstance(request, SubmitFinishedSceneSettlement):
@@ -367,6 +370,9 @@ def propose(actions, work, frame, record, scope, request):
             if moves != list(zip(actual_path, actual_path[1:])):
                 raise ActionRejected("scene_route_operation_mismatch")
     if steps or disclosures or request.reply_from:
+        from .case_status import case_closed
+        if case_closed(work, record.session_id):
+            raise ActionRejected("case_already_closed")
         refs = _shared_reply_sources(steps, shared) if shared is not None else request.reply_from
         if not refs and len(local) == 1:
             refs = tuple(local)
@@ -375,7 +381,7 @@ def propose(actions, work, frame, record, scope, request):
         disclosures.insert(0, {"text": request.reply, "character_ids": [actor], "source_event_ids": refs})
         updated, _ = actions.invoke_in(work, frame, record, "propose_settlement",
             {"steps": steps, "disclosures": disclosures}, action_label=action_label,
-            shared_evidence=shared or (), fact_summary=fact_summary)
+            shared_evidence=shared or (), fact_summary=fact_summary, ending_flag=ending_flag)
     else:
         updated, _ = actions.invoke_in(work, frame, record, "propose_reply",
             {"text": request.reply}, action_label=action_label, shared_evidence=shared or (), fact_summary=fact_summary)

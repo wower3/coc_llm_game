@@ -243,6 +243,8 @@ class FinishedSceneSettlement(Contract):
     facts: Annotated[Text, Field(max_length=700, description="简述本回合实际发生的事。")]
     scene_after: Annotated[Text, Field(max_length=100,
         description="必填：这一轮结束时调查员实际所在场景的完整中文名。原地交互填当前场景；计划、回忆或远处观察不代表抵达。")]
+    ending_flag: Annotated[int, Field(ge=0, le=1,
+        description="仅当本轮确实到达结局（已读[ending]并对照本局实际成立）时填 1；平时省略。")] = 0
 
 
 class SubmitFinishedSceneSettlement(SubmitBriefSettlement):

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from types import SimpleNamespace
 
-from src_test.adapter.runtime_services import DIRECTOR_SEMANTIC_VERSION
+from src_test.service.harness.versions import CURRENT_DIRECTOR_VERSION
 from src_test.service.harness import short_tools
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.investigator_context import scoped_record_tools
@@ -319,7 +319,7 @@ def tool_entry(group, declarations):
     }
 
 
-def build_catalog(version=DIRECTOR_SEMANTIC_VERSION):
+def build_catalog(version=CURRENT_DIRECTOR_VERSION):
     progress = SKILL_FILE.read_text(encoding="utf-8")
     atomic, stable = version >= 10, version >= 11
     packages = load_skill_packages(STABLE_SKILL_ROOT) if stable else load_skill_packages()
@@ -428,7 +428,7 @@ def build_catalog(version=DIRECTOR_SEMANTIC_VERSION):
         groups["skill"] = ("Skill · 主持流程", "全部指引对导演开放，正文按需读取。操作和脚本按房间配置执行。")
     return {"groups": groups,
             "entries": [*tools, *skills], "fields": FIELDS,
-            "directorVersion": version, "experimental": version != DIRECTOR_SEMANTIC_VERSION,
+            "directorVersion": version, "experimental": version != CURRENT_DIRECTOR_VERSION,
             "reviewVersion": 7 if version >= 17 else min(6, max(4, version - 1))}
 
 
@@ -460,11 +460,11 @@ def add_captured_prompts(catalog, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--director-version", type=int, choices=range(9, 18),
-                        default=DIRECTOR_SEMANTIC_VERSION)
+                        default=CURRENT_DIRECTOR_VERSION)
     parser.add_argument("--prompt-run", help="private evaluation folder with captured director and reviewer prompts")
     args = parser.parse_args()
     version = args.director_version
-    filename = CATALOG_NAME if version == DIRECTOR_SEMANTIC_VERSION else f"{Path(CATALOG_NAME).stem}-v{version}.html"
+    filename = CATALOG_NAME if version == CURRENT_DIRECTOR_VERSION else f"{Path(CATALOG_NAME).stem}-v{version}.html"
     output = PRIVATE_ROOT / "exports" / filename
     output.parent.mkdir(parents=True, exist_ok=True)
     catalog = build_catalog(version)
@@ -484,7 +484,7 @@ def main():
             newer_link = f'<a href="{latest}">v{candidate} 工具与 Skill 目录</a>'
             break
     if version >= 13 and not newer_link and output.with_name(CATALOG_NAME).is_file():
-        newer_link = f'<a href="{CATALOG_NAME}">v{DIRECTOR_SEMANTIC_VERSION} 正式目录</a>'
+        newer_link = f'<a href="{CATALOG_NAME}">v{CURRENT_DIRECTOR_VERSION} 正式目录</a>'
     template = template.replace("<!--__NEWER_CATALOG_LINK__-->", newer_link)
     output.write_text(template.replace("/*__CATALOG_DATA__*/{}", data), encoding="utf-8")
     print(output)

@@ -1,0 +1,656 @@
+[
+  {
+    "description": "查同版目录：text筛选名称／标题，after用返回的字符串位置。仅document与text同时填写时搜索整份原文，after为整数、limit最多10。",
+    "name": "find_scenario",
+    "parameters": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "after": {
+                "maxLength": 96,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "document": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document",
+              "text"
+            ]
+          },
+          "then": {
+            "properties": {
+              "after": {
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "limit": {
+                "maximum": 10
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maxLength": 96,
+              "type": "string"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "collection": {
+          "default": "excerpts",
+          "enum": [
+            "phases",
+            "events",
+            "entities",
+            "constraints",
+            "excerpts",
+            "sources"
+          ],
+          "type": "string"
+        },
+        "document": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "用目录read_ref读剧本原文／人物定义。它与read_record的运行记录不同。按next_start续读；当前PDF场景材料整包读取，不使用游标或field。",
+    "name": "read_scenario",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after_match": {
+          "default": -1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "field": {
+          "default": [],
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "limit": {
+          "default": 1800,
+          "maximum": 6000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ref": {
+          "description": "使用目录返回的read_ref；它是剧本资料引用，不是运行记录路径。",
+          "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|keeper:[0-9]{1,9})$",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "查已发生历史；after使用返回的非负整数分页位置。",
+    "name": "runtime_history",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "查获准知道的内容，默认当前调查员；after使用返回的字符串分页位置。",
+    "name": "runtime_knowledge",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "character": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "description": "读取运行记录，ref使用明确的collection/实际记录ID，如npc/npc_example。剧本目录read_ref应交给read_scenario。",
+    "name": "read_record",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "default": [],
+          "description": "逐层的实际字段名数组，如[\"current\",\"location_id\"]；不自动展开点号，不支持星号。省略则读取完整记录。",
+          "items": {
+            "pattern": "^(?:[a-z][a-z0-9_.-]{0,95}|0|[1-9][0-9]{0,8})$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^(?:occurrence|check|world|npc|inventory|knowledge|confirmation|gameplay|opportunity)/\\S[\\s\\S]{0,127}$",
+              "type": "string"
+            },
+            {
+              "maxLength": 128,
+              "pattern": "^(?:occurrence|check|knowledge|confirmation)-[^/]+$",
+              "type": "string"
+            }
+          ],
+          "description": "运行记录引用：使用collection/实际记录ID，如npc/npc_example、world/current。仅check-、occurrence-、knowledge-、confirmation-开头的既有运行ID可省略类别。find_scenario返回的剧本read_ref交给read_scenario。"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "发起明骰确认，goal说明目的，skill、attribute、luck、dice、san只选一种；玩家同意后程序自动处理，不再用恢复编号重复掷骰。",
+    "name": "check",
+    "parameters": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "attribute": {
+              "type": "null"
+            },
+            "dice": {
+              "type": "null"
+            },
+            "luck": {
+              "const": false
+            },
+            "san": {
+              "type": "null"
+            },
+            "skill": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        },
+        {
+          "properties": {
+            "attribute": {
+              "type": "string"
+            },
+            "dice": {
+              "type": "null"
+            },
+            "luck": {
+              "const": false
+            },
+            "san": {
+              "type": "null"
+            },
+            "skill": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "attribute"
+          ]
+        },
+        {
+          "properties": {
+            "attribute": {
+              "type": "null"
+            },
+            "dice": {
+              "type": "null"
+            },
+            "luck": {
+              "const": true
+            },
+            "san": {
+              "type": "null"
+            },
+            "skill": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "luck"
+          ]
+        },
+        {
+          "properties": {
+            "attribute": {
+              "type": "null"
+            },
+            "dice": {
+              "type": "string"
+            },
+            "luck": {
+              "const": false
+            },
+            "san": {
+              "type": "null"
+            },
+            "skill": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "dice"
+          ]
+        },
+        {
+          "properties": {
+            "attribute": {
+              "type": "null"
+            },
+            "dice": {
+              "type": "null"
+            },
+            "luck": {
+              "const": false
+            },
+            "san": {
+              "type": "array"
+            },
+            "skill": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "san"
+          ]
+        }
+      ],
+      "properties": {
+        "attribute": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bonus": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dice": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "difficulty": {
+          "default": "regular",
+          "enum": [
+            "regular",
+            "hard",
+            "extreme"
+          ],
+          "type": "string"
+        },
+        "goal": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "luck": {
+          "default": false,
+          "type": "boolean"
+        },
+        "opportunity": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "penalty": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "san": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "goal"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "提交本轮行动、拟发生事实和玩家正文，调用成功后直接送审。events 可含已准备操作引用。",
+    "name": "propose_turn",
+    "parameters": {
+      "$defs": {
+        "Event": {
+          "additionalProperties": false,
+          "properties": {
+            "entities": {
+              "default": [],
+              "items": {
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "evidence": {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 12,
+              "minItems": 1,
+              "type": "array"
+            },
+            "kind": {
+              "enum": [
+                "observation",
+                "npc_statement",
+                "player_hypothesis",
+                "rule_result",
+                "world_change"
+              ],
+              "type": "string"
+            },
+            "move_to": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "scenario_event": {
+              "anyOf": [
+                {
+                  "description": "仅在确认某个已读剧本事件实际发生时填写剧本事件 ID。",
+                  "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "text",
+            "evidence"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "events": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Event"
+              },
+              {
+                "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "reply": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "reply_from": {
+          "default": [],
+          "description": "多条事件时明确正文所依赖的 e1、e2 等位置；也可引用已读发生记录。",
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "reply"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "description": "按名称读取对应主持 Skill 的 SKILL.md 正文。",
+    "name": "load_skill",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "填写 references.skills 中的 Skill 名称。",
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  }
+]

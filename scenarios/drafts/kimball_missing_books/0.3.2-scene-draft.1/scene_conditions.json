@@ -6,7 +6,7 @@
   "source_bindings": {
     "scenarios/drafts/kimball_missing_books/0.2.4-pdf-rooms-draft.1/materials.json": "e1dafb2966c9f16c6d6e5ff17c7c3c8feda95ec0e3bad593ab948b30e993831e",
     "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/decomposition.json": "53544dcf534714906a77faa195f5f3c501d87eba842359230c20d9dbc396099a",
-    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/scene_connections.json": "26488f624e78bc8bf98435477c83f1f49859163dd1bfe328fe41924349a31ae4",
+    "scenarios/drafts/kimball_missing_books/0.2.6-pdf-clean-draft.1/scene_connections.json": "69b6ca243a165885eea24833ea2e018cc3e32f6fdef90a6efd07313c9773fa2d",
     "scenarios/drafts/kimball_missing_books/0.3.0-scene-draft.1/scene_conditions.json": "2c0ab14817139b27ded0ca742a22edd03ec13d6975e34290a412cb2bd83cc447",
     "scenarios/drafts/kimball_missing_books/0.3.1-scene-draft.1/scene_conditions.json": "fa2bfdc3438bd25a492128cae6acc58dafabd7b81041bffed52269b97d4bedd9"
   },

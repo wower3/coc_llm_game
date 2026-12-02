@@ -20,6 +20,23 @@ def proposal_evidence(proposal):
     return tuple(dict.fromkeys((*proposal.shared_evidence, *step_evidence)))
 
 
+def ending_material(scenario, key="ending"):
+    """The complete text of one authored material, whichever bundle shape holds it.
+
+    The Director reads materials through read_scenario; the reviewer never does. When
+    the Director declares the case ended, the reviewer needs the same ending text to
+    judge whether the closure actually holds.
+    """
+    definition = getattr(scenario, "definition", None)
+    materials = getattr(scenario, "materials", None) or getattr(definition, "materials", None) or {}
+    material = materials.get(key)
+    if material is None:
+        return None
+    excerpts = {row.id: row.text for row in definition.excerpts}
+    parts = [excerpts[ref] for ref in material.refs if excerpts.get(ref)]
+    return "\n\n".join(parts) or None
+
+
 def _history(context, proposal, evidence, *, include_latest=True):
     occurrences = {row.event_id: row for row in context.history if row.payload.get("record_type") == "occurrence"}
     selected = {ref.id for ref in evidence if ref.kind == "game_event"}
@@ -121,6 +138,10 @@ def evidence_packet(frame, visible, context, proposal, cited_checks, prompt, sch
     if candidate.get("program_operations"):
         proposed.append(("拟执行的程序操作", "\n".join(candidate["program_operations"])))
     proposed.append(("导演拟发正文（全文）", "\n\n".join(candidate["player_text"]) or "本轮没有拟发正文。"))
+    if proposal.ending_flag:
+        ending = ending_material(context.scenario)
+        if ending:
+            proposed.append(("导演判定本轮收尾｜结局材料全文", ending))
     if context.scene_copy is not None:
         from .scene_condition_agent import movement
         origin, destination = movement(context, proposal)

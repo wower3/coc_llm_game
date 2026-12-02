@@ -11,10 +11,15 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.savepoint_storage import (SavepointError, SavepointStore, clone_options, clone_savepoint,
     file_hash, require, snapshot_database)
+from src_test.service.harness import versions
 
 
 STORE = ROOT / ".local/test_results/savepoints"
 STORAGE = ROOT / ".local/test_results/playtest"
+
+# Savepoints live on the v31 storage line, which every version from 31 up
+# shares; the choices follow the version table rather than a frozen pair.
+SAVEPOINT_VERSIONS = tuple(range(31, versions.CURRENT_DIRECTOR_VERSION + 1))
 
 
 def database_factory(args):
@@ -45,7 +50,7 @@ def parser():
     save.add_argument("--instance", required=True)
     save.add_argument("--id", required=True, dest="savepoint")
     save.add_argument("--label", required=True)
-    save.add_argument("--harness-version", type=int, choices=(31, 32), required=True,
+    save.add_argument("--harness-version", type=int, choices=SAVEPOINT_VERSIONS, required=True,
                       help="Declare the source service version; this does not change the running service.")
     save.add_argument("--thinking-mode", choices=("provider_default", "disabled"), default="provider_default")
     save.add_argument("--budget-multiplier", type=int, choices=(1, 2), default=2)
@@ -59,7 +64,7 @@ def parser():
     clone.add_argument("savepoint", nargs="?", default="default")
     clone.add_argument("--instance", required=True, help="New instance beginning with sp, e.g. spcase01.")
     clone.add_argument("--port", type=int, default=15800)
-    clone.add_argument("--harness-version", type=int, choices=(31, 32), help="Default: saved reference version.")
+    clone.add_argument("--harness-version", type=int, choices=SAVEPOINT_VERSIONS, help="Default: saved reference version.")
     return command
 
 

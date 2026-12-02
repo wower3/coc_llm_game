@@ -27,6 +27,7 @@ from src_test.domain.game.turns import TurnConflict
 from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
 from src_test.service.confirmed_rolls import RollExplanation
+from . import prompt_source
 from .atomic_tools import ATOMIC_PREPARATIONS, BASIC_ATOMIC, RESOURCE_ACTIONS
 from .confirmation_prefix import ConfirmationPrefix, ConfirmationPrefixes, confirmation_signature
 from .context_manager import ContextManager
@@ -91,7 +92,8 @@ class DirectorRunner:
     def __init__(self,work_factory,model,*,contexts=None,limits=None,actions=None,runtime_budget=None,
                  enable_progress_skill=False, semantic_view=False, semantic_version=4, protect_actor_data=False,
                  reuse_confirmation_prefix=True, mount_runtime_knowledge=True, mount_memory=True,
-                 mount_knowledge_sharing=True, direct_investigator_value=False, tool_contracts_v2=None):
+                 mount_knowledge_sharing=True, direct_investigator_value=False, tool_contracts_v2=None,
+                 legacy_ladder=True):
         from .runtime_budget import RuntimeBudget
         self.runtime_budget=runtime_budget or RuntimeBudget()
         self.work_factory,self.model=work_factory,model
@@ -152,6 +154,20 @@ class DirectorRunner:
         self.skill_packages = None
         self.scripts = None
         self.confirmation_prefixes = None
+        # Snapshot source: the ladder below exists to produce prompt/tools/skills/identity, and a
+        # frozen directory already holds the result. Loading it lets the ladder be skipped without
+        # moving it yet. Two switches are needed, not one: `semantic_view` guards the first half,
+        # but the mounting block that follows sits at function level and still tests the version
+        # numbers, so the version is parked at 0 for the duration and restored right after.
+        if semantic_view and prompt_source.using_snapshot():
+            self._from_snapshot(reuse_confirmation_prefix=reuse_confirmation_prefix,
+                                mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
+                                mount_knowledge_sharing=mount_knowledge_sharing,
+                                direct_investigator_value=direct_investigator_value)
+            self._frozen_version = (self.semantic_version, self.tool_contracts_v2)
+            self.semantic_version = 0
+            self.tool_contracts_v2 = False
+            semantic_view = False
         if semantic_view:
             self.pre_view_profile = self.profile
             self.prompt = (Path(__file__).with_name("prompts") / "director_semantic.md").read_text(encoding="utf-8")
@@ -512,29 +528,109 @@ class DirectorRunner:
             self.prompt = route_base_prompt + "\n\n" + (prompts / "director_scene_routes_user.md").read_text(encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={"prompt_hash": digest([
                 self.prompt, self.skill_packages, "scene-director-user-routes-35"])})
+        if getattr(self, "_frozen_version", None) is not None:
+            self.semantic_version, self.tool_contracts_v2 = self._frozen_version
+            del self._frozen_version
         self.ttl_seconds=max(300,math.ceil(model.timeout_seconds)+60)
         if self.ttl_seconds>3600:raise ValueError("Director timeout leaves no bounded lease margin")
         self.legacy_scene_runners = ()
         self.legacy_contract_runner = None
-        if self.tool_contracts_v2 and self.semantic_version < 28:
-            self.legacy_contract_runner = DirectorRunner(work_factory, model, contexts=self.contexts,
-                limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
-                enable_progress_skill=enable_progress_skill, semantic_view=semantic_view, semantic_version=semantic_version,
-                protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
-                mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
-                mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value,
-                tool_contracts_v2=False)
-        if self.semantic_version >= 28:
-            self.legacy_scene_runners = tuple(DirectorRunner(work_factory, model, contexts=self.contexts,
-                limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
-                enable_progress_skill=enable_progress_skill, semantic_view=True, semantic_version=version,
-                protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
-                mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
-                mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value)
-                for version in ((34,) if self.semantic_version >= 35 else (33,) if self.semantic_version >= 34 else (32,) if self.semantic_version >= 33 else (31,) if self.semantic_version >= 32 else (30,) if self.semantic_version >= 31 else (29,) if self.semantic_version >= 30 else (28,) if self.semantic_version >= 29 else (27, 26, 25, 24, 23, 22)))
-            if self.semantic_version >= 29:
-                self.legacy_scene_runners = (*self.legacy_scene_runners,
-                    *self.legacy_scene_runners[0].legacy_scene_runners)
+        if legacy_ladder and self.tool_contracts_v2 and self.semantic_version < 28:
+            # The pre-contract variant of a version is a *different* composition of the same
+            # ladder, and the snapshot froze one composition per version (the one the harness
+            # actually builds). Reconstructing this one from the code source would pair frozen
+            # text nowhere and a live text everywhere, so it is simply not available here: a
+            # record pinned to it is re-planned instead of resumed.
+            if prompt_source.using_snapshot():
+                self.legacy_contract_runner = None
+            else:
+                self.legacy_contract_runner = DirectorRunner(work_factory, model, contexts=self.contexts,
+                    limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
+                    enable_progress_skill=enable_progress_skill, semantic_view=semantic_view, semantic_version=semantic_version,
+                    protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
+                    mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
+                    mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value,
+                    tool_contracts_v2=False)
+        if legacy_ladder and self.semantic_version >= 28:
+            def older(version):
+                # The older runners exist only so a work record written by an older prompt can still
+                # be resumed; they are matched by profile and then run, never asked for their own
+                # older siblings, so the ladder is flattened here instead of built recursively.
+                return DirectorRunner(work_factory, model, contexts=self.contexts,
+                    limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
+                    enable_progress_skill=enable_progress_skill, semantic_view=True, semantic_version=version,
+                    protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
+                    mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
+                    mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value,
+                    legacy_ladder=False)
+            runners = []
+            for version in range(self.semantic_version - 1, 21, -1):
+                try:
+                    runners.append(older(version))
+                except prompt_source.SnapshotUnavailable:
+                    # Only reachable from the snapshot source: a version before v31 folds the
+                    # context into its prompt_hash, so it can only be rebuilt at the budget the
+                    # snapshot was taken with. Dropping that one sibling costs the ability to
+                    # resume a work record pinned to it; failing the whole Runner would cost the
+                    # current turn.
+                    continue
+            self.legacy_scene_runners = tuple(runners)
+
+    def _from_snapshot(self, *, reuse_confirmation_prefix, mount_runtime_knowledge, mount_memory,
+                       mount_knowledge_sharing, direct_investigator_value):
+        """Take prompt, tools, skills and identity from the frozen directory for this version.
+
+        What the ladder also *mounts* cannot be read off a text file, so those flags are decided
+        here from the same version number. Only the default mounting was frozen: accepting another
+        combination would pair correct prompt text with the wrong identity, which is worse than
+        refusing, so a non-default request is sent back to the code source by name.
+        """
+        sharing = mount_knowledge_sharing or self.semantic_version < 10
+        investigator = direct_investigator_value and self.semantic_version >= 11
+        if not (mount_runtime_knowledge and mount_memory and sharing) or investigator:
+            raise prompt_source.SnapshotUnavailable(
+                "快照只冻结了默认挂载组合（runtime knowledge、memory、knowledge sharing 全开，"
+                f" investigator value 关闭）；本次请求不同，请把 {prompt_source.MODE_ENV} 设为 code")
+        frozen = prompt_source.snapshot(self.semantic_version).director
+        self.prompt = frozen.prompt
+        # The context is *not* taken from the snapshot: it carries the summary limits, which the
+        # execution budget scales (multiplier 2 gives one extra character here). Freezing it would
+        # pin one budget setting and make every other setting look like a changed prompt. The
+        # frozen copy is a record of the composition, not an input.
+        self.tools = frozen.tools
+        self.skill_packages = dict(frozen.skills) if frozen.skills else None
+        # Kept, not dropped: `load_skill` answers with this body and the critical-event option keys
+        # off it. Setting it to None here would have changed behaviour while the prompt still
+        # advertised the tool.
+        self.progress_skill = frozen.progress_skill
+        if not frozen.prompt_hash_tag:
+            # Versions before v31 fold the context into prompt_hash, so their identity only holds
+            # at the budget the snapshot was taken with. Refuse rather than report a stale hash.
+            from hashlib import sha256
+            if sha256(self.context_prompt.encode("utf-8")).hexdigest() != frozen.context_sha256:
+                raise prompt_source.SnapshotUnavailable(
+                    f"v{self.semantic_version} 的 prompt_hash 含上下文，而上下文随执行预算变化；"
+                    f"当前上下文与快照不一致，请把 {prompt_source.MODE_ENV} 设为 code")
+        self.profile = DirectorProfile(
+            model=self.model.model, configuration_hash=frozen.configuration_hash,
+            prompt_hash=frozen.identity["prompt_hash"], tools_hash=frozen.identity["tools_hash"],
+            schema_hash=frozen.schema_hash, limits=self.limits)
+        # These maps exist so work stored under a same-version intermediate profile can still be
+        # resumed. A snapshot has no intermediate states, so they stay empty; `pre_*` stay None.
+        self.tool_profiles = {}
+        self.brief_tool_profiles = {}
+        self.short_reference_profiles = {}
+        self.paced_profiles = {}
+        self.required_check_profiles = {}
+        self.agent_push_profiles = {}
+        self.mount_knowledge_sharing = sharing
+        self.direct_investigator_value = investigator
+        if self.semantic_version >= 12:
+            from .memory_script import MEMORY_SCRIPT
+            from .script_capabilities import ScriptRegistry
+            self.scripts = ScriptRegistry(SCRIPT_SKILL_ROOT, self.skill_packages, (MEMORY_SCRIPT,))
+            if reuse_confirmation_prefix:
+                self.confirmation_prefixes = ConfirmationPrefixes()
 
     def _guard(self,work,execution,frame):
         job,turn=JobService._current(work,execution.claim)
@@ -921,7 +1017,8 @@ class DirectorRunner:
         if self.tool_contracts_v2:
             options["include_tool_contract_guidance"] = True
         frame = self.contexts.build(execution.claim, **options)
-        if frame.messages[0]["content"]!=self.context_prompt:raise DirectorConflict("context prompt changed; create a new pinned Runner")
+        if frame.messages[0]["content"]!=self.context_prompt:
+            raise DirectorConflict("context prompt changed; create a new pinned Runner")
         visible = director_view(frame) if self.semantic_view else None
         if self.semantic_version >= 4:
             visible = compact_view(visible)

@@ -9,7 +9,6 @@ import re
 from evals.progress_alignment.runner import CallBudget, PRIVATE_ROOT, write_json
 from evals.reply_modes.runner import MODES, ModeBudget
 from evals.vertical_slice.runner import CapturedModel, ROLES
-from src_test.adapter.runtime_services import DIRECTOR_SEMANTIC_VERSION
 from src_test.config.settings import load_settings
 from src_test.domain.scenario.preparation import digest
 from tests.fakes_runtime import MemoryDatabase
@@ -18,6 +17,10 @@ from .runner import (
     DIRECTOR_MAX_MODEL_CALLS, DIRECTOR_REVIEW_MAX_OUTPUT_TOKENS, REGISTRY,
     evaluation_mode_settings, registry, run_journey,
 )
+
+# 这套比较评估的预期结果是在 v9 上取的证（V-385）。切到当前版要重新取证，
+# 所以这里钉住基线，而不是跟着 CURRENT_DIRECTOR_VERSION 漂移。
+EVAL_BASELINE_VERSION = 9
 
 
 DEFAULT_TRAJECTORY = "question_then_survey"
@@ -37,7 +40,7 @@ def comparison_plan(trajectory=DEFAULT_TRAJECTORY, turns=1, decision="cancel"):
         "per_mode_call_limit": per_mode,
         "global_call_limit": per_mode * len(MODES),
         "timeout_seconds": frozen["timeout_seconds"],
-        "director_semantic_version": DIRECTOR_SEMANTIC_VERSION,
+        "director_semantic_version": EVAL_BASELINE_VERSION,
         "director_max_model_calls": DIRECTOR_MAX_MODEL_CALLS,
         "director_review_max_output_tokens": DIRECTOR_REVIEW_MAX_OUTPUT_TOKENS,
         "test_client_decision": decision,
@@ -134,7 +137,7 @@ def run_comparison(settings, run_id, *, trajectory=DEFAULT_TRAJECTORY, turns=1, 
         try:
             db = MemoryDatabase()
             sample.update(status="observed", result=run_journey(
-                db.work, config, case, builder, director_semantic_version=DIRECTOR_SEMANTIC_VERSION,
+                db.work, config, case, builder, director_semantic_version=EVAL_BASELINE_VERSION,
                 capture_timings=True, confirmation_decision=decision,
                 confirmation_limit=manifest["test_client_confirmation_limit_per_turn"],
                 save=save,

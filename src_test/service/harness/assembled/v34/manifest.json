@@ -1,0 +1,60 @@
+{
+  "director": {
+    "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
+    "context_chars": 2471,
+    "context_file": "director.context.md",
+    "context_sha256": "5d9ffe060071936ad08a3263bf89cc2456bd6ca639fbea3f6b62b8147109b6a5",
+    "prompt_chars": 4923,
+    "prompt_file": "director.prompt.md",
+    "prompt_hash": "5f3874859c32d8bf079a007224934cfbb3c3824788db091d7429905c6346a357",
+    "prompt_hash_tag": "scene-director-visited-routes-34",
+    "prompt_sha256": "d6fd4f7e34e31930d3b9c73f200448e1bc0c1f551cf6c2a284191086dabaf0b0",
+    "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+    "skills_count": 7,
+    "skills_file": "director.skills.json",
+    "skills_sha256": "3c5e43cda93dd024e4830a58827ce0aa4973962b6e16d5413490e0398914129c",
+    "tools_count": 12,
+    "tools_file": "director.tools.json",
+    "tools_hash": "4562024f57b5cba84f69c938681998bf74b73a4120d5a799c7d20d9b198f2acb",
+    "tools_sha256": "da1b73446d2cfa6511c394c7819ba20aa834d25c8d250f81770ba99eff50c2eb"
+  },
+  "narration": {
+    "context_chars": 834,
+    "context_sha256": "85214fcdeb059f0c02941cbf690c77bf85b464df9d8219b8a6d3358946a2ee91",
+    "review_chars": 1247,
+    "review_sha256": "2afb3da58b321f713ba0561fc5384d0c1c4fd52e17711a75e5e4e0169532083c"
+  },
+  "note": "prompt_hash / tools_hash / schema_hash / configuration_hash 是当时的身份记录。prompt_hash_tag 非空时（v31+），prompt_hash 与 tools_hash 可由本目录文件重算：digest([prompt, skills, tag]) 与 digest([tools, skills])；更早的版本哈希链式吸收上一版，无法重算，只作记录。文件负责喂模型，*_sha256 负责证明文件没被改过。",
+  "review": {
+    "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
+    "fact_summary_chars": 111,
+    "fact_summary_file": "review.fact_summary.md",
+    "fact_summary_sha256": "1fc3a752e61903cf084852cd0ed2a2f11cfb2a0891b10ccc8d9829ac2c5e39fd",
+    "prompt_chars": 2064,
+    "prompt_file": "review.prompt.md",
+    "prompt_hash": "6da7f30f8152d56580f04c27f3c6c1d0e77659756086c84812d6ba4de312e42c",
+    "prompt_sha256": "00e4572ff7e4cd6dbb12d7571150a2fc4b8bb38d5276edefcdba063c69ddc85d",
+    "schema_file": "review.schema.json",
+    "schema_hash": "e6a8e27a3e8520383b6aaf399b69ac10cb21bde482bd4e86d0648338c7299177",
+    "schema_sha256": "1aa57cad7ef1edd36dfaf37a1355290ed74818e3b6ede7214233c58a12b45933",
+    "tools_count": 0,
+    "tools_file": "review.tools.json",
+    "tools_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tools_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "review_version": 21,
+  "scene_condition": {
+    "legacy_file": "condition.legacy.md",
+    "legacy_profile": "e72691be70182596e7dcfb19a7266d44639adad3789c065b47a2fdbf05e82c59",
+    "legacy_prompt_sha256": "f720ec8a231ded6d93024ae618e7f71451a45d7c09776a7d632fa2f579272211",
+    "path_file": "condition.path.md",
+    "path_profile": "35583cd3f287f9dd4fd3d84d80b23f548f7a768c37085303e493ff6af74b6885",
+    "path_prompt_sha256": "85a578673f17b4d767740818342c52cbb926296ab0b2890538907186d6f428a8",
+    "profile": "304a531d567acceb15a62c03678c274a817a2c7733d313e2f33a808f3aad8e2c",
+    "prompt_chars": 818,
+    "prompt_file": "condition.prompt.md",
+    "prompt_sha256": "fa26b7988c2dc0dafd3c8b75aac195882df72794313433a127f9813b5a91911f"
+  },
+  "schema": "harness-prompt-snapshot-1",
+  "version": 34
+}

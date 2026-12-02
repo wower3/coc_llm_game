@@ -148,12 +148,14 @@ class DirectorActions:
         return tuple({"name": name, "description": descriptions[name], "parameters": cls.model_json_schema()}
             for name, cls in ACTION_QUERIES.items())
 
-    def invoke_in(self, work, frame, record, name, arguments, *, action_label=None, shared_evidence=(), fact_summary=None):
+    def invoke_in(self, work, frame, record, name, arguments, *, action_label=None, shared_evidence=(),
+                  fact_summary=None, ending_flag=0):
         query = ACTION_QUERIES[name].model_validate(arguments)
         turn = work.turns.get(frame.binding.session_id, frame.binding.turn_id)
         if name == "propose_settlement":
             return self._propose(work, frame, record, turn, query, action_label=action_label,
-                                 shared_evidence=shared_evidence, fact_summary=fact_summary)
+                                 shared_evidence=shared_evidence, fact_summary=fact_summary,
+                                 ending_flag=ending_flag)
         if name == "propose_reply":
             return self._reply_proposal(work, frame, record, turn, query, action_label=action_label,
                                         shared_evidence=shared_evidence, fact_summary=fact_summary)
@@ -197,7 +199,8 @@ class DirectorActions:
         return update(record, action_bindings=bindings, exposure=exposure.record(), staged_proposal=prepared), {
             "calculation": check.model_dump(mode="json"), "world_effect_applied": False}
 
-    def _propose(self, work, frame, record, turn, query, *, action_label=None, shared_evidence=(), fact_summary=None):
+    def _propose(self, work, frame, record, turn, query, *, action_label=None, shared_evidence=(),
+                 fact_summary=None, ending_flag=0):
         aliases, knowledge = {}, {}
         for step in query.steps:
             kind = step.kind
@@ -265,7 +268,8 @@ class DirectorActions:
             expected_state_version=frame.binding.state_version,
             check_ids=tuple(c.check_id for c in work.checks.for_turn(turn.session_id, turn.turn_id)),
             steps=steps, disclosures=disclosures, action_label=action_label, shared_evidence=shared_evidence,
-            investigator_value_evidence=record.investigator_value_evidence, fact_summary=fact_summary)
+            investigator_value_evidence=record.investigator_value_evidence, fact_summary=fact_summary,
+            ending_flag=int(ending_flag or 0))
         self.settlements._prepare(work, Principal(user_id=turn.user_id), turn.session_id, turn.turn_id,
             turn.execution_id, turn.revision, proposal)
         return update(record, staged_proposal=proposal), {"status": "unapproved_proposal_saved",
