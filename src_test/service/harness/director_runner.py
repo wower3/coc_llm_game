@@ -93,7 +93,8 @@ class DirectorRunner:
                  enable_progress_skill=False, semantic_view=False, semantic_version=4, protect_actor_data=False,
                  reuse_confirmation_prefix=True, mount_runtime_knowledge=True, mount_memory=True,
                  mount_knowledge_sharing=True, direct_investigator_value=False, tool_contracts_v2=None,
-                 legacy_ladder=True):
+                 resume=True):
+        self.resume = resume
         from .runtime_budget import RuntimeBudget
         self.runtime_budget=runtime_budget or RuntimeBudget()
         self.work_factory,self.model=work_factory,model
@@ -154,11 +155,9 @@ class DirectorRunner:
         self.skill_packages = None
         self.scripts = None
         self.confirmation_prefixes = None
-        # Snapshot source: the ladder below exists to produce prompt/tools/skills/identity, and a
-        # frozen directory already holds the result. Loading it lets the ladder be skipped without
-        # moving it yet. Two switches are needed, not one: `semantic_view` guards the first half,
-        # but the mounting block that follows sits at function level and still tests the version
-        # numbers, so the version is parked at 0 for the duration and restored right after.
+        # A frozen directory already holds the prompt, tools, skills and identity that the ladder
+        # below produces, so under the snapshot source the ladder is not run at all: it is kept
+        # out of reach by parking the version at 0 for its duration and restored past it.
         if semantic_view and prompt_source.using_snapshot():
             self._from_snapshot(reuse_confirmation_prefix=reuse_confirmation_prefix,
                                 mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
@@ -533,48 +532,9 @@ class DirectorRunner:
             del self._frozen_version
         self.ttl_seconds=max(300,math.ceil(model.timeout_seconds)+60)
         if self.ttl_seconds>3600:raise ValueError("Director timeout leaves no bounded lease margin")
-        self.legacy_scene_runners = ()
-        self.legacy_contract_runner = None
-        if legacy_ladder and self.tool_contracts_v2 and self.semantic_version < 28:
-            # The pre-contract variant of a version is a *different* composition of the same
-            # ladder, and the snapshot froze one composition per version (the one the harness
-            # actually builds). Reconstructing this one from the code source would pair frozen
-            # text nowhere and a live text everywhere, so it is simply not available here: a
-            # record pinned to it is re-planned instead of resumed.
-            if prompt_source.using_snapshot():
-                self.legacy_contract_runner = None
-            else:
-                self.legacy_contract_runner = DirectorRunner(work_factory, model, contexts=self.contexts,
-                    limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
-                    enable_progress_skill=enable_progress_skill, semantic_view=semantic_view, semantic_version=semantic_version,
-                    protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
-                    mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
-                    mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value,
-                    tool_contracts_v2=False)
-        if legacy_ladder and self.semantic_version >= 28:
-            def older(version):
-                # The older runners exist only so a work record written by an older prompt can still
-                # be resumed; they are matched by profile and then run, never asked for their own
-                # older siblings, so the ladder is flattened here instead of built recursively.
-                return DirectorRunner(work_factory, model, contexts=self.contexts,
-                    limits=self.limits, actions=actions, runtime_budget=self.runtime_budget,
-                    enable_progress_skill=enable_progress_skill, semantic_view=True, semantic_version=version,
-                    protect_actor_data=protect_actor_data, reuse_confirmation_prefix=reuse_confirmation_prefix,
-                    mount_runtime_knowledge=mount_runtime_knowledge, mount_memory=mount_memory,
-                    mount_knowledge_sharing=mount_knowledge_sharing, direct_investigator_value=direct_investigator_value,
-                    legacy_ladder=False)
-            runners = []
-            for version in range(self.semantic_version - 1, 21, -1):
-                try:
-                    runners.append(older(version))
-                except prompt_source.SnapshotUnavailable:
-                    # Only reachable from the snapshot source: a version before v31 folds the
-                    # context into its prompt_hash, so it can only be rebuilt at the budget the
-                    # snapshot was taken with. Dropping that one sibling costs the ability to
-                    # resume a work record pinned to it; failing the whole Runner would cost the
-                    # current turn.
-                    continue
-            self.legacy_scene_runners = tuple(runners)
+        # No resume ladder. Recognising a record by a profile other than this one used to mean
+        # keeping one Runner alive per historical version here; history is kept in git instead,
+        # so a record written by another composition is planned again rather than resumed.
 
     def _from_snapshot(self, *, reuse_confirmation_prefix, mount_runtime_knowledge, mount_memory,
                        mount_knowledge_sharing, direct_investigator_value):
@@ -652,6 +612,81 @@ class DirectorRunner:
         limits = profile.limits.model_copy(update={"max_revisions": self.limits.max_revisions})
         return profile.model_copy(update={"limits": limits})
 
+    def _mounts_for(self, compatible):
+        """The mounting flags a stored profile was built with, and the version they date from.
+
+        Same-version intermediates: the turn was written before a later composition of the same
+        version (one more skill, one rearranged input) and only the mounting flags differ.
+        """
+        mounts = next((flags for flags, profile in self.tool_profiles.items() if profile == compatible), None)
+        if mounts is not None:
+            return mounts, min(self.semantic_version, 21)
+        version = {
+            self.previous_semantic_profile: 1, self.pre_actor_profile: 2,
+            self.pre_compact_profile: 3, self.pre_short_profile: 4,
+            self.pre_material_profile: 5,
+            self.pre_confirm_profile: 6,
+            self.pre_workflow_profile: 7,
+            self.pre_packaged_profile: 8,
+            self.pre_atomic_profile: 9,
+            self.pre_stable_profile: 10,
+            self.pre_script_profile: 11,
+            self.pre_dsh_skill_profile: 12,
+            self.pre_all_skills_profile: 13,
+            self.pre_separate_prompt_profile: 14,
+            self.pre_ordered_input_profile: 15,
+            self.pre_semantic_input_profile: 16,
+            self.pre_review_evidence_profile: 17,
+            self.pre_grouped_proposal_profile: 18,
+            self.pre_single_settlement_profile: 19,
+            self.pre_shared_settlement_profile: 20}.get(compatible, 0)
+        brief_mounts = next((flags for flags, profile in self.brief_tool_profiles.items() if profile == compatible), None)
+        if brief_mounts is not None:
+            return brief_mounts, min(self.semantic_version, 22)
+        short_mounts = next((flags for flags, profile in self.short_reference_profiles.items() if profile == compatible), None)
+        if short_mounts is not None:
+            return short_mounts, min(self.semantic_version, 23)
+        paced_mounts = next((flags for flags, profile in self.paced_profiles.items() if profile == compatible), None)
+        if paced_mounts is not None:
+            return paced_mounts, 24
+        required_mounts = next((flags for flags, profile in self.required_check_profiles.items() if profile == compatible), None)
+        if required_mounts is not None:
+            return required_mounts, 25
+        agent_push_mounts = next((flags for flags, profile in self.agent_push_profiles.items() if profile == compatible), None)
+        if agent_push_mounts is not None:
+            return agent_push_mounts, 26
+        return None, version
+
+    def _resume_runner(self, profile):
+        """The one Runner able to continue work recorded under another composition, or None.
+
+        Nothing is built ahead of time any more: keeping a sibling Runner per version cost one
+        construction per version on every turn. The record is matched here instead, once, and a
+        single Runner is built for it — from the same-version mounting maps, or, for a version
+        whose identity is frozen, from the version its prompt hash names.
+        """
+        compatible = self._profile_at_configured_revision_limit(profile)
+        # The whole identity, not the prompt hash: a prompt often survives several versions that
+        # only added a tool, so the prompt hash names a family. It also beats the mounting maps,
+        # which match against a profile whose revision limit has been raised and can land on a
+        # neighbouring version.
+        exact = prompt_source.version_for_profile(profile.prompt_hash, profile.tools_hash,
+                                                  profile.schema_hash, profile.configuration_hash)
+        mounts, mapped_version = self._mounts_for(compatible)
+        previous_version = exact or mapped_version
+        flags = None if exact else mounts
+        knowledge, memory, sharing, direct_value = flags if flags is not None else (True, True, True, False)
+        return DirectorRunner(self.work_factory, self.model, contexts=self.contexts,
+                              limits=profile.limits, actions=self.actions, runtime_budget=self.runtime_budget,
+                              enable_progress_skill=self.progress_skill is not None and (
+                                  compatible in (self.profile, self.pre_view_profile) or bool(previous_version)),
+                              semantic_view=bool(previous_version), semantic_version=previous_version,
+                              protect_actor_data=self.protect_actor_data,
+                              reuse_confirmation_prefix=self.confirmation_prefixes is not None,
+                              mount_runtime_knowledge=knowledge, mount_memory=memory,
+                              mount_knowledge_sharing=sharing, direct_investigator_value=direct_value,
+                              resume=False)
+
     def _start(self,execution,frame,exposure,retry_failed):
         with self.work_factory() as work:
             turn=self._guard(work,execution,frame)
@@ -662,14 +697,13 @@ class DirectorRunner:
                         turn.session_id,turn.turn_id,turn.character_id,frame.binding.state_version,frame.binding.bundle_hash):
                     raise DirectorConflict("stored Director work has another input or profile")
                 if record.profile != self.profile:
+                    # Continued only when a Runner can be rebuilt for the stored composition: the
+                    # same-version mounting variants keep their maps, and a frozen version is found
+                    # by the prompt hash it recorded. Anything else is planned again, not resumed.
                     compatible = self._profile_at_configured_revision_limit(record.profile)
-                    if ((self.legacy_contract_runner is not None and compatible == self.legacy_contract_runner.profile)
-                            or any(compatible == runner.profile for runner in self.legacy_scene_runners)
-                            or compatible in self.tool_profiles.values() or compatible in self.brief_tool_profiles.values()
-                            or compatible in self.short_reference_profiles.values()
-                            or compatible in self.agent_push_profiles.values()
-                            or compatible in self.paced_profiles.values() or compatible in (
-                                      *self.required_check_profiles.values(),
+                    if compatible in (*self.tool_profiles.values(), *self.brief_tool_profiles.values(),
+                                      *self.short_reference_profiles.values(), *self.agent_push_profiles.values(),
+                                      *self.paced_profiles.values(), *self.required_check_profiles.values(),
                                       self.previous_profile, self.pre_view_profile,
                                       self.previous_semantic_profile, self.pre_actor_profile,
                                       self.pre_compact_profile, self.pre_short_profile, self.pre_material_profile,
@@ -679,7 +713,9 @@ class DirectorRunner:
                                       self.pre_separate_prompt_profile, self.pre_ordered_input_profile,
                                       self.pre_semantic_input_profile, self.pre_review_evidence_profile,
                                       self.pre_grouped_proposal_profile, self.pre_single_settlement_profile,
-                                      self.pre_shared_settlement_profile)):
+                                      self.pre_shared_settlement_profile) or prompt_source.version_for_profile(
+                                          record.profile.prompt_hash, record.profile.tools_hash,
+                                          record.profile.schema_hash, record.profile.configuration_hash) is not None:
                         return record
                     raise DirectorConflict("stored Director work has another input or profile")
                 if record.status=="draft_ready" or record.status=="exhausted" or record.status=="failed" and not retry_failed:
@@ -1025,61 +1061,12 @@ class DirectorRunner:
         exposure=Exposure();exposure.initial(frame, visible=visible)
         record=self._start(execution,frame,exposure,retry_failed)
         if record.profile != self.profile:
-            if self.legacy_contract_runner is not None and self._profile_at_configured_revision_limit(record.profile) == self.legacy_contract_runner.profile:
-                return self.legacy_contract_runner.run(execution, retry_failed=retry_failed)
-            for previous in self.legacy_scene_runners:
-                if self._profile_at_configured_revision_limit(record.profile) == previous.profile:
-                    return previous.run(execution, retry_failed=retry_failed)
-            # Resume existing work with its original prompt and tool definitions.
-            compatible = self._profile_at_configured_revision_limit(record.profile)
-            mounts = next((flags for flags, profile in self.tool_profiles.items() if profile == compatible), None)
-            previous_version = min(self.semantic_version, 21) if mounts is not None else {
-                                self.previous_semantic_profile: 1, self.pre_actor_profile: 2,
-                                self.pre_compact_profile: 3, self.pre_short_profile: 4,
-                                self.pre_material_profile: 5,
-                                self.pre_confirm_profile: 6,
-                                self.pre_workflow_profile: 7,
-                                self.pre_packaged_profile: 8,
-                                self.pre_atomic_profile: 9,
-                                self.pre_stable_profile: 10,
-                                self.pre_script_profile: 11,
-                                self.pre_dsh_skill_profile: 12,
-                                self.pre_all_skills_profile: 13,
-                                self.pre_separate_prompt_profile: 14,
-                                self.pre_ordered_input_profile: 15,
-                                self.pre_semantic_input_profile: 16,
-                                self.pre_review_evidence_profile: 17,
-                                self.pre_grouped_proposal_profile: 18,
-                                self.pre_single_settlement_profile: 19,
-                                self.pre_shared_settlement_profile: 20}.get(compatible, 0)
-            brief_mounts = next((flags for flags, profile in self.brief_tool_profiles.items() if profile == compatible), None)
-            if brief_mounts is not None:
-                mounts, previous_version = brief_mounts, min(self.semantic_version, 22)
-            short_mounts = next((flags for flags, profile in self.short_reference_profiles.items() if profile == compatible), None)
-            if short_mounts is not None:
-                mounts, previous_version = short_mounts, min(self.semantic_version, 23)
-            paced_mounts = next((flags for flags, profile in self.paced_profiles.items() if profile == compatible), None)
-            if paced_mounts is not None:
-                mounts, previous_version = paced_mounts, 24
-            required_mounts = next((flags for flags, profile in self.required_check_profiles.items() if profile == compatible), None)
-            if required_mounts is not None:
-                mounts, previous_version = required_mounts, 25
-            agent_push_mounts = next((flags for flags, profile in self.agent_push_profiles.items() if profile == compatible), None)
-            if agent_push_mounts is not None:
-                mounts, previous_version = agent_push_mounts, 26
-            recovery_knowledge, recovery_memory, recovery_sharing, recovery_direct_value = (
-                mounts if mounts is not None else (True, True, True, False)
-            )
-            previous = DirectorRunner(self.work_factory, self.model, contexts=self.contexts,
-                                      limits=record.profile.limits, actions=self.actions, runtime_budget=self.runtime_budget,
-                                      enable_progress_skill=self.progress_skill is not None and (
-                                          compatible in (self.profile, self.pre_view_profile) or bool(previous_version)),
-                                      semantic_view=bool(previous_version), semantic_version=previous_version,
-                                      protect_actor_data=self.protect_actor_data,
-                                      reuse_confirmation_prefix=self.confirmation_prefixes is not None,
-                                      mount_runtime_knowledge=recovery_knowledge, mount_memory=recovery_memory,
-                                      mount_knowledge_sharing=recovery_sharing,
-                                      direct_investigator_value=recovery_direct_value)
+            # Hand-off, built on demand: one Runner for the stored composition, never a ladder.
+            # The built Runner does not hand off again -- it either matches the record or the
+            # record is refused, which is what keeps this from recursing.
+            if not self.resume:
+                raise DirectorConflict("stored Director work has another input or profile")
+            previous = self._resume_runner(record.profile)
             return previous.run(execution, retry_failed=retry_failed)
         if record.status!="running":return record
         attempt=record.attempt_id

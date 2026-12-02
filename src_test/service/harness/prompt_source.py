@@ -259,13 +259,27 @@ def review(review_version: int, snapshot_version: int | None = None) -> ReviewSn
     return chosen
 
 
-def version_for_prompt_hash(prompt_hash):
-    """The frozen version whose identity matches, or None. Used to resume older work later."""
+@lru_cache(maxsize=None)
+def version_for_profile(prompt_hash, tools_hash, schema_hash, configuration_hash):
+    """The frozen version whose recorded identity matches this profile, or None.
+
+    Four hashes, not the prompt hash alone: a prompt is often unchanged across versions that only
+    added a tool or a schema, so the prompt hash names a family. Reads each manifest's recorded
+    values instead of loading every snapshot -- this runs on the resume path, and verifying 36
+    versions file by file to answer one question would cost more than the ladder it replaced.
+    """
+    wanted = (prompt_hash, tools_hash, schema_hash, configuration_hash)
     for version in available():
-        if snapshot(version).director.identity["prompt_hash"] == prompt_hash:
+        path = ROOT / f"v{version}" / "manifest.json"
+        if not path.is_file():
+            continue
+        director = json.loads(path.read_text(encoding="utf-8")).get("director", {})
+        if (director.get("prompt_hash"), director.get("tools_hash"), director.get("schema_hash"),
+                director.get("configuration_hash")) == wanted:
             return version
     return None
 
 
 def clear_cache():
     snapshot.cache_clear()
+    version_for_profile.cache_clear()

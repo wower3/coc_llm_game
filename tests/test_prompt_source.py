@@ -211,46 +211,19 @@ class CompositionEquivalenceTests(SourceSwitchMixin):
         self.assertEqual(ninth.reviewer.semantic_version, 6)
         self.assertTrue(ninth.reviewer.contract_guidance)
 
-    def test_resume_runners_are_built_from_their_own_frozen_version(self):
-        # The ladder keeps older runners so work stored under an older profile can continue.
-        # Under the snapshot source they must still exist and still report their own identity.
-        self.use("snapshot")
-        current = compose()
-        self.assertTrue(current.director.legacy_scene_runners)
-        recorded = baseline()
-        for runner in current.director.legacy_scene_runners:
-            version = runner.semantic_version
-            self.assertEqual(runner.profile.prompt_hash, recorded[str(version)]["director"]["prompt_hash"],
-                             f"v{version} legacy runner does not match its recorded identity")
-
-    def test_a_scaled_context_drops_only_the_versions_it_pins(self):
-        # Versions before v31 fold the context prompt into their prompt_hash, and the context
-        # grows with the execution budget. At multiplier 2 those older versions can no longer be
-        # rebuilt truthfully, so their resume runners are dropped — but the harness must still
-        # build, because one unusable sibling must not cost the whole turn.
-        self.use("code")
-        self.assertEqual([runner.semantic_version
-                          for runner in compose(budget_multiplier=2, max_revisions=4).director.legacy_scene_runners],
-                         list(range(34, 21, -1)))
-        self.use("snapshot")
-        current = compose(budget_multiplier=2, max_revisions=4)
-        self.assertEqual([runner.semantic_version for runner in current.director.legacy_scene_runners],
-                         [34, 33, 32, 31])
-        recorded = baseline()
-        for runner in current.director.legacy_scene_runners:
-            self.assertEqual(runner.profile.prompt_hash, recorded[str(runner.semantic_version)]["director"]["prompt_hash"])
-        self.assertEqual(current.director.profile.prompt_hash, recorded[str(CURRENT)]["director"]["prompt_hash"])
-
-    def test_the_pre_contract_resume_runner_is_not_frozen(self):
-        # v9 ships with the v2 tool contracts and keeps a second, earlier composition of itself
-        # so records written before them can continue. The snapshot froze one composition per
-        # version, so that extra runner is absent here: such a record is re-planned, not resumed.
-        self.use("code")
-        self.assertIsNotNone(compose(9).director.legacy_contract_runner)
-        self.use("snapshot")
-        ninth = compose(9)
-        self.assertIsNone(ninth.director.legacy_contract_runner)
-        self.assertEqual(ninth.director.profile.prompt_hash, baseline()["9"]["director"]["prompt_hash"])
+    def test_no_resume_ladder_is_built(self):
+        # History is kept in git, not in live objects: a record written by another composition is
+        # planned again instead of being handed to a sibling Runner built for that version. So
+        # there is nothing version-shaped to construct here, and nothing for a scaled budget to
+        # drop — the one Runner always reports the current identity.
+        for mode in ("code", "snapshot"):
+            self.use(mode)
+            runner = compose(budget_multiplier=2, max_revisions=4).director
+            self.assertFalse(hasattr(runner, "legacy_scene_runners"))
+            self.assertFalse(hasattr(runner, "legacy_contract_runner"))
+            self.assertEqual(runner.semantic_version, CURRENT)
+            self.assertEqual(runner.profile.prompt_hash,
+                             baseline()[str(CURRENT)]["director"]["prompt_hash"])
 
     def test_non_default_mounting_is_refused_by_name(self):
         self.use("snapshot")

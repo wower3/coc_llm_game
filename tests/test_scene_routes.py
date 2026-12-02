@@ -287,7 +287,6 @@ class SceneRouteTests(unittest.TestCase):
             'reply':'你抵达乙地。','evidence':['quote']})],condition_replies=[self.conditions(('loc_x','loc_y'))],version=34)
         runner=current.reviewed_director.director
         self.assertNotEqual(runner.profile,failed.profile)
-        self.assertEqual(runner.legacy_scene_runners[0].profile,failed.profile)
         resumed=runner.run(execution,retry_failed=True)
         self.assertEqual((resumed.status,resumed.reserved_calls),('draft_ready',2))
         self.assertEqual(resumed.profile,failed.profile)

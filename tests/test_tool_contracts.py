@@ -319,15 +319,6 @@ class ToolContractJourneyTests(unittest.TestCase):
         feedback=json.loads(self.model.requests[1][-1]["content"])
         self.assertEqual(feedback["validation_stage"],"public_arguments")
 
-    def test_formal_old_profile_can_resume_under_new_contract_defaults(self):
-        self.prepare()
-        legacy=self.harness([fixtures.Submit("你留在宅邸。")],version=9).reviewed_director.director.legacy_contract_runner
-        first=legacy.run(self.execution)
-        new=self.harness([],version=9).reviewed_director.director
-        self.assertEqual(new.run(self.execution).profile,first.profile)
-        self.assertEqual(self.model.calls,0)
-
-
 class NarratorToolContractTests(unittest.TestCase):
     def setup_fixture(self):
         from tests import test_narration_runner as fixtures
