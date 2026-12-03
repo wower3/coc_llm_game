@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pydantic import ValidationError
 
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import load_settings
 from src_test.domain.game.narration_work import NarrationConflict,NarrationLimits,NarrationWork
 from src_test.service.harness.narration_runner import NarrationRunner,work_id

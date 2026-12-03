@@ -42,7 +42,7 @@ class ScenePreparationTests(unittest.TestCase):
         self.prepare()
         with self.assertRaises(InvalidPreparationOutput):self.service.record(self.claim,self.structure(last=99))
 
-    def test_preparation_model_sends_native_schema_but_resumes_old_tasks(self):
+    def test_preparation_model_sends_current_schema_and_refuses_old_tasks(self):
         import json
         from types import SimpleNamespace
         from src_test.config.settings import ModelSettings
@@ -55,17 +55,25 @@ class ScenePreparationTests(unittest.TestCase):
                 return SimpleNamespace(content=json.dumps({"summary":"Synthetic extraction.","findings":[],"open_questions":[]}))
         client=Client();model=PreparationModel(ModelSettings("test","not-used","https://example.invalid",0.2,30),scene_mode=True,client=client)
         self.prepare()
-        # New tasks use the exact scene schema; old phase tasks keep their old schema.
-        for index,selected in enumerate((model.profile,model.permission_scene_profile,model.legacy_scene_profile,model.phase_profile,model.legacy_profile)):
+        from src_test.domain.scenario.preparation import digest
+        mismatched = model.profile.model_copy(update={'prompt_hash': digest('discarded-preparation-method')})
+        # No historical method implementation is needed to verify refusal.
+        for index,selected in enumerate((model.profile, mismatched)):
             service=ContentService(self.db.work,selected)
             view=service.create(self.owner,request('native-old-profile-'+str(index),text='Synthetic original.'))
+            if selected != model.profile:
+                calls = len(client.messages)
+                self.assertFalse(PreparationExecutor(service,model).run_once(task_id=view.task_id))
+                self.assertEqual(len(client.messages), calls)
+                self.assertEqual(service.get(self.owner,view.task_id).error_code, 'profile_changed')
+                continue
             self.assertTrue(PreparationExecutor(service,model).run_once(task_id=view.task_id))
             self.assertEqual(service.get(self.owner,view.task_id).completed_chunks,1)
             schema=json.loads(client.messages[-1][0].content.split('JSON Schema:\n')[1])
             finding=schema['$defs']['SceneFinding' if selected.scene_mode else 'Finding']
             self.assertEqual('phase' in finding['properties']['kind']['enum'],not selected.scene_mode)
 
-    def test_new_and_saved_scene_tasks_finish_with_their_own_extract_and_assemble_prompts(self):
+    def test_current_scene_tasks_finish_with_current_extract_and_assemble_prompts(self):
         import json
         from types import SimpleNamespace
         from src_test.config.settings import ModelSettings
@@ -92,8 +100,7 @@ class ScenePreparationTests(unittest.TestCase):
                 return SimpleNamespace(content=json.dumps(data,ensure_ascii=False))
         client=Client();model=PreparationModel(ModelSettings('test','not-used','https://example.invalid',0.2,30),
             scene_mode=True,client=client)
-        self.assertNotEqual(model.profile.prompt_hash,model.legacy_scene_profile.prompt_hash)
-        for index,selected in enumerate((model.profile,model.permission_scene_profile,model.legacy_scene_profile)):
+        for index,selected in enumerate((model.profile,)):
             service=ContentService(self.db.work,selected)
             view=service.create(self.owner,request('permission-profile-'+str(index),text=text))
             executor=PreparationExecutor(service,model)
@@ -105,9 +112,8 @@ class ScenePreparationTests(unittest.TestCase):
             self.assertFalse(draft.human_confirmed)
             self.assertEqual(draft.package.scenes['place'].entry_condition,'无条件进入')
             self.assertEqual(draft.package.excerpts[-1].text,text)
-            suffix=('_v3','_v2','')[index]
             for messages,stage in zip(client.messages[-2:],('extract','assemble')):
-                expected=(PROMPT_ROOT/('preparation_scene_'+stage+suffix+'.md')).read_text(encoding='utf-8')
+                expected=(PROMPT_ROOT/('preparation_scene_'+stage+'.md')).read_text(encoding='utf-8')
                 self.assertEqual(messages[0].content.split('\nJSON Schema:\n')[0],expected)
 
     def test_new_package_authoring_publish_and_fork_preserve_native_fields(self):

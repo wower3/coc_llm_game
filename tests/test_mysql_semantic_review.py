@@ -9,10 +9,10 @@ from src_test.domain.game.review import ReviewWork
 from src_test.domain.game.settlement import ReviewRejected
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.harness.reviewed_director import ReviewedDirector
-from src_test.service.harness.semantic_reviewer import SemanticReviewer,review_work_id
+from history.harness.semantic_reviewer import SemanticReviewer,review_work_id
 from src_test.service.job_service import JobExecution,JobService
 from tests import test_mysql_director as storage_fixture
 from tests.context_fixtures import begin_director

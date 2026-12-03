@@ -3,7 +3,7 @@
 import json
 
 from src_test.domain.game.settlement import receipt_from_record
-from src_test.service.harness.director_runner import work_id
+from history.harness.director_runner import work_id
 from src_test.service.harness.narration_context import fact
 from tests.director_fixtures import ScriptedDirectorModel, draft_data
 from tests.review_fixtures import review_reply

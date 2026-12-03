@@ -92,9 +92,12 @@ class SceneModeOpening(unittest.TestCase):
         result=manager.read_scenario_ref(execution.claim,frame.binding,"material",start=0,limit=1,after_match=-1,field=(),contract_guidance=True)
         self.assertEqual(result.data["range"]["text"],f.bundle.definition.excerpts[0].text)
 
-    def harness(self, condition_replies, *, scene="乙地"):
+    def harness(self, condition_replies, *, scene="乙地", version=31):
         import json
-        from src_test.adapter.runtime_services import assemble_harness
+        if version == 35:
+            from src_test.adapter.runtime_services import assemble_harness
+        else:
+            from history.harness.assembly import assemble_harness
         from tests.director_fixtures import ScriptedDirectorModel
         from tests.review_fixtures import review_reply
         from tests.test_director_actions import call
@@ -106,7 +109,7 @@ class SceneModeOpening(unittest.TestCase):
         self.condition_model=ScriptedDirectorModel(condition_replies,database=self.db)
         return assemble_harness(self.db.work,settings(),director_model=self.director_model,review_model=self.review_model,
             condition_model=self.condition_model,narration_model=ScriptedDirectorModel([]),output_model=ScriptedDirectorModel([]),
-            director_semantic_version=31)
+            director_semantic_version=version)
 
     @staticmethod
     def conditions():
@@ -182,7 +185,7 @@ class SceneModeOpening(unittest.TestCase):
         self.assertEqual((self.director_model.calls,self.review_model.calls,self.condition_model.calls),(1,1,2))
 
     def test_formal_harness_selects_scene_profile_from_bound_package(self):
-        from src_test.adapter.runtime_services import assemble_harness
+        from history.harness.assembly import assemble_harness
         from tests.test_investigation_orders import settings
         f=self.f;f.prepare();self.assertEqual(f.initialize().status_code,200)
         execution=scene_execution(f);self.harness([self.conditions()])

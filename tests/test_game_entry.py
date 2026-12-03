@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from src_test.adapter.api.main import create_app
 from src_test.adapter.api.runtime_app import create_runtime_app
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import load_settings
 from src_test.domain.game.director import DirectorModelUnavailable
 from src_test.domain.game.jobs import JobConflict

@@ -18,7 +18,8 @@ from tests.test_director_actions import call
 
 class ContinuationTests(unittest.TestCase):
     setUp = fixtures.SceneModeOpening.setUp
-    harness = fixtures.SceneModeOpening.harness
+    def harness(self, condition_replies, **kwargs):
+        return fixtures.SceneModeOpening.harness(self, condition_replies, version=35, **kwargs)
     conditions = staticmethod(fixtures.SceneModeOpening.conditions)
 
     def start(self):
@@ -46,6 +47,32 @@ class ContinuationTests(unittest.TestCase):
         claim = jobs.claim(self.f.room, job_id(self.f.room, view.turn_id, body['kind']),
                            worker_id='continued-test', ttl_seconds=900, expected_turn_revision=view.revision)
         return JobExecution(jobs, claim), body
+
+    def test_historical_profile_has_no_offer_and_cannot_allocate_a_segment(self):
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorModelUnavailable
+        execution = self.start()
+        h = self.harness([])
+        self.director_model.replies.insert(0, DirectorModelUnavailable('offline'))
+        h.director(execution, None)
+        turn = execution.claim.turn_id
+        paused = self.view(turn)
+        body = {'kind': 'director', 'expected_revision': paused.revision,
+                'expected_job_revision': paused.continuation.job_revision}
+        with self.db.work() as work:
+            key = work_id(turn)
+            row = work.states.get(self.f.room, 'director', key)
+            payload = deepcopy(row.payload)
+            payload['profile']['prompt_hash'] = 'historical-input-identity'
+            work.states.put(self.f.room, 'director', key, payload, expected_version=row.version)
+            work.commit()
+        before = deepcopy(self.db.data)
+        self.assertIsNone(self.view(turn).continuation)
+        response = self.f.client.post(self.f.path+'/turns/'+turn+'/continue',
+            headers=self.f.owner_headers, json=body)
+        self.assertEqual(response.status_code, 409, response.text)
+        self.assertEqual(self.db.data, before)
+        self.assertEqual(self.director_model.calls, 1)
 
     def test_revision_limit_resumes_same_candidate_numbers_and_can_grant_again(self):
         execution = self.start(); turn = execution.claim.turn_id

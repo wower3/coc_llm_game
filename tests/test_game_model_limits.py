@@ -21,7 +21,7 @@ class GameModelLimitTests(unittest.TestCase):
         for relaxed, multiplier, director_tokens, turn_calls in ((False,1,8192,24),(True,2,16384,120)):
             with self.subTest(relaxed=relaxed):
                 settings = configure_playtest_models(base, thinking_mode='provider_default', relaxed_budget=relaxed)
-                harness = assemble_harness(lambda:None, settings, director_semantic_version=31,
+                harness = assemble_harness(lambda:None, settings, director_semantic_version=35,
                     budget_multiplier=multiplier, relaxed_execution_budget=relaxed)
                 director = harness.reviewed_director.director
                 reviewer = harness.reviewed_director.reviewer
@@ -50,8 +50,8 @@ class GameModelLimitTests(unittest.TestCase):
         self.assertEqual((relaxed.director.max_output_tokens,relaxed.review.max_output_tokens),(16384,16384))
         current=self.settings()
         old=replace(current,review=replace(current.review,max_output_tokens=8192))
-        new_harness=assemble_harness(lambda:None,current,director_semantic_version=31)
-        old_harness=assemble_harness(lambda:None,old,director_semantic_version=31)
+        new_harness=assemble_harness(lambda:None,current,director_semantic_version=35)
+        old_harness=assemble_harness(lambda:None,old,director_semantic_version=35)
         self.assertEqual(new_harness.reviewed_director.director.profile,old_harness.reviewed_director.director.profile)
         self.assertNotEqual(new_harness.reviewed_director.reviewer.profile,old_harness.reviewed_director.reviewer.profile)
         self.assertEqual(new_harness.reviewed_director.reviewer.limits,old_harness.reviewed_director.reviewer.limits)

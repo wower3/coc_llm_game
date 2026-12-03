@@ -6,11 +6,17 @@ For alternating chats, begin with [docs/会话交接.md](./docs/会话交接.md)
 
 Use [docs/项目内容导航.md](./docs/项目内容导航.md) to locate current code, documents, frontend, scenario sources/bindings, tests, scripts and private local artifacts (CHG-268). Normal handoffs read current applicable material and task dependencies, not every historical log. Age/version suffix alone does not determine validity: the current scene trial still loads older bound PDF materials and the original condition v2 prompt. Unapplied new drafts are not current runtime policy.
 
+Current implementation diagrams and file mapping: [docs/项目架构图.md](./docs/项目架构图.md), with [interactive HTML](./docs/项目架构图.html), verified against the workspace on 2026-12-03 (CHG-292). Optional/pending paths are labeled; this does not turn target-architecture text into implementation evidence.
+
 ## Project Overview
 
 This is a **Call of Cthulhu (COC) Tabletop RPG System** with an AI Game Master, built with Python FastAPI backend, vanilla JavaScript frontend, and LangChain/LangGraph for AI agent orchestration.
 
 **Architecture**: Domain-Driven Design (DDD) with strict layering: `Adapter → Service → Domain → Infrastructure`
+
+**Current retention policy (CHG-291, 2026-12-03):** Maintain one current preparation method under stable filenames; prefer additive amendments and revise conflicting current clauses rather than stacking patches. Retain only current and previous scenario/Harness release choices; only current Harness executes. Retire older release indexes and historical preparation interfaces. Keep immutable source-bound dependencies, room facts and savepoints. Physical deletion was blocked by automatic review; exact pending targets are in history/retention.json. Do not claim deletion completed or retry through another tool. See [current policy](./docs/开发期版本约定.md).
+
+**Current development policy (CHG-290, 2026-12-02):** Only the current runtime (Director35/reviewer22/conditionv2) is executable. Keep exact-profile continuation, but do not restore historical runners, rewrite profiles, or clear counters. Historical code/fixtures live under history/ for offline tracing only; production must not import them. Same-format completed savepoints can supply facts to a new current-version clone. Current prompts, source bindings and limits remain unchanged. See [development version policy](./docs/开发期版本约定.md). Historical compatibility statements below describe prior work and are superseded.
 
 **LLM Models**:
 - CHG-288 commits the validated CHG-282–287 baseline locally as94da8b1 (103 files, no private test artifacts, no push). CHG-289 runs5 normal turns on a fresh SP-001 clone using unset-source auto/current35/public-directory settings: all settle once and acknowledge, ending state16/newspaper with one genuine persuade94 failure and no restricted disclosure. New provider calls21 (D14/R5/C2); original room/SP/default and1033 source files unchanged. Two recap issues are recorded for discussion: temporary refusal presented as a closed route, and internal reflection saved as spoken action. Tool feedback includes conditional-evidence repairs; no parser bug is established. No business fix or further model retries in this test; see CHG-289 report/H-014.

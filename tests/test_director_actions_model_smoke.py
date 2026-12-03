@@ -8,7 +8,7 @@ from src_test.domain.game.director import DirectorLimits
 from src_test.domain.game.settlement import ReviewRequired
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from tests.director_fixtures import seed_director
 from tests.fakes_runtime import MemoryDatabase

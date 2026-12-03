@@ -8,7 +8,7 @@ from src_test.domain.game.director import DirectorLimits, DirectorProtocolError
 from src_test.domain.game.turns import ConfirmationReply
 from src_test.service.check_service import CheckService
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.input_sections import director_input
 from src_test.service.harness.event_references import event_reference_aliases, project_event_references, resolve_event_references
 from src_test.service.job_service import JobExecution, JobService

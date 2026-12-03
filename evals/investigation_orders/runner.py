@@ -14,7 +14,7 @@ from evals.reply_modes.runner import MODES, ModeBudget, mode_settings
 from evals.vertical_slice.runner import CapturedModel, ROLES, prepare_room, snapshot
 from src_test.adapter.api.main import create_app
 from src_test.adapter.api.runtime_app import create_runtime_app
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.domain.scenario.preparation import digest
 from src_test.service.feed_service import FeedService
 from src_test.service.game_service import GameService

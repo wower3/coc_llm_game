@@ -4,9 +4,9 @@ from copy import deepcopy
 import json
 import unittest
 
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.domain.game.director import DirectorConflict, DirectorModelUnavailable, DirectorRun
-from src_test.service.harness.director_runner import work_id
+from history.harness.director_runner import work_id
 from tests.director_fixtures import ScriptedDirectorModel
 from tests.scene_mode_fixtures import scene_execution
 from tests.test_director_actions import call
@@ -81,41 +81,47 @@ class ReplyToolDescriptionTests(unittest.TestCase):
         self.assertIn(text, reviewer.requests[0][-1]["content"])
         self.assertEqual((model.calls, reviewer.calls, saved.reserved_calls), (1, 1, 1))
 
-    def test_failed_v31_resumes_original_tools_and_keeps_used_calls(self):
+    def test_retired_failed_v31_resumes_original_tools_and_keeps_used_calls(self):
         execution = self.start()
         old, old_model, _ = self.harness([DirectorModelUnavailable("synthetic interruption")], version=31)
         failed = old.reviewed_director.director.run(execution)
         self.assertEqual((failed.status, failed.reserved_calls), ("failed", 1))
         current, model, _ = self.harness([self.candidate()])
-        restored = current.reviewed_director.director.run(execution, retry_failed=True)
-        self.assertEqual((restored.status, restored.reserved_calls), ("draft_ready", 2))
-        self.assertEqual(restored.profile, failed.profile)
-        self.assertEqual(model.tool_requests[0], old_model.tool_requests[0])
-        self.assertEqual(model.requests[0], old_model.requests[0])
-        self.assertNotIn("description", self.reply_schema(model.tool_requests[0]))
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.director.run(execution, retry_failed=True)
+        self.assertEqual(model.calls, 0)
+        self.assertEqual(self.db.data, before)
 
-    def test_cached_v31_candidate_is_reused_without_a_model_request(self):
+    def test_retired_cached_v31_candidate_is_reused_without_a_model_request(self):
         execution = self.start()
         old, _, _ = self.harness([self.candidate()], version=31)
         saved = old.reviewed_director.director.run(execution)
         current, model, _ = self.harness([])
-        restored = current.reviewed_director.director.run(execution)
-        self.assertEqual(restored, saved)
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.director.run(execution)
         self.assertEqual(model.calls, 0)
+        self.assertEqual(self.db.data, before)
 
-    def test_v31_revision_under_v32_keeps_original_tools_and_cumulative_calls(self):
+    def test_retired_v31_revision_under_v32_keeps_original_tools_and_cumulative_calls(self):
         execution = self.start()
         old, _, _ = self.harness([self.candidate()], version=31)
         first = old.reviewed_director.director.run(execution)
         current, model, reviewer = self.harness([self.candidate("你已经抵达乙地，停在门边。")], reviews=[
             {"content": json.dumps({"verdict": "revise", "feedback": "明确实际到达后的位置。"})},
             {"content": json.dumps({"verdict": "approve", "summary": "新版一致。"})}])
-        self.assertEqual(current.reviewed_director.run(execution).status, "completed")
-        saved = self.saved(execution)
-        self.assertEqual((saved.profile, saved.reserved_calls, saved.revisions), (first.profile, 2, 1))
-        self.assertNotIn("description", self.reply_schema(model.tool_requests[0]))
-        self.assertIn("F2｜", reviewer.requests[1][-1]["content"])
-        self.assertEqual((model.calls, reviewer.calls), (1, 2))
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.run(execution)
+        self.assertEqual(model.calls + reviewer.calls, 0)
+        self.assertEqual(self.db.data, before)
 
     def test_unknown_profile_cannot_reset_saved_work(self):
         execution = self.start()

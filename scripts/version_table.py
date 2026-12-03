@@ -38,7 +38,7 @@ def condition_label(version, manifest):
 
 
 def collect(directory=ASSEMBLED):
-    """One row per frozen version, oldest first."""
+    """One row for the executable current version."""
     rows = []
     for path in sorted(Path(directory).glob("v*/manifest.json"),
                        key=lambda item: int(item.parent.name[1:])):

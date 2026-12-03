@@ -13,10 +13,10 @@ from src_test.domain.game.summary import SummaryConflict, SummaryLimits
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.director_exposure import Exposure
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.summary_context import SummaryContextManager
 from src_test.service.harness.summary_memory import SummaryMemory
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from src_test.service.job_service import JobExecution, JobService
 from tests.context_fixtures import begin_director, completed_protocol_turn, finish_output
 from tests.director_fixtures import ScriptedDirectorModel, draft_data

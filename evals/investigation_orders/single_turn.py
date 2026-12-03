@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 from evals.progress_alignment.runner import CallBudget, PRIVATE_ROOT, write_json
 from evals.reply_modes.runner import MODES
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import load_settings
 from src_test.domain.game.capabilities import GameplayOpening
 from src_test.domain.scenario.preparation import digest

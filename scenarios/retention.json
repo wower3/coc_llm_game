@@ -1,0 +1,10 @@
+{
+  "schema": "scenario-retention-1",
+  "scene_playtest": {
+    "kimball_missing_books": {
+      "current": "0.3.2-scene-draft.1",
+      "previous": "0.3.1-scene-draft.1"
+    }
+  },
+  "policy": "Only current and previous editions are selectable. Older files referenced by source_bindings are immutable source dependencies, not selectable editions. Other scenario IDs and rule packages retain their own current edition; no saved room or savepoint is deleted."
+}

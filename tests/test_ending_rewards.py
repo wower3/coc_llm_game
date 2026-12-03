@@ -15,7 +15,7 @@ from src_test.domain.scenario.preparation import digest
 from src_test.domain.scenario.releases import ConfirmedScenario, HumanConfirmation
 from src_test.infrastructure.content.confirmed_scenario import load_confirmed_scenario
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.reward_service import reward_key
 from tests.check_fixtures import SequenceRandom

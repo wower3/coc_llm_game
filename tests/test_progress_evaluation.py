@@ -10,7 +10,7 @@ from evals.progress_alignment.fixtures import build_case, simulate_takeover
 from evals.progress_alignment.runner import CallBudget, evaluate_sample, load_registry, run_evaluation
 from src_test.config.settings import ModelSettings
 from src_test.domain.game.director import DirectorLimits
-from src_test.service.harness.director_runner import DirectorRunner, work_id
+from history.harness.director_runner import DirectorRunner, work_id
 from tests.director_fixtures import ScriptedDirectorModel, draft_data
 from tests.memory_fixtures import approved_slice
 

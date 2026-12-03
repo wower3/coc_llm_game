@@ -13,7 +13,7 @@ from src_test.infrastructure.database.namespace import RuntimeNamespace
 from src_test.infrastructure.database.runtime_connection import mysql_connection_factory
 from src_test.infrastructure.database.unit_of_work import MySQLUnitOfWork
 from src_test.service.harness.context_manager import ContextManager
-from src_test.service.harness.director_runner import DirectorRunner,work_id
+from history.harness.director_runner import DirectorRunner,work_id
 from src_test.service.job_service import JobExecution,JobService
 from src_test.service.runtime_history import read_history,read_states
 from tests.context_fixtures import begin_director

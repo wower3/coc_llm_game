@@ -10,9 +10,9 @@ from src_test.domain.game.director import DirectorRun
 from src_test.domain.game.review import ReviewFeedback
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner, encoded, work_id
+from history.harness.director_runner import DirectorRunner, encoded, work_id
 from src_test.service.harness.reviewed_director import ReviewedDirector
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from src_test.service.job_service import JobExecution, JobService
 from tests.director_fixtures import ScriptedDirectorModel, draft_data, seed_director
 from tests.fakes_runtime import MemoryDatabase

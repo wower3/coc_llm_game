@@ -5,10 +5,11 @@ from pathlib import Path
 from src_test.domain.scenario.models import SceneScenarioPackage
 from src_test.domain.scenario.releases import SceneTrialBundle
 
-LEGACY_VERSION="0.3.0-scene-draft.1"
-PERMISSION_VERSION="0.3.1-scene-draft.1"
-VERSION="0.3.2-scene-draft.1"
-SUPPORTED_VERSIONS=(VERSION,PERMISSION_VERSION,LEGACY_VERSION)
+_RETENTION_PATH = Path(__file__).resolve().parents[1] / "scenarios/retention.json"
+_RETENTION = json.loads(_RETENTION_PATH.read_text(encoding="utf-8"))["scene_playtest"]["kimball_missing_books"]
+VERSION = _RETENTION["current"]
+PREVIOUS_VERSION = _RETENTION["previous"]
+SUPPORTED_VERSIONS = (VERSION, PREVIOUS_VERSION)
 DRAFT_PATH=Path("scenarios/drafts/kimball_missing_books")/VERSION/"scene_conditions.json"
 
 

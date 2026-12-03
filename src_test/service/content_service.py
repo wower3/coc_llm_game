@@ -133,7 +133,7 @@ class ContentService:
         with self.work_factory() as work:
             return work.preparations.due(limit=limit)
 
-    def claim(self, task_id, *, worker_id, ttl_seconds=300, profile=None, legacy_profile=None, legacy_profiles=()):
+    def claim(self, task_id, *, worker_id, ttl_seconds=300, profile=None):
         if type(ttl_seconds) is not int or not 1 <= ttl_seconds <= 3600:
             raise ValueError("invalid preparation lease lifetime")
         with self.work_factory() as work:
@@ -145,10 +145,7 @@ class ContentService:
             code = None
             if account is None or not account.active:
                 code = "owner_inactive"
-            elif profile is not None and not any(
-                    candidate is not None and all(getattr(task.profile, key) == getattr(candidate, key)
-                        for key in ("model", "configuration_hash", "prompt_hash"))
-                    for candidate in (profile, legacy_profile, *legacy_profiles)):
+            elif profile is not None and task.profile != profile:
                 code = "profile_changed"
             elif task.model_calls >= task.profile.max_calls:
                 code = "budget_exhausted"
@@ -301,8 +298,7 @@ class PreparationExecutor:
             return False
         for key in (task_id,) if task_id else self.service.due():
             claim = self.service.claim(key, worker_id=self.worker_id, ttl_seconds=self.ttl_seconds,
-                profile=self.model.profile, legacy_profile=getattr(self.model, "legacy_profile", None),
-                legacy_profiles=getattr(self.model,"legacy_profiles",()))
+                profile=self.model.profile)
             if claim is None:
                 continue
             try:

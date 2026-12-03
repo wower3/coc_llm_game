@@ -6,7 +6,7 @@ import unittest
 from pydantic import ValidationError
 
 from src_test.service.confirmed_rolls import TurnRolls
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from src_test.service.harness.short_tools import AgentCheck
 from src_test.service.job_service import JobExecution, JobService
 from src_test.service.settlement_service import SettlementService

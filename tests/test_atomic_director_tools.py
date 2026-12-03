@@ -4,7 +4,7 @@ import json
 import unittest
 from types import SimpleNamespace
 
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.service.feed_service import FeedService
 from src_test.service.harness.director_actions import ActionRejected
 from src_test.service.harness.short_actions import _expand_shared_settlement

@@ -152,20 +152,20 @@ class SavepointTests(unittest.TestCase):
 
     def test_clone_does_not_overwrite_existing_runtime_directory(self):
         self.capture()
-        options = clone_options(self.reference, instance="spcase", harness_version=32)
+        options = clone_options(self.reference, instance="spcase", harness_version=versions.CURRENT_DIRECTOR_VERSION)
         existing = self.root / "runtime" / ("test_db-" + options["prefix"])
         existing.mkdir(parents=True); (existing / "sentinel").write_text("keep", encoding="utf-8")
         with self.assertRaisesRegex(SavepointError, "clone_directory_already_exists"):
             clone_savepoint(self.store, "SP-test", factory=lambda: self.fail("must not connect"), database="test_db",
-                            instance="spcase", storage_root=self.root / "runtime", harness_version=32)
+                            instance="spcase", storage_root=self.root / "runtime", harness_version=versions.CURRENT_DIRECTOR_VERSION)
         self.assertEqual((existing / "sentinel").read_text(encoding="utf-8"), "keep")
 
     def test_version_selection_changes_test_profile_without_changing_saved_state(self):
         self.capture(); before = (self.store.resolve("SP-test") / "manifest.json").read_bytes()
-        old = clone_options(self.reference, instance="spcase", harness_version=31)
         new = clone_options(self.reference, instance="spcase")
-        self.assertEqual((old["harness_version"], new["harness_version"]), (31, versions.CURRENT_DIRECTOR_VERSION))
-        self.assertEqual(old["prefix"], new["prefix"])
+        self.assertEqual(new["harness_version"], versions.CURRENT_DIRECTOR_VERSION)
+        with self.assertRaises(SavepointError):
+            clone_options(self.reference, instance="spcase", harness_version=31)
         self.assertEqual(self.reference["source_instance"]["director_semantic_version"], 31)
         self.assertEqual((self.store.resolve("SP-test") / "manifest.json").read_bytes(), before)
 
@@ -184,7 +184,7 @@ class SavepointTests(unittest.TestCase):
     def test_new_central_version_reaches_cli_defaults_choices_and_storage(self):
         future = versions.CURRENT_DIRECTOR_VERSION + 1
         with patch.object(versions, "CURRENT_DIRECTOR_VERSION", future), \
-                patch.object(versions, "SUPPORTED_DIRECTOR_VERSIONS", (*versions.SUPPORTED_DIRECTOR_VERSIONS, future)):
+                patch.object(versions, "SUPPORTED_DIRECTOR_VERSIONS", (future,)):
             parser = cli.parser()
             for extra in ([], ["--harness-version", str(future)]):
                 args = parser.parse_args(["clone", "--instance", "spcase", *extra])
@@ -193,7 +193,7 @@ class SavepointTests(unittest.TestCase):
                                               harness_version=args.harness_version)["harness_version"], future)
 
     def test_save_uses_declared_source_version_instead_of_new_clone_default(self):
-        for version in (31, versions.CURRENT_DIRECTOR_VERSION):
+        for version in (versions.CURRENT_DIRECTOR_VERSION,):
             with self.subTest(version=version):
                 directory = self.root / "runtime" / "test_db-coc_pt_pdf_source_rd31def2_"
                 directory.mkdir(parents=True, exist_ok=True)
@@ -228,7 +228,7 @@ class SavepointTests(unittest.TestCase):
             with self.subTest(version=version), self.assertRaisesRegex(SavepointError, "interactive_clone_requires_scene_profile"):
                 clone_savepoint(self.store, "SP-test", factory=lambda: self.fail("must not connect"),
                     database="test_db", instance="spcase", storage_root=self.root / "runtime", harness_version=version)
-        with patch.object(versions, "STORAGE_LADDER", ((versions.CURRENT_DIRECTOR_VERSION, 99), *versions.STORAGE_LADDER)):
+        with patch.object(versions, "CURRENT_STORAGE_VERSION", 99):
             with self.assertRaisesRegex(SavepointError, "interactive_clone_requires_scene_profile"):
                 clone_savepoint(self.store, "SP-test", factory=lambda: self.fail("must not connect"),
                     database="test_db", instance="spcase", storage_root=self.root / "runtime")

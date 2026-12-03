@@ -7,7 +7,7 @@ from src_test.domain.game.settlement import ReviewRejected, ReviewRequired, Sett
 from src_test.domain.game.turns import ConfirmationReply, TurnConflict
 from src_test.service.check_service import CheckService
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner, work_id
+from history.harness.director_runner import DirectorRunner, work_id
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.job_service import JobExecution, JobService
 from src_test.service.turn_service import TurnService

@@ -121,8 +121,8 @@ class SceneConsistencyTests(unittest.TestCase):
             with self.db.work() as work, self.assertRaises(SceneNameRejected):
                 read_connections(work, "room-a", self.bundle, ("loc_x", "loc_y"))
 
-    def test_saved_scene_protocols_resume_with_their_original_tools(self):
-        from src_test.service.harness.director_runner import work_id
+    def test_retired_scene_protocols_do_not_restore_old_releases(self):
+        from history.harness.director_runner import work_id
         for version in (22, 25, 26, 27):
             with self.subTest(version=version):
                 self.prepare()
@@ -130,10 +130,13 @@ class SceneConsistencyTests(unittest.TestCase):
                 old = self.harness([call("propose_turn", args)], version=version).reviewed_director.director
                 run = old.run(self.execution)
                 h = self.harness([], version=28)
-                recovered = h.reviewed_director.director.run(self.execution)
-                self.assertEqual(recovered.profile, run.profile)
-                self.assertEqual(recovered.staged_proposal, run.staged_proposal)
+                from copy import deepcopy
+                from src_test.domain.game.director import DirectorConflict
+                before = deepcopy(self.db.data)
+                with self.assertRaises(DirectorConflict):
+                    h.reviewed_director.director.run(self.execution)
                 self.assertEqual(self.model.calls, 0)
+                self.assertEqual(self.db.data, before)
 
     def test_duplicate_or_self_edges_are_not_accepted(self):
         edge = {"origin": "loc_x", "destination": "loc_y", "condition": "行程", "source_refs": ["quote"]}

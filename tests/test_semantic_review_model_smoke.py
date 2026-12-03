@@ -13,9 +13,9 @@ from src_test.config.settings import load_settings
 from src_test.domain.game.director import DirectorLimits
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.reviewed_director import ReviewedDirector
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from src_test.service.harness.model_messages import redact_messages
 from tests.director_fixtures import ScriptedDirectorModel,draft_data
 from tests.review_fixtures import review_context

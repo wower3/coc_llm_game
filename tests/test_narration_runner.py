@@ -202,6 +202,16 @@ class NarrationRunnerTests(unittest.TestCase):
         other,_,_=self.runner([],[],limits=NarrationLimits(max_model_calls=11))
         with self.assertRaises(NarrationConflict):other.run(self.execution)
 
+    def test_old_tool_feedback_profile_is_refused_without_fallback_or_writes(self):
+        previous, _, _ = self.runner([], [], contract_guidance=False)
+        previous._start(self.execution)
+        before = deepcopy(self.db.data)
+        current, model, reviewer = self.runner([], [], contract_guidance=True)
+        with self.assertRaises(NarrationConflict):
+            current.run(self.execution)
+        self.assertEqual((model.calls, reviewer.calls), (0, 0))
+        self.assertEqual(self.db.data, before)
+
     def test_two_handlers_cannot_own_same_live_attempt(self):
         runner,_,_=self.runner([],[])
         runner._start(self.execution)

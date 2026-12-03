@@ -1,0 +1,2054 @@
+<div id="coc-architecture-292">
+  <h2>CoC 项目架构 · 当前实现</h2>
+  <div class="viz-controls">
+    <label class="form-label">架构视图
+      <select class="form-select" id="coc-arch-view" aria-label="选择架构视图"></select>
+    </label>
+    <label class="form-label">模块
+      <select class="form-select" id="coc-arch-node" aria-label="选择模块查看职责与代码"></select>
+    </label>
+  </div>
+  <div class="viz-row text-small" id="coc-arch-legend">
+    <span><i class="arch-dot arch-agent" aria-hidden="true"></i>Agent</span>
+    <span><i class="arch-dot arch-program" aria-hidden="true"></i>程序</span>
+    <span><i class="arch-dot arch-human" aria-hidden="true"></i>人工</span>
+    <span><i class="arch-dot arch-data" aria-hidden="true"></i>数据</span>
+    <span><i class="arch-dot arch-external" aria-hidden="true"></i>外部接口</span>
+    <span>实线：调用或数据流 · 虚线：条件分支或退回</span>
+  </div>
+  <div id="coc-arch-graph"></div>
+  <div id="coc-arch-detail" aria-live="polite"></div>
+  <div id="coc-arch-file" class="text-small text-muted"></div>
+  <div class="text-small text-muted">2026-12-03 · 当前工作区 · 导演35 / 审阅22 / 条件v2 · 可选、待完善和受阻内容已单独标注</div>
+</div>
+<style>
+  #coc-architecture-292 { display:grid; gap:calc(var(--font-size-base) * .8); }
+  #coc-architecture-292 .arch-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:5px; }
+  #coc-architecture-292 .arch-agent { background:var(--viz-series-1); }
+  #coc-architecture-292 .arch-program { background:var(--viz-series-2); }
+  #coc-architecture-292 .arch-human { background:var(--viz-series-3); }
+  #coc-architecture-292 .arch-data { background:var(--viz-series-4); }
+  #coc-architecture-292 .arch-external { background:var(--viz-series-5); }
+  #coc-architecture-292 #coc-arch-graph { min-width:0; }
+  #coc-architecture-292 .arch-svg { display:block; width:100%; overflow:visible; }
+  #coc-architecture-292 .arch-svg text { fill:var(--foreground); font-family:inherit; font-weight:400; }
+  #coc-architecture-292 .arch-svg .arch-label { font-weight:500; }
+  #coc-architecture-292 .arch-svg .arch-secondary { fill:var(--muted-foreground); }
+  #coc-architecture-292 #coc-arch-detail, #coc-architecture-292 #coc-arch-file { overflow-wrap:anywhere; }
+</style>
+<script type="application/json" id="coc-arch-data">
+{
+  "schema": "coc-architecture-1",
+  "title": "CoC 跑团引擎架构",
+  "as_of": "2026-12-03",
+  "task": "CHG-292",
+  "basis": "当前工作区（含CHG-290/291未提交改动），代码核对；图示不操作房间",
+  "views": [
+    {
+      "id": "overview",
+      "title": "系统全景",
+      "summary": "浏览器与API、主持执行、剧本准备和持久化之间的关系。",
+      "nodes": [
+        {
+          "id": "player",
+          "label": "玩家与房主",
+          "kind": "人工",
+          "file": "src_test/front/index.html",
+          "detail": "玩家提交行动、确认明骰、查看正文；房主还具有房间管理和继续处理权限。",
+          "input": "行动／选择",
+          "output": "请求／确认",
+          "status": "已实现"
+        },
+        {
+          "id": "front",
+          "label": "网页客户端",
+          "kind": "程序",
+          "file": "src_test/front/runtime/effects-page.mjs",
+          "detail": "当前试玩使用原生ES模块页面；Vue目录不是当前试玩主入口。",
+          "input": "API／SSE",
+          "output": "对话／资料／笔记",
+          "status": "已实现"
+        },
+        {
+          "id": "api",
+          "label": "FastAPI /runtime",
+          "kind": "程序",
+          "file": "src_test/adapter/api/runtime_app.py",
+          "detail": "认证、权限、请求校验与服务调用；HTTP请求不直接运行完整主持回合。",
+          "input": "Bearer＋请求",
+          "output": "响应／持久任务",
+          "status": "已实现"
+        },
+        {
+          "id": "services",
+          "label": "应用服务层",
+          "kind": "程序",
+          "file": "src_test/adapter/runtime_services.py",
+          "detail": "装配游戏、房间、剧本、开局、资料和Feed服务，注入工作单元与模型。",
+          "input": "已验证请求",
+          "output": "受控服务操作",
+          "status": "已实现"
+        },
+        {
+          "id": "jobs",
+          "label": "持久任务与Worker",
+          "kind": "程序",
+          "file": "src_test/service/job_service.py",
+          "detail": "director和narration由Worker处理；publication由实际客户端签收闭环推进。",
+          "input": "jobs／租约",
+          "output": "角色处理／检查点",
+          "status": "已实现"
+        },
+        {
+          "id": "harness",
+          "label": "当前主持Harness",
+          "kind": "程序",
+          "file": "src_test/service/harness/runtime_harness.py",
+          "detail": "当前35导演、22审阅、v2条件Agent；按任务执行、检查预算并保存接续点。",
+          "input": "行动＋绑定资料",
+          "output": "受审候选／结果",
+          "status": "已实现"
+        },
+        {
+          "id": "rules",
+          "label": "领域规则与契约",
+          "kind": "程序",
+          "file": "src_test/domain/game/settlement.py",
+          "detail": "数据契约、掷骰、约束和状态规则由程序执行；剧情语义由Agent判断。",
+          "input": "结构化操作",
+          "output": "验证／确定结果",
+          "status": "已实现"
+        },
+        {
+          "id": "prep",
+          "label": "剧本准备链",
+          "kind": "程序",
+          "file": "src_test/service/content_service.py",
+          "detail": "片段提取与全局装配产生待审草稿；开新局不必重新调用拆解模型。",
+          "input": "原始文档",
+          "output": "待审拆解",
+          "status": "已实现"
+        },
+        {
+          "id": "authoring",
+          "label": "人工确认与发布",
+          "kind": "人工",
+          "file": "src_test/service/authoring_service.py",
+          "detail": "编辑、确认具体修订与内容指纹，再发布供开房绑定。",
+          "input": "待审草稿",
+          "output": "确认／发布版本",
+          "status": "已实现"
+        },
+        {
+          "id": "db",
+          "label": "MySQL事实与进度",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/unit_of_work.py",
+          "detail": "房间状态、事件、检定、任务、剧本、草稿和签收保存在MySQL。",
+          "input": "短事务",
+          "output": "持久事实／恢复点",
+          "status": "已实现"
+        },
+        {
+          "id": "llm",
+          "label": "外部模型服务",
+          "kind": "外部",
+          "file": "src_test/infrastructure/llm/director_model.py",
+          "detail": "通过本地CompatibleDirectorModel接入外部模型；准备模型另有适配器。各角色分别请求，模型调用不持有数据库事务，远端服务实现不在本仓库。",
+          "input": "受限上下文／工具",
+          "output": "模型输出",
+          "status": "已实现"
+        },
+        {
+          "id": "local",
+          "label": "本地资料与观测",
+          "kind": "数据",
+          "file": "scripts/playtest_records.py",
+          "detail": "剧本来源和冻结输入在文件中；SQLite调用捕获属于试玩观测，不是世界事实库。",
+          "input": "绑定文件／调用捕获",
+          "output": "来源／诊断／保存点",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "player",
+          "to": "front",
+          "label": "操作",
+          "conditional": false
+        },
+        {
+          "from": "front",
+          "to": "api",
+          "label": "REST／SSE",
+          "conditional": false
+        },
+        {
+          "from": "api",
+          "to": "services",
+          "label": "校验后调用",
+          "conditional": false
+        },
+        {
+          "from": "services",
+          "to": "jobs",
+          "label": "入队",
+          "conditional": false
+        },
+        {
+          "from": "jobs",
+          "to": "harness",
+          "label": "租约执行",
+          "conditional": false
+        },
+        {
+          "from": "harness",
+          "to": "rules",
+          "label": "规则与受控操作",
+          "conditional": false
+        },
+        {
+          "from": "services",
+          "to": "prep",
+          "label": "准备请求",
+          "conditional": false
+        },
+        {
+          "from": "prep",
+          "to": "authoring",
+          "label": "交付草稿",
+          "conditional": false
+        },
+        {
+          "from": "authoring",
+          "to": "db",
+          "label": "确认与发布",
+          "conditional": false
+        },
+        {
+          "from": "services",
+          "to": "db",
+          "label": "工作单元",
+          "conditional": false
+        },
+        {
+          "from": "harness",
+          "to": "db",
+          "label": "检查点与结算",
+          "conditional": false
+        },
+        {
+          "from": "harness",
+          "to": "llm",
+          "label": "独立角色调用",
+          "conditional": false
+        },
+        {
+          "from": "prep",
+          "to": "llm",
+          "label": "独立准备调用",
+          "conditional": false
+        },
+        {
+          "from": "local",
+          "to": "harness",
+          "label": "来源与冻结内容",
+          "conditional": false
+        },
+        {
+          "from": "db",
+          "to": "api",
+          "label": "受众安全投影",
+          "conditional": false
+        },
+        {
+          "from": "api",
+          "to": "front",
+          "label": "正文与资料",
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": "一轮游戏怎样完成",
+      "summary": "行动接收、检定确认、审阅、结算和实际签收的完整路径。",
+      "nodes": [
+        {
+          "id": "command",
+          "label": "提交玩家行动",
+          "kind": "人工",
+          "file": "src_test/front/runtime/conversation-session.mjs",
+          "detail": "请求携带command_id和预期状态版本，网络重试不等于新行动。",
+          "input": "玩家原话",
+          "output": "command",
+          "status": "已实现"
+        },
+        {
+          "id": "accept",
+          "label": "接收与去重",
+          "kind": "程序",
+          "file": "src_test/service/turn_service.py",
+          "detail": "核对控制权、状态版本和房间活动回合，原命令重复提交返回原回合。",
+          "input": "command",
+          "output": "turn＋director job",
+          "status": "已实现"
+        },
+        {
+          "id": "lease",
+          "label": "Worker领取任务",
+          "kind": "程序",
+          "file": "src_test/service/job_service.py",
+          "detail": "租约、修订和执行身份防止并发接管冲突；模型调用前预留额度。",
+          "input": "queued job",
+          "output": "JobExecution",
+          "status": "已实现"
+        },
+        {
+          "id": "context",
+          "label": "构建首包",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "读取实际位置、本局副本、当前完整材料、可查目录、历史与玩家原话。",
+          "input": "存档／绑定剧本",
+          "output": "有界上下文",
+          "status": "已实现"
+        },
+        {
+          "id": "director",
+          "label": "导演理解与主持",
+          "kind": "Agent",
+          "file": "src_test/service/harness/director_runner.py",
+          "detail": "解释行动、选择资料和工具，提交候选；不会直接把模型正文作为已结算事实。",
+          "input": "上下文／工具反馈",
+          "output": "候选或待确认",
+          "status": "已实现"
+        },
+        {
+          "id": "tools",
+          "label": "按需查证与操作",
+          "kind": "程序",
+          "file": "src_test/service/harness/director_actions.py",
+          "detail": "材料、历史、数值、路线与受控动作各自有校验边界。",
+          "input": "模型工具调用",
+          "output": "依据／规则结果",
+          "status": "已实现"
+        },
+        {
+          "id": "consent",
+          "label": "玩家确认检定",
+          "kind": "人工",
+          "file": "src_test/service/confirmed_rolls.py",
+          "detail": "明骰先展示行动、检定性质和风险并等待玩家选择；等待时任务可释放。",
+          "input": "检定说明",
+          "output": "确认／取消",
+          "status": "已实现"
+        },
+        {
+          "id": "dice",
+          "label": "程序掷骰并保存",
+          "kind": "程序",
+          "file": "src_test/service/check_service.py",
+          "detail": "已执行骰点持久化并复用，状态效果到批准结算时应用一次。",
+          "input": "已确认请求",
+          "output": "CheckRecord",
+          "status": "已实现"
+        },
+        {
+          "id": "proposal",
+          "label": "提交本版F与P",
+          "kind": "Agent",
+          "file": "src_test/service/harness/short_actions.py",
+          "detail": "propose_turn提交事实、正文、实际结束场景和依据；修订候选仍按F1/P1、F2/P2编号。",
+          "input": "已选行动＋依据",
+          "output": "SettlementProposal",
+          "status": "已实现"
+        },
+        {
+          "id": "review",
+          "label": "独立语义审阅",
+          "kind": "Agent",
+          "file": "src_test/service/harness/semantic_reviewer.py",
+          "detail": "核对原话、事实、正文、最新候选和程序展开的证据；当前审阅工具列表为空。",
+          "input": "独立审阅包",
+          "output": "approve／revise等",
+          "status": "已实现"
+        },
+        {
+          "id": "revise",
+          "label": "退回导演修改",
+          "kind": "程序",
+          "file": "src_test/service/harness/reviewed_director.py",
+          "detail": "revise反馈绑定本版提案，导演补读或改稿；修订与模型请求受预算约束。",
+          "input": "具体审阅意见",
+          "output": "下一版候选",
+          "status": "已实现"
+        },
+        {
+          "id": "condition",
+          "label": "需要换场时评估条件",
+          "kind": "Agent",
+          "file": "src_test/service/harness/scene_condition_agent.py",
+          "detail": "只在实际起终位置改变时运行，复用已批准候选，只评估两端进入/离开条件。",
+          "input": "批准事实＋两端材料",
+          "output": "两端完整条件",
+          "status": "已实现"
+        },
+        {
+          "id": "commit",
+          "label": "统一结算事务",
+          "kind": "程序",
+          "file": "src_test/service/settlement_service.py",
+          "detail": "重新核对审阅输入和状态，统一应用数值、移动、事实、访问及条件，写回执并完成导演任务。",
+          "input": "批准提案／真实检定",
+          "output": "一次结算＋narration job",
+          "status": "已实现"
+        },
+        {
+          "id": "narration",
+          "label": "准备玩家可见正文",
+          "kind": "程序",
+          "file": "src_test/service/harness/narration_runner.py",
+          "detail": "默认approved_source逐字使用已审正文，不增加一次模型改写。",
+          "input": "批准披露",
+          "output": "受众对应正文",
+          "status": "已实现"
+        },
+        {
+          "id": "outbox",
+          "label": "写Outbox并排发布任务",
+          "kind": "数据",
+          "file": "src_test/service/harness/narration_runner.py",
+          "detail": "输出保存有独立幂等边界；正文失败无需重做已完成的世界结算。",
+          "input": "最终正文／受众",
+          "output": "outbox＋publication",
+          "status": "已实现"
+        },
+        {
+          "id": "feed",
+          "label": "客户端读取与接收",
+          "kind": "程序",
+          "file": "src_test/service/feed_service.py",
+          "detail": "按用户权限投影，支持分页与SSE，断线后可重读同一条消息。",
+          "input": "outbox",
+          "output": "FeedMessage",
+          "status": "已实现"
+        },
+        {
+          "id": "ack",
+          "label": "实际签收完成",
+          "kind": "人工",
+          "file": "src_test/front/runtime/client.mjs",
+          "detail": "客户端消费成功后提交回执，服务端核对签收再完成publication。",
+          "input": "收到的正文／凭据",
+          "output": "ACK／发布完成",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "command",
+          "to": "accept",
+          "label": "提交",
+          "conditional": false
+        },
+        {
+          "from": "accept",
+          "to": "lease",
+          "label": "queued",
+          "conditional": false
+        },
+        {
+          "from": "lease",
+          "to": "context",
+          "label": "持租约",
+          "conditional": false
+        },
+        {
+          "from": "context",
+          "to": "director",
+          "label": "首包",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "tools",
+          "label": "按需调用",
+          "conditional": true
+        },
+        {
+          "from": "tools",
+          "to": "director",
+          "label": "工具反馈",
+          "conditional": false
+        },
+        {
+          "from": "tools",
+          "to": "consent",
+          "label": "需要明骰",
+          "conditional": true
+        },
+        {
+          "from": "consent",
+          "to": "lease",
+          "label": "选择后重新接续",
+          "conditional": true
+        },
+        {
+          "from": "tools",
+          "to": "dice",
+          "label": "已确认的规则请求",
+          "conditional": true
+        },
+        {
+          "from": "dice",
+          "to": "director",
+          "label": "实际结果",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "proposal",
+          "label": "完成本版",
+          "conditional": false
+        },
+        {
+          "from": "proposal",
+          "to": "review",
+          "label": "独立核对",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "revise",
+          "label": "revise",
+          "conditional": true
+        },
+        {
+          "from": "revise",
+          "to": "director",
+          "label": "带反馈重写",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "condition",
+          "label": "批准且换场",
+          "conditional": true
+        },
+        {
+          "from": "condition",
+          "to": "commit",
+          "label": "条件成功",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "commit",
+          "label": "批准且不换场",
+          "conditional": true
+        },
+        {
+          "from": "commit",
+          "to": "narration",
+          "label": "已结算",
+          "conditional": false
+        },
+        {
+          "from": "narration",
+          "to": "outbox",
+          "label": "保存正文",
+          "conditional": false
+        },
+        {
+          "from": "outbox",
+          "to": "feed",
+          "label": "可读取",
+          "conditional": false
+        },
+        {
+          "from": "feed",
+          "to": "ack",
+          "label": "消费后ACK",
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Agent、资料与工具",
+      "summary": "各模型角色的输入边界，以及程序掌握的执行权。",
+      "nodes": [
+        {
+          "id": "source",
+          "label": "绑定剧本与本局副本",
+          "kind": "数据",
+          "file": "src_test/service/memory_service.py",
+          "detail": "原文、场景、事件定义、当前条件与已访问状态按房间及版本读取。",
+          "input": "release／copy",
+          "output": "主持依据",
+          "status": "已实现"
+        },
+        {
+          "id": "facts",
+          "label": "批准历史与实际检定",
+          "kind": "数据",
+          "file": "src_test/service/runtime_history.py",
+          "detail": "已批准事实与真实规则结果是续接依据；玩家猜测和目录存在不自动成为世界真相。",
+          "input": "events／checks",
+          "output": "已发生记录",
+          "status": "已实现"
+        },
+        {
+          "id": "context",
+          "label": "上下文投影",
+          "kind": "程序",
+          "file": "src_test/service/harness/material_view.py",
+          "detail": "首包给当前正文和目录；证据与角色已知分别处理，完整私有角色卡不直接交给导演。",
+          "input": "原文／状态／历史",
+          "output": "按角色组织的材料",
+          "status": "已实现"
+        },
+        {
+          "id": "director",
+          "label": "导演Agent",
+          "kind": "Agent",
+          "file": "src_test/service/harness/director_runner.py",
+          "detail": "负责行动语义、人物反应、叙事与候选；当前版本35。合理普通互动可发挥，关键线索和前提要有据。",
+          "input": "玩家行动＋首包",
+          "output": "工具调用／F与P",
+          "status": "已实现"
+        },
+        {
+          "id": "read",
+          "label": "材料与历史读取",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "find_scenario、read_scenario、runtime_history、read_record只提供依据，不推进位置或授予许可。",
+          "input": "登记引用／查询",
+          "output": "真实材料／记录",
+          "status": "已实现"
+        },
+        {
+          "id": "route",
+          "label": "路线与数值工具",
+          "kind": "程序",
+          "file": "src_test/service/harness/scene_routes.py",
+          "detail": "路线工具返回路径和逐跳条件；数值及规则读取按各自公开契约校验。",
+          "input": "目标名称／单项数值",
+          "output": "路线依据／已核验值",
+          "status": "已实现"
+        },
+        {
+          "id": "skill",
+          "label": "可选Skill与记忆",
+          "kind": "程序",
+          "file": "src_test/service/harness/summary_context.py",
+          "detail": "知识、记忆、共享和脚本按挂载组合开放；不是每个房间都会挂载。",
+          "input": "已加载能力",
+          "output": "有界工具／派生笔记",
+          "status": "可选挂载"
+        },
+        {
+          "id": "rules",
+          "label": "检定与状态程序",
+          "kind": "程序",
+          "file": "src_test/service/check_service.py",
+          "detail": "程序掷骰、验证权限与约束，并在结算时应用结果；Agent不能自行给出真实骰点。",
+          "input": "规则申请",
+          "output": "持久规则结果",
+          "status": "已实现"
+        },
+        {
+          "id": "packet",
+          "label": "独立审阅输入包",
+          "kind": "程序",
+          "file": "src_test/service/harness/review_packet.py",
+          "detail": "程序展开本版evidence、实际检定、F/P与位置预演；不把导演思考或旧稿当已批准历史。",
+          "input": "最新候选＋可引用来源",
+          "output": "ReviewContext",
+          "status": "已实现"
+        },
+        {
+          "id": "review",
+          "label": "审阅Agent",
+          "kind": "Agent",
+          "file": "src_test/service/harness/semantic_reviewer.py",
+          "detail": "当前22，当前tools为空。资料不足时退回导演补齐；核对语义，不负责改本局条件。",
+          "input": "独立证据包",
+          "output": "批准／退回／拒绝",
+          "status": "已实现"
+        },
+        {
+          "id": "conditions",
+          "label": "场景条件Agent",
+          "kind": "Agent",
+          "file": "src_test/service/harness/scene_condition_agent.py",
+          "detail": "当前v2、无工具。获批换场后只评估实际起点与最终落点的条件，不改正文或替代原审阅。",
+          "input": "获批行动＋两端材料",
+          "output": "两端条件与理由",
+          "status": "已实现"
+        },
+        {
+          "id": "prepare",
+          "label": "剧本准备模型",
+          "kind": "Agent",
+          "file": "src_test/infrastructure/llm/preparation_model.py",
+          "detail": "只在准备任务中运行，片段提取与全局装配为同一准备模型的两类调用。",
+          "input": "原始文档／分析",
+          "output": "待审剧本",
+          "status": "已实现"
+        },
+        {
+          "id": "narrator",
+          "label": "可选正文改写",
+          "kind": "Agent",
+          "file": "src_test/service/harness/narration_runner.py",
+          "detail": "只有model_rewrite模式才调用叙述与输出审阅模型；当前默认直接复制已审正文。",
+          "input": "批准披露与受众",
+          "output": "受审改写或保底正文",
+          "status": "可选模式"
+        },
+        {
+          "id": "provider",
+          "label": "外部模型服务",
+          "kind": "外部",
+          "file": "src_test/infrastructure/llm/director_model.py",
+          "detail": "通过本地CompatibleDirectorModel接入外部模型；准备模型另有适配器。各角色分别请求，模型调用不持有数据库事务，远端服务实现不在本仓库。",
+          "input": "messages／tools／Schema",
+          "output": "模型输出",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "source",
+          "to": "context",
+          "label": "原文与条件",
+          "conditional": false
+        },
+        {
+          "from": "facts",
+          "to": "context",
+          "label": "已发生内容",
+          "conditional": false
+        },
+        {
+          "from": "context",
+          "to": "director",
+          "label": "导演投影",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "read",
+          "label": "缺资料时",
+          "conditional": true
+        },
+        {
+          "from": "read",
+          "to": "director",
+          "label": "有据内容",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "route",
+          "label": "按需",
+          "conditional": true
+        },
+        {
+          "from": "route",
+          "to": "director",
+          "label": "查询结果",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "skill",
+          "label": "已挂载才可用",
+          "conditional": true
+        },
+        {
+          "from": "director",
+          "to": "rules",
+          "label": "规则申请",
+          "conditional": true
+        },
+        {
+          "from": "rules",
+          "to": "director",
+          "label": "真实结果",
+          "conditional": false
+        },
+        {
+          "from": "director",
+          "to": "packet",
+          "label": "完整候选",
+          "conditional": false
+        },
+        {
+          "from": "facts",
+          "to": "packet",
+          "label": "真实检定／历史",
+          "conditional": false
+        },
+        {
+          "from": "source",
+          "to": "packet",
+          "label": "依据展开",
+          "conditional": false
+        },
+        {
+          "from": "packet",
+          "to": "review",
+          "label": "只读核对",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "director",
+          "label": "具体退回意见",
+          "conditional": true
+        },
+        {
+          "from": "review",
+          "to": "conditions",
+          "label": "批准且换场",
+          "conditional": true
+        },
+        {
+          "from": "director",
+          "to": "provider",
+          "label": "角色请求",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "provider",
+          "label": "独立角色请求",
+          "conditional": false
+        },
+        {
+          "from": "conditions",
+          "to": "provider",
+          "label": "独立角色请求",
+          "conditional": false
+        },
+        {
+          "from": "prepare",
+          "to": "provider",
+          "label": "准备请求",
+          "conditional": false
+        },
+        {
+          "from": "narrator",
+          "to": "provider",
+          "label": "选用改写时",
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "id": "preparation",
+      "title": "剧本拆解、确认与开局",
+      "summary": "原始材料如何成为已确认剧本，再成为每个房间自己的运行副本。",
+      "nodes": [
+        {
+          "id": "original",
+          "label": "原始PDF或文档",
+          "kind": "数据",
+          "file": "src_test/domain/scenario/models.py",
+          "detail": "PDF先整理和核对为可定位的转录文本；保存来源身份、页码或行定位，不从模型记忆补原文。",
+          "input": "用户来源",
+          "output": "SourceDocument",
+          "status": "已实现"
+        },
+        {
+          "id": "request",
+          "label": "提交准备任务",
+          "kind": "程序",
+          "file": "src_test/service/content_service.py",
+          "detail": "记录不可变文档输入与当前模型配置，任务有租约、次数和中间结果。",
+          "input": "PreparationRequest",
+          "output": "preparation_tasks",
+          "status": "已实现"
+        },
+        {
+          "id": "executor",
+          "label": "有界准备任务执行器",
+          "kind": "程序",
+          "file": "scripts/prepare_scenario.py",
+          "detail": "HTTP提交准备任务不等于已经调用模型；通过step等入口驱动PreparationExecutor，每次执行一次提取或装配调用。",
+          "input": "已排队准备任务",
+          "output": "一次调用／中间结果",
+          "status": "已实现"
+        },
+        {
+          "id": "chunks",
+          "label": "按文档切片",
+          "kind": "程序",
+          "file": "src_test/domain/scenario/preparation.py",
+          "detail": "按实际来源切片并保留出处；每个片段产出分析，短引文不能替代最终完整材料。",
+          "input": "源文档／分片参数",
+          "output": "SourceChunk",
+          "status": "已实现"
+        },
+        {
+          "id": "extract",
+          "label": "当前方法·片段提取",
+          "kind": "Agent",
+          "file": "src_test/infrastructure/llm/preparation_model.py",
+          "detail": "固定preparation_scene_extract.md，只维护当前正文；标注实体、事件、许可、规则及疑问。",
+          "input": "一个源片段",
+          "output": "SceneChunkAnalysis",
+          "status": "已实现"
+        },
+        {
+          "id": "assembly",
+          "label": "当前方法·全局装配",
+          "kind": "Agent",
+          "file": "src_test/infrastructure/llm/preparation_model.py",
+          "detail": "固定preparation_scene_assemble.md，汇总分析并用source_lines范围引用完整正文。",
+          "input": "全部分析＋带行号原文",
+          "output": "SceneStructure",
+          "status": "已实现"
+        },
+        {
+          "id": "copytext",
+          "label": "服务端复制完整原文",
+          "kind": "程序",
+          "file": "src_test/service/content_service.py",
+          "detail": "按ranges的document_id和闭区间行号复制材料，校验越界与来源；不把模型摘要冒充原文。",
+          "input": "结构／ranges",
+          "output": "PreparedDraft",
+          "status": "已实现"
+        },
+        {
+          "id": "edit",
+          "label": "草稿与修订",
+          "kind": "程序",
+          "file": "src_test/service/authoring_service.py",
+          "detail": "草稿、内容哈希和修订独立保存；已发布内容不可直接覆盖。",
+          "input": "待审拆解",
+          "output": "DraftRevision",
+          "status": "已实现"
+        },
+        {
+          "id": "review",
+          "label": "同版审阅包",
+          "kind": "人工",
+          "file": "docs/剧本拆解与确认指南.md",
+          "detail": "交付完整稿、结构图、首包、来源和待确认项；人工确认的范围要明确。",
+          "input": "待审版本",
+          "output": "明确修改或认可",
+          "status": "人工流程"
+        },
+        {
+          "id": "confirm",
+          "label": "确认具体内容",
+          "kind": "人工",
+          "file": "src_test/service/authoring_service.py",
+          "detail": "确认绑定草稿修订、内容哈希与来源；修改后不能继续沿用旧确认。",
+          "input": "确切修订／用户确认",
+          "output": "HumanConfirmation",
+          "status": "已实现"
+        },
+        {
+          "id": "release",
+          "label": "发布确认版本",
+          "kind": "程序",
+          "file": "src_test/service/scenario_service.py",
+          "detail": "正式链路将确认包保存为release；新房间明确绑定某一版本。",
+          "input": "ConfirmedScenario",
+          "output": "ScenarioRelease",
+          "status": "已实现"
+        },
+        {
+          "id": "trial",
+          "label": "现行PDF试玩装配",
+          "kind": "程序",
+          "file": "scripts/playtest_scene_mode.py",
+          "detail": "当前《追书人》从人工确认稿和绑定原件装配SceneTrialBundle；不会每次开房重新调用拆解模型。",
+          "input": "已批准0.3.2稿／来源",
+          "output": "试玩剧本包",
+          "status": "已实现"
+        },
+        {
+          "id": "room",
+          "label": "创建并绑定房间",
+          "kind": "程序",
+          "file": "src_test/service/scenario_service.py",
+          "detail": "房间绑定release_id和bundle_hash；新模板不会自动覆盖旧房间。",
+          "input": "发布版本／房主",
+          "output": "session＋binding",
+          "status": "已实现"
+        },
+        {
+          "id": "opening",
+          "label": "批准开局状态",
+          "kind": "程序",
+          "file": "src_test/service/opening_service.py",
+          "detail": "依据选定剧本和开局说明初始化调查员、世界、NPC等实际状态。",
+          "input": "OpeningSpec／绑定来源",
+          "output": "已初始化房间",
+          "status": "已实现"
+        },
+        {
+          "id": "copy",
+          "label": "复制完整本局拆解",
+          "kind": "数据",
+          "file": "src_test/service/scenario_copy_service.py",
+          "detail": "开局创建独立scenes/materials/connections副本，条件Agent只改本局的进入/离开条件。",
+          "input": "已选模板／实际起点",
+          "output": "SessionScenarioCopy",
+          "status": "已实现"
+        },
+        {
+          "id": "first",
+          "label": "按当前位置构建首包",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "当前完整正文＋关联与公用目录＋本局事实；材料已读不表示线索已发现。",
+          "input": "本局位置／副本",
+          "output": "当前回合资料",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "original",
+          "to": "request",
+          "label": "新文档",
+          "conditional": false
+        },
+        {
+          "from": "chunks",
+          "to": "extract",
+          "label": "每次一个片段",
+          "conditional": false
+        },
+        {
+          "from": "extract",
+          "to": "assembly",
+          "label": "汇总后装配",
+          "conditional": false
+        },
+        {
+          "from": "assembly",
+          "to": "copytext",
+          "label": "范围与结构",
+          "conditional": false
+        },
+        {
+          "from": "copytext",
+          "to": "edit",
+          "label": "形成待审稿",
+          "conditional": false
+        },
+        {
+          "from": "edit",
+          "to": "review",
+          "label": "同版交付",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "edit",
+          "label": "修改",
+          "conditional": true
+        },
+        {
+          "from": "review",
+          "to": "confirm",
+          "label": "明确确认",
+          "conditional": false
+        },
+        {
+          "from": "confirm",
+          "to": "release",
+          "label": "正式发布",
+          "conditional": false
+        },
+        {
+          "from": "release",
+          "to": "room",
+          "label": "选版开房",
+          "conditional": false
+        },
+        {
+          "from": "original",
+          "to": "trial",
+          "label": "现行试玩来源",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "trial",
+          "label": "试玩批准",
+          "conditional": true
+        },
+        {
+          "from": "trial",
+          "to": "room",
+          "label": "专用试玩导入",
+          "conditional": false
+        },
+        {
+          "from": "room",
+          "to": "opening",
+          "label": "初始化",
+          "conditional": false
+        },
+        {
+          "from": "opening",
+          "to": "copy",
+          "label": "创建本局副本",
+          "conditional": false
+        },
+        {
+          "from": "copy",
+          "to": "first",
+          "label": "按实际位置选择",
+          "conditional": false
+        },
+        {
+          "from": "request",
+          "to": "executor",
+          "label": "明确执行准备任务",
+          "conditional": false
+        },
+        {
+          "from": "executor",
+          "to": "chunks",
+          "label": "读取当前片段／汇总",
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "title": "跨场景、路线与条件",
+      "summary": "以A→B→C为例，区分读材料、查路径、审阅通行和更新本局条件。",
+      "nodes": [
+        {
+          "id": "start",
+          "label": "已确认起点A",
+          "kind": "数据",
+          "file": "src_test/domain/game/room_state.py",
+          "detail": "位置来自实际存档，玩家计划和正文地名不能替代程序位置。",
+          "input": "CharacterState",
+          "output": "真实起点",
+          "status": "已实现"
+        },
+        {
+          "id": "packet",
+          "label": "A的首包与邻接目录",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "包含A完整正文、相邻地点和当前条件；首包本身不证明B或C的专属内容。",
+          "input": "本局副本",
+          "output": "起点资料与目录",
+          "status": "已实现"
+        },
+        {
+          "id": "intent",
+          "label": "导演识别目的地",
+          "kind": "Agent",
+          "file": "src_test/service/harness/director_runner.py",
+          "detail": "先在邻接场景中找语义对应，再按需要查看可跨越访问目录；只执行玩家明确选择的行动。",
+          "input": "玩家原话",
+          "output": "目标及行动范围",
+          "status": "已实现"
+        },
+        {
+          "id": "remote",
+          "label": "可跨越访问的场景",
+          "kind": "程序",
+          "file": "src_test/service/harness/scene_routes.py",
+          "detail": "集合＝已访问场景－当前场景－邻接场景；只列名称/简述，空集合时省略。",
+          "input": "可信visited集合",
+          "output": "远端目录",
+          "status": "已实现"
+        },
+        {
+          "id": "route",
+          "label": "查询A→B→C路线",
+          "kind": "程序",
+          "file": "src_test/service/harness/scene_routes.py",
+          "detail": "find_scene_route只收登记场景名称，返回逐跳离开/进入/行程要求和route_ref；中间点需已访问。",
+          "input": "目标名称",
+          "output": "本轮绑定路线",
+          "status": "已实现"
+        },
+        {
+          "id": "read",
+          "label": "同回合补读目标材料",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "生成目的地专属内容前按需read_scenario；读材料不移动、不发许可、不完成搜索。",
+          "input": "材料引用",
+          "output": "完整目标依据",
+          "status": "已实现"
+        },
+        {
+          "id": "action",
+          "label": "处理玩家行动与检定",
+          "kind": "Agent",
+          "file": "src_test/service/harness/director_runner.py",
+          "detail": "抵达、进入、配合、查阅与披露分别核对；遇到新选择把控制权交回玩家。",
+          "input": "原文／明确行动",
+          "output": "有据候选",
+          "status": "已实现"
+        },
+        {
+          "id": "proposal",
+          "label": "声明实际结束C",
+          "kind": "Agent",
+          "file": "src_test/service/harness/short_actions.py",
+          "detail": "scene_after写实际结束场景；引用路线时附route_ref，可在路线中途结束。",
+          "input": "实际发生范围",
+          "output": "场景提案",
+          "status": "已实现"
+        },
+        {
+          "id": "review",
+          "label": "审阅完整实际路径",
+          "kind": "Agent",
+          "file": "src_test/service/harness/review_packet.py",
+          "detail": "审阅A→B、B→C每跳修改前条件、行程、F/P和规则结果，不只核对最终地点。",
+          "input": "展开路线／候选",
+          "output": "批准或退回",
+          "status": "已实现"
+        },
+        {
+          "id": "condition",
+          "label": "条件Agent仅评估A与C",
+          "kind": "Agent",
+          "file": "src_test/service/harness/scene_condition_agent.py",
+          "detail": "A→B→C时只返回A和C的进入/离开条件；B参与通行核对，条件保持原样。",
+          "input": "批准事实／A与C材料",
+          "output": "两端条件",
+          "status": "已实现"
+        },
+        {
+          "id": "save",
+          "label": "保存位置、访问与条件",
+          "kind": "程序",
+          "file": "src_test/service/scenario_copy_service.py",
+          "detail": "统一事务保存最终位置C、路径中的实际访问和A/C条件；模板及其他房间不变。",
+          "input": "批准移动／两端结果",
+          "output": "本局副本新修订",
+          "status": "已实现"
+        },
+        {
+          "id": "next",
+          "label": "下一轮从C选材",
+          "kind": "程序",
+          "file": "src_test/service/harness/context_manager.py",
+          "detail": "下一首包按实际存档C生成；本轮目的地内容应已在生成前补读。",
+          "input": "保存后的C",
+          "output": "C的首包",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "packet",
+          "label": "当前位置",
+          "conditional": false
+        },
+        {
+          "from": "packet",
+          "to": "intent",
+          "label": "首包",
+          "conditional": false
+        },
+        {
+          "from": "intent",
+          "to": "remote",
+          "label": "邻接无对应时",
+          "conditional": true
+        },
+        {
+          "from": "remote",
+          "to": "route",
+          "label": "选择远端目标",
+          "conditional": true
+        },
+        {
+          "from": "intent",
+          "to": "read",
+          "label": "相邻目的地",
+          "conditional": true
+        },
+        {
+          "from": "route",
+          "to": "read",
+          "label": "路径不等于材料",
+          "conditional": false
+        },
+        {
+          "from": "read",
+          "to": "action",
+          "label": "目标依据",
+          "conditional": false
+        },
+        {
+          "from": "action",
+          "to": "proposal",
+          "label": "实际抵达范围",
+          "conditional": false
+        },
+        {
+          "from": "proposal",
+          "to": "review",
+          "label": "逐跳核对",
+          "conditional": false
+        },
+        {
+          "from": "review",
+          "to": "condition",
+          "label": "审阅批准",
+          "conditional": false
+        },
+        {
+          "from": "condition",
+          "to": "save",
+          "label": "结果通过程序校验",
+          "conditional": false
+        },
+        {
+          "from": "save",
+          "to": "next",
+          "label": "下一回合",
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "数据如何分层保存",
+      "summary": "MySQL事实库、冻结输入、原始来源和试玩记录各自保存什么。",
+      "nodes": [
+        {
+          "id": "mysql",
+          "label": "MySQL工作单元",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/unit_of_work.py",
+          "detail": "短事务显式commit，失败默认rollback；模型调用在事务之外。",
+          "input": "服务操作",
+          "output": "持久状态",
+          "status": "已实现"
+        },
+        {
+          "id": "identity",
+          "label": "账号、房间与控制权",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/access_repository.py",
+          "detail": "users/auth_sessions、room_members、character_controls；session保存房间版本等基础信息。",
+          "input": "认证／成员操作",
+          "output": "权限边界",
+          "status": "已实现"
+        },
+        {
+          "id": "state",
+          "label": "当前世界与角色状态",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/runtime_repository.py",
+          "detail": "state_records保存character、world、npc、item、knowledge等命名空间及本局副本。",
+          "input": "批准状态更新",
+          "output": "当前状态版本",
+          "status": "已实现"
+        },
+        {
+          "id": "events",
+          "label": "批准事件与结算回执",
+          "kind": "数据",
+          "file": "src_test/service/settlement_service.py",
+          "detail": "game_events写已批准发生；F为proposal.fact_summary的一部分，回执保存实际操作和P披露。",
+          "input": "批准提案",
+          "output": "SettlementReceipt",
+          "status": "已实现"
+        },
+        {
+          "id": "turns",
+          "label": "行动、确认与真实骰点",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/check_repository.py",
+          "detail": "turns/room_turns/confirmations/checks分别保存行动占用、玩家选择和真实结果。",
+          "input": "玩家命令／计算",
+          "output": "可接续的行动事实",
+          "status": "已实现"
+        },
+        {
+          "id": "jobs",
+          "label": "后台任务与角色检查点",
+          "kind": "数据",
+          "file": "src_test/service/job_service.py",
+          "detail": "jobs保存租约和阶段状态；DirectorRun、ReviewWork、ConditionWork等保存在director命名空间。",
+          "input": "调用与任务推进",
+          "output": "计数／候选／检查点",
+          "status": "已实现"
+        },
+        {
+          "id": "outbox",
+          "label": "Outbox与签收",
+          "kind": "数据",
+          "file": "src_test/service/feed_service.py",
+          "detail": "outbox保存受众限定正文，feed命名空间保存逐用户签收；签收成功才完成publication。",
+          "input": "批准正文",
+          "output": "可靠可重读消息",
+          "status": "已实现"
+        },
+        {
+          "id": "release",
+          "label": "剧本、草稿与房间绑定",
+          "kind": "数据",
+          "file": "src_test/infrastructure/database/authoring_repository.py",
+          "detail": "scenario_releases/session_bindings和authoring表保存版本、草稿修订、人工确认与导入凭据。",
+          "input": "确认包／编辑",
+          "output": "不可混淆的来源版本",
+          "status": "已实现"
+        },
+        {
+          "id": "source",
+          "label": "原始来源与拆解文件",
+          "kind": "数据",
+          "file": "scenarios/retention.json",
+          "detail": "scenarios与来源转录是材料；被当前包绑定的旧原件保留，不作为独立可选旧版本。",
+          "input": "原书／确认稿",
+          "output": "来源闭包",
+          "status": "已实现"
+        },
+        {
+          "id": "frozen",
+          "label": "当前冻结提示与工具",
+          "kind": "数据",
+          "file": "src_test/service/harness/prompt_source.py",
+          "detail": "assembled/v35和variants提供主要角色输入；内容完整性与运行模型配置身份分别核对。",
+          "input": "已核验输入包",
+          "output": "当前角色提示／Schema",
+          "status": "已实现"
+        },
+        {
+          "id": "trace",
+          "label": "试玩SQLite观测",
+          "kind": "数据",
+          "file": "scripts/playtest_records.py",
+          "detail": "turns.sqlite3记录模型输入输出、调用和诊断，属于私有观测；不会自动成为世界事实。",
+          "input": "供应商调用捕获",
+          "output": "诊断证据",
+          "status": "已实现"
+        },
+        {
+          "id": "savepoint",
+          "label": "独立测试保存点",
+          "kind": "数据",
+          "file": "scripts/playtest_savepoints.py",
+          "detail": "在已完成且空闲边界封存状态、历史和调用记录，排除认证数据，派生新登录副本。",
+          "input": "已完成游戏边界",
+          "output": "固定备份／独立测试局",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "mysql",
+          "to": "identity",
+          "label": "事务仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "state",
+          "label": "状态仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "events",
+          "label": "事件仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "turns",
+          "label": "行动仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "jobs",
+          "label": "任务仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "outbox",
+          "label": "消息仓库",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "release",
+          "label": "剧本仓库",
+          "conditional": false
+        },
+        {
+          "from": "source",
+          "to": "release",
+          "label": "绑定来源",
+          "conditional": false
+        },
+        {
+          "from": "mysql",
+          "to": "savepoint",
+          "label": "只读捕获",
+          "conditional": false
+        },
+        {
+          "from": "trace",
+          "to": "savepoint",
+          "label": "继承调用记录",
+          "conditional": false
+        },
+        {
+          "from": "frozen",
+          "to": "trace",
+          "label": "实际请求可被捕获",
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "失败、中断与继续处理",
+      "summary": "同一回合接续如何保留真实结果，并避免重复结算与重复消息。",
+      "nodes": [
+        {
+          "id": "failure",
+          "label": "失败或耗尽后暂停",
+          "kind": "程序",
+          "file": "src_test/service/harness/runtime_harness.py",
+          "detail": "将持久任务停在失败状态，保留候选、检定和调用次数，不伪造完成。",
+          "input": "运行异常／预算边界",
+          "output": "原回合检查点",
+          "status": "已实现"
+        },
+        {
+          "id": "view",
+          "label": "读取可接续状态",
+          "kind": "程序",
+          "file": "src_test/service/game_service.py",
+          "detail": "给实际拥有者返回继续资格；待确认、权限冲突及拒绝等不被继续按钮绕过。",
+          "input": "任务／回合状态",
+          "output": "ContinuationOffer",
+          "status": "已实现"
+        },
+        {
+          "id": "profile",
+          "label": "核对当前版本与配置",
+          "kind": "程序",
+          "file": "src_test/service/harness/current_profiles.py",
+          "detail": "旧静态身份不提供导演/正文新段；角色执行器继续核对完整profile、模型配置和限额。",
+          "input": "存档身份／当前身份",
+          "output": "允许或明确拒绝",
+          "status": "已实现"
+        },
+        {
+          "id": "owner",
+          "label": "房主点击继续处理",
+          "kind": "人工",
+          "file": "src_test/front/runtime/continuation-control.mjs",
+          "detail": "请求绑定回合修订和任务修订，重复点击不能反复发放新段。",
+          "input": "有效继续资格",
+          "output": "ContinueTurn",
+          "status": "已实现"
+        },
+        {
+          "id": "segment",
+          "label": "发放完整新接续段",
+          "kind": "程序",
+          "file": "src_test/service/continuation_service.py",
+          "detail": "原配置发完整新段，累计不清零；保存段起始计数与截止时间，不结转旧段剩余额度。",
+          "input": "同版同配置失败工作",
+          "output": "BudgetSegment",
+          "status": "已实现"
+        },
+        {
+          "id": "checkpoint",
+          "label": "恢复原请求与候选",
+          "kind": "数据",
+          "file": "src_test/domain/game/runtime_budget.py",
+          "detail": "保存骰点、已审候选、版本编号、原批准结果与本段起点。",
+          "input": "已持久检查点",
+          "output": "可验证的接续",
+          "status": "已实现"
+        },
+        {
+          "id": "worker",
+          "label": "重新入队领取",
+          "kind": "程序",
+          "file": "src_test/service/job_service.py",
+          "detail": "同一回合继续执行对应持久任务，不创建一个无关的新行动。",
+          "input": "queued job",
+          "output": "新租约",
+          "status": "已实现"
+        },
+        {
+          "id": "roll",
+          "label": "复用真实骰点",
+          "kind": "程序",
+          "file": "src_test/service/check_service.py",
+          "detail": "已保存check按原请求/行动复用，不因网络或继续处理重掷。",
+          "input": "既有CheckRecord",
+          "output": "同一规则结果",
+          "status": "已实现"
+        },
+        {
+          "id": "settlement",
+          "label": "复用一次结算回执",
+          "kind": "程序",
+          "file": "src_test/service/settlement_service.py",
+          "detail": "已有回执返回原结果；世界状态不因重试重复应用。",
+          "input": "同一turn／proposal",
+          "output": "原SettlementReceipt",
+          "status": "已实现"
+        },
+        {
+          "id": "narration",
+          "label": "复用已审正文与Outbox",
+          "kind": "程序",
+          "file": "src_test/service/harness/narration_runner.py",
+          "detail": "正文任务独立恢复；世界已结算后不重跑导演来补发正文。",
+          "input": "原批准披露",
+          "output": "原或单次新消息",
+          "status": "已实现"
+        },
+        {
+          "id": "feed",
+          "label": "重读、消费与签收",
+          "kind": "程序",
+          "file": "src_test/service/feed_service.py",
+          "detail": "断线重连可重读消息，逐用户回执防止把未收到当已发布。",
+          "input": "同一message_id",
+          "output": "幂等ACK",
+          "status": "已实现"
+        },
+        {
+          "id": "reject",
+          "label": "跨版或配置不符拒绝",
+          "kind": "程序",
+          "file": "src_test/service/harness/director_runner.py",
+          "detail": "不自动装历史执行器，不重签/清累计；从已完成保存点派生当前版属于另一条维护流程。",
+          "input": "不符profile",
+          "output": "保留原记录",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "failure",
+          "to": "view",
+          "label": "查询状态",
+          "conditional": false
+        },
+        {
+          "from": "view",
+          "to": "profile",
+          "label": "资格核对",
+          "conditional": false
+        },
+        {
+          "from": "profile",
+          "to": "owner",
+          "label": "允许",
+          "conditional": true
+        },
+        {
+          "from": "profile",
+          "to": "reject",
+          "label": "不符",
+          "conditional": true
+        },
+        {
+          "from": "owner",
+          "to": "segment",
+          "label": "显式请求",
+          "conditional": false
+        },
+        {
+          "from": "segment",
+          "to": "checkpoint",
+          "label": "记录本段起点",
+          "conditional": false
+        },
+        {
+          "from": "checkpoint",
+          "to": "worker",
+          "label": "重新排队",
+          "conditional": false
+        },
+        {
+          "from": "worker",
+          "to": "roll",
+          "label": "检定阶段需要时",
+          "conditional": true
+        },
+        {
+          "from": "worker",
+          "to": "settlement",
+          "label": "结算阶段需要时",
+          "conditional": true
+        },
+        {
+          "from": "settlement",
+          "to": "narration",
+          "label": "结算已存在或完成",
+          "conditional": false
+        },
+        {
+          "from": "narration",
+          "to": "feed",
+          "label": "输出与发布",
+          "conditional": false
+        },
+        {
+          "from": "worker",
+          "to": "narration",
+          "label": "正文失败单独恢复",
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "title": "更新、维护与当前边界",
+      "summary": "什么只更新当前，什么保留上一版，以及尚未完成的工程环节。",
+      "nodes": [
+        {
+          "id": "current",
+          "label": "当前运行：35／22／v2",
+          "kind": "程序",
+          "file": "src_test/service/harness/versions.py",
+          "detail": "只有当前Harness可运行；上一版34仅离线对照，版本数字分别描述对应组件。",
+          "input": "当前登记",
+          "output": "统一执行目标",
+          "status": "已实现"
+        },
+        {
+          "id": "package",
+          "label": "主要提示的冻结包",
+          "kind": "数据",
+          "file": "src_test/service/harness/assembled/v35/manifest.json",
+          "detail": "主导演、审阅和条件提示以及工具/Schema随当前包；16种挂载由完整性索引绑定。",
+          "input": "已核验当前包",
+          "output": "实际模型主要输入",
+          "status": "已实现"
+        },
+        {
+          "id": "source",
+          "label": "部分提示仍直接读源",
+          "kind": "数据",
+          "file": "src_test/service/harness/summary_context.py",
+          "detail": "上下文、记忆和可选正文等仍有直接源文件读取；不能把全部提示都当成已统一冻结。",
+          "input": "相关源文件",
+          "output": "动态上下文或正文提示",
+          "status": "已实现"
+        },
+        {
+          "id": "method",
+          "label": "拆解方法只维护当前",
+          "kind": "程序",
+          "file": "src_test/infrastructure/llm/preparation_model.py",
+          "detail": "固定文件名，优先追加；冲突修正当前条款，不新建_v4或维护历史方法。",
+          "input": "当前方法文件",
+          "output": "新准备任务配置",
+          "status": "已实现"
+        },
+        {
+          "id": "scenario",
+          "label": "剧本当前及上一版",
+          "kind": "数据",
+          "file": "scenarios/retention.json",
+          "detail": "《追书人》0.3.2当前、0.3.1上一；更早版退出选择，当前绑定原件继续保留。",
+          "input": "已确认版本登记",
+          "output": "新局选版",
+          "status": "已实现"
+        },
+        {
+          "id": "clone",
+          "label": "固定点派生当前Harness",
+          "kind": "程序",
+          "file": "scripts/savepoint_storage.py",
+          "detail": "保存点提供原剧本和已发生事实；新派生使用当前Harness，不自动改成新剧本。",
+          "input": "封存进度",
+          "output": "独立当前版测试",
+          "status": "已实现"
+        },
+        {
+          "id": "history",
+          "label": "上一版对照与退役",
+          "kind": "数据",
+          "file": "history/retention.json",
+          "detail": "仅34/35对照索引有效；更早包和旧拆解接口逻辑退役，旧协议模拟不作为游戏发行版。",
+          "input": "保留政策",
+          "output": "离线对照边界",
+          "status": "已实现"
+        },
+        {
+          "id": "builder",
+          "label": "统一新包构建入口",
+          "kind": "程序",
+          "file": "docs/开发期版本约定.md",
+          "detail": "尚未实现：现有snapshot脚本只校验/导出，修改源稿不会自动构建新的主要提示包。",
+          "input": "未来当前改稿",
+          "output": "待实现的构建流程",
+          "status": "待完善"
+        },
+        {
+          "id": "ending",
+          "label": "结局标记与通用结案链",
+          "kind": "程序",
+          "file": "src_test/service/harness/case_status.py",
+          "detail": "ending_flag的提案、审阅和回执派生已实现；前端结案展示/入口限制仍待完善。",
+          "input": "获批ending_flag",
+          "output": "已结案事实",
+          "status": "部分实现"
+        },
+        {
+          "id": "rewards",
+          "label": "当前模组奖励与规则公共化",
+          "kind": "程序",
+          "file": "src_test/service/reward_service.py",
+          "detail": "有通用奖励等组件，但当前模组奖励接线、规则材料公共化及整体实测仍待完成。",
+          "input": "已有通用能力",
+          "output": "待完成接线与验收",
+          "status": "待完善"
+        },
+        {
+          "id": "cleanup",
+          "label": "旧文件物理清理",
+          "kind": "程序",
+          "file": "history/retention.json",
+          "detail": "81个目标的删除被自动审批拒绝，未执行；逻辑退役不等于物理目录已经删完。",
+          "input": "废弃清单",
+          "output": "待环境允许的清理",
+          "status": "受阻未完成"
+        },
+        {
+          "id": "verification",
+          "label": "已验证与未覆盖边界",
+          "kind": "数据",
+          "file": "docs/验收报告/CHG291_更新与保留政策.md",
+          "detail": "最近程序检查1300项，1214通过/86跳过；不是完整模组、全部中断点或生产部署验收。",
+          "input": "检查与独立测试证据",
+          "output": "有范围的结论",
+          "status": "已实现"
+        }
+      ],
+      "edges": [
+        {
+          "from": "current",
+          "to": "package",
+          "label": "当前输入",
+          "conditional": false
+        },
+        {
+          "from": "current",
+          "to": "source",
+          "label": "实际读取入口",
+          "conditional": false
+        },
+        {
+          "from": "current",
+          "to": "method",
+          "label": "独立方法维护",
+          "conditional": false
+        },
+        {
+          "from": "scenario",
+          "to": "clone",
+          "label": "保留保存点原剧本",
+          "conditional": false
+        },
+        {
+          "from": "current",
+          "to": "clone",
+          "label": "当前实现",
+          "conditional": false
+        },
+        {
+          "from": "current",
+          "to": "history",
+          "label": "保留上一版",
+          "conditional": false
+        },
+        {
+          "from": "history",
+          "to": "cleanup",
+          "label": "残留待清理",
+          "conditional": true
+        },
+        {
+          "from": "package",
+          "to": "builder",
+          "label": "修改后仍需完整构建",
+          "conditional": true
+        },
+        {
+          "from": "current",
+          "to": "ending",
+          "label": "已有标记链",
+          "conditional": false
+        },
+        {
+          "from": "current",
+          "to": "rewards",
+          "label": "通用能力待整合",
+          "conditional": true
+        },
+        {
+          "from": "current",
+          "to": "verification",
+          "label": "按证据核验",
+          "conditional": false
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('coc-architecture-292');
+  const data = JSON.parse(document.getElementById('coc-arch-data').textContent);
+  const viewSelect = document.getElementById('coc-arch-view');
+  const nodeSelect = document.getElementById('coc-arch-node');
+  const graph = document.getElementById('coc-arch-graph');
+  const detail = document.getElementById('coc-arch-detail');
+  const file = document.getElementById('coc-arch-file');
+  const NS = 'http://www.w3.org/2000/svg';
+  const colors = {Agent:'--viz-series-1',程序:'--viz-series-2',人工:'--viz-series-3',数据:'--viz-series-4',外部:'--viz-series-5'};
+  let state = { view:'overview', node:'harness' };
+  let lastWidth = 0;
+  const make = (name, attrs = {}, text) => {
+    const element = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, String(value));
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+  const textWidth = text => Array.from(text).reduce((sum, char) => sum + (/[^\x00-\xff]/.test(char) ? 14 : 7.5), 0);
+  const compact = (text, width) => {
+    if (textWidth(text) <= width) return text;
+    let out = '';
+    for (const char of text) { if (textWidth(out + char + '…') > width) break; out += char; }
+    return out + '…';
+  };
+  const wrap = (text, width) => {
+    const lines = [''];
+    for (const char of text) {
+      if (textWidth(lines[lines.length - 1] + char) > width && lines[lines.length - 1]) lines.push('');
+      lines[lines.length - 1] += char;
+    }
+    return lines;
+  };
+  function remember() {
+    if (window.openai && typeof window.openai.setWidgetState === 'function') {
+      const current = data.views.find(item => item.id === state.view);
+      const node = current.nodes.find(item => item.id === state.node);
+      const saved = window.openai.setWidgetState({
+        modelContent:{architectureView:current.title, selectedModule:node.label, source:node.file},
+        privateContent:{schema:data.schema, view:state.view, node:state.node}
+      });
+      if (saved && typeof saved.catch === 'function') saved.catch(() => {});
+    }
+  }
+  function adopt(saved) {
+    const value = saved && saved.privateContent;
+    if (!value || value.schema !== data.schema) return;
+    const view = data.views.find(item => item.id === value.view);
+    if (view) state = {view:view.id, node:view.nodes.some(item => item.id === value.node) ? value.node : view.nodes[0].id};
+  }
+  function render() {
+    const view = data.views.find(item => item.id === state.view) || data.views[0];
+    const selected = view.nodes.find(item => item.id === state.node) || view.nodes[0];
+    state = {view:view.id, node:selected.id};
+    viewSelect.value = view.id;
+    nodeSelect.replaceChildren(...view.nodes.map(node => {
+      const option = document.createElement('option'); option.value = node.id; option.textContent = node.label; return option;
+    }));
+    nodeSelect.value = selected.id;
+    detail.textContent = selected.label + ' · ' + selected.status + '：' + selected.detail;
+    file.textContent = '代码 / 依据：' + selected.file;
+    const width = Math.max(280, Math.floor(graph.clientWidth || root.clientWidth || 736));
+    const columns = width >= 680 ? 3 : width >= 450 ? 2 : 1;
+    const margin = 22, gap = 24, rowGap = 44, height = 146;
+    const nodeWidth = (width - margin * 2 - gap * (columns - 1)) / columns;
+    const rows = Math.ceil(view.nodes.length / columns);
+    const canvasHeight = margin * 2 + rows * height + (rows - 1) * rowGap;
+    const svg = make('svg', {class:'arch-svg', width, height:canvasHeight, viewBox:`0 0 ${width} ${canvasHeight}`, role:'img', 'aria-label':view.title, 'aria-describedby':'coc-arch-svg-description'});
+    svg.appendChild(make('title', {}, view.title));
+    svg.appendChild(make('desc', {id:'coc-arch-svg-description'}, view.summary + '，可点击模块或使用模块选择器查看完整职责和代码入口。'));
+    const defs = make('defs');
+    for (const [name, color] of [['neutral','var(--muted-foreground)'],['selected','var(--viz-series-1)']]) {
+      const marker = make('marker', {id:'coc-arch-arrow-' + name, markerWidth:7, markerHeight:7, refX:6, refY:3.5, orient:'auto', markerUnits:'userSpaceOnUse'});
+      marker.appendChild(make('path', {d:'M0 0 L6 3.5 L0 7 Z', fill:color})); defs.appendChild(marker);
+    }
+    svg.appendChild(defs);
+    const positions = new Map();
+    view.nodes.forEach((node, index) => positions.set(node.id, {x:margin + (index % columns) * (nodeWidth + gap), y:margin + Math.floor(index / columns) * (height + rowGap), row:Math.floor(index / columns), col:index % columns}));
+    view.edges.forEach((edge, index) => {
+      const start = positions.get(edge.from), end = positions.get(edge.to);
+      if (!start || !end) throw new Error('Unknown architecture edge');
+      const active = edge.from === selected.id || edge.to === selected.id;
+      let path;
+      if (start.row === end.row && end.col > start.col) {
+        const y = start.y + height / 2;
+        path = `M ${start.x + nodeWidth} ${y} L ${end.x} ${y}`;
+      } else if (end.row === start.row + 1) {
+        const sx = start.x + nodeWidth / 2, sy = start.y + height, ex = end.x + nodeWidth / 2, ey = end.y, middle = sy + rowGap / 2;
+        path = `M ${sx} ${sy} C ${sx} ${middle}, ${ex} ${middle}, ${ex} ${ey}`;
+      } else {
+        const forward = end.row > start.row;
+        const sx = start.x + nodeWidth / 2, sy = forward ? start.y + height : start.y;
+        const ex = end.x + nodeWidth / 2, ey = end.y;
+        const lane = forward ? width - 5 - (index % 3) * 5 : 5 + (index % 3) * 5;
+        const syLane = sy + (forward ? 14 + index % 5 : -14 - index % 5), eyLane = ey - 14 - index % 5;
+        path = `M ${sx} ${sy} L ${sx} ${syLane} L ${lane} ${syLane} L ${lane} ${eyLane} L ${ex} ${eyLane} L ${ex} ${ey}`;
+      }
+      const from = view.nodes.find(node => node.id === edge.from), to = view.nodes.find(node => node.id === edge.to);
+      svg.appendChild(make('path', {d:path, fill:'none', stroke:active ? 'var(--viz-series-1)' : 'var(--border)', 'stroke-width':active ? 1.6 : 1.1, 'stroke-dasharray':edge.conditional ? '4 4' : 'none', 'marker-end':`url(#coc-arch-arrow-${active ? 'selected' : 'neutral'})`, 'data-tooltip':from.label + ' → ' + to.label + '：' + edge.label, 'pointer-events':'stroke'}));
+    });
+    view.nodes.forEach(node => {
+      const {x,y} = positions.get(node.id), active = node.id === selected.id;
+      const color = `var(${colors[node.kind] || '--viz-series-2'})`;
+      const group = make('g', {class:'cursor-interaction', 'data-tooltip':node.label + '｜' + node.status + '｜输入：' + node.input + '｜输出：' + node.output + '｜' + node.file});
+      group.appendChild(make('rect', {x,y,width:nodeWidth,height,rx:4,fill:'var(--background)',stroke:active ? 'var(--viz-series-1)' : 'var(--border)','stroke-width':active ? 1.8 : 1,'stroke-dasharray':node.status === '待完善' || node.status === '受阻未完成' ? '4 3' : 'none'}));
+      group.appendChild(make('rect', {x:x+1,y:y+1,width:nodeWidth-2,height:26,rx:3,fill:`color-mix(in srgb, ${color} 13%, var(--background))`}));
+      group.appendChild(make('text', {x:x+11,y:y+18,class:'text-small'}, node.kind));
+      if (node.status !== '已实现') group.appendChild(make('text', {x:x+nodeWidth-11,y:y+18,'text-anchor':'end',class:'text-small'}, node.status));
+      wrap(node.label, nodeWidth-22).forEach((line,index) => group.appendChild(make('text', {x:x+11,y:y+49+index*18,class:'arch-label'}, line)));
+      group.appendChild(make('text', {x:x+11,y:y+91,class:'text-small arch-secondary','data-tooltip':node.file}, compact(node.file.split('/').pop(),nodeWidth-22)));
+      group.appendChild(make('text', {x:x+11,y:y+114,class:'text-small arch-secondary'}, compact('入 · ' + node.input,nodeWidth-22)));
+      group.appendChild(make('text', {x:x+11,y:y+133,class:'text-small arch-secondary'}, compact('出 · ' + node.output,nodeWidth-22)));
+      group.addEventListener('click', () => { state.node = node.id; render(); remember(); });
+      svg.appendChild(group);
+    });
+    graph.replaceChildren(svg);
+    lastWidth = width;
+  }
+  viewSelect.replaceChildren(...data.views.map(view => {
+    const option = document.createElement('option'); option.value = view.id; option.textContent = view.title; return option;
+  }));
+  adopt(window.openai && window.openai.widgetState);
+  viewSelect.addEventListener('change', () => { state.view = viewSelect.value; state.node = data.views.find(view => view.id === state.view).nodes[0].id; render(); remember(); });
+  nodeSelect.addEventListener('change', () => { state.node = nodeSelect.value; render(); remember(); });
+  window.addEventListener('openai:set_globals', event => { adopt(event.detail && event.detail.globals && event.detail.globals.widgetState); render(); });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { const width = Math.floor(graph.clientWidth || root.clientWidth || 736); if (width !== lastWidth) render(); }).observe(root);
+  render();
+})();
+</script>

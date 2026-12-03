@@ -2,7 +2,7 @@
 
 import json
 
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import DatabaseSettings, ModelSettings, Settings
 from src_test.service.check_service import CheckService
 from tests.check_fixtures import SequenceRandom

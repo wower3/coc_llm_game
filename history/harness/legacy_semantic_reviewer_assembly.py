@@ -3,6 +3,8 @@
 Normal scene runtime reads verified snapshots instead of executing this ladder.
 """
 
+from .resources import HARNESS_ROOT
+
 import json
 from src_test.domain.game.runtime_budget import used
 import math
@@ -21,25 +23,25 @@ from src_test.domain.game.settlement import SettlementReviewDecision
 from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
 from . import prompt_source
-from .context_manager import ContextManager
-from .director_exposure import Exposure
+from src_test.service.harness.context_manager import ContextManager
+from src_test.service.harness.director_exposure import Exposure
 from .director_runner import encoded
 from .review_context import proposal_source_refs, review_messages
-from .model_messages import assistant_message, validated_reply
-from .tool_feedback import invalid_arguments, read_rejection, place_execution_budget
-from .investigator_context import invoke_model_read, scoped_record_tools
-from .compact_input import compact_view
-from .material_view import read_material
-from .review_items import (
+from src_test.service.harness.model_messages import assistant_message, validated_reply
+from src_test.service.harness.tool_feedback import invalid_arguments, read_rejection, place_execution_budget
+from src_test.service.harness.investigator_context import invoke_model_read, scoped_record_tools
+from src_test.service.harness.compact_input import compact_view
+from src_test.service.harness.material_view import read_material
+from src_test.service.harness.review_items import (
     REVIEW_DECISION_REPLY, SINGLE_FEEDBACK_REPLY, ReviewItemsError, decode_review_items, decode_review_note,
     review_item_schema, revision_issues,
 )
-from .review_packet import evidence_packet, proposal_evidence
+from src_test.service.harness.review_packet import evidence_packet, proposal_evidence
 
 
 def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runtime_budget=None,semantic_view=False,
              semantic_version=4, protect_actor_data=False, contract_guidance=False, snapshot_version=None):
-    from .runtime_budget import RuntimeBudget
+    from src_test.service.harness.runtime_budget import RuntimeBudget
     self.runtime_budget=runtime_budget or RuntimeBudget()
     self.work_factory,self.model=work_factory,model
     self.limits=limits or ReviewLimits()
@@ -48,8 +50,8 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
     allowed={t["name"] for t in ContextManager.tool_specs()}
     if any(t["name"] not in allowed for t in self.tools):
         raise ValueError("semantic review requires the base read-only tool scope")
-    self.prompt=(Path(__file__).with_name("prompts")/"semantic_review_v3.md").read_text(encoding="utf-8")
-    self.prompt+="\n"+(Path(__file__).with_name("prompts")/"knowledge_projection.md").read_text(encoding="utf-8")
+    self.prompt=((HARNESS_ROOT / "prompts")/"semantic_review_v3.md").read_text(encoding="utf-8")
+    self.prompt+="\n"+((HARNESS_ROOT / "prompts")/"knowledge_projection.md").read_text(encoding="utf-8")
     self.profile=ReviewProfile(model=model.model,configuration_hash=model.configuration_hash,
         prompt_hash=digest(self.prompt),tools_hash=digest(self.tools),schema_hash=digest(SemanticReviewResult.model_json_schema()),
         rule_profile_hash=digest(VERIFIED_RULE_PROFILE),limits=self.limits)
@@ -85,20 +87,20 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
     self.schema = SemanticReviewResult.model_json_schema()
     if semantic_view:
         self.previous_profile = self.profile
-        self.prompt = (Path(__file__).with_name("prompts") / "review_semantic.md").read_text(encoding="utf-8")
+        self.prompt = ((HARNESS_ROOT / "prompts") / "review_semantic.md").read_text(encoding="utf-8")
         self.profile = self.profile.model_copy(update={
             "prompt_hash": digest({"view": "review-semantic-1", "prompt": self.prompt}),
         })
         if self.semantic_version >= 2:
             self.previous_semantic_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "semantic_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "semantic_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-semantic-2", "prompt": self.prompt}),
             })
         if self.semantic_version >= 3:
             self.pre_actor_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "investigator_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "investigator_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.tools = scoped_record_tools(self.tools)
             self.profile = self.profile.model_copy(update={
@@ -107,14 +109,14 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 4:
             self.pre_compact_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "compact_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "compact_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-semantic-4", "prompt": self.prompt}),
             })
         if self.semantic_version >= 5:
             self.pre_items_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "review_items.md").read_text(encoding="utf-8")
+            self.prompt = ((HARNESS_ROOT / "prompts") / "review_items.md").read_text(encoding="utf-8")
             self.schema = review_item_schema()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-items-5", "prompt": self.prompt}),
@@ -137,7 +139,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 8:
             self.pre_packet_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "review_evidence.md").read_text(encoding="utf-8")
+            self.prompt = ((HARNESS_ROOT / "prompts") / "review_evidence.md").read_text(encoding="utf-8")
             self.tools = ()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-evidence-packet-8", "prompt": self.prompt}),
@@ -145,7 +147,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 9:
             self.pre_grouped_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "review_grouped_proposal.md").read_text(encoding="utf-8")
+            self.prompt = ((HARNESS_ROOT / "prompts") / "review_grouped_proposal.md").read_text(encoding="utf-8")
             self.schema = review_item_schema(grouped=True)
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-grouped-9", "prompt": self.prompt}),
@@ -153,7 +155,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 10:
             self.pre_compact_settlement_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "review_settlement.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "review_settlement.md").read_text(
                 encoding="utf-8").strip()
             self.schema = review_item_schema(grouped=True, compact=True)
             self.profile = self.profile.model_copy(update={
@@ -162,7 +164,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 11:
             self.pre_shared_evidence_profile = self.profile
-            prompts = Path(__file__).with_name("prompts")
+            prompts = (HARNESS_ROOT / "prompts")
             self.prompt = "\n\n".join((prompts / name).read_text(encoding="utf-8").strip()
                 for name in ("review_grouped_proposal.md", "review_shared_evidence.md"))
             self.profile = self.profile.model_copy(update={
@@ -170,7 +172,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 12:
             self.pre_single_feedback_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "review_single_feedback.md").read_text(
+            self.prompt = ((HARNESS_ROOT / "prompts") / "review_single_feedback.md").read_text(
                 encoding="utf-8").strip()
             self.schema = SINGLE_FEEDBACK_REPLY.json_schema()
             self.profile = self.profile.model_copy(update={
@@ -179,7 +181,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 13:
             self.pre_approval_summary_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "review_decision_only.md").read_text(
+            self.prompt = ((HARNESS_ROOT / "prompts") / "review_decision_only.md").read_text(
                 encoding="utf-8").strip()
             self.schema = REVIEW_DECISION_REPLY.json_schema()
             self.profile = self.profile.model_copy(update={
@@ -188,34 +190,34 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             })
         if self.semantic_version >= 14:
             self.pre_agent_push_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "review_agent_push.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "review_agent_push.md").read_text(
                 encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-agent-push-14", "prompt": self.prompt}),
             })
         if self.semantic_version >= 15:
             self.pre_scene_consistency_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "review_scene_consistency.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "review_scene_consistency.md").read_text(
                 encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-scene-consistency-15", "prompt": self.prompt}),
             })
         if self.semantic_version >= 16:
             self.pre_cross_scene_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "review_cross_scene.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "review_cross_scene.md").read_text(
                 encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "review-cross-scene-16", "prompt": self.prompt}),
             })
     if self.semantic_version >= 17:
         self.pre_scene_mode_profile = self.profile
-        prompts = Path(__file__).with_name("prompts")
+        prompts = (HARNESS_ROOT / "prompts")
         self.prompt = "\n\n".join((prompts/name).read_text(encoding="utf-8").strip() for name in
             ("review_scene.md", "review_agent_push.md", "review_scene_input.md"))
         self.profile = self.profile.model_copy(update={"prompt_hash":digest([self.prompt,"scene-review-17"])})
     if self.semantic_version >= 18:
         self.pre_plain_labels_profile = self.profile
-        prompts = Path(__file__).with_name("prompts")
+        prompts = (HARNESS_ROOT / "prompts")
         self.prompt = "\n\n".join((prompts/name).read_text(encoding="utf-8").strip() for name in
             ("review_scene_fp.md", "review_agent_push_fp.md", "review_scene_input_fp.md"))
         self.fact_summary_prompt = (prompts/"review_fact_summary_fp.md").read_text(encoding="utf-8").strip()
@@ -223,7 +225,7 @@ def initialize_reviewer(self,work_factory,model,*,limits=None,contexts=None,runt
             self.prompt, self.fact_summary_prompt, "scene-review-fp-18"])})
     if self.semantic_version >= 19:
         self.pre_numbered_labels_profile = self.profile
-        prompts = Path(__file__).with_name("prompts")
+        prompts = (HARNESS_ROOT / "prompts")
         self.prompt = "\n\n".join((prompts/name).read_text(encoding="utf-8").strip() for name in
             ("review_scene_numbered.md", "review_agent_push_fp.md", "review_scene_input_fp.md"))
         self.profile = self.profile.model_copy(update={"prompt_hash":digest([

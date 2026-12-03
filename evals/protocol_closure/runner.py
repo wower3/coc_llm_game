@@ -12,7 +12,7 @@ from evals.reply_modes.runner import MODES,ModeBudget,mode_settings
 from evals.vertical_slice.runner import CapturedModel,ROLES,load_registry as journeys,run_trajectory
 from src_test.domain.game.review import ReviewLimits
 from src_test.domain.scenario.preparation import digest
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from tests.fakes_runtime import MemoryDatabase
 from tests.review_fixtures import review_context
 

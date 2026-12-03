@@ -10,7 +10,7 @@ import time
 from scripts.playtest import provision
 from scripts.playtest_pdf import load_room_trial
 from scripts.playtest_scene_connections import load_connections, install_connections
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import load_settings
 from src_test.domain.game.context import ContextBudget
 from src_test.domain.game.contracts import PlayerCommand

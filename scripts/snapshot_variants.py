@@ -1,100 +1,46 @@
-"""Freeze scene mounting variants and legacy identity maps without editing released snapshots."""
+"""Verify/export the current frozen mounting data. Historical generation is offline."""
 import argparse
 from hashlib import sha256
 from itertools import product
 import json
-import os
 from pathlib import Path
+import shutil
 import sys
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from src_test.service.harness import prompt_source, versions
-from src_test.service.harness.director_runner import DirectorRunner
-from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
-from src_test.service.harness.summary_context import SummaryContextManager
-from src_test.service.check_service import CheckService
-from tests.director_fixtures import ScriptedDirectorModel
-from tests.fakes_runtime import MemoryDatabase
 
-SCHEMA = 'harness-scene-variants-1'
-OUTPUT = ROOT / 'src_test/service/harness/assembled/variants'
+OUTPUT = prompt_source.ROOT / 'variants'
 
+def verify(folder=OUTPUT):
+    folder = Path(folder)
+    table = json.loads((folder / 'index.json').read_text(encoding='utf-8'))
+    assert table['schema'] == 'harness-current-variants-1'
+    assert table['version'] == versions.CURRENT_DIRECTOR_VERSION
+    assert set(table['directors']) == {''.join(flags) for flags in product('01', repeat=4)}
+    manifest = prompt_source.ROOT / f'v{versions.CURRENT_DIRECTOR_VERSION}/manifest.json'
+    assert table['source_manifest'] == sha256(manifest.read_text(encoding='utf-8').encode()).hexdigest()
+    keys = {entry[name] for entry in table['directors'].values() for name in ('prompt', 'tools', 'skills')}
+    for key in keys:
+        content = (folder / 'objects' / (key + '.json')).read_text(encoding='utf-8')
+        assert sha256(content.encode()).hexdigest() == key, key
+        json.loads(content)
+    assert {p.stem for p in (folder / 'objects').glob('*.json')} == keys
+    return {'version': table['version'], 'directors': len(table['directors']), 'objects': len(keys)}
 
-def encoded(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-
-
-def static(profile):
-    return {key: value for key, value in profile.model_dump(mode='json').items()
-            if key not in ('model', 'configuration_hash', 'limits')}
-
-
-def build():
-    blobs = {}
-    def blob(value):
-        content = encoded(value)
-        key = sha256(content.encode('utf-8')).hexdigest()
-        blobs[key] = content
-        return key
-    def profiles(runner):
-        return {key: static(value) for key, value in vars(runner).items()
-                if key.endswith('_profile') and value is not None and hasattr(value, 'model_dump')}
-    table = {'schema': SCHEMA, 'source_manifests': {}, 'directors': {}, 'reviews': {}}
-    database = MemoryDatabase()
-    with patch.dict(os.environ, {prompt_source.MODE_ENV: 'code'}):
-        for version in versions.savepoint_versions():
-            manifest = prompt_source.ROOT / f'v{version}' / 'manifest.json'
-            table['source_manifests'][str(version)] = sha256(manifest.read_text(encoding='utf-8').encode('utf-8')).hexdigest()
-            for progress, contracts, *flags in product((False, True), repeat=6):
-                knowledge, memory, sharing, investigator = flags
-                runner = DirectorRunner(database.work, ScriptedDirectorModel([]),
-                    contexts=SummaryContextManager(database.work), actions=DirectorActions(database.work, checks=CheckService(database.work, require_protocol=True)),
-                    enable_progress_skill=progress, semantic_view=True, semantic_version=version,
-                    mount_runtime_knowledge=knowledge, mount_memory=memory,
-                    mount_knowledge_sharing=sharing, direct_investigator_value=investigator,
-                    tool_contracts_v2=contracts)
-                maps = {name: [[list(key), static(value)] for key, value in getattr(runner, name).items()]
-                        for name in ('tool_profiles', 'brief_tool_profiles', 'short_reference_profiles',
-                                     'paced_profiles', 'required_check_profiles', 'agent_push_profiles')}
-                entry = {'prompt': blob(runner.prompt), 'tools': blob(list(runner.tools)),
-                         'skills': blob(runner.skill_packages), 'profile': static(runner.profile),
-                         'profiles': blob(profiles(runner)), 'maps': blob(maps)}
-                key = f"{version}:{int(progress)}:{int(contracts)}:" + ''.join(str(int(flag)) for flag in flags)
-                table['directors'][key] = entry
-            review_version = versions.review_version_for(version)
-            for guidance in (False, True):
-                reviewer = SemanticReviewer(database.work, ScriptedDirectorModel([]), semantic_view=True,
-                    semantic_version=review_version, contract_guidance=guidance, snapshot_version=version)
-                table['reviews'][f'{review_version}:{int(guidance)}'] = {'profile': static(reviewer.profile),
-                    'prompt': blob(reviewer.prompt), 'tools': blob(list(reviewer.tools)),
-                    'schema': blob(reviewer.schema), 'fact_summary': blob(reviewer.fact_summary_prompt),
-                    'profiles': blob(profiles(reviewer))}
-    return table, blobs
-
-
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument('--write', type=Path)
     action.add_argument('--verify', type=Path)
-    args = parser.parse_args()
-    table, blobs = build()
-    folder = args.write or args.verify
+    action.add_argument('--write', type=Path, help='export unchanged current data to a new directory')
+    args = parser.parse_args(argv)
     if args.write:
-        (folder / 'objects').mkdir(parents=True, exist_ok=True)
-        for key, content in blobs.items():
-            (folder / 'objects' / (key + '.json')).write_text(content, encoding='utf-8', newline='\n')
-        (folder / 'index.json').write_text(encoded(table), encoding='utf-8', newline='\n')
-    else:
-        assert (folder / 'index.json').read_text(encoding='utf-8') == encoded(table), 'variant index differs from generator'
-        assert all((folder / 'objects' / (key + '.json')).read_text(encoding='utf-8') == value for key, value in blobs.items()), 'variant object differs from generator'
-    print(json.dumps({'directors': len(table['directors']), 'reviews': len(table['reviews']),
-                      'objects': len(blobs), 'bytes': sum(len(v.encode('utf-8')) for v in blobs.values()),
-                      'mode': 'write' if args.write else 'verify'}))
-
+        verify()
+        shutil.copytree(OUTPUT, args.write)
+    print(json.dumps(verify(args.write or args.verify)))
+    return 0
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

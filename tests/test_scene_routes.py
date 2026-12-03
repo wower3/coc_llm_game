@@ -91,7 +91,11 @@ class SceneRouteTests(unittest.TestCase):
             'exit_condition':'无条件离开','reason':'本轮实际行程后的条件。','source_refs':['quote']} for key in ids]},ensure_ascii=False)}
 
     def harness(self, replies, *, condition_replies=None, version=35):
-        from src_test.adapter.runtime_services import assemble_harness
+        if version == 35:
+            from src_test.adapter.runtime_services import assemble_harness
+        else:
+            # Historical protocol fixtures never enter the game runtime.
+            from history.harness.assembly import assemble_harness
         director = ScriptedDirectorModel(replies,database=self.db)
         raw=json.loads(review_reply('approve')['content']);raw.pop('issues',None);raw.pop('evidence',None)
         reviewer = ScriptedDirectorModel([{'content':json.dumps(raw,ensure_ascii=False)}],database=self.db)
@@ -252,7 +256,7 @@ class SceneRouteTests(unittest.TestCase):
             self.assertEqual(row.payload['reserved_calls'],3)
             self.assertEqual(row.payload['scene_routes'],routes)
 
-    def test_v35_reuses_v31_candidate_and_original_review_profile(self):
+    def test_current_rejects_reuses_v31_candidate_and_original_review_profile(self):
         from src_test.domain.game.director import DirectorModelUnavailable
         from src_test.service.harness.semantic_reviewer import review_work_id
         execution=scene_execution(self.f)
@@ -266,18 +270,15 @@ class SceneRouteTests(unittest.TestCase):
         with self.db.work() as work:
             prior_profile=work.states.get(self.f.room,'director',review_work_id(execution.claim.turn_id)).payload['profile']
         current,d,r,c=self.harness([],condition_replies=[self.conditions(('loc_x','loc_y'))])
-        result=current.reviewed_director.run(execution,retry_failed=True)
-        self.assertEqual(result.status,'completed',result.model_dump())
-        self.assertEqual((d.calls,r.calls,c.calls),(0,1,1))
-        with self.db.work() as work:
-            saved=work.states.get(self.f.room,'director',review_work_id(execution.claim.turn_id)).payload
-            self.assertEqual(saved['profile'],prior_profile)
-            self.assertEqual(saved['reserved_calls'],2)
-        self.assertNotIn('actual_scene_path',json.loads(c.requests[0][-1]['content']))
-        self.assertIn('本轮场景转换',r.requests[0][-1]['content'])
-        self.assertNotIn('本轮连续场景转换',r.requests[0][-1]['content'])
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.run(execution, retry_failed=True)
+        self.assertEqual((d.calls, r.calls, c.calls), (0, 0, 0))
+        self.assertEqual(self.db.data, before)
 
-    def test_v34_resumes_failed_v33_with_original_prompt_and_directory(self):
+    def test_previous_does_not_restore_discarded_v33(self):
         from src_test.domain.game.director import DirectorModelUnavailable
         execution=scene_execution(self.f)
         old,prior_model,_,_=self.harness([DirectorModelUnavailable()],version=33)
@@ -287,10 +288,13 @@ class SceneRouteTests(unittest.TestCase):
             'reply':'你抵达乙地。','evidence':['quote']})],condition_replies=[self.conditions(('loc_x','loc_y'))],version=34)
         runner=current.reviewed_director.director
         self.assertNotEqual(runner.profile,failed.profile)
-        resumed=runner.run(execution,retry_failed=True)
-        self.assertEqual((resumed.status,resumed.reserved_calls),('draft_ready',2))
-        self.assertEqual(resumed.profile,failed.profile)
-        self.assertEqual(model.requests[0],prior_model.requests[0])
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            runner.run(execution, retry_failed=True)
+        self.assertEqual(model.calls, 0)
+        self.assertEqual(self.db.data, before)
 
     def test_review_revision_commits_neither_movement_nor_visits(self):
         from src_test.domain.game.director import DirectorModelUnavailable
@@ -313,7 +317,7 @@ class SceneRouteTests(unittest.TestCase):
         self.assertEqual(h.reviewed_director.run(execution).status,'completed')
         self.assertEqual((d.calls,r.calls,c.calls),(2,1,2))
 
-    def test_v35_restores_failed_v34_condition_work_with_its_original_scope(self):
+    def test_current_rejects_restores_failed_v34_condition_work_with_its_original_scope(self):
         from src_test.service.harness.scene_condition_agent import work_id as condition_work_id
         self.known_middle();execution=scene_execution(self.f)
         old,_,_,_=self.harness([call('find_scene_route',{'scene_name':'丙地'}),SubmitReturnedRoute()],
@@ -322,27 +326,28 @@ class SceneRouteTests(unittest.TestCase):
         with self.db.work() as work:
             prior=work.states.get(self.f.room,'director',condition_work_id(execution.claim.turn_id)).payload
         current,d,r,c=self.harness([],condition_replies=[self.conditions(('loc_x','loc_y','loc_z'))])
-        result=current.reviewed_director.run(execution)
-        self.assertEqual(result.status,'completed',result.model_dump())
-        self.assertEqual((d.calls,r.calls,c.calls),(0,0,1))
-        payload=json.loads(c.requests[0][-1]['content'])
-        self.assertEqual(payload['actual_scene_path'],['loc_x','loc_y','loc_z'])
-        with self.db.work() as work:
-            saved=work.states.get(self.f.room,'director',condition_work_id(execution.claim.turn_id)).payload
-            self.assertEqual(saved['profile'],prior['profile']);self.assertEqual(saved['reserved_calls'],2)
-            self.assertEqual(len(MemoryReader(work,work.sessions.get(self.f.room)).scene_copy.audits[-1].evaluations),3)
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.run(execution, retry_failed=True)
+        self.assertEqual((d.calls, r.calls, c.calls), (0, 0, 0))
+        self.assertEqual(self.db.data, before)
 
-    def test_v35_keeps_saved_v34_review_and_condition_scope_before_first_condition_call(self):
+    def test_current_rejects_keeps_saved_v34_review_and_condition_scope_before_first_condition_call(self):
         from src_test.domain.game.director import DirectorModelUnavailable
         self.known_middle();execution=scene_execution(self.f)
         old,_,review,_=self.harness([call('find_scene_route',{'scene_name':'丙地'}),SubmitReturnedRoute()],version=34)
         review.replies=[DirectorModelUnavailable()]
         self.assertEqual(old.reviewed_director.run(execution).status,'review_unavailable')
         current,d,r,c=self.harness([],condition_replies=[self.conditions(('loc_x','loc_y','loc_z'))])
-        result=current.reviewed_director.run(execution,retry_failed=True)
-        self.assertEqual(result.status,'completed',result.model_dump())
-        self.assertEqual((d.calls,r.calls,c.calls),(0,1,1))
-        self.assertIn('actual_scene_path',json.loads(c.requests[0][-1]['content']))
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            current.reviewed_director.run(execution, retry_failed=True)
+        self.assertEqual((d.calls, r.calls, c.calls), (0, 0, 0))
+        self.assertEqual(self.db.data, before)
 
     def test_new_profiles_use_saved_user_text_and_original_two_scene_condition_prompt(self):
         from pathlib import Path

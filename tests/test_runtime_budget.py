@@ -115,7 +115,7 @@ class RuntimeBudgetTests(unittest.TestCase):
         self.assertEqual(self.db.data["states"],before)
 
     def test_expiry_during_decision_review_prevents_a_new_world_commit(self):
-        from src_test.service.harness.director_runner import DirectorRunner
+        from history.harness.director_runner import DirectorRunner
         from src_test.service.settlement_service import SettlementService
         from tests.director_fixtures import ScriptedDirectorModel, draft_data, seed_director
         from tests.fakes_runtime import MemoryDatabase

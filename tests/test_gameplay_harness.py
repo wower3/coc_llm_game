@@ -10,7 +10,7 @@ from src_test.domain.game.opening import OpeningConflict
 from src_test.service.opening_service import OpeningService
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.harness.narration_context import NarrationContextManager
 from src_test.service.job_service import JobExecution,JobService

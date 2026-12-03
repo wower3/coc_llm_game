@@ -8,7 +8,7 @@ from evals.progress_alignment.fixtures import build_case
 from evals.progress_alignment.runner import CallBudget,PRIVATE_ROOT,load_registry,write_json
 from src_test.config.settings import load_settings
 from src_test.service.harness.reviewed_director import ReviewedDirector
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.semantic_reviewer import SemanticReviewer
 from tests.review_fixtures import review_reply
 from tests.test_semantic_review_model_smoke import RecordedCompatibleModel,ReplayThenModel,stage
 

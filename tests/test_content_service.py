@@ -256,6 +256,8 @@ class ContentServiceTests(unittest.TestCase):
                 return SimpleNamespace(content='{"summary":"ok","findings":[],"open_questions":[]}')
         client = Client()
         model = PreparationModel(ModelSettings("test", "not-used", "https://example.invalid", 0.2, 30), client=client)
+        self.service = ContentService(self.db.work, model.profile)
+        self.view = self.service.create(self.owner, request("current-adapter"))
         claim = self.claim()
         value = model.extract(claim, self.service.context(claim))
         self.assertEqual(value.summary, "ok")
@@ -290,6 +292,8 @@ class ContentServiceTests(unittest.TestCase):
     def test_json_mode_and_disabled_sdk_retries_are_part_of_the_actual_client_config(self):
         settings=ModelSettings("test", "not-used", "https://example.invalid",0.2,30,json_mode=True)
         model=PreparationModel(settings)
+        self.service = ContentService(self.db.work, model.profile)
+        self.view = self.service.create(self.owner, request("current-adapter"))
         claim=self.claim()
         with patch("langchain_openai.ChatOpenAI") as client:
             client.return_value.invoke.return_value=SimpleNamespace(content='{"summary":"ok"}')

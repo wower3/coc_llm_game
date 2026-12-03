@@ -1,118 +1,16 @@
-"""Prompts can come from the frozen snapshot instead of being recomposed by the version ladder.
-
-`HARNESS_PROMPT_SOURCE` picks the source. The switch is the whole point of the exercise, so the
-tests here are about equivalence and refusal, not about file layout (that is `test_prompt_snapshots`):
-
-* every frozen version loads, and the identity it reports equals the recorded baseline;
-* an edited text file, or an edited tool list, is refused by name instead of running;
-* a reviewer version that maps to more than one directory is refused unless the caller pins the
-  director version — this is the v9 case and it must stay loud, not be guessed;
-* composing from the snapshot yields the same profiles as composing in code, for the current
-  version and for the mounting rules that a text file cannot express.
-
-These all retire together with the ladder (S3); until then they are what makes the switch
-trustworthy enough to use.
-"""
-
+"""Current frozen input integrity and current-only public loader."""
 import json
-import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-from src_test.adapter.runtime_services import assemble_harness
-from src_test.config.settings import DatabaseSettings, ModelSettings, Settings
-from src_test.service.harness import prompt_source
-from tests.director_fixtures import ScriptedDirectorModel
-from tests.fakes_runtime import MemoryDatabase
-
-ROOT = Path(__file__).resolve().parents[1]
-ASSEMBLED = ROOT / "src_test" / "service" / "harness" / "assembled"
-BASELINE = ROOT / "tests" / "prompt_baseline.json"
-CURRENT = 35
-
-
-def baseline():
-    return json.loads(BASELINE.read_text(encoding="utf-8"))["versions"]
-
-
-def settings(max_revisions=16):
-    model = ModelSettings("test-only", "", "https://unused.invalid", 0.1, 0.1)
-    return Settings(director=model, summary=model, database=DatabaseSettings("", 3306, "", "", ""),
-                    max_model_calls=48, max_revisions=max_revisions)
-
-
-def compose(version=CURRENT, budget_multiplier=1, max_revisions=16):
-    """One harness, built the way the runtime builds it, with a model that never runs."""
-    harness = assemble_harness(
-        MemoryDatabase().work, settings(max_revisions),
-        director_model=ScriptedDirectorModel([]), review_model=ScriptedDirectorModel([]),
-        narration_model=ScriptedDirectorModel([]), output_model=ScriptedDirectorModel([]),
-        condition_model=ScriptedDirectorModel([]), director_semantic_version=version,
-        budget_multiplier=budget_multiplier)
-    return harness.reviewed_director
-
-
+from src_test.service.harness import prompt_source, versions
+from tests.test_prompt_recovery import source
+ASSEMBLED = prompt_source.ROOT
+CURRENT = versions.CURRENT_DIRECTOR_VERSION
 class SourceSwitchMixin(unittest.TestCase):
-    def use(self, mode):
-        self.addCleanup(os.environ.pop, prompt_source.MODE_ENV, None)
-        os.environ[prompt_source.MODE_ENV] = mode
-        prompt_source.clear_cache()
-
-
-class LoadedIdentitiesTests(SourceSwitchMixin):
-    def test_every_frozen_version_reports_the_recorded_identity(self):
-        recorded = baseline()
-        for version in prompt_source.available():
-            with self.subTest(version=version):
-                snap = prompt_source.snapshot(version)
-                entry = recorded[str(version)]
-                self.assertEqual(snap.director.identity["prompt_hash"], entry["director"]["prompt_hash"])
-                self.assertEqual(snap.director.identity["tools_hash"], entry["director"]["tools_hash"])
-                self.assertEqual(snap.director.schema_hash, entry["director"]["schema_hash"])
-                self.assertEqual(snap.review.identity["prompt_hash"], entry["review"]["prompt_hash"])
-                self.assertEqual(snap.review_version, entry["review_version"])
-
-    def test_condition_side_only_exists_where_the_harness_builds_it(self):
-        for version in prompt_source.available():
-            with self.subTest(version=version):
-                if version >= 31:
-                    self.assertIsNotNone(prompt_source.snapshot(version).condition)
-                else:
-                    self.assertIsNone(prompt_source.snapshot(version).condition)
-                    with self.assertRaises(prompt_source.SnapshotUnavailable):
-                        prompt_source.condition(version)
-
-    def test_missing_version_says_which_one(self):
-        with self.assertRaises(prompt_source.SnapshotUnavailable) as caught:
-            prompt_source.snapshot(99)
-        self.assertIn("99", str(caught.exception))
-
-    def test_unknown_source_name_is_a_configuration_error(self):
-        self.use("snapshots")
-        with self.assertRaises(ValueError):
-            prompt_source.mode()
-
-
-class ReviewerLookupTests(unittest.TestCase):
-    def test_a_reviewer_version_shared_by_one_payload_is_resolved_alone(self):
-        # v33 and v34 both use reviewer version 21 and agree; no pin needed.
-        self.assertEqual(prompt_source.review(21), prompt_source.review(21, 33))
-        self.assertEqual(prompt_source.review(21), prompt_source.review(21, 34))
-
-    def test_a_reviewer_version_with_two_payloads_refuses_to_guess(self):
-        # v9 turns on tool-contract guidance at reviewer version 6 while v7/v8 do not.
-        with self.assertRaises(prompt_source.SnapshotMismatch) as caught:
-            prompt_source.review(6)
-        self.assertIn("snapshot_version", str(caught.exception))
-        self.assertNotEqual(prompt_source.review(6, 9), prompt_source.review(6, 7))
-
-    def test_unfrozen_reviewer_version_says_so(self):
-        with self.assertRaises(prompt_source.SnapshotUnavailable):
-            prompt_source.review(99)
-
+    pass
 
 class IntegrityTests(SourceSwitchMixin):
     def setUp(self):
@@ -165,77 +63,28 @@ class IntegrityTests(SourceSwitchMixin):
         self.assertEqual(prompt_source.snapshot(CURRENT).version, CURRENT)
 
 
-class CompositionEquivalenceTests(SourceSwitchMixin):
-    """What the snapshot gives a runner must equal what the ladder gives it, field by field."""
+class CurrentSourceTests(unittest.TestCase):
+    def test_only_current_version_is_available(self):
+        self.assertEqual(prompt_source.available(), (CURRENT,))
+        for version in (0, 9, 31, 34, 99):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                prompt_source.snapshot(version)
 
-    def test_director_and_reviewer_identity_match_the_code_source(self):
-        # v9 is the composition the deployed harness builds, so it is compared alongside the
-        # newest version rather than trusting one case to stand for the whole ladder.
-        for version in (9, CURRENT):
-            with self.subTest(version=version):
-                self.use("code")
-                live = compose(version)
-                self.use("snapshot")
-                frozen = compose(version)
-                self.assertEqual(live.director.prompt, frozen.director.prompt)
-                self.assertEqual(live.director.context_prompt, frozen.director.context_prompt)
-                self.assertEqual(list(live.director.tools), list(frozen.director.tools))
-                self.assertEqual(live.director.skill_packages or {}, frozen.director.skill_packages or {})
-                # Not text only: `load_skill` answers from it at runtime.
-                self.assertEqual(live.director.progress_skill, frozen.director.progress_skill)
-                self.assertEqual(live.director.profile.model_dump(mode="json"),
-                                 frozen.director.profile.model_dump(mode="json"))
-                self.assertEqual(live.reviewer.prompt, frozen.reviewer.prompt)
-                self.assertEqual(live.reviewer.fact_summary_prompt, frozen.reviewer.fact_summary_prompt)
-                # The schema decides whether a reply is accepted; a stale one turns every reply
-                # into a format repair and burns the revision budget.
-                self.assertEqual(live.reviewer.schema, frozen.reviewer.schema)
-                self.assertEqual(live.reviewer.profile.model_dump(mode="json"),
-                                 frozen.reviewer.profile.model_dump(mode="json"))
-                if live.condition_agent is None:
-                    self.assertIsNone(frozen.condition_agent)
-                else:
-                    self.assertEqual(live.condition_agent.profile, frozen.condition_agent.profile)
-                    self.assertEqual(live.condition_agent.path_profile, frozen.condition_agent.path_profile)
+    def test_review_is_current_only(self):
+        self.assertEqual(prompt_source.review(22), prompt_source.snapshot().review)
+        for version in (6, 20, 21, 99):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                prompt_source.review(version)
 
-    def test_runtime_switches_restored_after_loading(self):
-        self.use("snapshot")
-        frozen = compose()
-        # Direct loading preserves the version and behavior flags used by execution.
-        self.assertEqual(frozen.director.semantic_version, CURRENT)
-        self.assertTrue(frozen.director.tool_contracts_v2)
-        self.assertTrue(frozen.director.semantic_view)
-        self.assertEqual(frozen.reviewer.semantic_version, 22)
-        # v9 is the version where contract guidance is on; parking must not lose it.
-        ninth = compose(9)
-        self.assertEqual(ninth.reviewer.semantic_version, 6)
-        self.assertTrue(ninth.reviewer.contract_guidance)
+    def test_snapshot_and_auto_read_same_current_input(self):
+        with source('snapshot'):
+            first = prompt_source.snapshot()
+        with source('auto'):
+            second = prompt_source.snapshot()
+        self.assertEqual(first, second)
+        self.assertIsNotNone(first.condition)
 
-    def test_no_resume_ladder_is_built(self):
-        # Construction creates one runner. A known historical composition is reconstructed only
-        # when a stored record needs it; scaling the current budget must not prebuild siblings.
-        for mode in ("code", "snapshot"):
-            self.use(mode)
-            runner = compose(budget_multiplier=2, max_revisions=4).director
-            self.assertFalse(hasattr(runner, "legacy_scene_runners"))
-            self.assertFalse(hasattr(runner, "legacy_contract_runner"))
-            self.assertEqual(runner.semantic_version, CURRENT)
-            self.assertEqual(runner.profile.prompt_hash,
-                             baseline()[str(CURRENT)]["director"]["prompt_hash"])
-
-    def test_non_default_scene_mounting_matches_the_code_source(self):
-        values=[]
-        for source in ('code','snapshot'):
-            self.use(source)
-            reviewed=assemble_harness(
-                MemoryDatabase().work, settings(),
-                director_model=ScriptedDirectorModel([]), review_model=ScriptedDirectorModel([]),
-                narration_model=ScriptedDirectorModel([]), output_model=ScriptedDirectorModel([]),
-                condition_model=ScriptedDirectorModel([]), director_semantic_version=CURRENT,
-                mount_memory=False).reviewed_director
-            values.append((reviewed.director.prompt,reviewed.director.tools,reviewed.director.profile))
-        self.assertEqual(*values)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_code_or_unknown_mode_is_rejected(self):
+        for value in ('code', 'snapshots'):
+            with self.subTest(value=value), source(value), self.assertRaises(ValueError):
+                prompt_source.mode()

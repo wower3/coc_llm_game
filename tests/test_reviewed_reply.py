@@ -14,7 +14,7 @@ from src_test.domain.game.settlement import ApprovedDisclosure, ConstraintViolat
 from src_test.domain.scenario.preparation import digest
 from src_test.service.harness.director_actions import DirectorActions
 from src_test.service.harness.model_messages import redact_messages, validated_reply
-from src_test.service.harness.director_runner import work_id
+from history.harness.director_runner import work_id
 from src_test.service.runtime_history import read_states
 from src_test.service.settlement_service import SettlementService
 from tests.fakes_runtime import MemoryDatabase

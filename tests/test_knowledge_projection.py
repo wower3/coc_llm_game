@@ -15,8 +15,8 @@ from src_test.domain.scenario.preparation import digest
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.compact_input import compact_view
 from src_test.service.harness.director_exposure import Exposure
-from src_test.service.harness.director_runner import DirectorRunner
-from src_test.service.harness.review_context import review_messages
+from history.harness.director_runner import DirectorRunner
+from history.harness.review_context import review_messages
 from src_test.service.harness.semantic_view import director_view
 from src_test.service.harness.summary_context import SummaryContextManager
 from src_test.service.knowledge_projection import project_knowledge

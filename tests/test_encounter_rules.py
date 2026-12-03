@@ -13,7 +13,7 @@ from src_test.domain.game.room_state import ItemHolder
 from src_test.domain.game.settlement import ConstraintViolation, ReviewRejected
 from src_test.service.check_service import CheckService
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.job_service import JobExecution, JobService, job_id
 from src_test.service.settlement_service import SettlementService

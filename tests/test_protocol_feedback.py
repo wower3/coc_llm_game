@@ -15,8 +15,8 @@ from src_test.domain.game.memory import MemoryConflict
 from src_test.domain.game.review import ReviewUnavailable,SemanticReviewResult
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.director_runner import DirectorRunner
+from history.harness.semantic_reviewer import SemanticReviewer
 from tests.director_fixtures import ScriptedDirectorModel,seed_director
 from tests.fakes_runtime import MemoryDatabase
 from tests.review_fixtures import review_context,review_reply,stage_director

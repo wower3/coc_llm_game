@@ -10,8 +10,8 @@ from src_test.domain.scenario.preparation import digest
 from src_test.domain.scenario.releases import ConfirmedScenario
 from src_test.service.check_service import CheckService
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
-from src_test.service.harness.semantic_reviewer import SemanticReviewer
+from history.harness.director_runner import DirectorRunner
+from history.harness.semantic_reviewer import SemanticReviewer
 from src_test.service.job_service import JobExecution, JobService
 from tests.check_fixtures import SequenceRandom
 from tests.director_fixtures import ScriptedDirectorModel

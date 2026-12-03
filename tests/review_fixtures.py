@@ -5,7 +5,7 @@ import json
 from src_test.domain.game.access import Principal
 from src_test.service.settlement_service import SettlementService
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from tests.director_fixtures import ScriptedDirectorModel,draft_data
 from tests.test_director_actions import call
 

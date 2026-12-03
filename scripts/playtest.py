@@ -451,9 +451,7 @@ def build_parser():
     launch.add_argument("--thinking-mode", choices=("provider_default", "disabled"), default="provider_default")
     launch.add_argument("--harness-version", type=int, choices=versions.SUPPORTED_DIRECTOR_VERSIONS,
                         default=versions.CURRENT_DIRECTOR_VERSION)
-    review_mode = launch.add_mutually_exclusive_group()
-    review_mode.add_argument("--review-tools", action="store_true", help="use the v7 review tools for an isolated comparison")
-    review_mode.add_argument("--structured-review", action="store_true", help="use v11 structured review with Director v21")
+    launch.set_defaults(review_tools=False, structured_review=False)
     launch.add_argument("--budget-multiplier", type=int, choices=versions.BUDGET_MULTIPLIERS,
                         default=versions.DEFAULT_BUDGET_MULTIPLIER)
     launch.add_argument("--relaxed-budget", action=argparse.BooleanOptionalAction, default=True)
@@ -479,9 +477,9 @@ def main(argv=None):
     if args.director_runtime_knowledge is None:
         args.director_runtime_knowledge = not args.public_room_directory
     if args.director_memory is None:
-        args.director_memory = not args.public_room_directory or args.harness_version < 12
+        args.director_memory = not args.public_room_directory
     if args.director_knowledge_sharing is None:
-        args.director_knowledge_sharing = not args.public_room_directory or args.harness_version < 10
+        args.director_knowledge_sharing = not args.public_room_directory
     try:
         with socket.socket() as listener:
             listener.bind(("127.0.0.1", args.port))

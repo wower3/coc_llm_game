@@ -6,7 +6,7 @@ import unittest
 from src_test.config.settings import load_settings
 from src_test.domain.game.director import DirectorLimits
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from tests.director_fixtures import seed_director
 from tests.fakes_runtime import MemoryDatabase
 

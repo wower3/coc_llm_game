@@ -226,7 +226,7 @@ class ToolContractJourneyTests(unittest.TestCase):
         self.assertEqual(json.loads(self.model.requests[1][-1]["content"])["status"],"ok")
         self.assertEqual(json.loads(self.model.requests[2][-1]["content"])["code"],"runtime_record_not_available")
 
-    def test_v29_director_and_v15_review_are_cached_under_v30(self):
+    def test_retired_v29_director_and_v15_review_are_cached_under_v30(self):
         from tests.review_fixtures import review_context
         self.prepare()
         h=self.harness([call("propose_turn",self.stay())],version=29)
@@ -234,10 +234,13 @@ class ToolContractJourneyTests(unittest.TestCase):
         context=review_context(self.db.work,self.execution,old.staged_proposal)
         approved=h.reviewed_director.reviewer.review(self.execution,context,old.staged_proposal)
         new=self.harness([],version=30)
-        restored=new.reviewed_director.director.run(self.execution)
-        self.assertEqual((restored.profile,restored.staged_proposal),(old.profile,old.staged_proposal))
-        self.assertEqual(new.reviewed_director.reviewer.review(self.execution,context,old.staged_proposal),approved)
-        self.assertEqual((self.model.calls,self.reviewer.calls),(0,0))
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            new.reviewed_director.director.run(self.execution)
+        self.assertEqual(self.model.calls + self.reviewer.calls, 0)
+        self.assertEqual(self.db.data, before)
 
     def test_bad_reference_then_qualified_npc_read_reaches_settlement(self):
         self.prepare()
@@ -299,15 +302,18 @@ class ToolContractJourneyTests(unittest.TestCase):
         self.assertFalse(feedback["retryable"])
         self.assertNotIn("PRIVATE_VALUE",json.dumps(feedback))
 
-    def test_v28_work_keeps_original_schema_on_v29_recovery(self):
+    def test_retired_v28_work_keeps_original_schema_on_v29_recovery(self):
         self.prepare()
         old_runner=self.harness([call("propose_turn",self.stay())],version=28).reviewed_director.director
         result=old_runner.run(self.execution)
         new_runner=self.harness([],version=29).reviewed_director.director
-        recovered=new_runner.run(self.execution)
-        self.assertEqual(recovered.profile,result.profile)
-        self.assertEqual(recovered.staged_proposal,result.staged_proposal)
-        self.assertEqual(self.model.calls,0)
+        from copy import deepcopy
+        from src_test.domain.game.director import DirectorConflict
+        before = deepcopy(self.db.data)
+        with self.assertRaises(DirectorConflict):
+            new_runner.run(self.execution)
+        self.assertEqual(self.model.calls, 0)
+        self.assertEqual(self.db.data, before)
 
     def test_formal_default_also_gets_read_contracts_without_changing_its_turn_shape(self):
         self.prepare()

@@ -7,8 +7,8 @@ from src_test.domain.game.director import DirectorModelUnavailable
 from src_test.domain.game.settlement import SettlementProposal
 from src_test.domain.scenario.preparation import digest
 from src_test.service.harness.review_items import render_candidate
-from src_test.service.harness.scene_condition_agent import SceneConditionUnavailable,work_id as condition_work_id
-from src_test.service.harness.semantic_reviewer import SemanticReviewer,review_work_id
+from history.harness.scene_condition_agent import SceneConditionUnavailable,work_id as condition_work_id
+from history.harness.semantic_reviewer import SemanticReviewer,review_work_id
 from tests import test_scene_mode as fixtures
 from tests.review_fixtures import review_context
 from tests.scene_mode_fixtures import scene_execution

@@ -231,7 +231,7 @@ def clone_options(reference, *, instance, harness_version=None, port=15800):
     require(bool(INSTANCE.fullmatch(instance)), "invalid_instance")
     config = reference["source_instance"]
     version = harness_version if harness_version is not None else versions.CURRENT_DIRECTOR_VERSION
-    require(config["director_semantic_version"] in versions.savepoint_versions()
+    require(versions.supported_savepoint_source(config["director_semantic_version"])
             and version in versions.savepoint_versions(), "interactive_clone_requires_scene_profile")
     require(1024 <= port <= 65535, "invalid_port")
     multiplier = config.get("budget_multiplier", 2)
@@ -239,6 +239,7 @@ def clone_options(reference, *, instance, harness_version=None, port=15800):
     require(multiplier in (1, 2) and mode in ("provider_default", "disabled"), "unsupported_runtime_reference")
     require(config.get("director_investigator_value_tool", True), "unsupported_runtime_reference")
     storage = versions.storage_version_for(version)
+    require(storage == versions.SAVEPOINT_STORAGE_VERSION, "interactive_clone_requires_scene_profile")
     prefix = f"coc_pt_pdf_{instance}_rd{storage}{'def' if mode == 'provider_default' else 'off'}{multiplier}_"
     RuntimeNamespace(prefix)
     return {"instance": instance, "prefix": prefix, "harness_version": version, "port": port,

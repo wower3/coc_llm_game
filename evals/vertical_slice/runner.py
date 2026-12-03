@@ -11,7 +11,7 @@ import re
 import time
 
 from evals.progress_alignment.runner import CallBudget, PRIVATE_ROOT, write_json
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.domain.game.director import DirectorModelError, DirectorProtocolError
 from src_test.domain.scenario.preparation import digest
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel

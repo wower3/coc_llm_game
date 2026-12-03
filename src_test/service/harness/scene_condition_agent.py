@@ -14,7 +14,7 @@ from src_test.domain.game.settlement import SettlementConflict, SettlementReview
 from src_test.domain.scenario.preparation import digest
 from src_test.domain.scenario.session_copy import SceneConditionResult, PathSceneConditionResult
 from src_test.service.memory_service import MemoryReader
-from . import prompt_source
+from . import prompt_source, versions
 from .runtime_budget import RuntimeBudget
 
 
@@ -64,23 +64,16 @@ def movement(context, proposal):
 class SceneConditionAgent:
     def __init__(self, work_factory, model, *, runtime_budget=None, max_calls=3, max_input_chars=150000,
                  approval_profile=None, endpoint_only=True, snapshot_version=None):
+        versions.require_current_version(versions.CURRENT_DIRECTOR_VERSION if snapshot_version is None else snapshot_version)
+        if not endpoint_only:
+            raise ValueError("Historical path-wide condition evaluation is offline only")
         self.work_factory, self.model = work_factory, model
         self.runtime_budget = runtime_budget or RuntimeBudget()
         self.max_calls, self.max_input_chars = max_calls, max_input_chars
-        self.endpoint_only = endpoint_only
+        self.endpoint_only = True
         self.endpoint_approval_profile = approval_profile
-        self.prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v2.md").read_text(encoding="utf-8")
-        self.legacy_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent.md").read_text(encoding="utf-8")
-        self.path_prompt = (Path(__file__).with_name("prompts") / "scene_condition_agent_v3.md").read_text(encoding="utf-8")
-        if prompt_source.using_snapshot(snapshot_version):
-            # The three prompts are frozen per director version; the profiles are still derived,
-            # because they fold in the reviewer profile of the room actually being played.
-            frozen = prompt_source.condition(snapshot_version)
-            self.prompt, self.legacy_prompt, self.path_prompt = (
-                frozen.prompt, frozen.legacy_prompt, frozen.path_prompt)
+        self.prompt = prompt_source.condition(versions.CURRENT_DIRECTOR_VERSION).prompt
         self.profile = self._profile_for_approval(approval_profile)
-        self.legacy_profile = self._profile_for_approval(approval_profile,prompt=self.legacy_prompt)
-        self.path_profile = self._profile_for_approval(approval_profile,prompt=self.path_prompt, result_schema=PathSceneConditionResult)
         self.execution = None
 
     def _profile_for_approval(self, approval_profile, *, prompt=None, result_schema=SceneConditionResult):
@@ -89,11 +82,8 @@ class SceneConditionAgent:
 
     def for_approval_profile(self, approval_profile):
         bound = copy(self)
-        # Old saved review21 retains the old route scope before conditions run.
-        bound.endpoint_only = self.endpoint_only and approval_profile == self.endpoint_approval_profile
-        bound.profile = self._profile_for_approval(approval_profile)
-        bound.legacy_profile = self._profile_for_approval(approval_profile,prompt=self.legacy_prompt)
-        bound.path_profile = self._profile_for_approval(approval_profile,prompt=self.path_prompt,result_schema=PathSceneConditionResult)
+        if approval_profile != self.endpoint_approval_profile:
+            raise SettlementConflict("condition approval profile is not current")
         return bound
 
     def bind(self, execution):
@@ -121,7 +111,7 @@ class SceneConditionAgent:
             if row is None:
                 return None
             record = ConditionWork.model_validate(row.payload)
-            if (record.basis_hash, record.copy_hash) != (self.basis_hash(context), context.scene_copy.content_hash) or record.profile not in (self.profile,self.legacy_profile,self.path_profile):
+            if (record.basis_hash, record.copy_hash) != (self.basis_hash(context), context.scene_copy.content_hash) or record.profile != self.profile:
                 raise SceneConditionUnavailable("scene_condition_inputs_or_profile_changed")
             return record.decision.model_copy(update={"request_hash":context.request_hash})
 
@@ -134,10 +124,10 @@ class SceneConditionAgent:
         return digest(value)
 
     @staticmethod
-    def payload(context, proposal, *, path_conditions=False):
+    def payload(context, proposal):
         origin, destination = movement(context, proposal)
         package = context.scene_copy.decomposition
-        scene_ids = proposal.scene_path if path_conditions and proposal.scene_path else (origin, destination)
+        scene_ids = (origin, destination)
         selected = {key: package.scenes[key] for key in scene_ids}
         keys = tuple(dict.fromkeys(key for scene in selected.values() for key in scene.first))
         excerpts = {e.id:e.text for e in package.excerpts}
@@ -164,12 +154,10 @@ class SceneConditionAgent:
             "approved_history":history,"current_states":[row.model_dump(mode="json") for row in context.states],
             "approved_facts":proposal.fact_summary,"approved_steps":[s.model_dump(mode="json") for s in proposal.steps],
             "actual_checks":[c.model_dump(mode="json") for c in context.checks]}
-        if path_conditions and proposal.scene_path:
-            payload["actual_scene_path"] = list(proposal.scene_path)
         return payload, supplied
 
     def needs_evaluation(self, origin, destination, proposal):
-        return origin != destination or (not self.endpoint_only and len(proposal.scene_path) > 1)
+        return origin != destination
 
     def evaluate(self, context, proposal, decision):
         origin, destination = movement(context, proposal)
@@ -186,7 +174,7 @@ class SceneConditionAgent:
             row = work.states.get(context.session_id,"director",key,for_update=True)
             old = ConditionWork.model_validate(row.payload) if row else None
             if old is not None:
-                if (old.basis_hash,old.copy_hash) != (self.basis_hash(context),context.scene_copy.content_hash) or old.profile not in (self.profile,self.legacy_profile,self.path_profile):
+                if (old.basis_hash,old.copy_hash) != (self.basis_hash(context),context.scene_copy.content_hash) or old.profile != self.profile:
                     raise SceneConditionUnavailable("scene_condition_inputs_or_profile_changed")
                 if old.status == "complete":
                     return old.result
@@ -194,10 +182,10 @@ class SceneConditionAgent:
                     raise SceneConditionUnavailable("scene_condition_call_in_progress")
                 if used(old,"reserved_calls") >= self.max_calls:
                     raise SceneConditionUnavailable("scene_condition_call_budget")
-            profile = old.profile if old is not None else self.path_profile if proposal.scene_path and not self.endpoint_only else self.profile
-            prompt = self.path_prompt if profile == self.path_profile else self.legacy_prompt if profile == self.legacy_profile else self.prompt
-            result_schema = PathSceneConditionResult if profile == self.path_profile else SceneConditionResult
-            payload, supplied = self.payload(context, proposal, path_conditions=profile == self.path_profile)
+            profile = self.profile
+            prompt = self.prompt
+            result_schema = SceneConditionResult
+            payload, supplied = self.payload(context, proposal)
             messages = [{"role":"system","content":prompt+"\nJSON Schema:\n"+json.dumps(result_schema.model_json_schema(),ensure_ascii=False)},
                         {"role":"user","content":json.dumps(payload,ensure_ascii=False)}]
             chars = len(json.dumps(messages,ensure_ascii=False))

@@ -1,25 +1,9 @@
-"""Read one harness version from the frozen snapshot under ``assembled/``.
+"""Read only the current frozen model inputs, with integrity checks.
 
-The historical generators in ``legacy_*_assembly`` produce prompts and identities for
-independent verification and compatibility. Snapshot directories hold those frozen results;
-scene supplements add mounting variants and recovery maps. ``HARNESS_PROMPT_SOURCE`` selects:
-
-    auto       (default) scene versions read frozen data; legacy/unversioned work keeps its adapter
-    code       explicit historical generator / compatibility comparison
-    snapshot   explicitly read the frozen directory, including supported legacy snapshots
-
-Two kinds of digest live in each ``manifest.json`` and they are not interchangeable:
-
-* ``*_sha256`` -- over the file text, recomputable at any time, proves the file was not edited;
-* ``prompt_hash`` / ``tools_hash`` / ``schema_hash`` -- the static composition identity.
-  For v31+ the prompt/tools identities can be recomputed from the files, but older versions
-  chain previous revisions into them and retain the recorded values.
-* ``configuration_hash`` -- the model configuration used by the snapshot-generation fixture.
-  It is historical sample metadata, never the running adapter's configuration identity.
-  Runners use their actual model configuration and verify it separately when resuming work.
-
-Files are read in text mode on purpose: the writer stores LF, and universal-newline reading
-turns a CRLF checkout back into LF, so ``git`` line-ending settings cannot change the digests.
+The actual model configuration comes from the running adapter, never the manifest's
+sample metadata. Same-profile interruption recovery uses no historical lookup.
+Historical generators and released inputs live under history/, outside the runtime.
+Text-mode reads normalize checkout newlines before validating recorded text hashes.
 """
 
 from __future__ import annotations
@@ -48,15 +32,16 @@ class SnapshotMismatch(RuntimeError):
 
 
 def mode():
-    value = (os.environ.get(MODE_ENV) or "auto").strip().lower()
-    if value not in ("auto", "code", "snapshot"):
-        raise ValueError(f"{MODE_ENV} must be 'auto', 'code' or 'snapshot', not {value!r}")
+    value = (os.environ.get(MODE_ENV) or "snapshot").strip().lower()
+    if value not in ("auto", "snapshot"):
+        raise ValueError(f"{MODE_ENV} must be 'auto' or 'snapshot'; historical code is offline only, not {value!r}")
     return value
 
 
 def using_snapshot(version=None):
-    source = mode()
-    return source == "snapshot" or (source == "auto" and version is not None and version >= versions.SCENE_PACKAGE_FROM)
+    mode()
+    versions.require_current_version(versions.CURRENT_DIRECTOR_VERSION if version is None else version)
+    return True
 
 
 @dataclass(frozen=True)
@@ -164,8 +149,10 @@ def _announce(version: int) -> None:
 
 
 @lru_cache(maxsize=None)
-def snapshot(version: int) -> Snapshot:
+def snapshot(version: int = versions.CURRENT_DIRECTOR_VERSION) -> Snapshot:
     """Load one version, verifying every file against the digests beside it."""
+    mode()
+    versions.require_current_version(version)
     _announce(version)
     directory = ROOT / f"v{version}"
     manifest_path = directory / "manifest.json"
@@ -232,11 +219,7 @@ def condition(snapshot_version: int) -> ConditionSnapshot:
 
 
 def available():
-    """Frozen versions on disk, ascending. Cheap enough for error messages."""
-    if not ROOT.is_dir():
-        return ()
-    return tuple(sorted(int(path.name[1:]) for path in ROOT.iterdir()
-                        if path.is_dir() and path.name[:1] == "v" and path.name[1:].isdigit()))
+    return (versions.CURRENT_DIRECTOR_VERSION,)
 
 
 @lru_cache(maxsize=None)
@@ -245,7 +228,7 @@ def _scene_variants():
     if not path.is_file():
         raise SnapshotUnavailable('scene mounting variants are missing; generate them with scripts/snapshot_variants.py')
     table = json.loads(path.read_text(encoding='utf-8'))
-    if table.get('schema') != 'harness-scene-variants-1':
+    if table.get('schema') != 'harness-current-variants-1' or table.get('version') != versions.CURRENT_DIRECTOR_VERSION:
         raise SnapshotMismatch('unsupported scene mounting variant schema')
     return table
 
@@ -253,7 +236,7 @@ def _scene_variants():
 def _variant_binding(version):
     table = _scene_variants()
     path = ROOT / f'v{version}' / 'manifest.json'
-    if not path.is_file() or _digest(path.read_text(encoding='utf-8')) != table['source_manifests'].get(str(version)):
+    if not path.is_file() or _digest(path.read_text(encoding='utf-8')) != table['source_manifest']:
         raise SnapshotMismatch(f'v{version}: scene variants do not match the released manifest')
     return table
 
@@ -275,104 +258,23 @@ def _variant_payload(entry):
     return {key: (value if key == 'profile' else json.loads(_variant_text(value))) for key, value in entry.items()}
 
 
-def director_variant(version, *, progress, contracts, mounts):
-    table = _variant_binding(version)
-    key = f'{version}:{int(progress)}:{int(contracts)}:' + ''.join(str(int(flag)) for flag in mounts)
+def director_variant(*, mounts):
+    table = _variant_binding(versions.CURRENT_DIRECTOR_VERSION)
+    key = ''.join(str(int(flag)) for flag in mounts)
     entry = table['directors'].get(key)
     if entry is None:
-        raise SnapshotUnavailable(f'v{version}: requested scene mounting combination was not frozen')
+        raise SnapshotUnavailable('Requested current mounting combination is not frozen')
     return _variant_payload(entry)
 
 
-def review_variant(review_version, guidance, snapshot_version):
-    table = _scene_variants()
-    version = snapshot_version
-    if version is None:
-        candidates = [int(v) for v in table['source_manifests'] if snapshot(int(v)).review_version == review_version]
-        if not candidates:
-            raise SnapshotUnavailable(f'no scene variant for reviewer {review_version}')
-        version = max(candidates)
-    _variant_binding(version)
-    entry = table['reviews'].get(f'{review_version}:{int(guidance)}')
-    if entry is None or snapshot(version).review_version != review_version:
-        raise SnapshotUnavailable(f'v{version}: reviewer {review_version} variant was not frozen')
-    return _variant_payload(entry)
-
-
-def scene_options_for_profile(profile, *, prefer_mounts):
-    """Locate a saved scene composition; prefer its unchanged instance mounting flags.
-
-    Some original scene identities did not distinguish the sharing flag. Those records
-    need their original instance options, rather than a guessed new mounting policy.
-    """
-    table = _scene_variants()
-    wanted = {name: getattr(profile, name) for name in ('prompt_hash', 'tools_hash', 'schema_hash')}
-    matches = [(key.split(':'), entry) for key, entry in table['directors'].items() if entry['profile'] == wanted]
-    if len({parts[0] for parts, _ in matches}) != 1:
-        return None
-    same = [(parts, entry) for parts, entry in matches if tuple(char == '1' for char in parts[3]) == prefer_mounts]
-    matches = same or [(parts, entry) for parts, entry in matches if parts[3] == '1110']
-    if not matches:
-        return None
-    # Progress is cleared by scene profiles; prefer the normal runtime construction.
-    parts, _ = max(matches, key=lambda item: (item[0][2] == '1', item[0][1] == '1'))
-    version = int(parts[0])
-    _variant_binding(version)
-    return {'version': version, 'progress': parts[1] == '1', 'contracts': parts[2] == '1',
-            'mounts': tuple(char == '1' for char in parts[3])}
-
-
-@lru_cache(maxsize=None)
-def review(review_version: int, snapshot_version: int | None = None) -> ReviewSnapshot:
-    """The reviewer side, either pinned to a directory or looked up by reviewer version.
-
-    Directories are numbered by director version and the reviewer version is derived from it, so
-    one reviewer version can appear in several directories. Usually they agree, and the lookup
-    asserts that. v9 is the exception: it enables tool-contract guidance at a reviewer version
-    where the neighbours do not, so reviewer version 6 alone cannot say which payload it means.
-    Callers that know the director version pass it and skip the guesswork.
-    """
-    if snapshot_version is not None:
-        return snapshot(snapshot_version).review
-    matches = [version for version in available() if snapshot(version).review_version == review_version]
-    if not matches:
-        raise SnapshotUnavailable(f"review version {review_version} has no frozen snapshot under {ROOT}")
-    chosen = snapshot(matches[0]).review
-    for version in matches[1:]:
-        if snapshot(version).review != chosen:
-            raise SnapshotMismatch(
-                f"review version {review_version} differs between v{matches[0]} and v{version}；"
-                "请传入 director 版本（snapshot_version）以确定用哪一份")
-    return chosen
-
-
-@lru_cache(maxsize=None)
-def version_for_profile(prompt_hash, tools_hash, schema_hash, configuration_hash, *, model_configuration_hash):
-    """Resolve static composition only after validating the actual running model configuration.
-
-    The manifest's configuration hash belongs to the generation fixture, not a player's model.
-    The caller supplies both the stored configuration and the current adapter's configuration;
-    a changed configuration is refused before looking at static identities. Prompt/tools/schema
-    jointly locate one version; ambiguous identities are not guessed. The selected snapshot is
-    fully checked when its runner is reconstructed.
-    """
-    if configuration_hash != model_configuration_hash:
-        return None
-    wanted = (prompt_hash, tools_hash, schema_hash)
-    matches = []
-    for version in available():
-        path = ROOT / f"v{version}" / "manifest.json"
-        if not path.is_file():
-            continue
-        director = json.loads(path.read_text(encoding="utf-8")).get("director", {})
-        if (director.get("prompt_hash"), director.get("tools_hash"), director.get("schema_hash")) == wanted:
-            matches.append(version)
-    return matches[0] if len(matches) == 1 else None
+def review(review_version=versions.CURRENT_REVIEW_VERSION, snapshot_version=None):
+    versions.require_current_version(versions.CURRENT_DIRECTOR_VERSION if snapshot_version is None else snapshot_version)
+    if review_version != versions.CURRENT_REVIEW_VERSION:
+        raise ValueError('Historical reviewer versions are read-only')
+    return snapshot().review
 
 
 def clear_cache():
     snapshot.cache_clear()
-    review.cache_clear()
-    version_for_profile.cache_clear()
     _scene_variants.cache_clear()
     _variant_text.cache_clear()

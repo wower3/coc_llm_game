@@ -189,7 +189,7 @@ class ModelConnectionRetryTests(unittest.TestCase):
 
     def test_confirmed_resource_cost_is_applied_once_despite_each_reply_reconnecting(self):
         from src_test.service.harness.director_actions import DirectorActions
-        from src_test.service.harness.director_runner import DirectorRunner
+        from history.harness.director_runner import DirectorRunner
         from src_test.service.harness.director_settlement import DirectorSettlement
         from src_test.service.job_service import JobExecution,JobService
         from src_test.service.turn_service import TurnService

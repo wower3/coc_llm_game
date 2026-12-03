@@ -31,6 +31,12 @@ def offer_in(work, turn, jobs=None):
     job = failed[0]
     if (job.kind == "director") != (turn.status == "ready"):
         return None
+    if job.kind in ("director", "narration"):
+        from .harness.current_profiles import supports_profile
+        for role in ("director", "semantic-review"):
+            saved = work.states.get(turn.session_id, "director", role + "-" + digest(turn.turn_id))
+            if saved is not None and not supports_profile(role, saved.payload.get("profile")):
+                return None
     review = work.states.get(turn.session_id, "director", "semantic-review-" + digest(turn.turn_id))
     if job.kind == "director" and review:
         results = review.payload.get("results", [])

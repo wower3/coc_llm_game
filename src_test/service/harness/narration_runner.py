@@ -51,8 +51,6 @@ class NarrationRunner:
             'render_mode':self.render_mode, **({'tool_feedback':'public-arguments-2'} if contract_guidance else {})})
         self.ttl_seconds=max(300,math.ceil(max(m.timeout_seconds for m in self.models.values()))+60)
         if self.ttl_seconds>3600:raise ValueError("narration timeout leaves no bounded lease margin")
-        self.legacy_runner = NarrationRunner(work_factory,model,reviewer,contexts=self.contexts,limits=self.limits,
-            runtime_budget=self.runtime_budget,render_mode=render_mode) if contract_guidance else None
 
     def _guard(self,work,execution,record=None,index=None):
         job,receipt,_=self.contexts._load(work,execution.claim)
@@ -343,12 +341,6 @@ class NarrationRunner:
     def run(self,execution):
         done=self._terminal(execution)
         if done is not None:return done
-        if self.legacy_runner is not None:
-            with self.work_factory() as work:
-                job,_=self._guard(work,execution)
-                row=work.states.get(job.session_id,"director",work_id(job.turn_id))
-                legacy = row is not None and row.payload.get("profile_hash")==self.legacy_runner.profile_hash
-            if legacy:return self.legacy_runner.run(execution)
         try:record,frames=self._start(execution)
         except NarrationLimit as error:return self._hold(execution,str(error))
         except NarrationContextError:return self._hold(execution,"narration_context_unavailable")

@@ -4,7 +4,7 @@ import unittest
 
 from src_test.domain.game.director import DirectorModelUnavailable
 from src_test.domain.game.review import ReviewConflict, ReviewUnavailable, ReviewWork
-from src_test.service.harness.semantic_reviewer import SemanticReviewer, review_work_id
+from history.harness.semantic_reviewer import SemanticReviewer, review_work_id
 from tests.review_fixtures import review_context
 from tests.scene_mode_fixtures import scene_execution
 from tests.test_director_actions import call

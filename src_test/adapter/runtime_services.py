@@ -93,7 +93,10 @@ def assemble_harness(work, settings, *, director_model=None, review_model=None,
                      reuse_confirmation_prefix=True, budget_multiplier=1, relaxed_execution_budget=False,
                      review_tools=False, single_review_feedback=True, mount_runtime_knowledge=True, mount_memory=True,
                      mount_knowledge_sharing=True, direct_investigator_value=False):
-    """One explicit composition path; model clients remain lazy until execution."""
+    """Compose the current development runtime; historical profiles are never selected."""
+    versions.require_current_version(director_semantic_version)
+    if review_tools or not single_review_feedback:
+        raise ValueError("Historical review modes are offline only")
     from src_test.domain.game.context import ContextBudget
     from src_test.domain.game.director import DirectorLimits
     from src_test.domain.game.narration import NarrationBudget, NarrationStyle
@@ -137,44 +140,31 @@ def assemble_harness(work, settings, *, director_model=None, review_model=None,
     output_model = output_model or CompatibleDirectorModel(settings.review or settings.director)
     budget = RuntimeBudget(execution_limits(RuntimeLimits(), {
         "max_model_calls": 120, "max_tool_calls": 192, "max_total_input_chars": 4_000_000}))
-    actions = DirectorActions(work, checks=CheckService(work, require_protocol=director_semantic_version >= 7))
+    actions = DirectorActions(work, checks=CheckService(work, require_protocol=True))
     tool_contracts_v2 = versions.tool_contracts_v2_for(director_semantic_version)
     director = DirectorRunner(work, director_model, contexts=SummaryContextManager(work,
         budget=scaled(ContextBudget()), memory=SummaryMemory(scaled(SummaryLimits()))), actions=actions,
         limits=execution_limits(DirectorLimits(max_model_calls=settings.max_model_calls, max_revisions=settings.max_revisions),
             {"max_model_calls": 48, "max_tool_calls": 64, "max_revisions": 16,
              "max_total_input_chars": 2_000_000}),
-        runtime_budget=budget, enable_progress_skill=True, semantic_view=True, semantic_version=director_semantic_version,
+        runtime_budget=budget, semantic_view=True, semantic_version=director_semantic_version,
         reuse_confirmation_prefix=reuse_confirmation_prefix, mount_runtime_knowledge=mount_runtime_knowledge,
         mount_memory=mount_memory, mount_knowledge_sharing=mount_knowledge_sharing,
-        direct_investigator_value=direct_investigator_value, tool_contracts_v2=tool_contracts_v2)
-    review_version = versions.review_version_for(director_semantic_version,
-                                                 review_tools=review_tools, single_review_feedback=single_review_feedback)
+        direct_investigator_value=direct_investigator_value)
+    review_version = versions.review_version_for(director_semantic_version)
     reviewer = SemanticReviewer(work, review_model, contexts=ContextManager(work, budget=scaled(ContextBudget())),
                                 limits=execution_limits(ReviewLimits(), {"max_model_calls": 30, "max_tool_calls": 64,
                                     "max_requests": 10, "max_format_revisions": 3, "max_semantic_revisions": 5,
                                     "max_total_input_chars": 2_000_000}), runtime_budget=budget, semantic_view=True,
-                                semantic_version=review_version, contract_guidance=tool_contracts_v2 and review_version<8,
+                                semantic_version=review_version,
                                 snapshot_version=director_semantic_version)
     narrator = NarrationRunner(work, narration_model, output_model, runtime_budget=budget,
         contexts=NarrationContextManager(work, budget=scaled(NarrationBudget()), style=scaled(NarrationStyle())),
         limits=execution_limits(NarrationLimits(), {"max_model_calls": 48, "max_tool_calls": 64,
             "max_revisions": 8, "max_total_input_chars": 2_000_000}, fixed=("max_groups",)),
         render_mode=settings.narration_render_mode, contract_guidance=tool_contracts_v2)
-    conditions = None
-    if director_semantic_version >= versions.CONDITION_AGENT_FROM:
-        from src_test.service.harness.scene_condition_agent import SceneConditionAgent
-        conditions = SceneConditionAgent(work, condition_model or CompatibleDirectorModel(settings.director), runtime_budget=budget,
-                                         approval_profile=digest(reviewer.profile.model_dump(mode="json")),
-                                         endpoint_only=director_semantic_version >= versions.ENDPOINT_ONLY_FROM,
-                                         snapshot_version=director_semantic_version)
-    harness=RuntimeHarness(work, ReviewedDirector(work, director, reviewer,condition_agent=conditions), narrator)
-    if director_semantic_version < versions.CONDITION_AGENT_FROM:
-        harness.scene_factory=lambda: assemble_harness(work,settings,director_model=director_model,review_model=review_model,
-            narration_model=narration_model,output_model=output_model,condition_model=condition_model,
-            director_semantic_version=versions.CURRENT_DIRECTOR_VERSION,
-            reuse_confirmation_prefix=reuse_confirmation_prefix,budget_multiplier=budget_multiplier,
-            relaxed_execution_budget=relaxed_execution_budget,review_tools=review_tools,single_review_feedback=single_review_feedback,
-            mount_runtime_knowledge=mount_runtime_knowledge,mount_memory=mount_memory,mount_knowledge_sharing=mount_knowledge_sharing,
-            direct_investigator_value=direct_investigator_value).reviewed_director
-    return harness
+    from src_test.service.harness.scene_condition_agent import SceneConditionAgent
+    conditions = SceneConditionAgent(work, condition_model or CompatibleDirectorModel(settings.director), runtime_budget=budget,
+        approval_profile=digest(reviewer.profile.model_dump(mode="json")), endpoint_only=True,
+        snapshot_version=director_semantic_version)
+    return RuntimeHarness(work, ReviewedDirector(work, director, reviewer, condition_agent=conditions), narrator)

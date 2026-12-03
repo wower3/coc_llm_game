@@ -8,10 +8,10 @@ from src_test.domain.game.jobs import JobConflict
 from src_test.domain.game.review import ReviewBusy,ReviewConflict,ReviewLimits,ReviewUnavailable,ReviewWork
 from src_test.domain.game.settlement import ReviewRejected
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.harness.reviewed_director import ReviewedDirector
-from src_test.service.harness.semantic_reviewer import SemanticReviewer,review_work_id
+from history.harness.semantic_reviewer import SemanticReviewer,review_work_id
 from src_test.service.job_service import JobExecution,JobService
 from src_test.service.session_service import SessionService
 from tests.director_fixtures import ScriptedDirectorModel,draft_data,seed_director
@@ -404,7 +404,7 @@ class SemanticReviewTests(unittest.TestCase):
             ReviewedDirector(self.db.work,self.director,reviewer).run(self.execution)
         self.assertFalse(self.record().applied_feedback_ids)
         from src_test.domain.game.director import DirectorRun
-        from src_test.service.harness.director_runner import work_id
+        from history.harness.director_runner import work_id
         with self.db.work() as work:
             saved=DirectorRun.model_validate(work.states.get("room-a","director",work_id(self.context.turn.turn_id)).payload)
             self.assertEqual(saved.status,"draft_ready");self.assertEqual(saved.revisions,0)

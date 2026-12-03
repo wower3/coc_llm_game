@@ -21,9 +21,9 @@ from src_test.domain.game.settlement import receipt_id
 from src_test.domain.game.turns import RoomBusy, TurnConflict
 from src_test.service.check_service import CheckService
 from src_test.service.game_service import GameService
-from src_test.service.harness.director_runner import work_id as director_id
+from history.harness.director_runner import work_id as director_id
 from src_test.service.harness.narration_runner import work_id as narration_id
-from src_test.service.harness.semantic_reviewer import review_work_id
+from history.harness.semantic_reviewer import review_work_id
 from src_test.service.job_service import JobService, job_id, revised
 from src_test.service.memory_service import MemoryService
 from src_test.service.runtime_history import read_history, read_states

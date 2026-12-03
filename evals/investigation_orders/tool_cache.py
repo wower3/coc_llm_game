@@ -16,7 +16,7 @@ from evals.reply_modes.runner import MODES, ModeBudget
 from src_test.config.settings import load_settings
 from src_test.domain.scenario.preparation import digest
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
-from src_test.service.harness.director_runner import DirectorRunner, encoded
+from history.harness.director_runner import DirectorRunner, encoded
 from src_test.service.harness.model_messages import assistant_message, redact_messages
 from src_test.service.harness.short_tools import LoadPackagedSkill, specs
 from src_test.service.harness.skill_packages import atomic_skill_packages, load_skill_packages

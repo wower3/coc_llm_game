@@ -8,7 +8,7 @@ from src_test.domain.game.director import (
 )
 from src_test.domain.game.jobs import JobConflict
 from src_test.service.harness.context_manager import ContextManager
-from src_test.service.harness.director_runner import DirectorRunner,work_id
+from history.harness.director_runner import DirectorRunner,work_id
 from src_test.service.job_service import JobExecution,JobService
 from src_test.service.session_service import SessionService
 from tests.director_fixtures import ScriptedDirectorModel,draft_data,seed_director

@@ -14,7 +14,7 @@ from src_test.domain.game.director import DirectorDraft, DirectorLimits, Directo
 from src_test.domain.scenario.preparation import digest
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
 from src_test.service.harness.director_exposure import Exposure
-from src_test.service.harness.director_runner import DirectorRunner, work_id
+from history.harness.director_runner import DirectorRunner, work_id
 from src_test.service.harness.model_messages import redact_messages
 from .fixtures import authoritative, build_case, simulate_takeover
 

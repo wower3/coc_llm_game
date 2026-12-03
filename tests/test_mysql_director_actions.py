@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.director_actions import DirectorActions
-from src_test.service.harness.director_runner import DirectorRunner
+from history.harness.director_runner import DirectorRunner
 from src_test.service.harness.director_settlement import DirectorSettlement
 from src_test.service.job_service import JobExecution, JobService
 from src_test.service.turn_service import TurnService

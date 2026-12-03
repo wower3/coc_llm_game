@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 from evals.progress_alignment.runner import CallBudget, PRIVATE_ROOT, write_json
 from evals.reply_modes.runner import MODES, ModeBudget
-from src_test.adapter.runtime_services import assemble_harness
+from history.harness.assembly import assemble_harness
 from src_test.config.settings import load_settings
 from src_test.domain.game.opening import OpeningSpec
 from src_test.domain.game.room_state import CharacterSheet, Vitals

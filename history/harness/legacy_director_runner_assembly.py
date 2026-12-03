@@ -3,6 +3,8 @@
 Normal scene runtime reads verified snapshots instead of executing this ladder.
 """
 
+from .resources import HARNESS_ROOT
+
 import json
 import math
 from pathlib import Path
@@ -31,21 +33,21 @@ from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
 from src_test.service.confirmed_rolls import RollExplanation
 from . import prompt_source, versions
-from .atomic_tools import ATOMIC_PREPARATIONS, BASIC_ATOMIC, RESOURCE_ACTIONS
-from .confirmation_prefix import ConfirmationPrefix, ConfirmationPrefixes, confirmation_signature
-from .context_manager import ContextManager
-from .model_messages import assistant_message, encoded, validated_reply
-from .input_sections import check_line, director_input, review_notice
-from .tool_feedback import (
+from src_test.service.harness.atomic_tools import ATOMIC_PREPARATIONS, BASIC_ATOMIC, RESOURCE_ACTIONS
+from src_test.service.harness.confirmation_prefix import ConfirmationPrefix, ConfirmationPrefixes, confirmation_signature
+from src_test.service.harness.context_manager import ContextManager
+from src_test.service.harness.model_messages import assistant_message, encoded, validated_reply
+from src_test.service.harness.input_sections import check_line, director_input, review_notice
+from src_test.service.harness.tool_feedback import (
     director_validation_feedback, invalid_arguments, read_rejection, place_execution_budget, revision_feedback,
 )
-from .investigator_context import invoke_model_read, scoped_record_tools, without_investigator_sheet
-from .compact_input import compact_packet, compact_view
-from .material_view import brief_turn_history, calculation_result, material_packet, names_from, read_material
-from .review_items import render_revision
-from .short_actions import check_request, guard_cancelled_plan, prepare, propose
-from .scene_names import SceneNameRejected
-from .short_tools import (
+from src_test.service.harness.investigator_context import invoke_model_read, scoped_record_tools, without_investigator_sheet
+from src_test.service.harness.compact_input import compact_packet, compact_view
+from src_test.service.harness.material_view import brief_turn_history, calculation_result, material_packet, names_from, read_material
+from src_test.service.harness.review_items import render_revision
+from src_test.service.harness.short_actions import check_request, guard_cancelled_plan, prepare, propose
+from src_test.service.harness.scene_names import SceneNameRejected
+from src_test.service.harness.short_tools import (
     AGENT_CHECK_TOOL, ATOMIC_EXTRA, BASE, BRIEF_SETTLEMENT_TOOL, FINISHED_SCENE_TOOL, MARKDOWN_FINISHED_SCENE_TOOL, ROUTED_SCENE_TOOLS, NAMED_SETTLEMENT_TOOL, CONFIRM_BASE, CONFIRM_EXTRA, DSH_SKILL_BASE, EXTRA, HIDDEN_TOOL, INVESTIGATOR_VALUE_TOOL,
     EXPLAINED_CHECK_TOOL, REQUIRED_CHECK_TOOL, LIMITED_RESOURCE_TOOLS, MATERIAL_BASE, MATERIAL_EXTRA,
     PACKAGED_BASE, PublicMagicCheck, ResourceParameters, SCRIPT_TOOL, SEPARATE_PROMPT_BASE, SETTLEMENT_PROMPT_BASE,
@@ -54,11 +56,11 @@ from .short_tools import (
     TurnTools, WORKFLOW_BASE,
     short_read_result, specs,
 )
-from .skill_packages import SCRIPT_SKILL_ROOT, STABLE_SKILL_ROOT, atomic_skill_packages, dsh_skill_packages, load_skill_packages
+from src_test.service.harness.skill_packages import SCRIPT_SKILL_ROOT, STABLE_SKILL_ROOT, atomic_skill_packages, dsh_skill_packages, load_skill_packages
 from src_test.domain.game.capabilities import GameplayError
-from .director_exposure import Exposure
-from .event_references import project_event_references, resolve_event_references
-from .semantic_view import (
+from src_test.service.harness.director_exposure import Exposure
+from src_test.service.harness.event_references import project_event_references, resolve_event_references
+from src_test.service.harness.semantic_view import (
     check_view, director_view, fields, proposal_view, query_view, semantic_check, semantic_packet, semantic_query_view,
 )
 
@@ -72,7 +74,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
              resume=True):
     self.resume = resume
     self._progress_skill_enabled = enable_progress_skill
-    from .runtime_budget import RuntimeBudget
+    from src_test.service.harness.runtime_budget import RuntimeBudget
     self.runtime_budget=runtime_budget or RuntimeBudget()
     self.work_factory,self.model=work_factory,model
     self.contexts=contexts or ContextManager(work_factory)
@@ -80,9 +82,9 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
     self.action_names={t["name"] for t in actions.tool_specs()} if actions else set()
     self.tools=(*self.contexts.tool_specs(),*(actions.tool_specs() if actions else ()))
     self.limits=DirectorLimits.model_validate((limits or DirectorLimits()).model_dump())
-    self.prompt=(Path(__file__).with_name("prompts")/"director_decide.md").read_text(encoding="utf-8")
+    self.prompt=((HARNESS_ROOT / "prompts")/"director_decide.md").read_text(encoding="utf-8")
     if actions:
-        self.prompt+="\n"+(Path(__file__).with_name("prompts")/"director_actions.md").read_text(encoding="utf-8")
+        self.prompt+="\n"+((HARNESS_ROOT / "prompts")/"director_actions.md").read_text(encoding="utf-8")
     self.context_prompt=self.contexts.prompt_text
     self.profile=DirectorProfile(model=model.model,configuration_hash=model.configuration_hash,
         prompt_hash=digest({"context":self.context_prompt,"director":self.prompt}),tools_hash=digest(self.tools),
@@ -91,7 +93,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
     self.previous_profile = None
     if enable_progress_skill:
         self.previous_profile = self.profile
-        skill_file = Path(__file__).with_name("prompts") / "critical_progress_check.md"
+        skill_file = (HARNESS_ROOT / "prompts") / "critical_progress_check.md"
         self.progress_skill = skill_file.read_text(encoding="utf-8")
         self.tools = (*self.tools, LOAD_SKILL_TOOL)
         self.prompt += "\n" + PROGRESS_CHECK_PROMPT
@@ -134,7 +136,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
     self.confirmation_prefixes = None
     if semantic_view:
         self.pre_view_profile = self.profile
-        self.prompt = (Path(__file__).with_name("prompts") / "director_semantic.md").read_text(encoding="utf-8")
+        self.prompt = ((HARNESS_ROOT / "prompts") / "director_semantic.md").read_text(encoding="utf-8")
         if self.progress_skill is not None:
             self.prompt += "\n" + PROGRESS_CHECK_PROMPT
         self.profile = self.profile.model_copy(update={
@@ -143,7 +145,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
         })
         if self.semantic_version >= 2:
             self.previous_semantic_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "semantic_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "semantic_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "director-semantic-2", "prompt": self.prompt,
@@ -151,7 +153,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 3:
             self.pre_actor_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "investigator_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "investigator_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.tools = scoped_record_tools(self.tools)
             self.profile = self.profile.model_copy(update={
@@ -161,7 +163,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 4:
             self.pre_compact_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "compact_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "compact_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest({"view": "director-semantic-4", "prompt": self.prompt,
@@ -169,7 +171,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 5:
             self.pre_short_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "director_short_tools.md").read_text(encoding="utf-8")
+            self.prompt = ((HARNESS_ROOT / "prompts") / "director_short_tools.md").read_text(encoding="utf-8")
             self.tools = specs(BASE)
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest([self.prompt, self.progress_skill, SKILL_GUIDANCE]),
@@ -179,7 +181,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 6:
             self.pre_material_profile = self.profile
-            guidance = Path(__file__).with_name("prompts") / "material_input.md"
+            guidance = (HARNESS_ROOT / "prompts") / "material_input.md"
             self.prompt += "\n" + guidance.read_text(encoding="utf-8")
             self.tools = specs(MATERIAL_BASE)
             self.profile = self.profile.model_copy(update={
@@ -189,7 +191,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 7:
             self.pre_confirm_profile = self.profile
-            guidance = Path(__file__).with_name("prompts")
+            guidance = (HARNESS_ROOT / "prompts")
             self.prompt = (guidance / "director_confirmed_rolls.md").read_text(encoding="utf-8")
             self.prompt += "\n" + (guidance / "material_input.md").read_text(encoding="utf-8")
             self.tools = specs(CONFIRM_BASE)
@@ -200,7 +202,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
                                       specs(LIMITED_RESOURCE_TOOLS)]),
             })
         if self.semantic_version >= 8:
-            from .director_skills import WORKFLOW_SKILLS
+            from src_test.service.harness.director_skills import WORKFLOW_SKILLS
             self.pre_workflow_profile = self.profile
             self.prompt += ("\n根据 references.skills 中的触发描述选择本轮所需指引。"
                             "已有材料足以主持时直接继续。加载后按主持流程判断，调用参数以当次工具声明为准。")
@@ -245,8 +247,8 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
                                       specs({str(expanded): entry for expanded, entry in TIME_ACTIONS.items()})]),
             })
         if self.semantic_version >= 12:
-            from .memory_script import MEMORY_SCRIPT
-            from .script_capabilities import ScriptRegistry
+            from src_test.service.harness.memory_script import MEMORY_SCRIPT
+            from src_test.service.harness.script_capabilities import ScriptRegistry
 
             self.pre_script_profile = self.profile
             self.skill_packages.update(load_skill_packages(SCRIPT_SKILL_ROOT))
@@ -282,7 +284,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 15:
             self.pre_separate_prompt_profile = self.profile
-            self.prompt = (Path(__file__).with_name("prompts") / "director_v15.md").read_text(encoding="utf-8").strip()
+            self.prompt = ((HARNESS_ROOT / "prompts") / "director_v15.md").read_text(encoding="utf-8").strip()
             self.tools = specs(SEPARATE_PROMPT_BASE)
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest(["director-separate-prompt-15", self.prompt, SKILL_CATALOG_REMINDER,
@@ -301,21 +303,21 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 18:
             self.pre_review_evidence_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_review_evidence.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "director_review_evidence.md").read_text(
                 encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest(["director-review-evidence-18", self.profile.prompt_hash, self.prompt]),
             })
         if self.semantic_version >= 19:
             self.pre_grouped_proposal_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_grouped_proposal.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "director_grouped_proposal.md").read_text(
                 encoding="utf-8").strip()
             self.profile = self.profile.model_copy(update={
                 "prompt_hash": digest(["director-grouped-proposal-19", self.profile.prompt_hash, self.prompt]),
             })
         if self.semantic_version >= 20:
             self.pre_single_settlement_profile = self.profile
-            self.prompt += "\n\n" + (Path(__file__).with_name("prompts") / "director_settlement.md").read_text(
+            self.prompt += "\n\n" + ((HARNESS_ROOT / "prompts") / "director_settlement.md").read_text(
                 encoding="utf-8").strip()
             self.tools = specs(SETTLEMENT_PROMPT_BASE)
             self.profile = self.profile.model_copy(update={
@@ -324,7 +326,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
             })
         if self.semantic_version >= 21:
             self.pre_shared_settlement_profile = self.profile
-            prompts = Path(__file__).with_name("prompts")
+            prompts = (HARNESS_ROOT / "prompts")
             for name in ("director_review_evidence.md", "director_grouped_proposal.md", "director_settlement.md"):
                 self.prompt = self.prompt.replace("\n\n" + (prompts / name).read_text(encoding="utf-8").strip(), "", 1)
             self.prompt += "\n\n" + (prompts / "director_shared_evidence.md").read_text(encoding="utf-8").strip()
@@ -441,8 +443,8 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
     if self.semantic_version >= 26:
         self.tools = tuple(tool for tool in self.tools if tool["name"] != "check") + specs(AGENT_CHECK_TOOL)
     if self.tool_contracts_v2:
-        from .tool_contracts import CHECK, REQUEST_CHECK, ROOM_FIND, action_declarations, declarations, skill_text
-        prompts = Path(__file__).with_name("prompts")
+        from src_test.service.harness.tool_contracts import CHECK, REQUEST_CHECK, ROOM_FIND, action_declarations, declarations, skill_text
+        prompts = (HARNESS_ROOT / "prompts")
         if self.semantic_version >= 28:
             self.skill_packages = {key: {**package, "instructions": skill_text(package["instructions"]),
                 "references": {ref: skill_text(body) for ref, body in package["references"].items()}}
@@ -468,7 +470,7 @@ def initialize_director(self,work_factory,model,*,contexts=None,limits=None,acti
                 "skill-parameter-schemas-and-argument-paths-2"]),
         })
     if self.semantic_version >= 31:
-        from .tool_contracts import SCENE_FIND
+        from src_test.service.harness.tool_contracts import SCENE_FIND
         self.progress_skill = None
         self.skill_packages = {key:package for key,package in self.skill_packages.items()
             if "prepare_progress" not in package.get("operations",{}) and key not in ("critical_progress_check","critical-progress-check")}
