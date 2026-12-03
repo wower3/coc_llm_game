@@ -2,8 +2,8 @@
   "schema": "coc-architecture-1",
   "title": "CoC 跑团引擎架构",
   "as_of": "2026-12-03",
-  "task": "CHG-292 / CHG-294",
-  "basis": "d2385ca基线及CHG-294统一构建入口；按代码核对，不操作房间",
+  "task": "CHG-292 / CHG-294 / CHG-297",
+  "basis": "8f2a51b及CHG-297删除后核验；图示不操作房间",
   "views": [
     {
       "id": "overview",
@@ -1794,17 +1794,17 @@
           "label": "旧文件物理清理",
           "kind": "程序",
           "file": "history/retention.json",
-          "detail": "81个目标的删除被自动审批拒绝，未执行；逻辑退役不等于物理目录已经删完。",
+          "detail": "81目标由用户在本机手动删除，CHG-297核验369文件移除、790保护文件保持；当前/上一版及来源依赖完整。此前工具拒绝保留为历史记录。",
           "input": "废弃清单",
-          "output": "待环境允许的清理",
-          "status": "受阻未完成"
+          "output": "物理清理完成并核验",
+          "status": "已实现"
         },
         {
           "id": "verification",
           "label": "已验证与未覆盖边界",
           "kind": "数据",
-          "file": "docs/验收报告/CHG294_统一Harness构建.md",
-          "detail": "本轮1313项：1227通过/86跳过/0失败，含13项构建与隔离切换检查；模型和SQL零调用，不替代真实模组验收。",
+          "file": "docs/验收报告/CHG297_旧文件清理后核验.md",
+          "detail": "删除后26项定向及全量1313项通过1227/跳过86/失败0；81目标移除、790保护文件与5份来源绑定保持，不代表完整模组/生产部署验收。",
           "input": "检查与独立测试证据",
           "output": "有范围的结论",
           "status": "已实现"
@@ -1850,8 +1850,8 @@
         {
           "from": "history",
           "to": "cleanup",
-          "label": "残留待清理",
-          "conditional": true
+          "label": "清理完成，保留依据",
+          "conditional": false
         },
         {
           "from": "builder",

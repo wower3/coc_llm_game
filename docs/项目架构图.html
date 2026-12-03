@@ -2036,8 +2036,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   &quot;schema&quot;: &quot;coc-architecture-1&quot;,
   &quot;title&quot;: &quot;CoC 跑团引擎架构&quot;,
   &quot;as_of&quot;: &quot;2026-12-03&quot;,
-  &quot;task&quot;: &quot;CHG-292 / CHG-294&quot;,
-  &quot;basis&quot;: &quot;d2385ca基线及CHG-294统一构建入口；按代码核对，不操作房间&quot;,
+  &quot;task&quot;: &quot;CHG-292 / CHG-294 / CHG-297&quot;,
+  &quot;basis&quot;: &quot;8f2a51b及CHG-297删除后核验；图示不操作房间&quot;,
   &quot;views&quot;: [
     {
       &quot;id&quot;: &quot;overview&quot;,
@@ -3828,17 +3828,17 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;label&quot;: &quot;旧文件物理清理&quot;,
           &quot;kind&quot;: &quot;程序&quot;,
           &quot;file&quot;: &quot;history/retention.json&quot;,
-          &quot;detail&quot;: &quot;81个目标的删除被自动审批拒绝，未执行；逻辑退役不等于物理目录已经删完。&quot;,
+          &quot;detail&quot;: &quot;81目标由用户在本机手动删除，CHG-297核验369文件移除、790保护文件保持；当前/上一版及来源依赖完整。此前工具拒绝保留为历史记录。&quot;,
           &quot;input&quot;: &quot;废弃清单&quot;,
-          &quot;output&quot;: &quot;待环境允许的清理&quot;,
-          &quot;status&quot;: &quot;受阻未完成&quot;
+          &quot;output&quot;: &quot;物理清理完成并核验&quot;,
+          &quot;status&quot;: &quot;已实现&quot;
         },
         {
           &quot;id&quot;: &quot;verification&quot;,
           &quot;label&quot;: &quot;已验证与未覆盖边界&quot;,
           &quot;kind&quot;: &quot;数据&quot;,
-          &quot;file&quot;: &quot;docs/验收报告/CHG294_统一Harness构建.md&quot;,
-          &quot;detail&quot;: &quot;本轮1313项：1227通过/86跳过/0失败，含13项构建与隔离切换检查；模型和SQL零调用，不替代真实模组验收。&quot;,
+          &quot;file&quot;: &quot;docs/验收报告/CHG297_旧文件清理后核验.md&quot;,
+          &quot;detail&quot;: &quot;删除后26项定向及全量1313项通过1227/跳过86/失败0；81目标移除、790保护文件与5份来源绑定保持，不代表完整模组/生产部署验收。&quot;,
           &quot;input&quot;: &quot;检查与独立测试证据&quot;,
           &quot;output&quot;: &quot;有范围的结论&quot;,
           &quot;status&quot;: &quot;已实现&quot;
@@ -3884,8 +3884,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         {
           &quot;from&quot;: &quot;history&quot;,
           &quot;to&quot;: &quot;cleanup&quot;,
-          &quot;label&quot;: &quot;残留待清理&quot;,
-          &quot;conditional&quot;: true
+          &quot;label&quot;: &quot;清理完成，保留依据&quot;,
+          &quot;conditional&quot;: false
         },
         {
           &quot;from&quot;: &quot;builder&quot;,

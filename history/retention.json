@@ -95,8 +95,39 @@
     "history/tests"
   ],
   "physical_cleanup": {
-    "status": "blocked_by_automatic_review",
-    "reason": "blocked by policy",
-    "deleted": false
+    "status": "completed",
+    "deleted": true,
+    "last_attempt": {
+      "task": "CHG-295",
+      "date": "2026-12-03",
+      "user_authorized": true,
+      "process_started": false,
+      "targets": 81,
+      "deleted_targets": 0,
+      "remaining_targets": 81,
+      "target_files_unchanged": 369,
+      "protected_files_unchanged": 790,
+      "actor": "agent_tool_request_before_user_manual_cleanup"
+    },
+    "performed_by": "user",
+    "verification_task": "CHG-297",
+    "completion": {
+      "date": "2026-12-03",
+      "actor": "user",
+      "targets_removed": 81,
+      "target_files_removed": 369,
+      "tracked_files_removed": 365,
+      "remaining_targets": 0,
+      "protected_files_unchanged": 790,
+      "regression": {
+        "total": 1313,
+        "passed": 1227,
+        "skipped": 86,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 220.516
+      },
+      "source_bindings_verified": 5
+    }
   }
 }
