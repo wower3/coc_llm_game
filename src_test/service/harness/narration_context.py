@@ -31,7 +31,9 @@ class NarrationContextManager:
         self.work_factory = work_factory
         self.budget = NarrationBudget.model_validate((budget or NarrationBudget()).model_dump())
         self.style = NarrationStyle.model_validate((style or NarrationStyle()).model_dump())
-        self.prompt = (Path(__file__).with_name("prompts") / "narration_context_v3.md").read_text(encoding="utf-8")
+        from .prompt_source import auxiliary_text
+        self.prompt = auxiliary_text('narration.context.md', lambda: (Path(__file__).with_name("prompts") /
+                                     "narration_context_v3.md").read_text(encoding="utf-8"))
         self.profile_hash = digest({"budget": self.budget.model_dump(), "style": self.style.model_dump(),
             "prompt": self.prompt, "tools": self.tool_specs(), "projection": "narration-context-3",'fidelity':FIDELITY_POLICY})
 

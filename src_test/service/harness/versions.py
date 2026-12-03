@@ -1,8 +1,35 @@
 """The one executable development version; history is not a runtime target."""
-CURRENT_DIRECTOR_VERSION = 35
-PREVIOUS_DIRECTOR_VERSION = 34
-CURRENT_REVIEW_VERSION = 22
-CURRENT_STORAGE_VERSION = 31
+import json
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+RELEASE_FILE = Path('src_test/service/harness/current_release.json')
+
+
+def load_release(root=REPO_ROOT):
+    root = Path(root).resolve()
+    release = json.loads((root / RELEASE_FILE).read_text(encoding='utf-8'))
+    if release.get('schema') != 'harness-release-1':
+        raise ValueError('Unsupported Harness release registry')
+    for key in ('current', 'previous'):
+        entry = release[key]
+        for field in ('version', 'review_version', 'storage_version'):
+            if type(entry[field]) is not int or entry[field] < 0:
+                raise ValueError('Invalid release version')
+        path = Path(entry['package'])
+        if path.is_absolute() or '..' in path.parts or not (root / path).resolve().is_relative_to(root):
+            raise ValueError('Release package must stay inside the repository')
+    if release['previous']['version'] >= release['current']['version']:
+        raise ValueError('Previous release must precede current')
+    return release
+
+
+RELEASE = load_release()
+CURRENT_DIRECTOR_VERSION = RELEASE['current']['version']
+PREVIOUS_DIRECTOR_VERSION = RELEASE['previous']['version']
+CURRENT_REVIEW_VERSION = RELEASE['current']['review_version']
+CURRENT_STORAGE_VERSION = RELEASE['current']['storage_version']
+ACTIVE_PACKAGE = REPO_ROOT / RELEASE['current']['package']
 SAVEPOINT_STORAGE_VERSION = 31
 SUPPORTED_DIRECTOR_VERSIONS = (CURRENT_DIRECTOR_VERSION,)
 RETAINED_DIRECTOR_VERSIONS = (PREVIOUS_DIRECTOR_VERSION, CURRENT_DIRECTOR_VERSION)

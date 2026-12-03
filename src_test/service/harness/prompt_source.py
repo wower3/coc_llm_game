@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-ROOT = Path(__file__).with_name("assembled")
+ROOT = versions.ACTIVE_PACKAGE
 SCHEMA = "harness-prompt-snapshot-1"
 MODE_ENV = "HARNESS_PROMPT_SOURCE"
 _ANNOUNCED = False
@@ -101,6 +101,8 @@ def _digest_json(value):
 
 
 def _read(directory, name, version):
+    if Path(name).name != name:
+        raise SnapshotMismatch('Snapshot file must be local to its package')
     path = Path(directory) / name
     if not path.is_file():
         raise SnapshotMismatch(f"v{version}: 缺 {name}")
@@ -153,8 +155,14 @@ def snapshot(version: int = versions.CURRENT_DIRECTOR_VERSION) -> Snapshot:
     """Load one version, verifying every file against the digests beside it."""
     mode()
     versions.require_current_version(version)
+    _check_runtime_sources()
     _announce(version)
-    directory = ROOT / f"v{version}"
+    return load_package(ROOT, version)
+
+
+def load_package(root, version):
+    """Integrity reader for offline candidates; runtime selection remains current-only."""
+    directory = Path(root) / f"v{version}"
     manifest_path = directory / "manifest.json"
     if not manifest_path.is_file():
         raise SnapshotUnavailable(f"harness version {version} has no frozen snapshot at {directory}")
@@ -223,6 +231,43 @@ def available():
 
 
 @lru_cache(maxsize=None)
+def _auxiliary():
+    _check_runtime_sources()
+    directory = ROOT / f'v{versions.CURRENT_DIRECTOR_VERSION}'
+    manifest = json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
+    result = {}
+    for name, expected in manifest.get('auxiliary', {}).items():
+        if Path(name).name != name:
+            raise SnapshotMismatch('Auxiliary file must be local to the package')
+        result[name] = _text(directory, name, expected, None, versions.CURRENT_DIRECTOR_VERSION)
+    return result
+
+
+def auxiliary_text(name, fallback):
+    """Original v35 has no auxiliary section; new bundles pin these texts as well."""
+    value = _auxiliary().get(name)
+    return fallback() if value is None else value
+
+
+@lru_cache(maxsize=None)
+def _check_runtime_sources():
+    """New bundles pin executable contracts; source drafts can still be edited offline."""
+    path = ROOT / 'candidate.json'
+    if not path.is_file():
+        return  # The unchanged original v35 package predates source bindings.
+    meta = json.loads(path.read_text(encoding='utf-8'))
+    for name, expected in meta['inputs'].items():
+        if not name.endswith('.py'):
+            continue
+        relative = Path(name)
+        if relative.is_absolute() or '..' in relative.parts:
+            raise SnapshotMismatch('Invalid executable source binding')
+        source = versions.REPO_ROOT / relative
+        if not source.is_file() or _digest(source.read_text(encoding='utf-8')) != expected:
+            raise SnapshotMismatch(f'Executable contract changed: {name}; rebuild and activate the next bundle')
+
+
+@lru_cache(maxsize=None)
 def _scene_variants():
     path = ROOT / 'variants' / 'index.json'
     if not path.is_file():
@@ -278,3 +323,5 @@ def clear_cache():
     snapshot.cache_clear()
     _scene_variants.cache_clear()
     _variant_text.cache_clear()
+    _auxiliary.cache_clear()
+    _check_runtime_sources.cache_clear()

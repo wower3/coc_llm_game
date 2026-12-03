@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>CoC项目架构图 · 当前实现</title>
+<title>Interactive.fragment</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="CoC项目架构图 · 当前实现" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Interactive.fragment" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;CoC项目架构图 · 当前实现&lt;/title&gt;
+&lt;title&gt;Interactive.fragment&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -2036,8 +2036,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   &quot;schema&quot;: &quot;coc-architecture-1&quot;,
   &quot;title&quot;: &quot;CoC 跑团引擎架构&quot;,
   &quot;as_of&quot;: &quot;2026-12-03&quot;,
-  &quot;task&quot;: &quot;CHG-292&quot;,
-  &quot;basis&quot;: &quot;当前工作区（含CHG-290/291未提交改动），代码核对；图示不操作房间&quot;,
+  &quot;task&quot;: &quot;CHG-292 / CHG-294&quot;,
+  &quot;basis&quot;: &quot;d2385ca基线及CHG-294统一构建入口；按代码核对，不操作房间&quot;,
   &quot;views&quot;: [
     {
       &quot;id&quot;: &quot;overview&quot;,
@@ -3727,8 +3727,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;id&quot;: &quot;current&quot;,
           &quot;label&quot;: &quot;当前运行：35／22／v2&quot;,
           &quot;kind&quot;: &quot;程序&quot;,
-          &quot;file&quot;: &quot;src_test/service/harness/versions.py&quot;,
-          &quot;detail&quot;: &quot;只有当前Harness可运行；上一版34仅离线对照，版本数字分别描述对应组件。&quot;,
+          &quot;file&quot;: &quot;src_test/service/harness/current_release.json&quot;,
+          &quot;detail&quot;: &quot;单份登记选择当前及上一版，versions.py共用读取；目前35/22/v2，上一34仅离线。&quot;,
           &quot;input&quot;: &quot;当前登记&quot;,
           &quot;output&quot;: &quot;统一执行目标&quot;,
           &quot;status&quot;: &quot;已实现&quot;
@@ -3745,12 +3745,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         },
         {
           &quot;id&quot;: &quot;source&quot;,
-          &quot;label&quot;: &quot;部分提示仍直接读源&quot;,
+          &quot;label&quot;: &quot;当前源稿与辅助冻结&quot;,
           &quot;kind&quot;: &quot;数据&quot;,
-          &quot;file&quot;: &quot;src_test/service/harness/summary_context.py&quot;,
-          &quot;detail&quot;: &quot;上下文、记忆和可选正文等仍有直接源文件读取；不能把全部提示都当成已统一冻结。&quot;,
-          &quot;input&quot;: &quot;相关源文件&quot;,
-          &quot;output&quot;: &quot;动态上下文或正文提示&quot;,
+          &quot;file&quot;: &quot;src_test/service/harness/current_inputs.json&quot;,
+          &quot;detail&quot;: &quot;当前源清单由平铺装配构建；新包冻结基础上下文、记忆和可选正文文本。原v35保持原读取方式，实际额度动态拼入。&quot;,
+          &quot;input&quot;: &quot;当前源文件&quot;,
+          &quot;output&quot;: &quot;候选输入与辅助文本&quot;,
           &quot;status&quot;: &quot;已实现&quot;
         },
         {
@@ -3797,11 +3797,11 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;id&quot;: &quot;builder&quot;,
           &quot;label&quot;: &quot;统一新包构建入口&quot;,
           &quot;kind&quot;: &quot;程序&quot;,
-          &quot;file&quot;: &quot;docs/开发期版本约定.md&quot;,
-          &quot;detail&quot;: &quot;尚未实现：现有snapshot脚本只校验/导出，修改源稿不会自动构建新的主要提示包。&quot;,
-          &quot;input&quot;: &quot;未来当前改稿&quot;,
-          &quot;output&quot;: &quot;待实现的构建流程&quot;,
-          &quot;status&quot;: &quot;待完善&quot;
+          &quot;file&quot;: &quot;scripts/harness_bundle.py&quot;,
+          &quot;detail&quot;: &quot;build/diff/verify/activate从当前源、工具和实际Schema重建16挂载；校验候选与来源，最后原子切换登记，原当前成为上一。已做隔离连续两次轮换/新进程启动，实际游戏保持35。&quot;,
+          &quot;input&quot;: &quot;当前源及当前登记&quot;,
+          &quot;output&quot;: &quot;经核验的候选与版本选择&quot;,
+          &quot;status&quot;: &quot;已实现&quot;
         },
         {
           &quot;id&quot;: &quot;ending&quot;,
@@ -3837,8 +3837,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;id&quot;: &quot;verification&quot;,
           &quot;label&quot;: &quot;已验证与未覆盖边界&quot;,
           &quot;kind&quot;: &quot;数据&quot;,
-          &quot;file&quot;: &quot;docs/验收报告/CHG291_更新与保留政策.md&quot;,
-          &quot;detail&quot;: &quot;最近程序检查1300项，1214通过/86跳过；不是完整模组、全部中断点或生产部署验收。&quot;,
+          &quot;file&quot;: &quot;docs/验收报告/CHG294_统一Harness构建.md&quot;,
+          &quot;detail&quot;: &quot;本轮1313项：1227通过/86跳过/0失败，含13项构建与隔离切换检查；模型和SQL零调用，不替代真实模组验收。&quot;,
           &quot;input&quot;: &quot;检查与独立测试证据&quot;,
           &quot;output&quot;: &quot;有范围的结论&quot;,
           &quot;status&quot;: &quot;已实现&quot;
@@ -3888,10 +3888,10 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;conditional&quot;: true
         },
         {
-          &quot;from&quot;: &quot;package&quot;,
-          &quot;to&quot;: &quot;builder&quot;,
-          &quot;label&quot;: &quot;修改后仍需完整构建&quot;,
-          &quot;conditional&quot;: true
+          &quot;from&quot;: &quot;builder&quot;,
+          &quot;to&quot;: &quot;package&quot;,
+          &quot;label&quot;: &quot;校验后选择完整候选&quot;,
+          &quot;conditional&quot;: false
         },
         {
           &quot;from&quot;: &quot;current&quot;,

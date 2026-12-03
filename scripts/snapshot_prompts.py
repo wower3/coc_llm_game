@@ -37,6 +37,8 @@ def main(argv=None):
         shutil.copytree(prompt_source.ROOT / f'v{versions.CURRENT_DIRECTOR_VERSION}',
                         args.write / f'v{versions.CURRENT_DIRECTOR_VERSION}')
         shutil.copytree(prompt_source.ROOT / 'variants', args.write / 'variants')
+        if (prompt_source.ROOT / 'candidate.json').is_file():
+            shutil.copy2(prompt_source.ROOT / 'candidate.json', args.write / 'candidate.json')
     print(json.dumps(verify(args.write or args.verify)))
     return 0
 

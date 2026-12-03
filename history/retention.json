@@ -1,8 +1,11 @@
 {
   "schema": "development-retention-1",
   "harness": {
-    "current": 35,
-    "previous": 34
+    "release_registry": "src_test/service/harness/current_release.json",
+    "recorded_current": 35,
+    "recorded_previous": 34,
+    "recorded_at": "2026-12-03 / CHG-291",
+    "note": "当前可选版本始终读取release_registry；本文件保留退役及物理清理历史，不重复维护当前版本数字。"
   },
   "preparation": {
     "current_only": true,

@@ -23,7 +23,9 @@ class SummaryContextManager(ContextManager):
 
     @property
     def prompt_text(self):
-        prompt = (Path(__file__).with_name("prompts") / "summary_memory.md").read_text(encoding="utf-8")
+        from .prompt_source import auxiliary_text
+        prompt = auxiliary_text('summary.memory.md', lambda: (Path(__file__).with_name("prompts") /
+                                "summary_memory.md").read_text(encoding="utf-8"))
         return super().prompt_text + "\n" + prompt + "\n记忆能力限制：\n" + encode(self.memory.limits.model_dump())
 
     @staticmethod

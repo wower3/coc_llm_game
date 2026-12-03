@@ -173,7 +173,12 @@ def snapshot(version: int) -> Snapshot:
     if version not in RETAINED_DIRECTOR_VERSIONS:
         raise SnapshotUnavailable(f'v{version}: release retired; only current and previous are retained')
     _announce(version)
+    from src_test.service.harness import versions as active_versions
     directory = ROOT / f"v{version}"
+    if ROOT == Path(__file__).with_name('assembled'):
+        release = active_versions.RELEASE
+        entry = next(item for item in (release['current'], release['previous']) if item['version'] == version)
+        directory = active_versions.REPO_ROOT / entry['package'] / f'v{version}'
     manifest_path = directory / "manifest.json"
     if not manifest_path.is_file():
         raise SnapshotUnavailable(f"harness version {version} has no frozen snapshot at {directory}")

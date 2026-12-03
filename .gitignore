@@ -44,6 +44,10 @@ coverage.xml
 .local/agent_evaluations/
 .local/frontend_preview/
 .local/test_results/
+.local/harness_candidates/
+.local/harness-activation.lock
+src_test/service/harness/current_release.json.pending
+src_test/service/harness/assembled/releases/.pending-*/
 .venv
 pip-log.txt
 pip-delete-this-directory.txt

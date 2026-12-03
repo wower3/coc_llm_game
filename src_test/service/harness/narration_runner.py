@@ -44,7 +44,9 @@ class NarrationRunner:
         self.contexts=contexts or NarrationContextManager(work_factory)
         self.limits=limits or NarrationLimits()
         self.runtime_budget=runtime_budget or RuntimeBudget()
-        self.review_prompt=(Path(__file__).with_name("prompts")/"narration_output_review_v2.md").read_text(encoding="utf-8")
+        from .prompt_source import auxiliary_text
+        self.review_prompt = auxiliary_text('narration.review.md', lambda: (Path(__file__).with_name("prompts") /
+                                            "narration_output_review_v2.md").read_text(encoding="utf-8"))
         self.profile_hash=digest({"roles":{k:{"model":v.model,"configuration":v.configuration_hash} for k,v in self.models.items()},
             "context":self.contexts.profile_hash,"review_prompt":self.review_prompt,"review_schema":OutputReview.wire_schema(),
             "limits":self.limits.model_dump(),"runtime_limits":self.runtime_budget.limits.model_dump(),

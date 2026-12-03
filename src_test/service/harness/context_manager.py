@@ -78,7 +78,9 @@ class ContextManager:
 
     @property
     def prompt_text(self):
-        return PROMPT.read_text(encoding="utf-8") + "\n" + PROMPT.with_name("knowledge_projection.md").read_text(encoding="utf-8")
+        from .prompt_source import auxiliary_text
+        return auxiliary_text('context.base.md', lambda: PROMPT.read_text(encoding="utf-8") + "\n" +
+                              PROMPT.with_name("knowledge_projection.md").read_text(encoding="utf-8"))
 
     def _enrich(self, data, work, reader, history, ledger, fits):
         """Optional derived context; subclasses must preserve the mandatory frame."""

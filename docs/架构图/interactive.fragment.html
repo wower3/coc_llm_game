@@ -41,8 +41,8 @@
   "schema": "coc-architecture-1",
   "title": "CoC 跑团引擎架构",
   "as_of": "2026-12-03",
-  "task": "CHG-292",
-  "basis": "当前工作区（含CHG-290/291未提交改动），代码核对；图示不操作房间",
+  "task": "CHG-292 / CHG-294",
+  "basis": "d2385ca基线及CHG-294统一构建入口；按代码核对，不操作房间",
   "views": [
     {
       "id": "overview",
@@ -1732,8 +1732,8 @@
           "id": "current",
           "label": "当前运行：35／22／v2",
           "kind": "程序",
-          "file": "src_test/service/harness/versions.py",
-          "detail": "只有当前Harness可运行；上一版34仅离线对照，版本数字分别描述对应组件。",
+          "file": "src_test/service/harness/current_release.json",
+          "detail": "单份登记选择当前及上一版，versions.py共用读取；目前35/22/v2，上一34仅离线。",
           "input": "当前登记",
           "output": "统一执行目标",
           "status": "已实现"
@@ -1750,12 +1750,12 @@
         },
         {
           "id": "source",
-          "label": "部分提示仍直接读源",
+          "label": "当前源稿与辅助冻结",
           "kind": "数据",
-          "file": "src_test/service/harness/summary_context.py",
-          "detail": "上下文、记忆和可选正文等仍有直接源文件读取；不能把全部提示都当成已统一冻结。",
-          "input": "相关源文件",
-          "output": "动态上下文或正文提示",
+          "file": "src_test/service/harness/current_inputs.json",
+          "detail": "当前源清单由平铺装配构建；新包冻结基础上下文、记忆和可选正文文本。原v35保持原读取方式，实际额度动态拼入。",
+          "input": "当前源文件",
+          "output": "候选输入与辅助文本",
           "status": "已实现"
         },
         {
@@ -1802,11 +1802,11 @@
           "id": "builder",
           "label": "统一新包构建入口",
           "kind": "程序",
-          "file": "docs/开发期版本约定.md",
-          "detail": "尚未实现：现有snapshot脚本只校验/导出，修改源稿不会自动构建新的主要提示包。",
-          "input": "未来当前改稿",
-          "output": "待实现的构建流程",
-          "status": "待完善"
+          "file": "scripts/harness_bundle.py",
+          "detail": "build/diff/verify/activate从当前源、工具和实际Schema重建16挂载；校验候选与来源，最后原子切换登记，原当前成为上一。已做隔离连续两次轮换/新进程启动，实际游戏保持35。",
+          "input": "当前源及当前登记",
+          "output": "经核验的候选与版本选择",
+          "status": "已实现"
         },
         {
           "id": "ending",
@@ -1842,8 +1842,8 @@
           "id": "verification",
           "label": "已验证与未覆盖边界",
           "kind": "数据",
-          "file": "docs/验收报告/CHG291_更新与保留政策.md",
-          "detail": "最近程序检查1300项，1214通过/86跳过；不是完整模组、全部中断点或生产部署验收。",
+          "file": "docs/验收报告/CHG294_统一Harness构建.md",
+          "detail": "本轮1313项：1227通过/86跳过/0失败，含13项构建与隔离切换检查；模型和SQL零调用，不替代真实模组验收。",
           "input": "检查与独立测试证据",
           "output": "有范围的结论",
           "status": "已实现"
@@ -1893,10 +1893,10 @@
           "conditional": true
         },
         {
-          "from": "package",
-          "to": "builder",
-          "label": "修改后仍需完整构建",
-          "conditional": true
+          "from": "builder",
+          "to": "package",
+          "label": "校验后选择完整候选",
+          "conditional": false
         },
         {
           "from": "current",

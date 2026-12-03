@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 
 from src_test.service.harness import versions  # noqa: E402
 
-ASSEMBLED = ROOT / "src_test/service/harness/assembled"
+ASSEMBLED = versions.ACTIVE_PACKAGE
 BEGIN = "<!-- versions:begin -->"
 END = "<!-- versions:end -->"
 HEADER = ("| 版本 | 快照 tag | 审阅 | 工具 | 技能 | 条件 Agent | 存储 | 提示词字数 |\n"
@@ -44,6 +44,8 @@ def collect(directory=ASSEMBLED):
                        key=lambda item: int(item.parent.name[1:])):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         version = manifest["version"]
+        if version != versions.CURRENT_DIRECTOR_VERSION:
+            continue
         director = manifest["director"]
         rows.append({
             "version": version,

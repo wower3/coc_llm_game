@@ -1,0 +1,13 @@
+{
+  "schema": "harness-current-inputs-1",
+  "director": ["director_scene.md", "director_scene_history.md", "director_finished_scene.md", "director_scene_pacing.md", "director_tool_contracts.md", "director_scene_routes_user.md"],
+  "context": ["director_context.md", "knowledge_projection.md"],
+  "review": ["review_scene_free_play.md", "review_agent_push_fp.md", "review_scene_input_fp.md", "review_scene_routes_user.md"],
+  "fact_summary": "review_fact_summary_fp.md",
+  "condition": "scene_condition_agent_v2.md",
+  "condition_legacy": "scene_condition_agent.md",
+  "condition_path": "scene_condition_agent_v3.md",
+  "skill_roots": ["skills_v11", "skills_v12"],
+  "director_identity_tag": "scene-director-user-routes-35",
+  "review_identity_tag": "scene-review-user-routes-22"
+}

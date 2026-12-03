@@ -8,6 +8,8 @@ Use [docs/项目内容导航.md](./docs/项目内容导航.md) to locate current
 
 Current implementation diagrams and file mapping: [docs/项目架构图.md](./docs/项目架构图.md), with [interactive HTML](./docs/项目架构图.html), verified against the workspace on 2026-12-03 (CHG-292). Optional/pending paths are labeled; this does not turn target-architecture text into implementation evidence.
 
+CHG-294 adds [one current Harness build entry](./docs/Harness构建与更新.md): current_inputs.json and the flat current composer build prompts/tools/runtime schemas/16 mounts, then verify/diff/activate selects current_release.json atomically. versions.py reads that registry. Build candidates before changing the current release; restart relevant processes after activation. Original v35 inputs remain unchanged this round; source edits alone are not activation, and old in-flight work is not automatically resumed across versions.
+
 ## Project Overview
 
 This is a **Call of Cthulhu (COC) Tabletop RPG System** with an AI Game Master, built with Python FastAPI backend, vanilla JavaScript frontend, and LangChain/LangGraph for AI agent orchestration.

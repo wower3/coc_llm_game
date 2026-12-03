@@ -1,0 +1,5 @@
+{
+  "schema": "harness-release-1",
+  "current": {"version": 35, "review_version": 22, "storage_version": 31, "package": "src_test/service/harness/assembled"},
+  "previous": {"version": 34, "review_version": 21, "storage_version": 31, "package": "history/harness/assembled"}
+}
