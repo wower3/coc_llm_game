@@ -70,7 +70,7 @@ def _known(context, proposal, history, names):
 def evidence_packet(frame, visible, context, proposal, cited_checks, prompt, schema, *,
                     grouped=False, compact=False, shared=False, prior=None, version=1, max_chars=None,
                     semantic_push=False, scene_consistency=False, plain_labels=False, fact_summary_prompt=None,
-                    versioned_labels=False):
+                    versioned_labels=False, branch=None):
     existing = semantic_packet(frame, visible, separate_keeper_notes=True)
     evidence = proposal_evidence(proposal)
     history = _history(context, proposal, evidence, include_latest=not semantic_push)
@@ -138,6 +138,7 @@ def evidence_packet(frame, visible, context, proposal, cited_checks, prompt, sch
     if candidate.get("program_operations"):
         proposed.append(("拟执行的程序操作", "\n".join(candidate["program_operations"])))
     proposed.append(("导演拟发正文（全文）", "\n\n".join(candidate["player_text"]) or "本轮没有拟发正文。"))
+    proposed.append(("本版申请战斗", "是" if proposal.combat else "否"))
     if proposal.ending_flag:
         ending = ending_material(context.scenario)
         if ending:
@@ -172,6 +173,22 @@ def evidence_packet(frame, visible, context, proposal, cited_checks, prompt, sch
     records = {**observations, **known, **materials}
     aliases = {labels[ref]: ref for ref in (*observations, *(row.check_id for row in checks))}
     supplied = tuple(records)
+    if branch is not None:
+        # Reuse the exact director prefix. Append only the server's authoritative
+        # view of this candidate and a temporary user task on the review branch.
+        preview = [("本次待审候选", f"第 {version} 版，尚未结算。"), *proposed]
+        if known:
+            preview.append(("受众已有获知记录", "\n".join(known.values())))
+        if semantic_push and notices:
+            preview.append(("本轮检定申请与玩家决定", "\n".join(notices)))
+        if materials:
+            preview.append(("程序核对材料", "\n\n".join(materials.values())))
+        messages = branch.closed(_sections(preview))
+        if proposal.fact_summary is not None and fact_summary_prompt:
+            prompt += "\n" + fact_summary_prompt
+        task = "【临时审阅任务】只审阅刚提交的待审候选。只返回裁定 JSON，不调用工具。\n" + prompt
+        messages.append({"role": "user", "content": task})
+        return messages, exposure, aliases, supplied, labels
     if prior:
         active = "、".join(labels.get(ref, ref) for ref in (*observations, *materials)) or "仅有本轮语境"
         additions = "\n\n".join(line for ref, line in records.items() if ref not in prior.supplied_refs)
@@ -196,7 +213,10 @@ def evidence_packet(frame, visible, context, proposal, cited_checks, prompt, sch
         prompt += ("\nF1 是供下轮续接的事实简述和可选场景转换。核对首次告知且后续有用的线索、说话者与受众、"
                    "实际检定结果是否如实记录。F1 中的人物称谓应符合调查员实际获知情况，省略尚未尝试的行动。"
                    "氛围和表演只需留在 P1。另列的程序操作仍须审阅。")
-    messages = [{"role": "system", "content": prompt + "\nJSON Schema:\n" + encoded(schema)},
+    # Only historical standalone callers supply a schema for display.
+    if schema is not None:
+        prompt += "\nJSON Schema:\n" + encoded(schema)
+    messages = [{"role": "system", "content": prompt},
                 {"role": "user", "content": _sections((*sections, *proposed))}]
     return messages, exposure, aliases, supplied, labels
 

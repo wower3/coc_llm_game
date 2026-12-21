@@ -7,6 +7,7 @@ from pydantic import Field, JsonValue, StrictBool, model_validator
 from .access import AccessUnitOfWork
 from .contracts import Contract, PlayerCommand, RecordID, Text, Version
 from .jobs import Jobs
+from .storage import Events
 
 
 TurnStatus = Literal["accepted", "processing", "waiting_input", "ready", "completed", "cancelled"]
@@ -97,6 +98,10 @@ class TurnConflict(RuntimeError):
     pass
 
 
+class CaseClosed(TurnConflict):
+    pass
+
+
 class RoomBusy(TurnConflict):
     pass
 
@@ -128,3 +133,4 @@ class TurnUnitOfWork(AccessUnitOfWork, Protocol):
     turns: Turns
     confirmations: Confirmations
     jobs: Jobs
+    events: Events

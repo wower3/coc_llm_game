@@ -1,4 +1,5 @@
 """Same-profile recovery and rejection of historical in-flight execution."""
+from src_test.service.harness.versions import CURRENT_DIRECTOR_VERSION
 from contextlib import contextmanager
 import copy
 import os
@@ -54,7 +55,7 @@ class StoredSceneRecoveryTests(unittest.TestCase):
 
     def test_old_or_changed_profile_is_refused_before_any_write_or_call(self):
         from tests.scene_mode_fixtures import scene_execution
-        for version, configuration in ((34, ScriptedDirectorModel.configuration_hash), (35, 'changed-config')):
+        for version, configuration in ((34, ScriptedDirectorModel.configuration_hash), (CURRENT_DIRECTOR_VERSION, 'changed-config')):
             with self.subTest(version=version):
                 fixture = self.prepare()
                 execution = scene_execution(fixture.f)

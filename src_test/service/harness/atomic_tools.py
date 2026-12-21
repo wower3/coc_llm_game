@@ -1,12 +1,13 @@
 """Task-specific Director tools that adapt to the existing settlement intents."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field, JsonValue, StringConstraints
 
 from src_test.domain.game.capabilities import Amount, Positive
 from src_test.domain.game.contracts import Contract, DefinitionID, RecordID, Text
 from src_test.domain.game.room_state import ItemHolder
+from src_test.domain.game.settlement import Number
 
 
 class EvidencedAction(Contract):
@@ -129,6 +130,16 @@ class WorldLocation(EvidencedAction):
         return {"kind": "update_world", "location": self.location, "evidence": self.evidence}
 
 
+class ValueRequest(Contract):
+    target: Annotated[RecordID, Field(description="当前调查员、世界，或本房已有的人物或物品名称。重名时用实体 ID。")]
+    field: Annotated[RecordID, Field(description="已有数值的中文名称或键，如生命值、侦查、数量。")]
+    operation: Literal["add", "set"]
+    value: Annotated[Number, Field(description="add 填有符号变化量，set 填最终值。角色卡和数量使用整数。")]
+    reason: Annotated[Text, Field(max_length=300)]
+    evidence: Annotated[tuple[RecordID, ...], Field(min_length=1, max_length=12,
+        description="默认引用本轮第一条事实 e1。引用其他已发生记录时填对应引用。")] = ("e1",)
+
+
 class StateValue(EvidencedAction):
     npc: RecordID | None = None
     key: DefinitionID
@@ -174,7 +185,8 @@ ATOMIC_GROUPS = {
         "prepare_condition_change": (ConditionChange, "准备添加或移除一项已配置的角色或 NPC 条件。"),
         "prepare_npc_move": (NPCMove, "准备修改 NPC 地点。null 表示离开已知地点。"),
         "prepare_world_location": (WorldLocation, "准备登记已发生事件涉及的新地点。"),
-        "prepare_state_value": (StateValue, "准备更新一项状态值。给 npc 则更新该 NPC，否则更新世界。"),
+        "modify_value": (ValueRequest, "准备变更一项已有游戏数值。只提交返回的 ref。未记录时成功跳过，不建卡、不补值。"),
+        "prepare_state_value": (StateValue, "准备更新世界或 NPC 的普通状态变量。数值变化请用 modify_value。"),
     },
     "rule_resources": {
         "spend_magic": (SpendMagic, "按规则计算魔法值消耗，效果随回合提交。"),

@@ -87,6 +87,13 @@ def runtime_services() -> tuple[AuthService, SessionService, RoomStateService, G
             GameService(work,read_work_factory=work.read), CheckService(work, require_protocol=True), JobService(work), ContentService(work, preparation_model().profile),ScenarioService(work))
 
 
+def review_transport(settings):
+    """Share the director provider and prompt parameters, keeping the review output allowance."""
+    from dataclasses import replace
+    limits = settings.review or settings.director
+    return replace(settings.director, max_output_tokens=limits.max_output_tokens, timeout_seconds=limits.timeout_seconds)
+
+
 def assemble_harness(work, settings, *, director_model=None, review_model=None,
                      narration_model=None, output_model=None, condition_model=None,
                      director_semantic_version=versions.CURRENT_DIRECTOR_VERSION,
@@ -135,7 +142,7 @@ def assemble_harness(work, settings, *, director_model=None, review_model=None,
         return type(limits).model_validate(values)
 
     director_model = director_model or CompatibleDirectorModel(settings.director)
-    review_model = review_model or CompatibleDirectorModel(settings.review or settings.director)
+    review_model = review_model or CompatibleDirectorModel(review_transport(settings))
     narration_model = narration_model or CompatibleDirectorModel(settings.narration or settings.director)
     output_model = output_model or CompatibleDirectorModel(settings.review or settings.director)
     budget = RuntimeBudget(execution_limits(RuntimeLimits(), {

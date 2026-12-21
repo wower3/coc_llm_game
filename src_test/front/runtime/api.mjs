@@ -86,12 +86,12 @@ export class RuntimeApi {
     this.server = serverOrigin(server); this.fetch = fetchImpl.bind(globalThis); this.token = null; this.epoch = 0; this.timeoutMs = timeoutMs;
   }
   clear() { this.token = null; this.epoch++; }
-  async request(path, { method = "GET", body, signal, anonymous = false } = {}) {
+  async request(path, { method = "GET", body, signal, anonymous = false, timeoutMs = this.timeoutMs } = {}) {
     const controller = new AbortController(), epoch = this.epoch, token = this.token;
     if (!anonymous && !token) throw new PageError("page_auth_required", 401);
     const abort = () => controller.abort();
     signal?.addEventListener("abort", abort, { once: true });
-    const timer = setTimeout(abort, this.timeoutMs);
+    const timer = setTimeout(abort, timeoutMs);
     const check = () => {
       if (signal?.aborted || this.epoch !== epoch || this.token !== token) throw new PageError("page_cancelled");
     };
@@ -106,7 +106,7 @@ export class RuntimeApi {
       check();
       if (!response.ok) {
         let code = "page_request_failed";
-        const allowed = ["authentication_required", "access_denied", "access_conflict", "room_busy", "confirmation_expired", "state_not_initialized", "invalid_request", "service_unavailable"];
+        const allowed = ["authentication_required", "access_denied", "access_conflict", "room_busy", "case_closed", "confirmation_expired", "state_not_initialized", "invalid_request", "service_unavailable"];
         try { const value = await response.json(); if (exactKeys(value, ["error"]) && allowed.includes(value.error)) code = value.error; } catch { /* Never echo rejected bodies. */ }
         check(); throw new PageError(code, response.status);
       }

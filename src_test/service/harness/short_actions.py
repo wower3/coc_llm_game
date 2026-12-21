@@ -16,7 +16,8 @@ from src_test.service.runtime_history import read_states
 
 from .director_actions import update
 from .director_exposure import Exposure
-from .atomic_tools import ATOMIC_PREPARATIONS, BasicNPCCondition
+from .atomic_tools import ATOMIC_PREPARATIONS, BasicNPCCondition, StateValue, ValueRequest
+from src_test.service import value_service
 from .short_tools import (BriefSettlement, Event, PrepareState, ProposeTurn, SubmitBriefSettlement,
                           SubmitFinishedSceneSettlement, SubmitRoutedSceneSettlement, SubmitNamedBriefSettlement, SubmitSharedSettlement, SubmitTurnSettlement)
 from .scene_names import resolve_scene_name
@@ -88,14 +89,46 @@ def guard_cancelled_plan(work, record, args):
             raise ActionRejected("check_plan_cancelled_this_turn")
 
 
+def operation_ref(name, request, destination=None):
+    parts = [name] if destination is None else [name, destination]
+    return "op-" + digest([*parts, request.model_dump(mode="json")])[:24]
+
+
+def prepare_value(scope, request, work, record):
+    states = read_states(work, record.session_id, ("character","npc","world","inventory","gameplay"))
+    preview = StatePreview(states)
+    if isinstance(request, StateValue):
+        # An old NPC key is an ID, never reinterpret it as a player or a display name.
+        destination = ("world","current") if request.npc is None else next(
+            (("npc", row.entity_id) for row in states if row.namespace == "npc" and row.entity_id == request.npc), None)
+        request = ValueRequest(target=request.npc or "世界", field=request.key, operation="set",
+                               value=request.value, reason="按发生记录调整状态", evidence=request.evidence)
+    else:
+        destination = value_service.target(states, record.character_id, request.target)
+    if destination:
+        slot = value_service.locate(preview, *destination, request.field)
+        if slot is not None:
+            value_service.authorize(preview, record.character_id, *destination)
+            value_service.check_effects(destination[0], slot, work.checks.for_turn(record.session_id, record.turn_id))
+            value_service.calculate(slot, request.operation, request.value)
+            # Bind the exact record rather than looking up a display name again at commit.
+            ref = operation_ref("modify_value", request, destination)
+            scope.prepared[ref] = ("modify_value", (destination,request))
+            return {"ref":ref, "status":"prepared_not_applied"}
+    return {"status":"skipped", "applied":False, "reason":"no_record",
+            "note":"没有对应数值记录。已跳过，无需重试或提交操作引用。"}
+
+
 def prepare(scope, name, request):
+    if isinstance(request, ValueRequest):
+        raise ActionRejected("value_requires_room_context")
     if name in ATOMIC_PREPARATIONS and not isinstance(request, BasicNPCCondition):
         request = PrepareState.model_validate(request.state_arguments())
         name = "prepare_state"
     if (name == "prepare_state" and request.kind in {"transfer_cash", "advance_time", "transfer_quantity", "set_condition"}
             and not scope.gameplay):
         raise ActionRejected("room_gameplay_not_enabled")
-    ref = "op-" + digest([name, request.model_dump(mode="json")])[:24]
+    ref = operation_ref(name, request)
     scope.prepared[ref] = (name, request)
     return {"ref": ref, "status": "prepared_not_applied"}
 
@@ -110,6 +143,14 @@ def _evidence(refs, exposure, local):
             raise ActionRejected("evidence_reference_not_read_or_ambiguous")
         result.append({"kind": matches[0], "id": ref})
     return result
+
+
+def _has_numeric_value(value):
+    if isinstance(value, dict):
+        return any(_has_numeric_value(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_has_numeric_value(item) for item in value)
+    return type(value) in (int, float)
 
 
 def _state_step(request, preview, actor, evidence, ref):
@@ -147,6 +188,11 @@ def _state_step(request, preview, actor, evidence, ref):
     elif kind == "update_world":
         args.update(add_location_ids=[request.location] if request.location else [],
                     elapsed_minutes=request.amount or 0, variables=request.variables or {})
+    if kind in ("update_npc", "update_world") and request.variables:
+        existing = value.variables if kind == "update_npc" else preview.world().value.variables
+        for key, new in request.variables.items():
+            if _has_numeric_value(existing.get(key)) or _has_numeric_value(new):
+                raise ActionRejected("use_modify_value")
     return args
 
 
@@ -168,7 +214,7 @@ def _expand_settlement(request):
 
 
 class _SharedEvent(Event):
-    evidence: Annotated[tuple[RecordID, ...], Field(min_length=1, max_length=64)]
+    evidence: Annotated[tuple[RecordID, ...], Field(max_length=64)]
 
 
 def _expand_shared_settlement(request, shared, checks):
@@ -212,15 +258,15 @@ def _shared_reply_sources(steps, shared):
     return tuple(dict.fromkeys(references))
 
 
-def _expand_brief_settlement(request, shared, checks):
+def _expand_brief_settlement(request, shared, checks, *, automatic=False):
     settlement = request.settlement
     check_ids = tuple(check.check_id for check in checks)
     evidence = tuple(ref["id"] for ref in shared) or check_ids
-    if (settlement.move_to or request.scenario_event) and not evidence:
+    if not automatic and (settlement.move_to or request.scenario_event) and not evidence:
         raise ActionRejected("shared_evidence_required")
     events = []
-    if evidence:
-        events.append(_SharedEvent(kind="observation", text=settlement.facts, evidence=evidence,
+    if automatic or evidence:
+        events.append(_SharedEvent(kind="observation", text=settlement.facts, evidence=() if automatic else evidence,
                                   scenario_event=request.scenario_event, move_to=settlement.move_to))
     if check_ids:
         events.append(_SharedEvent(kind="rule_result", text="本轮实际执行的规则检定见已保存结果。", evidence=check_ids))
@@ -231,9 +277,13 @@ def propose(actions, work, frame, record, scope, request):
     action_label = None
     shared = None
     fact_summary = None
-    # The scene settlement is rebuilt into a BriefSettlement below, which drops every
-    # field that is not facts/move_to. Read the director's ending declaration first.
+    # Preserve declarations before converting to the shorter movement form.
     ending_flag = getattr(getattr(request, "settlement", None), "ending_flag", 0) or 0
+    combat = isinstance(request, SubmitFinishedSceneSettlement) and request.settlement.combat
+    if combat and record.turn_id.startswith("post-combat-"):
+        raise ActionRejected("combat_already_ended_wait_for_player")
+    if combat and ending_flag:
+        raise ActionRejected("combat_conflicts_with_ending")
     requested_scene_id = None
     actual_path = None
     if isinstance(request, SubmitFinishedSceneSettlement):
@@ -251,6 +301,11 @@ def propose(actions, work, frame, record, scope, request):
             raise ActionRejected("scene_connections_changed")
         target = resolve_scene_name(bundle, locations, request.settlement.scene_after,
                                     candidates=tuple(item[0] for item in catalog.values()), field="scene_after")
+        if combat:
+            from ..combat_handoff import validate_player
+            validate_player(preview.character(record.character_id).value)
+        if combat and target != origin:
+            raise ActionRejected("combat_requires_same_scene")
         requested_scene_id = target
         if isinstance(request, SubmitRoutedSceneSettlement):
             from .scene_routes import selected_path
@@ -279,8 +334,10 @@ def propose(actions, work, frame, record, scope, request):
         request = _expand_shared_settlement(request, shared, work.checks.for_turn(record.session_id, record.turn_id))
     elif isinstance(request, SubmitBriefSettlement):
         fact_summary = request.settlement.facts
-        shared = tuple(_evidence(dict.fromkeys(request.evidence), record.exposure, set()))
-        request = _expand_brief_settlement(request, shared, work.checks.for_turn(record.session_id, record.turn_id))
+        automatic = getattr(scope, "auto_bind", False)
+        shared = () if automatic else tuple(_evidence(dict.fromkeys(request.evidence), record.exposure, set()))
+        request = _expand_brief_settlement(request, shared, work.checks.for_turn(record.session_id, record.turn_id),
+                                           automatic=automatic)
     phase = frame.data["runtime_confirmed"]["progress"].get("confirmed_phase_id")
     actor = record.character_id
     steps, disclosures, local = [], [], set()
@@ -319,6 +376,16 @@ def propose(actions, work, frame, record, scope, request):
             if part not in scope.prepared:
                 raise ActionRejected("prepared_operation_not_available")
             name, intent = scope.prepared[part]
+            if name == "modify_value":
+                destination, change = intent
+                if preview is None:
+                    preview = StatePreview(read_states(work, record.session_id))
+                evidence = _evidence(change.evidence, record.exposure, local)
+                step = value_service.plan(preview, *destination, change, evidence,
+                                          work.checks.for_turn(record.session_id,record.turn_id))
+                actions.settlements._apply_step(preview, NullMemory(), step)
+                steps.append(step.model_dump(mode="json"))
+                continue
             evidence = _evidence(intent.evidence, record.exposure, local)
             if isinstance(intent, BasicNPCCondition):
                 if preview is None:
@@ -381,7 +448,7 @@ def propose(actions, work, frame, record, scope, request):
         disclosures.insert(0, {"text": request.reply, "character_ids": [actor], "source_event_ids": refs})
         updated, _ = actions.invoke_in(work, frame, record, "propose_settlement",
             {"steps": steps, "disclosures": disclosures}, action_label=action_label,
-            shared_evidence=shared or (), fact_summary=fact_summary, ending_flag=ending_flag)
+            shared_evidence=shared or (), fact_summary=fact_summary, ending_flag=ending_flag, combat=combat)
     else:
         updated, _ = actions.invoke_in(work, frame, record, "propose_reply",
             {"text": request.reply}, action_label=action_label, shared_evidence=shared or (), fact_summary=fact_summary)
@@ -393,7 +460,9 @@ def propose(actions, work, frame, record, scope, request):
                                                              proposed_disclosure=request.reply))
         if Exposure.from_record(record.exposure).validate(draft,frame) or actions.final_paths(updated,draft,frame):
             raise ActionRejected("scene_proposal_evidence_mismatch")
-        return update(updated,status="draft_ready",attempt_id=None,active_call_id=None,draft=draft,validation_paths=()), {"status":"pending_independent_review"}
+        from ..combat_handoff import capture_context
+        return update(updated, combat_context=capture_context(frame, record) if combat else None,
+                      status="draft_ready",attempt_id=None,active_call_id=None,draft=draft,validation_paths=()), {"status":"pending_independent_review"}
     assessment = ProgressAssessment(confirmed_phase_id=phase, current_step_summary=request.action,
         assessment=("correct_drift" if progress[0].correct_drift else "propose_transition") if progress else "continue_current",
         suggested_phase_id=progress[0].phase if progress else None,

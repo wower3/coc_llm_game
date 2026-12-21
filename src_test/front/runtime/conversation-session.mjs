@@ -1,8 +1,9 @@
-import { EffectsSession } from './effects-session.mjs?rev=scene-1';
-import { ReadRetryApi } from './read-retry-api.mjs?rev=chat-1';
-import { PageError } from './api.mjs?rev=d003-2';
-import { canAct } from './page-session.mjs?rev=d003-2';
+import { EffectsSession } from './effects-session.mjs?rev=case-1';
+import { ReadRetryApi } from './read-retry-api.mjs?rev=case-1';
+import { PageError } from './api.mjs?rev=case-1';
+import { canAct } from './page-session.mjs?rev=case-1';
 import { exactKeys, recordId } from './sse.mjs';
+import { isCaseClosed } from './case-status.mjs?rev=case-1';
 
 const fields = ['turn_id','command_id','character_id','name','text','base_state_version','submitted_at'];
 const validVersion = n => Number.isSafeInteger(n) && n >= 0;
@@ -83,6 +84,7 @@ export class ConversationSession extends EffectsSession {
     }
   }
   async send(text) {
+    if (isCaseClosed(this.state)) return super.send(text);
     const retry = this.state.uncertain && this.state.connection === 'live' && !this.state.posting;
     const message = text.trim();
     if ((!canAct(this.state) && !retry) || !message || [...message].length > 8000)

@@ -13,6 +13,20 @@ export function conversationEntries(state) {
     if (index < 0) index = entries.findIndex(row=>row.role==='keeper' && row.version>action.base_state_version);
     if (index < 0) entries.push(action); else entries.splice(index,0,action);
   }
+  const combat = state.story.combat;
+  if (combat && combat.character === state.character) {
+    for (const row of combat.rows) {
+      const entrance = entries.findIndex(item => item.role === "keeper" && item.turn_id === row.turn_id);
+      const after = entries.findIndex(item => item.role === "keeper" && item.turn_id === row.post_turn);
+      if (entrance < 0 && after < 0) continue;
+      const lines = row.history.map((item,i) => ({
+        key: "combat:" + row.post_turn + ":" + i, turn_id: row.turn_id,
+        role: item.role === "keeper" ? "keeper" : "player", text: item.text, status:"accepted",
+        name: (item.role === "keeper" ? "守秘人" : row.name) + (item.request_kind === "question" ? " · 答疑" : " · 战斗")
+      }));
+      entries.splice(entrance < 0 ? after : entrance+1, 0, ...lines);
+    }
+  }
   return entries;
 }
 

@@ -1,5 +1,5 @@
 /** Bounded retries for committed read views; never replay a mutation. */
-import { PageError, RuntimeApi } from './api.mjs?rev=d003-2';
+import { PageError, RuntimeApi } from './api.mjs?rev=case-1';
 
 const safeRead=(path,options)=>
   (options.method||'GET').toUpperCase()==='GET'&&(path.split('?')[0]==='/auth/me'

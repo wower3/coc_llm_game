@@ -18,4 +18,30 @@ def closed_turn(events):
 
 
 def case_closed(work, session_id, limit=400):
-    return closed_turn(work.events.recent(session_id, limit=limit)) is not None
+    return closing_receipt(work, session_id, limit=limit) is not None
+
+
+def closing_receipt(work, session_id, *, limit=400):
+    """Read committed facts in pages; closure cannot expire out of a recent window."""
+    if type(limit) is not int or not 1 <= limit <= 400:
+        raise ValueError('invalid closure read page size')
+    after = 0
+    while True:
+        page = work.events.list(session_id, after_sequence=after, limit=limit)
+        for row in page:
+            if closed_turn((row,)) is not None:
+                return row
+        if len(page) < limit:
+            return None
+        after = page[-1].sequence
+
+
+def case_status_in(work, session_id):
+    """Public lifecycle only; no receipt, other player's turn or ending material."""
+    from src_test.domain.game.gameplay import CaseStatusView
+    from src_test.service.job_service import job_id
+    receipt = closing_receipt(work, session_id)
+    if receipt is None:
+        return CaseStatusView(status='open')
+    publication = work.jobs.get(session_id, job_id(session_id, receipt.payload['turn_id'], 'publication'))
+    return CaseStatusView(status='closed' if publication and publication.status == 'succeeded' else 'closing')

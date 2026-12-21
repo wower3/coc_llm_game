@@ -34,7 +34,7 @@ from scripts.playtest_records import (
 )
 from scripts.playtest_pdf import TRIAL_NAMESPACE, import_pdf_trial, load_pdf_trial, load_room_trial, pdf_work
 from src_test.adapter.api.runtime_app import create_runtime_app
-from src_test.adapter.runtime_services import assemble_harness
+from src_test.adapter.runtime_services import assemble_harness, review_transport
 from src_test.service.harness import versions
 from src_test.config.settings import DatabaseSettings, load_settings
 from src_test.domain.game.access import Principal, Unauthenticated
@@ -43,6 +43,7 @@ from src_test.domain.game.opening import InitializeOpeningRequest, OpeningSpec
 from src_test.domain.game.storage import VersionConflict
 from src_test.domain.game.turns import RoomBusy, TurnConflict
 from src_test.domain.scenario.releases import CreateSessionRequest
+from src_test.domain.scenario.releases import ScenarioConflict
 from src_test.infrastructure.database.connection_pool import ConnectionPool
 from src_test.infrastructure.database.migrations import MigrationRunner
 from src_test.infrastructure.database.namespace import RuntimeNamespace
@@ -159,7 +160,7 @@ def build_app(args, directory, settings, pool, namespace, bundle):
         with work() as db:
             install_connections(db, owner, room_id, bundle, topology)
             db.commit()
-    model_settings = {"director": settings.director, "semantic_review": settings.review or settings.director,
+    model_settings = {"director": settings.director, "semantic_review": review_transport(settings),
                       "narrator": settings.narration or settings.director, "output_review": settings.review or settings.director}
     if args.harness_version >= versions.SCENE_PACKAGE_FROM:
         model_settings["scene_conditions"] = settings.director
@@ -202,6 +203,8 @@ def build_app(args, directory, settings, pool, namespace, bundle):
     page = page.replace('src="./runtime/', 'src="./test-runtime/', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="./runtime/playtest.css"></head>', 1)
 
+    from src_test.service.combat_service import CombatService
+    combat = CombatService(work, settings=settings.director)
     stop, healthy = Event(), Event()
 
     def poll():
@@ -359,7 +362,7 @@ def build_app(args, directory, settings, pool, namespace, bundle):
     preparation = PreparationModel(settings.preparation or settings.director, max_calls=settings.preparation_max_calls, scene_mode=True)
     runtime = create_runtime_app(auth, rooms, RoomStateService(work), game,
         ContentService(work, preparation.profile), scenarios, opening, FeedService(work, read_work_factory=read),
-        DossierService(read), PresentationService(read), EntryService(read), AuthoringService(work))
+        DossierService(read), PresentationService(read), EntryService(read), AuthoringService(work), combat_service=combat)
 
     @runtime.post("/auth/playtest")
     def login_playtest(request: Request):
@@ -390,6 +393,25 @@ def configure_playtest_models(settings, *, thinking_mode, relaxed_budget):
     return settings
 
 
+def resume_room_bundle(work_factory, directory, room_id):
+    """Reuse only an existing owned binding; a restart never republishes new drafts."""
+    path = Path(directory) / 'account.json'
+    if not path.is_file():
+        raise ScenarioConflict('resuming requires the original instance account')
+    credentials = json.loads(path.read_text(encoding='utf-8'))
+    with work_factory() as work:
+        account = work.accounts.by_login(credentials['login'])
+        if account is None or not account.active:
+            raise ScenarioConflict('original instance account unavailable')
+        owner = Principal(user_id=account.user_id)
+        SessionService.require_member(work, owner, room_id, owner_only=True)
+        binding = work.session_bindings.by_request(owner.user_id, 'playtest-kimball')
+        if binding is None or binding.session_id != room_id:
+            raise ScenarioConflict('room does not match this instance creation request')
+        session = work.sessions.get(room_id)
+        return ScenarioService.bound_release(work, session).bundle
+
+
 def serve(args, listener):
     key = "def" if args.thinking_mode == "provider_default" else "off"
     # Storage lines, not versions: 17-30 share the v17 rooms, 31+ share v31.
@@ -401,7 +423,7 @@ def serve(args, listener):
     if args.harness_version >= versions.SCENE_PACKAGE_FROM:
         from scripts.playtest_scene_mode import load_scene_trial
         loader=load_scene_trial
-    bundle = None if args.savepoint_clone else loader(ROOT, args.pdf_source_dir)
+    bundle = None if args.savepoint_clone or args.resume_room else loader(ROOT, args.pdf_source_dir)
     settings = load_settings()
     database = DatabaseSettings("127.0.0.1", args.mysql_port,
         os.environ.get("COC_PLAYTEST_DB_USER", ""), os.environ.get("COC_PLAYTEST_DB_PASSWORD", ""), args.database)
@@ -415,7 +437,9 @@ def serve(args, listener):
     directory = ROOT / ".local/test_results/playtest" / (args.database + "-" + namespace.prefix)
     directory.mkdir(parents=True, exist_ok=True)
     connect = mysql_connection_factory(database)
-    if args.savepoint_clone:
+    if args.resume_room:
+        bundle = resume_room_bundle(partial(pdf_work, MySQLReadUnitOfWork, connect, namespace), directory, args.resume_room)
+    elif args.savepoint_clone:
         from scripts.savepoint_storage import clone_bundle
         bundle = clone_bundle(directory, connect, namespace)
     MigrationRunner(connect, namespace=namespace).apply()
@@ -436,8 +460,10 @@ def build_parser():
     launch.add_argument("--instance", default="manual")
     launch.add_argument("--port", type=int, default=5791)
     launch.add_argument("--mysql-port", type=int, default=3306)
-    launch.add_argument("--savepoint-clone", action="store_true",
+    source = launch.add_mutually_exclusive_group()
+    source.add_argument("--savepoint-clone", action="store_true",
                         help="resume a verified clone's restored release instead of loading current draft files")
+    source.add_argument('--resume-room', help='reuse the original owned room binding instead of importing current draft files')
     launch.add_argument("--database", default="coc_db")
     launch.add_argument("--pdf-source-dir", type=Path, default=Path.home() / "Downloads")
     launch.add_argument("--room-materials", action="store_true", help="test the room-based PDF draft in a separate room")
@@ -470,6 +496,8 @@ def main(argv=None):
         return 0
     if not re.fullmatch(r"[a-z][a-z0-9]{0,11}", args.instance) or not re.fullmatch(r"[a-zA-Z0-9_]{1,64}", args.database):
         parser.error("invalid test instance or local database name")
+    if args.resume_room is not None and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}', args.resume_room):
+        parser.error('invalid resume room id')
     if not 1024 <= args.port <= 65535 or not 1 <= args.mysql_port <= 65535:
         parser.error("invalid local port")
     if args.public_room_directory and not args.room_materials:

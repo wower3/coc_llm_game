@@ -1,5 +1,15 @@
 {
-  "schema": "harness-release-1",
-  "current": {"version": 35, "review_version": 22, "storage_version": 31, "package": "src_test/service/harness/assembled"},
-  "previous": {"version": 34, "review_version": 21, "storage_version": 31, "package": "history/harness/assembled"}
+  "current": {
+    "package": "src_test/service/harness/assembled/releases/0d89afcbcce6690303a4c6139aabe2c992c004827a7eb5ab1c2af5c1f6dec368",
+    "review_version": 26,
+    "storage_version": 31,
+    "version": 47
+  },
+  "previous": {
+    "package": "src_test/service/harness/assembled/releases/d41667f755ea47ba5bc19b3463da56d01e88bc531ea99353beaa2eb47d9277f7",
+    "review_version": 26,
+    "storage_version": 31,
+    "version": 46
+  },
+  "schema": "harness-release-1"
 }

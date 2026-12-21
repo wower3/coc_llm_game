@@ -50,7 +50,16 @@ class CompatibleDirectorModel:
         return dict(self._transport_diagnostics.get())
 
     def request_payload(self, messages, tools):
-        payload = {"model":self.model,"messages":messages,"temperature":self.settings.temperature,
+        # A tool-free assistant reply is a normal chat message. Some callers
+        # durably store optional calls as []/None; APIs require this field to
+        # be absent instead. Normalize only the wire copy, preserving evidence.
+        wire_messages=[]
+        for message in messages:
+            wire=dict(message)
+            if wire.get("role")=="assistant" and (wire.get("tool_calls") is None or wire.get("tool_calls")==[]):
+                wire.pop("tool_calls",None)
+            wire_messages.append(wire)
+        payload = {"model":self.model,"messages":wire_messages,"temperature":self.settings.temperature,
                    "max_tokens":self.max_output_tokens,"stream":False}
         if tools:
             payload["tools"] = [tool if tool.get("type")=="function" else {"type":"function","function":tool}

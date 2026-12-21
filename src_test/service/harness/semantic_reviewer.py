@@ -4,9 +4,8 @@ from src_test.domain.game.runtime_budget import used
 import math
 from uuid import uuid4
 from pydantic import ValidationError
-from src_test.domain.game.context import ContextError
 from src_test.domain.game.director import DirectorModelError, DirectorModelUnavailable, DirectorProtocolError
-from src_test.domain.game.review import ReviewBusy, ReviewConflict, ReviewContinuation, ReviewEvaluation, ReviewLimits, ReviewProfile, ReviewTrace, ReviewUnavailable, ReviewWork, VERIFIED_RULE_PROFILE
+from src_test.domain.game.review import ReviewBusy, ReviewConflict, ReviewEvaluation, ReviewLimits, ReviewProfile, ReviewTrace, ReviewUnavailable, ReviewWork, VERIFIED_RULE_PROFILE
 from src_test.domain.game.settlement import SettlementReviewDecision
 from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
@@ -14,11 +13,8 @@ from . import prompt_source, versions
 from .context_manager import ContextManager
 from .director_runner import encoded
 from .review_context import proposal_source_refs
-from .model_messages import assistant_message, validated_reply
-from .tool_feedback import invalid_arguments, read_rejection
-from .investigator_context import invoke_model_read
-from .material_view import read_material
-from .review_items import ReviewItemsError, decode_review_items, decode_review_note, revision_issues
+from .model_messages import validated_reply
+from .review_items import ReviewItemsError, decode_review_note
 from .review_packet import evidence_packet, proposal_evidence
 
 def review_work_id(turn_id):
@@ -129,8 +125,8 @@ class SemanticReviewer:
                 raise ReviewUnavailable('turn_budget_or_deadline')
             return result
 
-    def _reserve(self, execution, context, proposal, attempt, messages):
-        count = len(encoded(messages)) + len(encoded(self.tools))
+    def _reserve(self, execution, context, proposal, attempt, messages, tools):
+        count = len(encoded(messages)) + len(encoded(tools))
 
         def reserve(r):
             if used(r, 'reserved_calls') >= self.limits.max_model_calls or count > self.limits.max_input_chars or used(r, 'total_input_chars') + count > self.limits.max_total_input_chars:
@@ -184,7 +180,9 @@ class SemanticReviewer:
                 raise ReviewConflict('cited prior check is not settled room evidence')
             return rows
 
-    def review(self, execution, context, proposal, *, retry_failed=False):
+    def review(self, execution, context, proposal, *, retry_failed=False, branch=None):
+        if branch and branch.proposal_hash != proposal.content_hash:
+            raise ReviewConflict("director branch does not match candidate")
         from .semantic_view import director_view
         options = {'include_investigator_conditions': True}
         options['include_critical_events'] = True
@@ -197,27 +195,17 @@ class SemanticReviewer:
             return cached
         attempt = record.attempt_id
         visible = director_view(frame, review=True)
-        aliases = None
-        grouped = True
-        compact = True
-        single_feedback = True
-        approval_summary_only = True
-        snapshot_hash = None
-        prior = None
-        if grouped:
-            snapshot_hash = digest([context.progress.model_dump(mode='json'), context.turn.command.model_dump(mode='json'), frame.data['runtime_confirmed']['confirmed_input_choices'], [row.model_dump(mode='json') for row in context.checks]])
-            saved = record.continuation
-            if saved and saved.snapshot_hash == snapshot_hash and (saved.review_id in record.applied_feedback_ids):
-                prior = saved
         checks = self._cited_checks(execution, context, proposal)
-        messages, exposure, aliases, supplied, labels = evidence_packet(frame, visible, context, proposal, checks, self.prompt, self.schema, grouped=grouped, compact=compact, shared=True, prior=prior, version=candidate_number(record, proposal), max_chars=self.limits.max_input_chars, semantic_push=True, scene_consistency=True, plain_labels=True, fact_summary_prompt=self.fact_summary_prompt, versioned_labels=True)
-        packet = tuple(messages)
-        mounted = {tool['name'] for tool in self.tools}
-        seen = set()
+        messages, exposure, aliases, _, _ = evidence_packet(
+            frame, visible, context, proposal, checks, self.prompt, schema=None, grouped=True, compact=True,
+            shared=True, version=candidate_number(record, proposal), semantic_push=True, scene_consistency=True,
+            plain_labels=True, fact_summary_prompt=self.fact_summary_prompt, versioned_labels=True, branch=branch)
+        # Match provider declarations for prefix reuse. The reviewer has no dispatcher.
+        tools = branch.tools if branch else self.tools
         budget_position = None
         while True:
             execution.heartbeat(ttl_seconds=self.ttl_seconds, checkpoint_refs={'semantic_review_work_id': review_work_id(record.turn_id)})
-            record = self._reserve(execution, context, proposal, attempt, messages)
+            record = self._reserve(execution, context, proposal, attempt, messages, tools)
             if record.status == 'exhausted':
                 raise ReviewUnavailable(record.error_code)
             call_id = record.active_call_id
@@ -225,7 +213,7 @@ class SemanticReviewer:
             invalid = False
             protocol_code = 'invalid_protocol'
             try:
-                reply = self.model.respond(messages, self.tools)
+                reply = self.model.respond(messages, tools)
                 reply = validated_reply(reply)
                 if len(encoded(reply.model_dump(mode='json'))) > self.limits.max_output_chars:
                     raise DirectorProtocolError('review response too large')
@@ -245,49 +233,13 @@ class SemanticReviewer:
                 return change(r, status='running', active_call_id=None, trace=(*r.trace, ReviewTrace(kind='model_reply', digest=digest(reply.model_dump(mode='json')) if reply and (not invalid) else digest(protocol_code), code='received' if not invalid else protocol_code, input_tokens=reply.input_tokens if reply else None, output_tokens=reply.output_tokens if reply else None)))
             record = self._update(execution, context, proposal, attempt, save_reply)
             paths = ('review.invalid_protocol',) if invalid else ()
-            if not invalid and (not mounted) and reply.tool_calls:
+            if not invalid and reply.tool_calls:
                 paths = ('review.tool_not_mounted',)
-            if not paths and (not grouped):
-                messages.append(assistant_message(reply))
-            if not paths and reply.tool_calls:
-                ids = [c.id for c in reply.tool_calls]
-                if len(ids) != len(set(ids)) or seen.intersection(ids):
-                    self._update(execution, context, proposal, attempt, lambda r: stop(r, 'failed', 'duplicate_review_tool_id'))
-                    raise ReviewUnavailable('duplicate_review_tool_id')
-                seen.update(ids)
-                for call in reply.tool_calls:
-                    execution.heartbeat(ttl_seconds=self.ttl_seconds)
-
-                    def reserve_tool(r):
-                        if used(r, 'tool_calls') >= self.limits.max_tool_calls:
-                            return stop(r, 'exhausted', 'review_tool_budget')
-                        return change(r, tool_calls=r.tool_calls + 1)
-                    record = self._update(execution, context, proposal, attempt, reserve_tool)
-                    if record.status == 'exhausted':
-                        raise ReviewUnavailable(record.error_code)
-                    public_validated = False
-                    try:
-                        if call.name not in mounted:
-                            raise ContextError('tool is not mounted for this review')
-                        data = invoke_model_read(self.contexts, execution.claim, frame.binding, call.name, call.arguments, scoped=True, protect=True)
-                        exposure.tool(call.name, data, require_excerpt_text=True)
-                        payload = {'status': 'ok', 'result': read_material(data, frame=frame)}
-                    except ValidationError as error:
-                        spec = next((s for s in self.tools if s['name'] == call.name), None)
-                        payload = invalid_arguments(error, spec)
-                    except ContextError as error:
-                        payload = read_rejection(error)
-                    record = self._update(execution, context, proposal, attempt, lambda r: change(r, trace=(*r.trace, ReviewTrace(kind='tool_result', digest=digest(payload), code='review_read_ok' if payload['status'] == 'ok' else 'review_read_rejected'))))
-                    messages.append({'role': 'tool', 'tool_call_id': call.id, 'content': encoded(payload)})
-                continue
             if not paths:
                 try:
                     value = json.loads(reply.content)
-                    if single_feedback:
-                        result = decode_review_note(value, proposal, exposure, aliases, approval_summary_only=approval_summary_only)
-                    else:
-                        result = decode_review_items(value, proposal, exposure, aliases, grouped=grouped, compact=compact)
-                    paths = self._paths(result, exposure, proposal, allow_context_only=True, require_approval_evidence=not approval_summary_only)
+                    result = decode_review_note(value, proposal, exposure, aliases, approval_summary_only=True)
+                    paths = self._paths(result, exposure, proposal, allow_context_only=True, require_approval_evidence=False)
                 except ReviewItemsError as error:
                     paths = (str(error),)
                 except (ValueError, RecursionError):
@@ -296,35 +248,14 @@ class SemanticReviewer:
                 record = self._repair(execution, context, proposal, attempt, paths)
                 if record.status == 'exhausted':
                     raise ReviewUnavailable(record.error_code)
-                feedback = {'review_validation_paths': paths, 'valid_evidence_ids': {'source_excerpt': sorted(exposure.values['source_excerpt_ids']), 'game_event': sorted(exposure.values['event_ids']), 'check_result': sorted(exposure.values['check_ids'])}, 'single_target_path_example': ['disclosures', '0', 'text'], 'instruction': '路径须为单一路径的分段数组；想引用未读摘录先调用 scenario_excerpt。修正协议后仍须完整审阅，不得自动批准。'}
-                del feedback['single_target_path_example']
-                feedback['instruction'] = '用候选编号定位，例如 P1.受众。evidence 只填实际已读 ID。如 verdict 为 revise，每个问题须填写 revision_hint。'
-                if approval_summary_only:
-                    feedback.pop('valid_evidence_ids')
-                    feedback['instruction'] = '按 JSON Schema 返回。批准填写 verdict 和 summary。退回、拒绝或无法裁定填写 verdict 和 feedback。'
-                elif aliases is not None:
-                    known_aliases = {record_id: label for label, record_id in aliases.items()}
-                    for kind, ids in feedback['valid_evidence_ids'].items():
-                        feedback['valid_evidence_ids'][kind] = [known_aliases.get(ref, ref) for ref in ids]
-                    feedback['instruction'] = '引用首包已提供的材料并直接输出 JSON 结论。缺少会改变结论的证据时，用 revise 要求导演补充。'
-                    if single_feedback:
-                        feedback['instruction'] += '退回时只用 verdict 和 feedback，一份意见可以提到多处。批准时用 verdict、summary 和实际依据编号。'
-                    elif grouped:
-                        label = 'F1.观察、F1.位置变更' if compact else 'F1、F1.1'
-                        feedback['instruction'] += f'{label}、P1 等填写在 target。缺少引用的修订意见可以省略 evidence。'
+                feedback = {"review_validation_paths": paths, "instruction":
+                            "请按“审阅结果”只返回一个 JSON 对象，不调用工具。approve 填 verdict 和 summary，revise、reject、uncertain 填 verdict 和 feedback。"}
                 messages.append({'role': 'user', 'content': encoded(feedback)})
                 continue
             decision = SettlementReviewDecision(review_id='review-' + digest([context.request_hash, self.profile.content_hash]), request_hash=context.request_hash, verdict='approve' if result.verdict == 'approve' else 'reject' if result.verdict == 'reject' else 'revise', reason=result.summary)
             evaluation = ReviewEvaluation(request_hash=context.request_hash, proposal_hash=proposal.content_hash, result=result, decision=decision)
-            continuation = None
-            if grouped and result.verdict == 'revise':
-                note = result.summary if single_feedback else '\n\n'.join(revision_issues(result.issues, proposal, labels, grouped=True, compact=compact))
-                version = candidate_number(record, proposal)
-                feedback = f'第 {version} 版审阅意见 · 需要修订\n{note}'
-                continuation = ReviewContinuation(snapshot_hash=snapshot_hash, review_id=decision.review_id, messages=packet, supplied_refs=supplied, labels=labels, feedback=feedback)
-
             def complete(r):
-                return stop(change(r, results=(*r.results, evaluation), continuation=continuation), 'decided', None)
+                return stop(change(r, results=(*r.results, evaluation), continuation=None), 'decided', None)
             self._update(execution, context, proposal, attempt, complete)
             return evaluation
 
@@ -333,8 +264,9 @@ class BoundReviewer:
 
     def __init__(self, service, execution, *, retry_failed=False):
         self.service, self.execution, self.retry_failed = (service, execution, retry_failed)
+        self.branch = None
         self.last_evaluation = None
 
     def review(self, context, proposal):
-        self.last_evaluation = self.service.review(self.execution, context, proposal, retry_failed=self.retry_failed)
+        self.last_evaluation = self.service.review(self.execution, context, proposal, retry_failed=self.retry_failed, branch=self.branch)
         return self.last_evaluation.decision

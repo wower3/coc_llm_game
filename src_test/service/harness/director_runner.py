@@ -36,8 +36,8 @@ from .director_exposure import Exposure
 from .event_references import project_event_references, resolve_event_references
 from .semantic_view import check_view, director_view, fields, proposal_view, semantic_query_view
 
-def work_id(turn_id):
-    return 'director-' + digest(turn_id)
+from src_test.domain.game.director import director_work_id as work_id
+from .turn_scope import TurnScope, remember, resume_notice, snapshot
 
 def changed(record, **values):
     return DirectorRun.model_validate({**record.model_dump(), **values})
@@ -105,6 +105,8 @@ class DirectorRunner:
                     return record
                 if record.status in ('running', 'calling') and record.execution_id == turn.execution_id:
                     raise DirectorBusy('another handler still owns this Director attempt')
+                for field, refs in record.exposure.model_dump().items():
+                    exposure.values[field].update(refs)
                 trace = record.trace
                 if record.status in ('running', 'calling'):
                     trace = (*trace, DirectorTrace(kind='interrupted', digest=digest(record.active_call_id), code='previous_execution_lost'))
@@ -154,7 +156,8 @@ class DirectorRunner:
         return self._update(execution, frame, attempt, save)
 
     def _repair(self, execution, frame, attempt, paths):
-        paths = tuple(dict.fromkeys((True for p in paths)))[:12]
+        # A root validation error has an empty path. Keep a valid RecordID even then.
+        paths = tuple(dict.fromkeys(str(path).strip()[:128] or "draft" for path in paths))[:12]
 
         def repair(record):
             if used(record, 'revisions') >= record.profile.limits.max_revisions:
@@ -197,9 +200,14 @@ class DirectorRunner:
                             raise ActionRejected('skill_action_unavailable_in_this_room')
                         raise ActionRejected('skill_action_unavailable_load_skill_first')
                     call = call.model_copy(update={'name': command.action, 'arguments': command.arguments})
-                    spec = specs({call.name: definition})[0]
+                    spec = specs({call.name: definition}, auto_bind=True)[0]
                     argument_path = ('arguments',)
-                if call.name in {'check', 'combat_check', 'resource_check', 'hidden_check', 'propose_turn', *RESOURCE_ACTIONS}:
+                from .short_tools import bound_fields
+                bindings = bound_fields(call.name, definition[0])
+                if bindings:
+                    call = call.model_copy(update={"arguments": {**call.arguments, **bindings}})
+                numeric_state = call.name == 'prepare_state_value' and type(call.arguments.get('value')) in (int,float)
+                if numeric_state or call.name in {'check', 'combat_check', 'resource_check', 'hidden_check', 'propose_turn', 'modify_value', *RESOURCE_ACTIONS}:
                     return self._action_tool(execution, frame, attempt, call, exposure, scope=scope, spec=spec, definition=definition, argument_path=argument_path)
                 request = definition[0].model_validate(call.arguments)
                 public_validated = True
@@ -267,7 +275,8 @@ class DirectorRunner:
             routes = current.scene_routes
             if route_binding is not None and payload['status'] == 'ok':
                 routes = {**routes, data['route_ref']: route_binding}
-            return changed(current, exposure=exposure.record(), investigator_value_evidence=evidence, scene_routes=routes, trace=(*current.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='read_ok' if payload['status'] == 'ok' else 'read_rejected')))
+            state = snapshot(scope, current) if scope and payload["status"] == "ok" else current.tool_state
+            return changed(current, tool_history=remember(current, call, payload, frame), tool_state=state, exposure=exposure.record(), investigator_value_evidence=evidence, scene_routes=routes, trace=(*current.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='read_ok' if payload['status'] == 'ok' else 'read_rejected')))
         record = self._update(execution, frame, attempt, retain_read)
         return (record, {'role': 'tool', 'tool_call_id': call.id, 'content': encoded(project_event_references(payload, frame.event_reference_aliases))})
 
@@ -283,6 +292,9 @@ class DirectorRunner:
                 public_validated = True
                 if name == 'propose_turn':
                     updated, result = propose(self.actions, work, frame, record, scope, request)
+                elif name in ('modify_value', 'prepare_state_value'):
+                    from .short_actions import prepare_value
+                    updated, result = record, prepare_value(scope,request,work,record)
                 elif name == 'hidden_check':
                     if not any((row['id'] == request.rule for row in frame.data.get('authorized_hidden_checks', ()))):
                         raise ActionRejected('hidden_check_rule_not_provided')
@@ -309,7 +321,10 @@ class DirectorRunner:
                 calculation = check_view(result['calculation'])
                 result = calculation_result(calculation)
             payload = {'status': 'ok', 'result': result}
-            return changed(updated, trace=(*updated.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='capability_ok')))
+            if scope and name in ("modify_value", "prepare_state_value", "propose_turn"):
+                selected = getattr(request, "operations", ()) if name == "propose_turn" else None
+                updated = changed(updated, tool_state=snapshot(scope, updated, selected))
+            return changed(updated, tool_history=remember(updated, call, payload, frame), trace=(*updated.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='capability_ok')))
         try:
             record = self._update(execution, frame, attempt, apply, in_work=True)
             exposure.values = Exposure.from_record(record.exposure).values
@@ -326,20 +341,16 @@ class DirectorRunner:
             if scope is not None and (not isinstance(error, ValidationError)):
                 facts_field = 'settlement' if scope.single_settlement else 'events'
                 payload['instruction'] = f'本次操作未应用。证据只能用已经提供或读过的引用。已有检定时在 propose_turn 的 {facts_field} 中写明有依据的事实与检定结果。'
-                if code == 'evidence_reference_not_read_or_ambiguous':
-                    payload['instruction'] = '用摘录 ID、已发生记录 ID 或 check_id 作证据。原文文档 ID 与检定恢复 ref 不可引用。'
-                    provided = exposure.record()
-                    payload['available_evidence'] = {key: values[:8] for key, values in (('excerpts', provided.source_excerpt_ids), ('checks', provided.check_ids), ('history', provided.event_ids)) if values}
-                elif code == 'reply_needs_source_events':
-                    payload['instruction'] = '记录本轮实际发生的事实，或在 evidence 中补入支持结算的既有发生记录。' if scope.shared_settlement else '有多条拟发生事实时，在 reply_from 中列出正文依据的 e1、e2 等位置。'
-                elif code == 'single_player_reply':
-                    payload['instruction'] = '用 propose_turn 的 reply 提交一份完整正文。' if scope.shared_settlement else '用 propose_turn 的 reply 提交一份完整正文，并用 reply_from 关联依据。'
-                elif code == 'shared_evidence_required':
-                    payload['instruction'] = '将支持整份提案的原文或已发生记录 ID 放入 evidence。'
-                elif code == 'choose_executed_check_for_rule_result':
-                    payload['instruction'] = '用规则结果的 check_id 指定本轮真实执行的检定。'
-                elif scope.stable and code in ('state_change_needs_occurrence', 'occurrence_reference_not_read'):
-                    payload['instruction'] = '状态和正文引用已读的发生记录，或用 e1 等引用提案中在前的事实。剧本摘录可支持事实，但不能充当发生记录。'
+                if code in ('ambiguous_value_target','ambiguous_value_field'):
+                    payload['instruction'] = '名称有多条匹配，请核对具体实体 ID 或字段键。'
+                elif code == 'value_already_settled_by_check':
+                    payload['instruction'] = '本轮规则已处理该项数值，请承接规则结果，不要重复提交该变化。'
+                elif code == 'use_modify_value':
+                    payload['instruction'] = '请用 modify_value 单独调整已有数值，普通状态操作不能覆盖数值记录。'
+                elif code == 'integer_value_required':
+                    payload['instruction'] = '该字段需要整数，请按实际结果填写。'
+                elif code in ('state_change_needs_occurrence', 'occurrence_reference_not_read'):
+                    payload['instruction'] = '请核对操作与本轮事实是否一致，分享旧记录时使用已读的发生记录。'
                 elif code == 'check_plan_cancelled_this_turn':
                     payload['instruction'] = '玩家已取消本轮的同一检定方案。保留检定结果未定，直接提交有独立依据的回应。'
                 elif code == 'check_plan_already_bound_to_public_confirmation':
@@ -354,49 +365,10 @@ class DirectorRunner:
                 if error.suggested_key:
                     payload['suggested_key'] = error.suggested_key
                     payload['instruction'] += '若仍需这项检定，使用回包给出的准确标识重新发起玩家确认。'
-            record = self._update(execution, frame, attempt, lambda r: changed(r, trace=(*r.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='capability_rejected'))))
+            record = self._update(execution, frame, attempt, lambda r: changed(r, tool_history=remember(r, call, payload, frame), trace=(*r.trace, DirectorTrace(kind='tool_result', digest=digest(payload), code='capability_rejected'))))
         return (record, {'role': 'tool', 'tool_call_id': call.id, 'content': encoded(project_event_references(payload, frame.event_reference_aliases))})
 
-    def run(self, execution, *, retry_failed=False):
-        options = {'include_critical_events': True} if self.progress_skill is not None else {}
-        options['include_investigator_conditions'] = True
-        options['include_hidden_checks'] = True
-        options['include_turn_summaries'] = True
-        options['include_short_event_references'] = True
-        options['include_inline_history_references'] = True
-        options['include_scene_names'] = True
-        options['include_scene_connections'] = True
-        options['include_scene_routes'] = True
-        options['visited_scene_routes_only'] = True
-        options['include_tool_contract_guidance'] = True
-        frame = self.contexts.build(execution.claim, **options)
-        if frame.messages[0]['content'] != self.context_prompt:
-            raise DirectorConflict('context prompt changed; create a new pinned Runner')
-        visible = director_view(frame)
-        visible = compact_view(visible)
-        exposure = Exposure()
-        exposure.initial(frame, visible=visible)
-        record = self._start(execution, frame, exposure, retry_failed)
-        if record.status != 'running':
-            return record
-        attempt = record.attempt_id
-        pending = record.pending_roll_id
-        prefix = None
-        resolved = None
-        if record.pending_roll_id is not None:
-            if self.confirmation_prefixes is not None:
-                prefix = self.confirmation_prefixes.take(record)
-
-            def resolve(current, work):
-                nonlocal resolved
-                updated, resolved = self.actions.resume_guided_result_in(work, frame, current)
-                return updated
-            record = self._update(execution, frame, attempt, resolve, in_work=True)
-            if record.status != 'running':
-                return record
-            frame = self.contexts.build(execution.claim, **options)
-            visible = compact_view(director_view(frame))
-            exposure = Exposure.from_record(record.exposure)
+    def _new_scope(self, frame):
         scope = TurnTools(frame, self.contexts, self.progress_skill, material=True, confirm=True, workflow=True, packages=self.skill_packages, atomic=True, stable=True, scripts=self.scripts, dsh_skills=True, all_skills=True, separate_prompt=True, single_reply=True, single_settlement=True, shared_settlement=True, contracts_v2=True, finished_scene=True, history_references=True)
         if scope is not None:
             scope.active.update(EXPLAINED_CHECK_TOOL)
@@ -419,7 +391,53 @@ class DirectorRunner:
                 scope.active.update(INVESTIGATOR_VALUE_TOOL)
             from .tool_contracts import CHECK, declarations
             scope.active = declarations(scope.active, room=frame.data.get('tool_contract_mode') == 'room_materials', history_references=True, scene=bool(frame.data.get('scene_mode')))
+            scope.auto_bind = True
             scope.active['check'] = CHECK
+        return scope
+
+    def run(self, execution, *, retry_failed=False, turn_scope=None):
+        options = {'include_critical_events': True} if self.progress_skill is not None else {}
+        options['include_investigator_conditions'] = True
+        options['include_hidden_checks'] = True
+        options['include_turn_summaries'] = True
+        options['include_short_event_references'] = True
+        options['include_inline_history_references'] = True
+        options['include_scene_names'] = True
+        options['include_scene_connections'] = True
+        options['include_scene_routes'] = True
+        options['visited_scene_routes_only'] = True
+        options['include_tool_contract_guidance'] = True
+        frame = self.contexts.build(execution.claim, **options)
+        if frame.messages[0]['content'] != self.context_prompt:
+            raise DirectorConflict('context prompt changed; create a new pinned Runner')
+        visible = director_view(frame)
+        visible = compact_view(visible)
+        exposure = Exposure()
+        exposure.initial(frame, visible=visible)
+        record = self._start(execution, frame, exposure, retry_failed)
+        rebuild = (record.status == 'draft_ready' and record.staged_proposal is not None
+                   and turn_scope is not None)
+        if record.status != 'running' and not rebuild:
+            return record
+        attempt = record.attempt_id
+        pending = record.pending_roll_id
+        prefix = None
+        resolved = None
+        if record.pending_roll_id is not None:
+            if self.confirmation_prefixes is not None:
+                prefix = self.confirmation_prefixes.take(record)
+
+            def resolve(current, work):
+                nonlocal resolved
+                updated, resolved = self.actions.resume_guided_result_in(work, frame, current)
+                return updated
+            record = self._update(execution, frame, attempt, resolve, in_work=True)
+            if record.status != 'running':
+                return record
+            frame = self.contexts.build(execution.claim, **options)
+            visible = compact_view(director_view(frame))
+            exposure = Exposure.from_record(record.exposure)
+        scope = (turn_scope or TurnScope()).acquire(frame, record, self._new_scope)
         if visible is None:
             messages = [dict(m) for m in frame.messages]
             messages[0]['content'] += '\n' + self.prompt
@@ -446,6 +464,8 @@ class DirectorRunner:
             if frame.data.get('authorized_hidden_checks'):
                 packet['authorized_hidden_checks'] = [f"[{row['id']}] {row['purpose']}。触发条件：{row['trigger']}。玩家可知：{row['player_view']}。原文 {'、'.join(row['source_refs'])}" for row in frame.data['authorized_hidden_checks']]
             catalog = scope.skill_catalog() if scope is not None and scope.dsh_skills else None
+            if frame.data.get("combat_return"):
+                packet["combat_return"] = frame.data["combat_return"]
             content = director_input(packet, catalog, semantic=True)
             messages = [{'role': 'system', 'content': self.prompt}, {'role': 'user', 'content': content}]
         if scope is None:
@@ -456,29 +476,17 @@ class DirectorRunner:
             feedback = render_revision(record.review_feedback, names_from(frame), grouped=True, compact=True, shared=True, plain_labels=record.review_feedback.candidate_labels == 'plain', candidate_version=record.review_feedback.candidate_version)
             feedback = project_event_references(feedback, frame.event_reference_aliases)
             messages.append({'role': 'user', 'content': review_notice(feedback)})
-        elif self.actions and record.review_feedback:
-            feedback = revision_feedback(record)
-            issue = feedback['review_feedback_not_history']
-            feedback['review_feedback_not_history'] = fields(issue, 'summary', 'issues')
-            if issue.get('proposal') is not None:
-                feedback['review_feedback_not_history']['proposal'] = proposal_view(issue['proposal'])
-            feedback['harness_proposal_lifecycle'].pop('superseded_proposal_hash')
-            if scope is not None:
-                feedback = {'review_feedback': feedback['review_feedback_not_history'], 'instruction': '按审阅问题修改事实和正文，再用 propose_turn 重新提交完整候选。'}
-            messages.append({'role': 'user', 'content': encoded(feedback)})
         seen_tool_ids = set()
         budget_position = None
-        fixed_offered = specs(scope.active) if scope is not None and scope.stable else None
+        fixed_offered = specs(scope.active, auto_bind=True) if scope is not None and scope.stable else None
         prefix_signature = confirmation_signature(scope, packet, fixed_offered, record) if self.confirmation_prefixes is not None else None
+        resumed = False
         if pending is not None:
-            resumed = False
             result = calculation_result(check_view(resolved['calculation'])) if 'calculation' in resolved else resolved
             if prefix is not None and prefix.signature == prefix_signature:
                 continuation = [*prefix.messages, {'role': 'tool', 'tool_call_id': prefix.call_id, 'content': encoded({'status': 'ok', 'result': result})}]
                 count = len(encoded(continuation)) + len(encoded(fixed_offered))
-                if count <= record.profile.limits.max_input_chars and used(record, 'total_input_chars') + count <= record.profile.limits.max_total_input_chars and prefix.restore_scope(scope):
-                    for key, values in prefix.exposure.model_dump().items():
-                        exposure.values[key].update(values)
+                if count <= record.profile.limits.max_input_chars and used(record, 'total_input_chars') + count <= record.profile.limits.max_total_input_chars:
                     messages, seen_tool_ids = (continuation, set(prefix.tool_ids))
                     resumed = True
             if not resumed:
@@ -487,9 +495,23 @@ class DirectorRunner:
                     messages.append({'role': 'user', 'content': '## 本轮检定确认处理结果\n' + text})
             trace = DirectorTrace(kind='confirmation_resume', digest=digest(pending), code='prefix_reused' if resumed else 'packet_rebuilt')
             record = self._update(execution, frame, attempt, lambda r: changed(r, exposure=exposure.record(), trace=(*r.trace, trace)))
+        branch = turn_scope.branch if turn_scope else None
+        if branch and record.review_feedback and pending is None and not rebuild:
+            if branch.proposal_hash != record.review_feedback.proposal_hash or fixed_offered != branch.tools:
+                raise DirectorConflict("revision does not match submitted director turn")
+            messages = branch.closed(encoded({"status": "revise", "feedback": record.review_feedback.summary}))
+            resumed = True
+        if not resumed:
+            if record.tool_history:
+                messages[1]["content"] += "\n\n## 本轮工具记录（按时间排列，仅供核对，未批准的提案不生效）\n" + "\n".join(record.tool_history)
+            if record.tool_state:
+                messages[1]["content"] += "\n\n" + resume_notice(record.tool_state, frame)
+        if rebuild:
+            turn_scope.capture(record, messages, fixed_offered)
+            return record
         while True:
             execution.heartbeat(ttl_seconds=self.ttl_seconds, checkpoint_refs={'director_work_id': work_id(record.turn_id)})
-            offered = fixed_offered or (specs(scope.active) if scope is not None else self.tools)
+            offered = fixed_offered or (specs(scope.active, auto_bind=True) if scope is not None else self.tools)
             record = self._reserve_model(execution, frame, attempt, messages, offered)
             if record.status == 'exhausted':
                 return record
@@ -527,8 +549,10 @@ class DirectorRunner:
                     execution.heartbeat(ttl_seconds=self.ttl_seconds)
                     proposal_last = call.name != 'propose_turn' or call is reply.tool_calls[-1]
                     record, result = self._tool(execution, frame, attempt, call, exposure, scope=scope, offered=offered, proposal_last=proposal_last, skill_actions=skill_actions, loaded_skills=loaded_skills)
-                    if prefix_signature is not None and record.status == 'waiting_input' and (call.name == 'check') and (call is reply.tool_calls[-1]) and (not scope.prepared) and (len(encoded(messages)) <= self.limits.max_input_chars):
-                        self.confirmation_prefixes.save(record, ConfirmationPrefix.capture(prefix_signature, messages, call.id, seen_tool_ids, scope, record))
+                    if prefix_signature is not None and record.status == 'waiting_input' and (call.name == 'check') and (call is reply.tool_calls[-1]) and (len(encoded(messages)) <= self.limits.max_input_chars):
+                        self.confirmation_prefixes.save(record, ConfirmationPrefix.capture(prefix_signature, messages, call.id, seen_tool_ids))
+                    if record.status == 'draft_ready' and turn_scope is not None:
+                        turn_scope.capture(record, messages, offered, call.id)
                     if record.status in ('exhausted', 'waiting_input', 'draft_ready'):
                         return record
                     messages.append(result)

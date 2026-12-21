@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validatePlayView } from '../../src_test/front/runtime/play-view.mjs';
 import { validateEntryView } from '../../src_test/front/runtime/entry-view.mjs';
-const value=()=>({schema_version:'play-view-1',session:{session_id:'room',scenario_id:'test',scenario_version:'1',rules_version:'test',state_version:2},current:{busy:false,turn:null}});
+const value=()=>({schema_version:'play-view-2',session:{session_id:'room',scenario_id:'test',scenario_version:'1',rules_version:'test',state_version:2},current:{busy:false,turn:null},case_status:{status:'open'}});
 const turn=()=>({turn_id:'turn',command_id:'command',character_id:'actor',status:'completed',revision:2,base_state_version:1,result_state_version:2,pending:null,
   processing:{director:'succeeded',narration:'queued',publication:'not_queued',needs_attention:false}});
 test('combined play view preserves its one version and does not invent a turn',()=>{
@@ -24,7 +24,7 @@ test('reject another character and a turn ahead of the locked room snapshot',()=
 test('a nonbusy view cannot carry a private active turn',()=>{
   const v=value();v.current.turn=turn();assert.throws(()=>validatePlayView(v,'room','actor'));
 });
-const entry=()=>({schema_version:'entry-view-1',session:value().session,controls:[{session_id:'room',character_id:'actor',controller_user_id:'user'}],
+const entry=()=>({schema_version:'entry-view-2',session:value().session,case_status:{status:'open'},controls:[{session_id:'room',character_id:'actor',controller_user_id:'user'}],
   members:[{session_id:'room',user_id:'user',role:'player',active:true}],opening:{session_id:'room',initialized:false,current_state_version:2,initial_state_version:null}});
 test('entry view preserves uninitialized state and own controls at one room version',()=>{
   const [room,controls,members,opening]=validateEntryView(entry(),'room','user');

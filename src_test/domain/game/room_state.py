@@ -10,6 +10,13 @@ from .contracts import Contract, DefinitionID, RecordID, Text, Version
 Amount = Annotated[int, Field(strict=True, ge=0)]
 
 
+FIELD_LABELS = {
+    "library_use": "图书馆使用", "spot_hidden": "侦查", "listen": "聆听", "psychology": "心理学",
+    "strength": "力量", "constitution": "体质", "size": "体型", "dexterity": "敏捷",
+    "appearance": "外貌", "intelligence": "智力", "power": "意志", "education": "教育", "luck": "幸运",
+}
+
+
 class Vitals(Contract):
     hit_points: Amount
     magic_points: Amount
@@ -73,6 +80,7 @@ class ItemState(Contract):
     name: Text
     quantity: Amount
     holder: ItemHolder
+    variables: dict[DefinitionID, JsonValue] = Field(default_factory=dict, exclude_if=lambda v: not v)
     keeper_notes: tuple[Text, ...] = ()
 
 

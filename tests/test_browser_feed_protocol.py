@@ -10,7 +10,7 @@ import unittest
 class BrowserFeedProtocolTests(unittest.TestCase):
     def test_browser_modules_protocol_suite(self):
         root=Path(__file__).resolve().parents[1]
-        result=subprocess.run([shutil.which("node"),"--test","tests/js/runtime_feed.test.mjs"],cwd=root,
+        result=subprocess.run([shutil.which("node"),"--test","--test-reporter=tap","tests/js/runtime_feed.test.mjs"],cwd=root,
             text=True,encoding="utf-8",capture_output=True,timeout=30)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         self.assertIn("# fail 0",result.stdout)

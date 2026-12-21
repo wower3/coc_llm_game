@@ -9,6 +9,7 @@ from .checks import CheckRequest
 from .settlement import InvestigatorValueEvidence, SettlementProposal
 from .review import ReviewFeedback
 from .runtime_budget import BudgetStart, used
+from .summary import SummaryReference
 from src_test.domain.scenario.preparation import digest
 
 
@@ -143,6 +144,24 @@ class DirectorTrace(Contract):
     output_tokens: Version | None = None
 
 
+def director_work_id(turn_id):
+    return "director-" + digest(turn_id)
+
+
+class PreparedIntent(Contract):
+    name: Literal["modify_value", "prepare_state", "prepare_condition_change", "prepare_progress"]
+    arguments: dict[str, JsonValue]
+    destination: tuple[RecordID, RecordID] | None = None
+
+
+class DirectorToolState(Contract):
+    binding: str
+    loaded: tuple[RecordID, ...]
+    prepared: dict[RecordID, PreparedIntent]
+    memory_sources: dict[RecordID, SummaryReference]
+    last_operations: tuple[RecordID, ...] = ()
+
+
 class DirectorRun(Contract):
     schema_version: Literal["director-work-1"] = "director-work-1"
     session_id: RecordID
@@ -161,6 +180,9 @@ class DirectorRun(Contract):
     total_input_chars: Version = 0
     budget_start: BudgetStart | None = None
     exposure: ProvidedReferences = Field(default_factory=ProvidedReferences)
+    combat_context: dict[str, JsonValue] | None = Field(default=None, repr=False, exclude_if=lambda v: v is None)
+    tool_history: tuple[str, ...] = Field(default=(), repr=False)
+    tool_state: DirectorToolState | None = Field(default=None, repr=False)
     trace: tuple[DirectorTrace,...] = ()
     validation_paths: tuple[RecordID,...] = ()
     error_code: RecordID | None = None
@@ -181,6 +203,10 @@ class DirectorRun(Contract):
             value.pop("pending_roll_id", None)
         if not self.investigator_value_evidence:
             value.pop("investigator_value_evidence", None)
+        if not self.tool_history:
+            value.pop("tool_history", None)
+        if self.tool_state is None:
+            value.pop("tool_state", None)
         if not self.scene_routes:
             value.pop("scene_routes", None)
         return value

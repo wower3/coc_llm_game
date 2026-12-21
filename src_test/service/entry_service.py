@@ -2,6 +2,7 @@
 from src_test.domain.game.entry_view import EntryView
 from .opening_service import OpeningService
 from .session_service import SessionService
+from .harness.case_status import case_status_in
 
 
 class EntryService:
@@ -20,4 +21,4 @@ class EntryService:
             if any(row.controller_user_id!=actor.user_id for row in controls):
                 raise ValueError("entry controls scope disagrees")
             return EntryView(session=session,controls=controls,members=members,
-                opening=self.opening_status_in(work,session))
+                opening=self.opening_status_in(work,session),case_status=case_status_in(work,session_id))

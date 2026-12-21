@@ -21,8 +21,8 @@ class VersionRetentionTests(unittest.TestCase):
                 load_scene_trial(ROOT, ROOT / 'unused', version='0.3.0-scene-draft.1')
 
     def test_current_and_previous_are_explicit_release_choices(self):
-        self.assertEqual(versions.RETAINED_DIRECTOR_VERSIONS, (34, 35))
-        self.assertEqual(versions.SUPPORTED_DIRECTOR_VERSIONS, (35,))
+        self.assertEqual(versions.RETAINED_DIRECTOR_VERSIONS, (46, 47))
+        self.assertEqual(versions.SUPPORTED_DIRECTOR_VERSIONS, (47,))
 
     def test_preparation_loads_one_stable_current_method(self):
         model = PreparationModel(ModelSettings('test', '', 'https://unused.invalid', 0.1, 1), scene_mode=True)
@@ -38,6 +38,8 @@ class VersionRetentionTests(unittest.TestCase):
         registry = json.loads((ROOT / 'history/retention.json').read_text(encoding='utf-8'))
         self.assertTrue(registry['preparation']['current_only'])
         self.assertTrue(registry['preparation']['append_preferred'])
-        self.assertNotIn('history/harness/assembled/v34', registry['retired_paths'])
-        self.assertNotIn('history/harness/assembled/v35', registry['retired_paths'])
+        self.assertIn('history/harness/assembled/v34', registry['retired_paths'])
+        self.assertIn('src_test/service/harness/assembled/v35', registry['retired_paths'])
+        for entry in (versions.RELEASE["current"], versions.RELEASE["previous"]):
+            self.assertNotIn(f"{entry['package']}/v{entry['version']}", registry['retired_paths'])
         self.assertIn('history/harness/assembled/v33', registry['retired_paths'])

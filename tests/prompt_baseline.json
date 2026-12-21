@@ -1,20 +1,20 @@
 {
-  "current_version": 35,
+  "current_version": 47,
   "note": "CHG-291: only current and previous Harness identities are retained; older release packages are retired.",
   "schema": "harness-prompt-baseline-1",
   "versions": {
-    "34": {
+    "46": {
       "director": {
         "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
         "context_chars": 2471,
         "context_sha256": "5d9ffe060071936ad08a3263bf89cc2456bd6ca639fbea3f6b62b8147109b6a5",
-        "prompt_chars": 4923,
-        "prompt_hash": "5f3874859c32d8bf079a007224934cfbb3c3824788db091d7429905c6346a357",
-        "prompt_sha256": "d6fd4f7e34e31930d3b9c73f200448e1bc0c1f551cf6c2a284191086dabaf0b0",
+        "prompt_chars": 5159,
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "prompt_sha256": "02e6d0da8496a1ce025836df8df345dedf9ecc963b44458993e250a13579ae48",
         "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
         "tools_count": 12,
-        "tools_hash": "4562024f57b5cba84f69c938681998bf74b73a4120d5a799c7d20d9b198f2acb",
-        "tools_sha256": "da1b73446d2cfa6511c394c7819ba20aa834d25c8d250f81770ba99eff50c2eb"
+        "tools_hash": "addf9196f905ec69a638f93273a9d1e7a77143f4c6b9633e047d224e300c42f1",
+        "tools_sha256": "bc6b4c72dd6a954545e877dfaebc945e8d58c2bd7ab44a0618c70673a4fbc25e"
       },
       "narration": {
         "context_chars": 834,
@@ -24,37 +24,37 @@
       },
       "review": {
         "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
-        "prompt_chars": 2064,
-        "prompt_hash": "6da7f30f8152d56580f04c27f3c6c1d0e77659756086c84812d6ba4de312e42c",
-        "prompt_sha256": "00e4572ff7e4cd6dbb12d7571150a2fc4b8bb38d5276edefcdba063c69ddc85d",
+        "prompt_chars": 2247,
+        "prompt_hash": "70faef5d47ee603140b31a4bf4c273635bdce9750f66fd1662c95de58edbb6f7",
+        "prompt_sha256": "8aafb088d9726c544d3b9eae590a2731e2a0acc622ae4d7825acfa327817be7d",
         "schema_hash": "e6a8e27a3e8520383b6aaf399b69ac10cb21bde482bd4e86d0648338c7299177",
         "tools_count": 0,
         "tools_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "tools_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
-      "review_version": 21,
+      "review_version": 26,
       "scene_condition": {
-        "legacy_profile": "e72691be70182596e7dcfb19a7266d44639adad3789c065b47a2fdbf05e82c59",
+        "legacy_profile": "ded47e84699641586693e22e4e317c91e51f992debc0c815bd9a13714ea4ea6c",
         "legacy_prompt_sha256": "f720ec8a231ded6d93024ae618e7f71451a45d7c09776a7d632fa2f579272211",
-        "path_profile": "35583cd3f287f9dd4fd3d84d80b23f548f7a768c37085303e493ff6af74b6885",
+        "path_profile": "8fe68857f5e12266abb6ff9fd15c71e6453cdb9e364ef32d3876315b2a8c2eb4",
         "path_prompt_sha256": "85a578673f17b4d767740818342c52cbb926296ab0b2890538907186d6f428a8",
-        "profile": "304a531d567acceb15a62c03678c274a817a2c7733d313e2f33a808f3aad8e2c",
+        "profile": "97cdaecb95939f20f80a7388802f4da0b77e5e0f02aa0a33db142a6f765782a0",
         "prompt_chars": 818,
         "prompt_sha256": "fa26b7988c2dc0dafd3c8b75aac195882df72794313433a127f9813b5a91911f"
       }
     },
-    "35": {
+    "47": {
       "director": {
         "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
         "context_chars": 2471,
         "context_sha256": "5d9ffe060071936ad08a3263bf89cc2456bd6ca639fbea3f6b62b8147109b6a5",
-        "prompt_chars": 4669,
-        "prompt_hash": "ba0a4d6932b0c9394ac4dfbed3e312a8379e679e1994be1a3400d0e7ee2b4f4a",
-        "prompt_sha256": "85c0adb9b783e26d57d09272a2d907126559143084bf780a63b17f76ed26820f",
+        "prompt_chars": 5159,
+        "prompt_hash": "0e0cefec7fa58731efbee17fa3ca6f3e58fa5e872670d40e87678696ee7662c9",
+        "prompt_sha256": "02e6d0da8496a1ce025836df8df345dedf9ecc963b44458993e250a13579ae48",
         "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
         "tools_count": 12,
-        "tools_hash": "4562024f57b5cba84f69c938681998bf74b73a4120d5a799c7d20d9b198f2acb",
-        "tools_sha256": "da1b73446d2cfa6511c394c7819ba20aa834d25c8d250f81770ba99eff50c2eb"
+        "tools_hash": "addf9196f905ec69a638f93273a9d1e7a77143f4c6b9633e047d224e300c42f1",
+        "tools_sha256": "bc6b4c72dd6a954545e877dfaebc945e8d58c2bd7ab44a0618c70673a4fbc25e"
       },
       "narration": {
         "context_chars": 834,
@@ -64,15 +64,15 @@
       },
       "review": {
         "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
-        "prompt_chars": 2032,
-        "prompt_hash": "afb14533a4cb4ad568261afcb1154e5c0b1a49c14d5b14403420df3a2f5671f7",
-        "prompt_sha256": "e49c16fc9b92e7542dee529492de3fb440a35329f5e3d453735b3a5f0f533bad",
+        "prompt_chars": 2247,
+        "prompt_hash": "70faef5d47ee603140b31a4bf4c273635bdce9750f66fd1662c95de58edbb6f7",
+        "prompt_sha256": "8aafb088d9726c544d3b9eae590a2731e2a0acc622ae4d7825acfa327817be7d",
         "schema_hash": "e6a8e27a3e8520383b6aaf399b69ac10cb21bde482bd4e86d0648338c7299177",
         "tools_count": 0,
         "tools_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "tools_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       },
-      "review_version": 22,
+      "review_version": 26,
       "scene_condition": {
         "legacy_profile": "ded47e84699641586693e22e4e317c91e51f992debc0c815bd9a13714ea4ea6c",
         "legacy_prompt_sha256": "f720ec8a231ded6d93024ae618e7f71451a45d7c09776a7d632fa2f579272211",

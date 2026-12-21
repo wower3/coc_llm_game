@@ -8,16 +8,16 @@ from tests.preparation_fixtures import profile,request
 
 
 class ScenePreparationTests(unittest.TestCase):
-    def prepare(self):
+    def prepare(self, first="第一行原文。"):
         self.db=MemoryDatabase();self.owner=Principal(user_id="scene-prep-owner")
         with self.db.work() as work:
             work.accounts.add(Account(user_id=self.owner.user_id,login="scene-prep-owner",password_hash="test-only"));work.commit()
         self.service=ContentService(self.db.work,profile(scene_mode=True))
-        self.text="第一行原文。\n第二行原文。\n完整末行原文。\n"
+        self.text=first+"\n第二行原文。\n完整末行原文。\n"
         self.view=self.service.create(self.owner,request(text=self.text))
         claim=self.service.claim(self.view.task_id,worker_id="scene-prep")
         self.service.record(claim,SceneChunkAnalysis(summary="完整材料的场景观察。",findings=[{
-            "kind":"entity","statement":"一个可调查地点。","quote":"第一行原文。","basis":"inferred"}]))
+            "kind":"entity","statement":"一个可调查地点。","quote":first,"basis":"inferred"}]))
         self.claim=self.service.claim(self.view.task_id,worker_id="scene-prep")
         self.context=self.service.context(self.claim)
 
@@ -37,6 +37,16 @@ class ScenePreparationTests(unittest.TestCase):
         refs=draft.package.materials["body"].refs
         text="\n\n".join(e.text for e in draft.package.excerpts if e.id in refs)
         self.assertEqual(text,self.text.strip())
+
+    def test_only_explicit_npc_fields_are_kept_in_draft(self):
+        self.prepare(first="守卫生命10，闪避42。")
+        data = self.structure().model_dump(mode="json")
+        data["entities"].append(dict(id="guard", name="守卫", kind="character", description="值守",
+            source_refs=[self.context["excerpts"][0]["id"]],npc_stats={"hp":10,"skills":{"dodge":42}}))
+        self.service.record(self.claim, SceneStructure.model_validate(data))
+        draft = self.service.draft(self.owner, self.view.task_id)
+        self.assertFalse(draft.human_confirmed)
+        self.assertEqual(draft.package.entities[-1].model_dump()["npc_stats"], {"hp":10,"skills":{"dodge":42}})
 
     def test_out_of_source_material_lines_cannot_be_published_as_original(self):
         self.prepare()

@@ -1,14 +1,16 @@
-import { renderContinuation } from "./continuation-control.mjs";
-import { canAct, turnLabel } from "./page-session.mjs?rev=d003-2";
-import { ConversationSession } from "./conversation-session.mjs?rev=scene-1";
+import { renderContinuation } from "./continuation-control.mjs?rev=case-1";
+import { canAct, turnLabel } from "./page-session.mjs?rev=case-1";
+import { ConversationSession } from "./conversation-session.mjs?rev=case-1";
 import { renderCurrentScene } from "./current-scene.mjs?rev=scene-1";
 import { createConversationView, mountDossierToggle } from "./conversation-view.mjs?rev=chat-1";
 import { createDossierView } from "./dossier-view.mjs?rev=d004-1";
-import { createEffectsView } from "./effects-view.mjs?rev=d005-2";
+import { createEffectsView } from "./effects-view.mjs?rev=case-1";
 import { renderPublicRolls } from "./roll-view.mjs";
+import { isCaseClosed, renderCaseCompletion } from './case-status.mjs?rev=case-1';
 
 const $ = id => document.getElementById(id);
 const errors = {
+  case_closed: '本次调查已结案，不能再提交新行动。记录和资料仍可查看。',
   page_login_failed: "账号或密码不正确，或登录暂时不可用。",
   page_access_lost: "登录或房间访问已失效。本页记录已清空，请重新登录。",
   page_server_invalid: "请填写完整的游戏服务地址。",
@@ -51,10 +53,13 @@ let context = null, lastLocalAction = null;
 const renderConversation = createConversationView();
 mountDossierToggle(document, storage);
 let renderExtra = () => {};
+import { mountCombat } from "./combat-view.mjs";
+let syncCombat = () => {};
 let inspectPlaytest;
 const app = new ConversationSession({ storage, locks: navigator.locks, changed: state => {
-  render(state); renderExtra(state); inspectPlaytest?.(state);
+  render(state); renderExtra(state); inspectPlaytest?.(state); syncCombat(state);
 } });
+syncCombat = mountCombat(app, renderConversation);
 const playtestRoom = document.body.dataset.playtestRoom;
 if (playtestRoom) {
   const room = playtestRoom;
@@ -72,6 +77,7 @@ if (playtestRoom) {
 
 function setText(id, value) { $(id).textContent = value ?? ""; }
 function render(state) {
+  renderCaseCompletion($('case-completion'), state);
   renderCurrentScene($("current-scene"), state);
   renderPublicRolls($("public-rolls"), state.phase === "room" ? state.turn : null);
   const inRoom = state.phase === "room", signedIn = !!state.identity;
@@ -106,7 +112,8 @@ function render(state) {
   setText("room-user", state.identity.user_id); setText("state-version", String(state.room.state_version));
   const labels = { idle: "尚未连接", connecting: "正在读取", live: "正在接收", stopped: "接收已暂停" };
   setText("connection-status", labels[state.connection]); $("connection-status").dataset.state = state.connection;
-  setText("case-status", state.loading ? "正在读取记录" : state.connection === "live" ? "记录接收中" : "等待重新连接");
+  setText("case-status", isCaseClosed(state) ? state.caseStatus.status === 'closing' ? '调查收尾中' : '本次调查已结案'
+    : state.loading ? "正在读取记录" : state.connection === "live" ? "记录接收中" : "等待重新连接");
   $("room-banner").hidden = !explanation && state.connection !== "stopped";
   setText("room-error", explanation || "接收已暂停，请重新读取。"); $("reconnect-button").disabled = state.loading || state.posting;
   $("refresh-button").disabled = state.loading || state.posting;
@@ -145,10 +152,14 @@ function render(state) {
   setText("turn-status", state.loading ? "正在恢复调查记录……" : turnLabel(state));
   renderContinuation($("continue-turn"), state);
   $("last-action").hidden = true; setText("last-action", "");
-  const retry = state.uncertain && state.connection === "live" && !state.loading && !state.posting;
+  const closed = isCaseClosed(state);
+  const retry = !closed && state.uncertain && state.connection === "live" && !state.loading && !state.posting;
   $("send-button").disabled = !canAct(state) && !retry;
   setText("send-button", state.posting ? "正在提交……" : state.uncertain ? "重试原行动 ↗" : "发送行动 ↑");
-  $("action-text").disabled = state.posting || !state.initialized || !state.character;
+  $("action-text").disabled = closed || state.posting || !state.initialized || !state.character;
+  $('action-form').querySelector('.input-wrap').hidden = closed;
+  $('action-hint').hidden = closed;
+  $('turn-status').hidden = closed && !state.turn?.processing.needs_attention;
   updateCount();
 }
 

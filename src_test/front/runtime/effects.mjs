@@ -1,6 +1,6 @@
 /** A finite, skippable presentation queue. It never rolls or mutates game state. */
 import { exactKeys, recordId, canonical } from "./sse.mjs";
-import { PageError } from "./api.mjs?rev=d003-2";
+import { PageError } from "./api.mjs?rev=case-1";
 
 export const resources = Object.freeze({ "archive-night": "夜雨中的墓园", "archive-interior": "门房的灯下" });
 const categories = ["observation", "npc_statement", "player_hypothesis", "rule_result", "world_change", "mixed"];

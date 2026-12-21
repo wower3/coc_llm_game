@@ -1,4 +1,5 @@
 """Explicit continuation preserves the turn and grants full independent budgets."""
+from src_test.service.harness.versions import CURRENT_DIRECTOR_VERSION
 import json
 import unittest
 
@@ -19,7 +20,7 @@ from tests.test_director_actions import call
 class ContinuationTests(unittest.TestCase):
     setUp = fixtures.SceneModeOpening.setUp
     def harness(self, condition_replies, **kwargs):
-        return fixtures.SceneModeOpening.harness(self, condition_replies, version=35, **kwargs)
+        return fixtures.SceneModeOpening.harness(self, condition_replies, version=CURRENT_DIRECTOR_VERSION, **kwargs)
     conditions = staticmethod(fixtures.SceneModeOpening.conditions)
 
     def start(self):
@@ -116,7 +117,7 @@ class ContinuationTests(unittest.TestCase):
         with self.db.work() as work:
             ledger = work.states.get(self.f.room, 'director', ledger_id(turn)).payload
             self.assertEqual(len(ledger['segments']), 2)
-        last_input = self.review_model.requests[-1][-1]['content']
+        last_input = self.review_model.requests[-1][-2]['content']
         self.assertIn(f'F{maximum*2+1}｜', last_input)
         # Lost response repeated even after settlement stays idempotent.
         response = self.f.client.post(self.f.path+'/turns/'+turn+'/continue', headers=self.f.owner_headers, json=body)
@@ -194,7 +195,7 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(after.reserved_calls, before.reserved_calls+1)
         self.assertEqual(after.format_revisions, 0)
         self.assertEqual(self.director_model.calls, 1)
-        self.assertIn('F1｜', self.review_model.requests[-1][-1]['content'])
+        self.assertIn('F1｜', self.review_model.requests[-1][-2]['content'])
 
     def test_role_limits_count_delta_and_reject_excess_or_counter_rollback(self):
         from pydantic import ValidationError

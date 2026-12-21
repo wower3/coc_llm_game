@@ -5,14 +5,16 @@ from .contracts import Contract
 from .access import CharacterControl, Member
 from .opening import OpeningStatus
 from .storage import SessionRecord
+from .gameplay import CaseStatusView
 
 
 class EntryView(Contract):
-    schema_version: Literal["entry-view-1"] = "entry-view-1"
+    schema_version: Literal["entry-view-2"] = "entry-view-2"
     session: SessionRecord
     controls: tuple[CharacterControl, ...]
     members: tuple[Member, ...]
     opening: OpeningStatus
+    case_status: CaseStatusView
 
     @model_validator(mode="after")
     def one_scope(self):

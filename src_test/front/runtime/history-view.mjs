@@ -1,5 +1,5 @@
 import { exactKeys, recordId } from './sse.mjs';
-import { PageError, visibleMessage } from './api.mjs?rev=d003-2';
+import { PageError, visibleMessage } from './api.mjs?rev=case-1';
 
 export function historyPage(value,room,cursor,limit=20){
   const demand=test=>{if(!test)throw new PageError('page_protocol_invalid');};

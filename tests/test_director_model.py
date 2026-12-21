@@ -1,6 +1,7 @@
 """Actual HTTP wire contracts, including three thinking policies; no external calls."""
 
 from dataclasses import replace
+from copy import deepcopy
 import json
 import unittest
 from unittest.mock import patch
@@ -23,6 +24,37 @@ class DirectorModelTests(unittest.TestCase):
     def settings(self):
         return ModelSettings(model="test-model",api_key="test-secret",base_url="https://test.invalid/v1",
                              temperature=0.2,timeout_seconds=1,json_mode=True)
+
+    def test_tool_free_assistant_omits_empty_optional_calls_without_mutating_history(self):
+        messages=[{'role':'user','content':'question'},
+                  {'role':'assistant','content':'normal reply','reasoning_content':'PRIVATE_THINKING','tool_calls':[]},
+                  {'role':'assistant','content':'another reply','tool_calls':None},
+                  {'role':'user','content':'continue with the mounted tool'}]
+        original=deepcopy(messages);requests=[]
+        def receive(request):
+            body=json.loads(request.content);requests.append(body)
+            if any(m.get('role')=='assistant' and m.get('tool_calls')==[] for m in body['messages']):
+                return httpx.Response(400,json={'error':{'message':'empty tool_calls array'}})
+            return httpx.Response(200,json=reply_body())
+        with httpx.Client(transport=httpx.MockTransport(receive)) as client:
+            model=CompatibleDirectorModel(self.settings(),client=client);before=model.configuration_hash
+            model.respond(messages,())
+            self.assertEqual(model.configuration_hash,before)
+        self.assertNotIn('tool_calls',requests[0]['messages'][1])
+        self.assertNotIn('tool_calls',requests[0]['messages'][2])
+        self.assertEqual(requests[0]['messages'][1]['reasoning_content'],'PRIVATE_THINKING')
+        self.assertEqual(messages,original)
+
+    def test_nonempty_tool_call_history_is_transmitted_unchanged(self):
+        messages=[{'role':'assistant','content':'','reasoning_content':'PRIVATE_THINKING','tool_calls':[
+            {'id':'one','type':'function','function':{'name':'lookup','arguments':'{}'}}]},
+            {'role':'tool','tool_call_id':'one','content':'result'},
+            {'role':'assistant','content':'plain reply','tool_calls':[]},
+            {'role':'user','content':'continue'}]
+        original=deepcopy(messages);model=CompatibleDirectorModel(self.settings())
+        expected=deepcopy(messages);expected[2].pop('tool_calls')
+        self.assertEqual(model.request_payload(messages,())['messages'],expected)
+        self.assertEqual(messages,original)
 
     def test_lazy_client_is_not_created_until_call_and_redirects_are_disabled(self):
         with patch("src_test.infrastructure.llm.director_model.httpx.Client") as factory:

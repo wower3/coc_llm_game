@@ -21,6 +21,7 @@ def check_line(result):
 def director_input(packet, catalog, *, semantic):
     scene = dict(packet)
     player = scene.pop("untrusted_player_input")
+    combat = scene.pop("combat_return",None)
     sections = [catalog] if catalog else []
     if not semantic:
         sections.append("## 当前场景资料\n" + encoded(scene))
@@ -87,7 +88,13 @@ def director_input(packet, catalog, *, semantic):
             if not (room_directory["linked"] or room_directory["destinations"]):
                 lines.append("可用正文已在首包。")
             sections.append("\n".join(lines))
-    sections.append("## 玩家本轮原话\n" + player)
+    if combat:
+        sections.append("## 最近已发布的守秘人正文\n" + combat["reply"])
+    if combat and combat.get("resume"):
+        sections.append("## 战后已保存状态\n" + combat["status"])
+        sections.append("## 系统自动续接任务\n" + player)
+    else:
+        sections.append("## 玩家本轮原话\n" + player)
     return "\n\n".join(sections)
 
 

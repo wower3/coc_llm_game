@@ -12,7 +12,7 @@ from .material_view import CATEGORIES, facts, name_for, scene_transition
 
 OPERATIONS = {
     "move_character": "移动调查员", "transfer_item": "转交物品", "update_world": "更新世界状态",
-    "update_npc": "更新人物状态", "advance_time": "推进时间", "transfer_cash": "转移钱款",
+    "modify_value": "修改数值", "update_npc": "更新人物状态", "advance_time": "推进时间", "transfer_cash": "转移钱款",
     "transfer_quantity": "转移物品数量", "set_condition": "调整状态",
 }
 DETAILS = {
@@ -223,6 +223,11 @@ def render_candidate(proposal, names, aliases=None, *, grouped=False, compact=Fa
             source = "" if shared else f"｜依据 {refs([value.source_event_id])}"
             text = f"{prefix}受众 {audience(value.character_ids)}{source}\n{value.disclosed_text}"
             evidence = ()
+        elif step.kind == "modify_value":
+            subject = "世界" if step.target_kind == "world" else name_for(step.target_id, names)
+            action = "增减" if step.operation == "add" else "设为"
+            text = f"{subject} · {step.field} {step.before} → {step.after}（{action} {step.amount}）。{step.reason}"
+            evidence = step.evidence
         elif compact and step.kind == "move_character":
             origin = name_for(step.from_location_id, names) if step.from_location_id else "待确认位置"
             text = f"{origin} → {name_for(step.to_location_id, names)}"

@@ -1,6 +1,6 @@
 /** Strict public dossier wire validation; no GM data, maximum-value guesses or storage. */
 import { exactKeys, recordId } from "./sse.mjs";
-import { PageError, segment } from "./api.mjs?rev=d003-2";
+import { PageError, segment } from "./api.mjs?rev=case-1";
 
 const require = condition => { if (!condition) throw new PageError("dossier_protocol_invalid"); };
 const amount = value => Number.isSafeInteger(value) && value >= 0;

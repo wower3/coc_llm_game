@@ -70,3 +70,18 @@ test('a confirmed server rejection is labelled unsent rather than accepted',asyn
   assert.equal(session.state.uncertain,false);
   assert.equal(session.state.actions.items.size,0);
 });
+
+test('battle ending precedes automatic continuation without a synthetic player action',()=>{
+  const s=state();s.character='actor';s.actions.merge([action('a',1)]);
+  s.story.items.set('post',keeper('post',4));
+  s.story.combat={character:'actor',rows:[{turn_id:'turn-a',post_turn:'turn-post',name:'林远',
+    history:[{role:'player',text:'我停手。'},{role:'keeper',text:'守卫投降。'}]}]};
+  const keys=()=>conversationEntries(s).map(e=>e.key);
+  const after=['combat:turn-post:0','combat:turn-post:1','keeper:message-post'];
+  assert.deepEqual(keys(),['player:a',...after]);
+  s.story.items.set('a',keeper('a',2));
+  assert.deepEqual(keys(),['player:a','keeper:message-a',...after]);
+  assert.deepEqual(conversationEntries(s).slice(-3).map(e=>e.role),['player','keeper','keeper']);
+  s.character='other';
+  assert.deepEqual(keys(),['player:a','keeper:message-a','keeper:message-post']);
+});

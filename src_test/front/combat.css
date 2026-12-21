@@ -1,0 +1,11 @@
+#combat-form[hidden], #action-form[hidden], #combat-form [hidden] { display:none; }
+#combat-log { max-width:980px; margin:auto; }
+#combat-log .story-text, #combat-card { white-space:pre-wrap; overflow-wrap:anywhere; }
+#combat-log details { color:#bab69f; padding:8px 0; font-size:14px; }
+#combat-log summary { cursor:pointer; }
+#combat-form { max-height:45vh; overflow:auto; }
+#combat-status { color:#d9c394; line-height:1.6; }
+#combat-choices { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0; }
+#combat-choices .button { min-height:34px; padding:6px 12px; }
+#combat-card { padding:8px 12px; color:#d8d8c9; border-left:2px solid #bd995d; background:#ffffff07; font-size:14px; line-height:1.6; }
+#combat-text { width:100%; resize:vertical; background:transparent; color:inherit; border:0; font:inherit; padding:8px; }

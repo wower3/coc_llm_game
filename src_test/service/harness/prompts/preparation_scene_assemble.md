@@ -10,6 +10,7 @@
 3. first填写首包材料编号，directory充分关联可能涉及的人物、地点、规则、地图和后果材料编号。整个同版材料目录可按需查，不用阶段筛选；可读不表示可以移动或已经获得线索。
 4. connections记录origin、destination、travel_requirement和source_refs。地点自身进入／离开门槛由场景条件维护；路线只说明可达关系和特有行程要求，避免重复条件。保留分支、回访和汇合，不编译剧情路由。
 5. entities合并同一对象；events区分不同实际发生，critical仅针对影响关键发展的事件。constraints只提出有原文依据的必要事件先后，不建立全局phase或完整线性链。规则与隐藏检定保留实际原文，不附阶段字段。
+   人物和生物只在有原文依据时填写 entities[].npc_stats。原文只给 HP 则只填 hp，明确的生命上限填 max_hp。属性用 attributes（strength、constitution、size、dexterity、appearance、intelligence、power、education），技能用 skills（brawl、dodge、first_aid、climb、jump 等，其他专长可用原文技能名）。仅保留原文列明的字段，保留对应 source_refs。不选模板、不补值。需要战斗的情节在对应事件中保留具体触发条件，单纯进入该地点不自动开战。
 6. 世界真相及背景写入background，可选发展、动机和裁定建议放入keeper_notes。各定义ID全局唯一；除materials的行范围外，所有source_refs只使用输入已给的excerpt_id。没有依据不编造核心设定。
 7. 综合open_questions，已解决的疑问由其他片段说明，未解决的场景划分、条件、原文冲突和规则留白写入review_issues，severity使用blocking、question或notice。未知不冒充已确认规则。
 8. 模板与每局完整副本沿用同一entry_condition／exit_condition，游戏内由专职Agent覆盖副本。准备时只输出条件及原文范围，不预写到访、解锁、当前位置或实际更新结果。

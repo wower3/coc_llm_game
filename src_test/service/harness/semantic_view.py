@@ -179,6 +179,24 @@ def choice_text(choice, *, plan=None):
     return f"{label}尚未收到玩家决定。"
 
 
+def _sanity_loss(plan, outcome):
+    """Describe the saved calculation only. The resource delta can be capped at zero SAN."""
+    loss = outcome["loss"]
+    if outcome.get("loss_maximized"):
+        return f"大失败，取最大损失 {loss} 点，未掷损失骰"
+    if not outcome.get("dice"):
+        return f"固定损失 {loss} 点，未掷损失骰"
+    expression = ""
+    if plan["kind"] == "sanity":
+        expression = " " + plan["success_loss" if outcome["passed"] else "failure_loss"]
+    groups = []
+    for group in outcome["dice"]:
+        sign = "-" if group["sign"] < 0 else ("+" if groups else "")
+        values = ", ".join(map(str, group["values"]))
+        groups.append(f"{sign}[{values}]")
+    return f"已自动掷损失骰{expression}，骰点 {''.join(groups)}，计算损失 {loss} 点"
+
+
 def semantic_check(row, *, include_roll=True):
     request, outcome = row["request"], row["outcome"]
     plan = request["plan"]
@@ -189,16 +207,24 @@ def semantic_check(row, *, include_roll=True):
         facts.append(f"结果 {outcome['value']}，{result}" + (f"（{level}）" if level else ""))
     elif include_roll and plan["kind"] == "dice":
         facts.append(f"掷骰结果 {outcome['value']}")
+    sanity = plan["kind"] in ("sanity", "cause_sanity")
+    if sanity and outcome.get("loss") is not None:
+        facts.append(_sanity_loss(plan, outcome))
     if outcome.get("effect"):
         effect = outcome["effect"]
-        facts.append(f"{RESOURCES[effect['resource']]} {effect['before']} → {effect['after']}")
+        change = f"{RESOURCES[effect['resource']]} {effect['before']} → {effect['after']}"
+        if sanity:
+            change += f"（实际损失 {effect['before'] - effect['after']} 点）"
+        facts.append(change)
     if outcome.get("followups"):
         followups = {"intelligence_check_needed": "需进行智力检定", "sanity_zero_review": "理智归零待审"}
         facts.extend(followups[key] for key in outcome["followups"])
     if request.get("hidden"):
         facts.append("暗骰，按受众限制披露")
-    if include_roll or outcome.get("effect"):
-        facts.append("数值效果已结算" if row.get("applied") else "数值效果待结算")
+    if outcome.get("effect") or outcome.get("encounter") or outcome.get("reward"):
+        facts.append("数值效果已结算" if row.get("applied") else "已计算完毕，审阅通过后自动生效")
+        if sanity:
+            facts.append("本次理智损失无需另掷或手动扣除")
     result = {**fields(row, "check_id", "character_id"), "text": "；".join(facts) + "。"}
     if request.get("opportunity_id"):
         result["opportunity_id"] = request["opportunity_id"]

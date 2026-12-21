@@ -1,11 +1,11 @@
-import { DossierSession } from "./dossier-session.mjs?rev=scene-1";
-import { HistoryFeedClient as FeedClient } from "./history-client.mjs?rev=d006-2";
-import { validatePresentation } from "./effects.mjs?rev=d005-2";
-import { segment } from "./api.mjs?rev=d003-2";
-import { validatePlayView } from "./play-view.mjs?rev=d006-1";
-import { validateEntryView } from "./entry-view.mjs?rev=d006-1";
-import { readHistory } from "./history-view.mjs?rev=d006-2";
-import { ReadRetryApi } from "./read-retry-api.mjs?rev=d006-3";
+import { DossierSession } from "./dossier-session.mjs?rev=case-1";
+import { HistoryFeedClient as FeedClient } from "./history-client.mjs?rev=case-1";
+import { validatePresentation } from "./effects.mjs?rev=case-1";
+import { segment } from "./api.mjs?rev=case-1";
+import { validatePlayView } from "./play-view.mjs?rev=case-1";
+import { validateEntryView } from "./entry-view.mjs?rev=case-1";
+import { readHistory } from "./history-view.mjs?rev=case-1";
+import { ReadRetryApi } from "./read-retry-api.mjs?rev=case-1";
 
 export class EffectsSession extends DossierSession {
   constructor(options = {}) {
@@ -25,7 +25,10 @@ export class EffectsSession extends DossierSession {
     return validateEntryView(value,room,user);
   }
   async readCurrent(room,character,signal) {
-    if(!character)return super.readCurrent(room,character,signal);
+    if(!character){
+      const [session,,,,caseStatus] = await this.readRoom(room,this.state.identity.user_id,signal);
+      return [session,{busy:false,turn:null},caseStatus];
+    }
     const value=await this.api.request(this.api.actorPath(room,character)+"/play-view",{signal});
     return validatePlayView(value,room,character);
   }

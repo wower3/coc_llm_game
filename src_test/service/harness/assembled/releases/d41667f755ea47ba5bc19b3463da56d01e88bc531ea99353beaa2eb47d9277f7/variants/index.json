@@ -1,0 +1,167 @@
+{
+  "directors": {
+    "0000": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "a0bd95c85a1a413ffbf61e25288f04ab9405787fbf1ab8a042ee6344805297af"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "2e079d212e00df9acbdf9cdf29e85335297e476c1150a7254b40c48b07933b15"
+    },
+    "0001": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "c87d7cd9ef4133186440f604edae4118aaa349d2936424ed890c717e947d6d37"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "71772f09257274aea19d4599dbc7743042194a0aa28fd6b33e71139c752aa692"
+    },
+    "0010": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "a0bd95c85a1a413ffbf61e25288f04ab9405787fbf1ab8a042ee6344805297af"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "2e079d212e00df9acbdf9cdf29e85335297e476c1150a7254b40c48b07933b15"
+    },
+    "0011": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "c87d7cd9ef4133186440f604edae4118aaa349d2936424ed890c717e947d6d37"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "71772f09257274aea19d4599dbc7743042194a0aa28fd6b33e71139c752aa692"
+    },
+    "0100": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "148ddcf96199030005036d087972b47f09ebb96ce91ba20893c9c1298b0acfbd"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "66e53592062772901e745819189678c9e00faa6a46fb8b4506a7112623b26b55"
+    },
+    "0101": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "057773c77bcbca219298b5f98e8591c8f5e2e694381e8344fcfc183f676ccb81"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "9b3a34ad2cb0f9ce86428a844ccc121ee7bd7eddd8518c1bc9a3dc4b41bd1a2f"
+    },
+    "0110": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "148ddcf96199030005036d087972b47f09ebb96ce91ba20893c9c1298b0acfbd"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "66e53592062772901e745819189678c9e00faa6a46fb8b4506a7112623b26b55"
+    },
+    "0111": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "057773c77bcbca219298b5f98e8591c8f5e2e694381e8344fcfc183f676ccb81"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "9b3a34ad2cb0f9ce86428a844ccc121ee7bd7eddd8518c1bc9a3dc4b41bd1a2f"
+    },
+    "1000": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "5e1eed5eaedd692a68234d2367281138c69c3953b45e03ad8ab3faf65262b405"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "1b071c63816029611f07a8ae021f944cc4d24da581dd0f19f946617cd5e891fc"
+    },
+    "1001": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "8d7b6db64f6de3b72e374a6fafd1f60f1dce8eec4b159d35fb7e5338aad09d76"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "0ad98f9bd9d1dda84ef52d689624664b24494e32fe7509755c09347b978f6079"
+    },
+    "1010": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "5e1eed5eaedd692a68234d2367281138c69c3953b45e03ad8ab3faf65262b405"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "1b071c63816029611f07a8ae021f944cc4d24da581dd0f19f946617cd5e891fc"
+    },
+    "1011": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "8d7b6db64f6de3b72e374a6fafd1f60f1dce8eec4b159d35fb7e5338aad09d76"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "0ad98f9bd9d1dda84ef52d689624664b24494e32fe7509755c09347b978f6079"
+    },
+    "1100": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "addf9196f905ec69a638f93273a9d1e7a77143f4c6b9633e047d224e300c42f1"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "bc6b4c72dd6a954545e877dfaebc945e8d58c2bd7ab44a0618c70673a4fbc25e"
+    },
+    "1101": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "c910673c34f3272a7f0eb2e72a6d917d984954e386030acd7c742c0637a2f480"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "f3b45efd1918f4ec0790073fea153beb148d3bf417bae7f37c717e90d7d18427"
+    },
+    "1110": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "addf9196f905ec69a638f93273a9d1e7a77143f4c6b9633e047d224e300c42f1"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "bc6b4c72dd6a954545e877dfaebc945e8d58c2bd7ab44a0618c70673a4fbc25e"
+    },
+    "1111": {
+      "profile": {
+        "prompt_hash": "a6e43cf224464461c3ca06191ad5d968538ba8b724e5efd9cd1d7e92f3303221",
+        "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+        "tools_hash": "c910673c34f3272a7f0eb2e72a6d917d984954e386030acd7c742c0637a2f480"
+      },
+      "prompt": "b035a27bf32c76e2d7766463e52a91faba3cdac7b762b7ca2144bf9866329b97",
+      "skills": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+      "tools": "f3b45efd1918f4ec0790073fea153beb148d3bf417bae7f37c717e90d7d18427"
+    }
+  },
+  "schema": "harness-current-variants-1",
+  "source_manifest": "9cf53b80a8b6ccea4028b41af27f25821a7d10a95fb69e411d159df8db06186b",
+  "version": 46
+}

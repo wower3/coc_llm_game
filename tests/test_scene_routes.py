@@ -1,4 +1,5 @@
 """Synthetic route/commit/recovery checks; no models, SQL or player-room writes."""
+from src_test.service.harness.versions import CURRENT_DIRECTOR_VERSION
 import json
 import unittest
 from hashlib import sha256
@@ -90,8 +91,8 @@ class SceneRouteTests(unittest.TestCase):
         return {'content':json.dumps({'evaluations':[{'scene_id':key,'entry_condition':'无条件进入',
             'exit_condition':'无条件离开','reason':'本轮实际行程后的条件。','source_refs':['quote']} for key in ids]},ensure_ascii=False)}
 
-    def harness(self, replies, *, condition_replies=None, version=35):
-        if version == 35:
+    def harness(self, replies, *, condition_replies=None, version=CURRENT_DIRECTOR_VERSION):
+        if version == CURRENT_DIRECTOR_VERSION:
             from src_test.adapter.runtime_services import assemble_harness
         else:
             # Historical protocol fixtures never enter the game runtime.
@@ -183,9 +184,9 @@ class SceneRouteTests(unittest.TestCase):
         result=h.reviewed_director.run(execution)
         self.assertEqual(result.status,'completed',result.model_dump())
         self.assertEqual((d.calls,r.calls,c.calls),(2,1,1))
-        self.assertIn('第2段：乙地 → 丙地',r.requests[0][-1]['content'])
-        self.assertIn('道路保持畅通。',r.requests[0][-1]['content'])
-        self.assertIn('需持有本局已经确认的许可。',r.requests[0][-1]['content'])
+        self.assertIn('第2段：乙地 → 丙地',r.requests[0][-2]['content'])
+        self.assertIn('道路保持畅通。',r.requests[0][-2]['content'])
+        self.assertIn('需持有本局已经确认的许可。',r.requests[0][-2]['content'])
         payload=json.loads(c.requests[0][-1]['content'])
         self.assertEqual(set(payload['scenes']),{'loc_x','loc_z'})
         self.assertNotIn('actual_scene_path',payload)
@@ -204,7 +205,7 @@ class SceneRouteTests(unittest.TestCase):
         h,_,r,c=self.harness([call('find_scene_route',{'scene_name':'丙地'}),SubmitReturnedRoute('乙地')],
                             condition_replies=[self.conditions(('loc_x','loc_y'))])
         result=h.reviewed_director.run(execution);self.assertEqual(result.status,'completed',result.model_dump())
-        self.assertNotIn('第2段：',r.requests[0][-1]['content'])
+        self.assertNotIn('第2段：',r.requests[0][-2]['content'])
         self.assertEqual(set(json.loads(c.requests[0][-1]['content'])['scenes']),{'loc_x','loc_y'})
         with self.db.work() as work:self.assertFalse(MemoryReader(work,work.sessions.get(self.f.room)).scene_copy.decomposition.scenes['loc_z'].visited)
 

@@ -1,0 +1,209 @@
+{
+  "$defs": {
+    "ActionProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "approach": {
+          "minLength": 1,
+          "title": "Approach",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "move",
+            "observe",
+            "search",
+            "talk",
+            "offer",
+            "use",
+            "wait",
+            "attack",
+            "custom"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_entity_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Target Entity Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "approach"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "DirectorProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ActionProposal"
+        },
+        "facts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FactProposal"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProgressProposal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "proposed_disclosure": {
+          "minLength": 1,
+          "title": "Proposed Disclosure",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "proposed_disclosure"
+      ],
+      "title": "DirectorProposal",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source_excerpt",
+            "game_event",
+            "check_result"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "FactProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "observation",
+            "npc_statement",
+            "player_hypothesis",
+            "world_change"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "subject_entity_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Subject Entity Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "subject_entity_id",
+        "description",
+        "evidence"
+      ],
+      "title": "FactProposal",
+      "type": "object"
+    },
+    "ProgressProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "event_definition_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Event Definition Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "phase_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Phase Id",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phase_id",
+        "rationale",
+        "evidence"
+      ],
+      "title": "ProgressProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "proposal": {
+      "$ref": "#/$defs/DirectorProposal"
+    },
+    "rule_considerations": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Rule Considerations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposal"
+  ],
+  "title": "SceneDirectorDraft",
+  "type": "object"
+}

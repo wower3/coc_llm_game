@@ -1,10 +1,11 @@
 """Two short transactions around external review, then one atomic settlement."""
 
 from src_test.domain.game.access import AccessDenied
+from . import value_service
 from src_test.domain.game.memory import KnowledgeGrant
 from src_test.domain.game.room_state import CharacterRuntime, NPCState, WorldState
 from src_test.domain.game.settlement import (
-    ConstraintViolation, GrantKnowledge, MoveCharacter, NarrationInput, RecordOccurrence,
+    ConstraintViolation, GrantKnowledge, ModifyValue, MoveCharacter, NarrationInput, RecordOccurrence,
     ReviewRejected, ReviewRequired, ReviseProgress, SettlementConflict, SettlementProposal,
     SettlementReceipt, SettlementReviewContext, SettlementReviewDecision, TransferItem, UpdateNPC, UpdateWorld,
     receipt_from_record, receipt_id,
@@ -96,7 +97,8 @@ class SettlementService:
                 known[row.entity_id] = grant.value
         characters = {r.entity_id for r in context.states if r.namespace == "character"}
         enabled=any(r.namespace=='gameplay' and r.entity_id=='current' for r in context.states)
-        preview=StatePreview(context.states) if enabled else None
+        has_values = any(isinstance(step, ModifyValue) for step in proposal.steps)
+        preview=StatePreview(context.states) if enabled or has_values else None
         rule_evidence = {
             ref.id for step in proposal.steps
             if isinstance(step, RecordOccurrence) and step.value.category == "rule_result"
@@ -139,7 +141,14 @@ class SettlementService:
                     raise AccessDenied("cannot transfer another player's inventory")
                 if isinstance(step,SetCondition) and step.subject.kind=='character' and step.subject.id!=context.turn.character_id:
                     raise AccessDenied("cannot change another player's conditions")
-                if preview is not None:
+                if isinstance(step,ModifyValue):
+                    try:
+                        value_service.authorize(preview, context.turn.character_id, step.target_kind, step.target_id)
+                        value_service.apply(preview, step, context.checks)
+                    except (StateNotFound,StateInvariantError):
+                        raise ConstraintViolation("value_record_changed") from None
+                    continue
+                if enabled:
                     if isinstance(step,UpdateWorld) and step.elapsed_minutes:
                         raise ConstraintViolation('use_explicit_advance_time')
                     if isinstance(step,UpdateNPC):
@@ -204,7 +213,9 @@ class SettlementService:
 
     @staticmethod
     def _apply_step(editor, memory, step):
-        if isinstance(step,GAMEPLAY_STEPS):
+        if isinstance(step,ModifyValue):
+            value_service.apply(editor,step)
+        elif isinstance(step,GAMEPLAY_STEPS):
             apply_gameplay(editor,step)
         elif isinstance(step, RecordOccurrence):
             memory.record_occurrence(step.value)
@@ -295,6 +306,9 @@ class SettlementService:
                 work.events.append(GameEventRecord(session_id=session_id, event_id=receipt.receipt_id,
                     turn_id=turn_id, state_version=receipt.state_version, category="world_change",
                     payload=receipt.model_dump(mode="json")))
+                if proposal.combat:
+                    from .combat_handoff import enqueue
+                    enqueue(work, guard.record, receipt)
                 guard.complete(settlement_event_id=receipt.receipt_id)
                 work.commit()
                 return receipt

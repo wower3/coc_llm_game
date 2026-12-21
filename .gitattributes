@@ -3,3 +3,6 @@
 /scenarios/drafts/kimball_missing_books/0.1.0-draft.1/*.json text eol=crlf
 /scenarios/rule_proposals/kimball_missing_books/e005d.json text eol=lf
 /docs/施工样例/金博尔失踪与失窃案_完整规则_0.1.0-rules-draft.1_审核.md text eol=lf
+
+# The active memory skill verifies this script byte-for-byte.
+/src_test/service/harness/skills_v12/memory/scripts/filter_sources.py text eol=lf

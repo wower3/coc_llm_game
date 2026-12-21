@@ -39,27 +39,39 @@ def encode(value):
 
 
 def approved_turn_summaries(history, binding, character_id, limit):
+    from ..combat_return import FACT, POST
     rows = []
-    for record in reversed(history):
+    by_turn = {}
+    for record in history:
+        if record.state_version > binding.state_version or record.turn_id == binding.turn_id:
+            continue
+        if record.payload.get("record_type") == "occurrence" and record.event_id.startswith(FACT):
+            parent = by_turn.get(record.turn_id)
+            if parent is not None:
+                parent["battle"] = occurrence_from_record(record).value.description
+                parent["refs"].append(record.event_id)
+            continue
         if record.payload.get("record_type") != "settlement_receipt":
             continue
         receipt = receipt_from_record(record)
-        if (receipt.character_id != character_id or receipt.turn_id == binding.turn_id
-                or receipt.state_version > binding.state_version):
+        if receipt.character_id != character_id:
             continue
         proposal = receipt.proposal
         occurrences = [step.value for step in proposal.steps if step.kind == "record_occurrence"]
-        facts = proposal.fact_summary or "\n".join(dict.fromkeys(event.description for event in occurrences))
-        if not facts:
-            facts = proposal.action_label
+        facts = proposal.fact_summary or "\n".join(dict.fromkeys(event.description for event in occurrences)) or proposal.action_label
         moves = [[step.from_location_id, step.to_location_id] for step in proposal.steps
                  if step.kind == "move_character" and step.character_id == character_id]
-        if not (facts or moves):
+        refs = [event.event_id for event in occurrences]
+        if receipt.turn_id.startswith(POST):
+            if rows and "battle" in rows[-1]:
+                rows[-1]["aftermath"] = facts
+                rows[-1]["refs"].extend(refs)
+                rows[-1]["moves"].extend(moves)
             continue
-        rows.append({"facts": facts, "moves": moves, "refs": [event.event_id for event in occurrences]})
-        if len(rows) == limit:
-            break
-    return list(reversed(rows))
+        row = {"facts":facts, "moves":moves, "refs":refs, "number":len(rows)+1}
+        rows.append(row)
+        by_turn[receipt.turn_id] = row
+    return rows[-limit:] if limit else []
 
 
 def occurrence_preview(row):
@@ -290,6 +302,10 @@ class ContextManager:
                 if encounter is not None and world is not None:
                     data["runtime_confirmed"]["investigator_rule_conditions"] = encounter_conditions(
                         encounter.payload, world.payload.get("elapsed_minutes", 0), turn.character_id)
+            from ..combat_return import continuation_context
+            continuation = continuation_context(work,turn,history,actor)
+            if continuation:
+                data["combat_return"] = continuation
             system = self.prompt_text
             def size():return len(system) + len(encode(data))
             if size() > self.budget.max_context_chars:

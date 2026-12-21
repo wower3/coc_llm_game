@@ -30,6 +30,11 @@ def brief_turn_history(frame, packet, *, inline_references=False):
     lines = []
     for index, row in enumerate(frame.data["runtime_confirmed"].get("approved_turns", ()), 1):
         facts = row["facts"] or "已完成本轮行动。"
+        index = row.get("number",index)
+        if row.get("battle"):
+            facts += "\n" + row["battle"]
+        if row.get("aftermath"):
+            facts += "\n战后续接｜" + row["aftermath"]
         movement = scene_transition(row["moves"], names)
         label = f" [{'、'.join(row['refs'])}]" if inline_references and row["refs"] else ""
         lines.append(f"回合 {index}{label}｜{facts}" + (f"\n{movement}" if movement else ""))

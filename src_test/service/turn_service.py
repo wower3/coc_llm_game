@@ -51,11 +51,25 @@ class SettlementTurn:
             result = changed(record, status="completed", execution_id=None, result_state_version=session.state_version)
             self._work.turns.save(result, expected_revision=record.revision)
             self._work.turns.release_slot(record.session_id, record.turn_id)
+            _release_director_tools(self._work, record)
             JobService.settle_in(self._work, record, result, settlement_event_id=settlement_event_id)
             return result
         except Exception:
             self._work.mark_rollback_only()
             raise
+
+
+def _release_director_tools(work, turn):
+    """Discard uncommitted intents in the same transaction that releases the turn."""
+    from src_test.domain.game.director import director_work_id
+    key = director_work_id(turn.turn_id)
+    row = work.states.get(turn.session_id, "director", key, for_update=True)
+    if row is not None and ("tool_state" in row.payload or "tool_history" in row.payload):
+        payload = dict(row.payload)
+        payload.pop("combat_context", None)
+        payload.pop("tool_state", None)
+        payload.pop("tool_history", None)
+        work.states.put(turn.session_id, "director", key, payload, expected_version=row.version)
 
 
 class TurnService:
@@ -109,6 +123,18 @@ class TurnService:
                     raise TurnConflict("command id was already used for different input")
                 return self._present(work, existing)
             current = work.sessions.lock(session_id)
+            from .harness.case_status import case_closed
+            from src_test.domain.game.turns import CaseClosed
+            if case_closed(work, session_id):
+                raise CaseClosed('case is closed')
+            from .combat_handoff import current_combat
+            battle = current_combat(work, session_id, lock=True)
+            if battle:
+                if battle.payload["status"] != "returned":
+                    raise RoomBusy("room is in combat")
+                publication = work.jobs.for_turn(session_id,battle.payload["post_turn"],"publication")
+                if not publication or publication.status != "succeeded":
+                    raise RoomBusy("waiting for the post-combat narration")
             if first_only and work.turns.has_history(session_id):
                 raise TurnConflict("room already has a turn")
             if current.state_version != command.expected_state_version:
@@ -270,5 +296,6 @@ class TurnService:
             updated = changed(record, status="cancelled", execution_id=None, pending_request_id=None)
             work.turns.save(updated, expected_revision=record.revision)
             work.turns.release_slot(session_id, turn_id)
+            _release_director_tools(work, record)
             JobService.cancel_in(work, record)
             work.commit()

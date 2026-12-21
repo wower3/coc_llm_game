@@ -9,7 +9,7 @@ from typing import Annotated, Literal, Protocol
 from pydantic import Field, model_validator
 
 from .checks import CheckUnitOfWork
-from .contracts import Contract, DefinitionID, Evidence, RecordID, Text, Version
+from .contracts import Contract, DefinitionID, Evidence, EvidenceReference, RecordID, Text, Version
 from src_test.domain.scenario.releases import Releases, SessionBindings
 
 
@@ -27,10 +27,12 @@ class OccurrenceInput(Contract):
     description: Text
     entity_ids: tuple[DefinitionID, ...] = ()
     definition_id: DefinitionID | None = None
-    evidence: Evidence
+    evidence: tuple[EvidenceReference, ...]
 
     @model_validator(mode="after")
     def unique_references(self):
+        if not self.evidence and self.category != "observation":
+            raise ValueError("only a turn observation may stand alone")
         if len(self.entity_ids) != len(set(self.entity_ids)):
             raise ValueError("duplicate entity reference")
         if len(self.evidence) != len({(r.kind, r.id) for r in self.evidence}):

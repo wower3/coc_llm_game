@@ -19,7 +19,7 @@ class PlayViewTests(unittest.TestCase):
     def test_same_locked_room_and_current_turn_are_read_only(self):
         before=deepcopy(self.db.data)
         value=self.game.play_view(self.player,'room-a','actor-a')
-        self.assertEqual(value['schema_version'],'play-view-1')
+        self.assertEqual(value['schema_version'],'play-view-2')
         self.assertEqual(value['session'].state_version,self.db.data['sessions']['room-a'].state_version)
         self.assertEqual(value['current'].busy,False)
         self.assertIsNone(value['current'].turn)

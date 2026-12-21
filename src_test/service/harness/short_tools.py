@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import Field, JsonValue, StrictBool, StringConstraints, WithJsonSchema, model_validator
+from pydantic import Field, JsonValue, StrictBool, StringConstraints, WithJsonSchema, field_validator, model_validator
 
 from src_test.domain.game.context import (
     ContextError, FieldPart, InvestigatorValueQuery, ModelRuntimeRecordQuery, RuntimeHistoryQuery, RuntimeKnowledgeQuery,
@@ -17,6 +17,7 @@ from src_test.domain.game.summary import SummaryReadQuery, SummarySave, SummaryS
 from .atomic_tools import ATOMIC_GROUPS, BASIC_ATOMIC, BasicEventTimeAdvance, EventTimeAdvance
 from .director_skills import WORKFLOW_SKILLS
 from .investigator_context import invoke_model_read
+from .reply_text import normalize_player_reply
 from .semantic_view import semantic_query_view
 from .skills.memory.scripts.source_refs import bind_sources, project_source_page
 
@@ -225,7 +226,7 @@ class SubmitBriefSettlement(Contract):
     reply: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
     evidence: Annotated[tuple[RecordID, ...], Field(max_length=32)] = ()
     operations: Annotated[tuple[DefinitionID, ...], Field(max_length=30,
-        description="仅填写 run_action 已准备的程序操作引用。普通检定由程序自动绑定。")] = ()
+        description="只填本版要执行的操作引用，按执行顺序列出。本回合已准备的操作可复用，参数有误时重新准备并替换引用，取消则省略。普通检定由程序自动绑定。")] = ()
     scenario_event: Annotated[DefinitionID | None, Field(
         description="确有已读的剧本事件发生时才填该事件 ID。")] = None
 
@@ -240,6 +241,7 @@ class SubmitNamedBriefSettlement(SubmitBriefSettlement):
 
 
 class FinishedSceneSettlement(Contract):
+    combat: bool = Field(default=False, strict=True, description="仅在本轮申请进入战斗时填 true。在 F 中写清已发生的动作和已判定的结果，待判定的动作写到出手为止。其余回合省略。")
     facts: Annotated[Text, Field(max_length=700, description="简述本回合实际发生的事。")]
     scene_after: Annotated[Text, Field(max_length=100,
         description="必填：这一轮结束时调查员实际所在场景的完整中文名。原地交互填当前场景；计划、回忆或远处观察不代表抵达。")]
@@ -255,6 +257,11 @@ class SubmitMarkdownFinishedSceneSettlement(SubmitFinishedSceneSettlement):
     reply: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000), Field(
         description="直接面向玩家的完整 Markdown 正文，以自然段落为主，可适度使用加粗、引用和列表。"
                     "不要把整篇正文包进代码围栏。")]
+
+    @field_validator("reply")
+    @classmethod
+    def normalize_paragraphs(cls, value: str) -> str:
+        return normalize_player_reply(value)
 
 
 class RoutedSceneSettlement(FinishedSceneSettlement):
@@ -529,9 +536,27 @@ def _remove_titles(value):
     return value
 
 
-def specs(entries):
-    return tuple({"name": name, "description": description, "parameters": _remove_titles(model.model_json_schema())}
-                 for name, (model, description) in entries.items())
+def bound_fields(name, model):
+    """Program-owned fields, shared by provider schema and validated tool input."""
+    if name == "propose_turn":
+        return {"evidence": []}
+    if name == "prepare_time_advance" and "source_event" in model.model_fields:
+        return {"source_event": "e1"}
+    if (name.startswith("prepare_") or name == "modify_value") and "evidence" in model.model_fields:
+        return {"evidence": ["e1"]}
+    return {}
+
+
+def specs(entries, *, auto_bind=False):
+    tools = []
+    for name, (model, description) in entries.items():
+        schema = _remove_titles(model.model_json_schema())
+        for field in bound_fields(name, model) if auto_bind else ():
+            schema["properties"].pop(field, None)
+            if field in schema.get("required", ()):
+                schema["required"].remove(field)
+        tools.append({"name": name, "description": description, "parameters": schema})
+    return tuple(tools)
 
 
 class TurnTools:
@@ -687,7 +712,7 @@ class TurnTools:
             import json
             if actions:
                 resources.append("run_action的arguments必须匹配所选操作；本房实际参数schema：\n" +
-                    json.dumps({tool["name"]: tool["parameters"] for tool in specs(actions)}, ensure_ascii=False))
+                    json.dumps({tool["name"]: tool["parameters"] for tool in specs(actions, auto_bind=getattr(self, "auto_bind", False))}, ensure_ascii=False))
             if scripts:
                 resources.append("run_script的arguments参数schema：\n" + json.dumps({
                     script: self.scripts.entries[script][0].arguments.model_json_schema() for script in scripts}, ensure_ascii=False))

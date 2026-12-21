@@ -1,5 +1,5 @@
-import { renderContinuation } from "./continuation-control.mjs";
-import { PageSession, canAct, turnLabel } from "./page-session.mjs?rev=d003-2";
+import { renderContinuation } from "./continuation-control.mjs?rev=case-1";
+import { PageSession, canAct, turnLabel } from "./page-session.mjs?rev=case-1";
 import { renderPublicRolls } from "./roll-view.mjs";
 
 const $ = id => document.getElementById(id);

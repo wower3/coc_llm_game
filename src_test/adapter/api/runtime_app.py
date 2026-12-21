@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, Query, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, Query, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -21,7 +21,7 @@ from src_test.domain.game.feed import FeedAcknowledgement, FeedConflict
 from src_test.domain.game.room_state import StateNotFound
 from src_test.domain.game.opening import InitializeOpeningRequest, OpeningConflict
 from src_test.domain.game.storage import VersionConflict
-from src_test.domain.game.turns import ConfirmationExpired, ConfirmationReply, RoomBusy, TurnConflict
+from src_test.domain.game.turns import CaseClosed, ConfirmationExpired, ConfirmationReply, RoomBusy, TurnConflict
 from src_test.domain.scenario.preparation import PreparationConflict, PreparationRequest
 from src_test.domain.scenario.releases import CreateSessionRequest, ScenarioConflict
 
@@ -45,7 +45,7 @@ class PreparationRevision(Contract):
 
 def create_runtime_app(auth_service=None, session_service=None, room_state_service=None, turn_service=None,
                        content_service=None,scenario_service=None,opening_service=None,feed_service=None,
-                       dossier_service=None, presentation_service=None, entry_service=None,authoring_service=None) -> FastAPI:
+                       dossier_service=None, presentation_service=None, entry_service=None,authoring_service=None,combat_service=None) -> FastAPI:
     app = FastAPI(title="CoC 房间与准备服务", description="正式命令、确认、受众消息补读与客户端接收确认；导演由显式持久任务执行器运行。")
     bearer = HTTPBearer(auto_error=False)
 
@@ -95,6 +95,36 @@ def create_runtime_app(auth_service=None, session_service=None, room_state_servi
 
     mount_authoring_routes(app,principal,authoring)
 
+    from demos.combat.src.contracts import Command as CombatCommand, DemoError
+    from src_test.service.combat_service import CombatService
+
+    def combat():
+        nonlocal combat_service
+        if combat_service is None:
+            combat_service = CombatService(turns().work_factory)
+        return combat_service
+
+    @app.exception_handler(DemoError)
+    def combat_error(request, error):
+        code = "service_unavailable" if error.status >= 500 else "access_conflict" if error.status == 409 else "invalid_request"
+        return JSONResponse({"error":code}, status_code=error.status)
+
+    path = "/sessions/{session_id}/characters/{character_id}/combat"
+
+    @app.get(path)
+    def battle_view(session_id: RecordID, character_id: RecordID, actor: Principal = Depends(principal)):
+        return combat().view(actor, session_id, character_id)
+
+    @app.post(path+"/{combat_id}/prepare")
+    def prepare_battle(session_id: RecordID, character_id: RecordID, combat_id: RecordID,
+                       actor: Principal = Depends(principal)):
+        return combat().prepare(actor, session_id, character_id, combat_id)
+
+    @app.post(path+"/{combat_id}/commands")
+    def battle_command(session_id: RecordID, character_id: RecordID, combat_id: RecordID, body: CombatCommand,
+                       actor: Principal = Depends(principal)):
+        return combat().submit(actor, session_id, character_id, combat_id, body)
+
     @app.get("/sessions/{session_id}/characters/{character_id}/presentation/{message_id}")
     def presentation(session_id: RecordID, character_id: RecordID, message_id: RecordID,
             actor: Principal = Depends(principal), service=Depends(presentations)):
@@ -122,6 +152,10 @@ def create_runtime_app(auth_service=None, session_service=None, room_state_servi
     @app.exception_handler(RoomBusy)
     def room_busy(request, error):
         return JSONResponse({"error": "room_busy"}, status_code=409)
+
+    @app.exception_handler(CaseClosed)
+    def case_closed(request, error):
+        return JSONResponse({"error": "case_closed"}, status_code=409)
 
     @app.exception_handler(ConfirmationExpired)
     def confirmation_expired(request, error):
@@ -278,9 +312,12 @@ def create_runtime_app(auth_service=None, session_service=None, room_state_servi
         return service.offer(actor,session_id,message_id)
 
     @app.post("/sessions/{session_id}/feed/{message_id}/ack")
-    def acknowledge_message(session_id: RecordID, message_id: RecordID, body: FeedAcknowledgement,
+    def acknowledge_message(session_id: RecordID, message_id: RecordID, body: FeedAcknowledgement, background: BackgroundTasks,
                             actor: Principal = Depends(principal), service=Depends(feeds)):
-        return service.acknowledge(actor, session_id, message_id, body)
+        result = service.acknowledge(actor, session_id, message_id, body)
+        if combat_service is not None:
+            background.add_task(combat_service.start_published, session_id)
+        return result
 
     @app.get("/sessions/{session_id}/events")
     def feed_events(session_id: RecordID,

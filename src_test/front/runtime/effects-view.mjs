@@ -1,4 +1,4 @@
-import { EffectQueue, resources, loadPreferences, savePreferences } from "./effects.mjs?rev=d005-2";
+import { EffectQueue, resources, loadPreferences, savePreferences } from "./effects.mjs?rev=case-1";
 const levels={critical:"大成功",extreme:"极难成功",hard:"困难成功",regular:"常规成功",failure:"失败",fumble:"大失败"};
 const kinds={dice:"骰子结果",percentile:"百分骰检定",sanity:"理智检定",magic_spend:"魔法消耗"};
 const noteKinds={observation:"观察",npc_statement:"人物说法",player_hypothesis:"待核实推测",rule_result:"规则记录",world_change:"变化记录",mixed:"综合记录"};

@@ -1,4 +1,5 @@
 """Real service contracts, source isolation and event ordering for scene mode."""
+from src_test.service.harness.versions import CURRENT_DIRECTOR_VERSION
 import unittest
 from pydantic import ValidationError
 from src_test.domain.game.constraints import ConstraintLedger
@@ -94,7 +95,7 @@ class SceneModeOpening(unittest.TestCase):
 
     def harness(self, condition_replies, *, scene="乙地", version=31):
         import json
-        if version == 35:
+        if version == CURRENT_DIRECTOR_VERSION:
             from src_test.adapter.runtime_services import assemble_harness
         else:
             from history.harness.assembly import assemble_harness

@@ -41,12 +41,46 @@ class SourceExcerpt(Definition):
     text: Text
 
 
+class NPCStats(Definition):
+    """Only values actually supplied by the scenario. No generated defaults."""
+    hp: Annotated[int, Field(strict=True, ge=0)] | None = None
+    max_hp: Annotated[int, Field(strict=True, ge=1)] | None = None
+    attributes: dict[Identifier, Annotated[int, Field(strict=True, ge=0)]] | None = None
+    skills: dict[Text, Annotated[int, Field(strict=True, ge=0)]] | None = None
+    age: Annotated[int, Field(strict=True, ge=0)] | None = None
+    gender: Text | None = None
+    mp: Annotated[int, Field(strict=True, ge=0)] | None = None
+    max_mp: Annotated[int, Field(strict=True, ge=0)] | None = None
+    sanity: Annotated[int, Field(strict=True, ge=0)] | None = None
+    luck: Annotated[int, Field(strict=True, ge=0)] | None = None
+
+    @model_serializer(mode="wrap")
+    def explicit_values(self, handler):
+        return {k: v for k, v in handler(self).items() if v is not None and v != {}}
+
+    @model_validator(mode="after")
+    def check_values(self):
+        if not self.model_dump():
+            raise ValueError("omit empty NPC stats")
+        for current, maximum in ((self.hp, self.max_hp), (self.mp, self.max_mp)):
+            if current is not None and maximum is not None and current > maximum:
+                raise ValueError("current value exceeds maximum")
+        return self
+
+
 class EntityDefinition(Definition):
     id: Identifier
     kind: Literal["character", "creature", "location", "item"]
     name: Text
     description: Text
     source_refs: References
+    npc_stats: NPCStats | None = Field(default=None, exclude_if=lambda v: v is None)
+
+    @model_validator(mode="after")
+    def check_npc(self):
+        if self.npc_stats is not None and self.kind not in ("character", "creature"):
+            raise ValueError("only NPCs have stats")
+        return self
 
 
 class PhaseDefinition(Definition):

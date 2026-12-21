@@ -2,13 +2,7 @@
 
 from src_test.domain.game.director_actions import ActionRejected
 from src_test.service.confirmed_rolls import TurnRolls
-
-
-FIELD_LABELS = {
-    "library_use": "图书馆使用", "spot_hidden": "侦查", "listen": "聆听", "psychology": "心理学",
-    "strength": "力量", "constitution": "体质", "size": "体型", "dexterity": "敏捷",
-    "appearance": "外貌", "intelligence": "智力", "power": "意志", "education": "教育", "luck": "幸运",
-}
+from src_test.domain.game.room_state import FIELD_LABELS
 
 
 def is_push(explanation):

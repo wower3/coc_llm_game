@@ -1,7 +1,7 @@
 /** Pure committed history polling; delivery still requires fresh offers and ACKs. */
 import { FeedClient, FeedError } from './client.mjs?rev=d003-2';
 import { canonical, recordId } from './sse.mjs';
-import { historyPage } from './history-view.mjs?rev=d006-2';
+import { historyPage } from './history-view.mjs?rev=case-1';
 
 export class HistoryFeedClient extends FeedClient {
   async batch(scope,limit){

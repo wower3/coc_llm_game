@@ -19,6 +19,7 @@ class MySQLTurns(Repository):
     def player_actions(self, session_id, user_id, *, limit, offset):
         rows = self._execute("SELECT turn_id,command_id,character_id,expected_state_version AS base_state_version,"
             "message AS text,created_at FROM coc_turns WHERE session_id=%s AND user_id=%s "
+            "AND turn_id NOT LIKE 'post-combat-%%' "
             "ORDER BY created_at DESC,turn_id DESC LIMIT %s OFFSET %s", (session_id, user_id, limit, offset), fetch=True)
         return tuple({**{key: value for key, value in row.items() if key != "created_at"},
                       "submitted_at": row["created_at"].isoformat(timespec="microseconds")} for row in rows)

@@ -1,7 +1,7 @@
 """Render the harness version table from the frozen manifests.
 
 The table is not authored by hand: every row comes from
-``src_test/service/harness/assembled/v<N>/manifest.json`` and the mapping
+``<current.package>/v<N>/manifest.json`` and the mapping
 columns come from ``src_test/service/harness/versions.py``.  ``--check`` is what
 ``tests/test_version_table.py`` runs, so the document cannot drift away from
 the code or from the snapshots.

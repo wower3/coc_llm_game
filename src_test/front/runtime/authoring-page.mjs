@@ -1,4 +1,4 @@
-import { AuthoringSession, statusLabel } from './authoring-session.mjs';
+import { AuthoringSession, statusLabel } from './authoring-session.mjs?rev=case-1';
 import { sections, fields, newItem, newRollPlan, dependentItems, validatePackage, exactExcerpt, packageSections, definitionFields, packageEntries, addPackageItem, removePackageItem } from './authoring-editor.mjs';
 
 const $ = id => document.getElementById(id);

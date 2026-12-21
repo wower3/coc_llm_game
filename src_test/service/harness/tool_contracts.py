@@ -123,8 +123,10 @@ def _one_check_schema():
 
 class AgentCheck(old.AgentCheck):
     luck: StrictBool = False
-    dice: DiceText | None = None
-    san: Annotated[tuple[DiceText, DiceText], Field(description="依次填写成功与失败的损失骰式，每项最多128字符。")] | None = None
+    dice: Annotated[DiceText, Field(description="独立掷骰，只返回点数。理智检定的损失由 san 自动计算。")] | None = None
+    san: Annotated[tuple[DiceText, DiceText], Field(description=(
+        "依次填写成功与失败的理智损失骰式，每项最多128字符。程序自动完成理智检定及对应损失计算，"
+        "需要时自动掷损失骰，审阅通过后统一扣除。直接采用回包结果，无需另掷 dice 或调用 modify_value。"))] | None = None
     bonus: Annotated[int, Field(strict=True, ge=0, le=2)] = 0
     penalty: Annotated[int, Field(strict=True, ge=0, le=2)] = 0
     model_config = {"json_schema_extra": _one_check_schema()}
@@ -293,7 +295,7 @@ def argument_feedback(error, spec, *, tool, prefix=()):
     if tool == "find_scenario":
         hints.append("按本次公开schema选择分页模式；PDF房间只查目录，正文用read_scenario，不传document。")
     if tool == "propose_turn" and any(i["path"] == ["scene_after"] and i["type"] == "extra_forbidden" for i in result["issues"]):
-        hints.append("移除最外层scene_after，保留settlement.scene_after；facts同样放在settlement内，reply和evidence在最外层。")
+        hints.append("移除最外层scene_after，保留settlement.scene_after；facts同样放在settlement内，reply和operations在最外层。")
     if "value_error" in types and tool == "check":
         hints.append("只选一种检定；push=true时需技能或属性及risk，required必须为false。")
     result["instruction"] = "本次参数未通过公开工具格式校验，操作未应用。" + ("".join(hints) or "按所列字段路径及当前工具schema修正；不要改写未涉及的事实。")

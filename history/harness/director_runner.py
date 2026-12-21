@@ -31,7 +31,8 @@ from src_test.service.job_service import JobService
 from src_test.service.confirmed_rolls import RollExplanation
 from . import prompt_source, versions
 from src_test.service.harness.atomic_tools import ATOMIC_PREPARATIONS, BASIC_ATOMIC, RESOURCE_ACTIONS
-from src_test.service.harness.confirmation_prefix import ConfirmationPrefix, ConfirmationPrefixes, confirmation_signature
+from src_test.service.harness.confirmation_prefix import ConfirmationPrefixes, confirmation_signature
+from .confirmation_prefix import ConfirmationPrefix
 from src_test.service.harness.context_manager import ContextManager
 from src_test.service.harness.model_messages import assistant_message, encoded, validated_reply
 from src_test.service.harness.input_sections import check_line, director_input, review_notice
@@ -714,7 +715,7 @@ class DirectorRunner:
         return record,{"role":"tool","tool_call_id":call.id,
                        "content":encoded(project_event_references(payload, frame.event_reference_aliases))}
 
-    def run(self,execution,*,retry_failed=False):
+    def run(self,execution,*,retry_failed=False,turn_scope=None):
         options = {"include_critical_events": True} if self.progress_skill is not None else {}
         if self.semantic_version >= 3:
             options["include_investigator_conditions"] = True

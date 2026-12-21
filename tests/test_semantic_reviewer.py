@@ -75,13 +75,14 @@ class SemanticReviewTests(unittest.TestCase):
         approve = {"content": json.dumps({"verdict": "approve", "summary": "证据与提案相符。", "evidence": ["quote"]})}
         model = ToolFreeModel([call("scenario_excerpt", {"excerpt_id": "quote"}), approve], database=self.db)
         reviewer = SemanticReviewer(self.db.work, model, semantic_view=True, semantic_version=8)
-        with patch("src_test.service.harness.semantic_reviewer.invoke_model_read") as read:
+        with patch("history.harness.semantic_reviewer.invoke_model_read") as read:
             result = reviewer.review(self.execution, self.context, self.proposal)
             read.assert_not_called()
         self.assertEqual(result.result.evidence[0].id, "quote")
         text = model.requests[0][1]["content"]
         self.assertEqual([line[3:] for line in text.splitlines() if line.startswith("## ")],
-            ["已确认状态与受众已知", "玩家本轮原话", "本轮可直接引用的材料", "导演拟结算步骤", "导演拟发正文（全文）"])
+            ["已确认状态与受众已知", "玩家本轮原话", "本轮可直接引用的材料", "导演拟结算步骤", "导演拟发正文（全文）", "本版申请战斗"])
+        self.assertIn("## 本版申请战斗\n否", text)
         self.assertIn(self.context.scenario.definition.excerpts[0].text, text)
         self.assertIn("候选中可披露的信息。", text)
         self.assertNotIn("test-only-private-keeper-material", text)

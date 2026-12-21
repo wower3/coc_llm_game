@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="./casebook.css?rev=d003-2">
   <link rel="stylesheet" href="./dossier.css?rev=d004-1">
   <link rel="stylesheet" href="./effects.css?rev=records-1">
-  <link rel="stylesheet" href="./conversation.css?rev=layout-2">
-  <script type="module" src="./runtime/effects-page.mjs?rev=records-1"></script>
+  <link rel="stylesheet" href="./conversation.css?rev=case-1">
+  <link rel="stylesheet" href="./combat.css?rev=1">
+  <script type="module" src="./runtime/effects-page.mjs?rev=combat-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#story-heading">跳到调查记录</a>
@@ -94,6 +95,7 @@
       <div id="story-scroll" class="story-scroll" tabindex="0" aria-label="叙述记录，可向上滚动查看历史">
         <p id="story-empty" class="story-empty">记录尚未写下。<br><span>准备好后，描述你的行动。</span></p>
         <div id="story-log" role="log" aria-label="调查对话" aria-live="polite" aria-relevant="additions"></div>
+        <section id="combat-log" aria-label="战斗记录" aria-live="polite" hidden></section>
         <details id="effect-records-panel" class="effect-records-panel" hidden><summary><span>检定与调查记录</span><small id="effect-records-count"></small></summary><div id="effect-records" class="effect-records" aria-label="已结算的检定与调查记录"></div></details>
       </div>
       <button id="history-more" class="history-more" type="button" hidden>继续读取其余记录</button>
@@ -102,7 +104,21 @@
         <div class="confirmation-copy"><span class="check-label">● 等待你的确认</span><h2 id="confirmation-title">守密人的询问</h2><p id="confirmation-prompt"></p><p id="confirmation-note" class="confirmation-note"></p></div>
         <div class="check-actions"><button id="cancel-check" class="button secondary" type="button">暂不进行</button><button id="confirm-check" class="button gold" type="button">确认进行 ↗</button></div>
       </section>
+      <form id="combat-form" class="composer" hidden>
+        <div id="combat-status" class="turn-status" role="status"></div>
+        <div id="combat-card" hidden></div>
+        <div id="combat-choices"></div>
+        <div class="input-wrap" id="combat-input">
+          <label class="sr-only" for="combat-text">战斗行动或问题</label>
+          <textarea id="combat-text" maxlength="2000" rows="2" placeholder="描述战斗行动，或向主持提问……"></textarea>
+          <div class="input-bottom">
+            <button type="button" class="button secondary" id="combat-ask">询问主持</button>
+            <button type="submit" class="button gold" id="combat-send">提交行动 ↑</button>
+          </div>
+        </div>
+      </form>
       <form id="action-form" class="composer">
+        <section id="case-completion" class="case-completion" role="status" aria-live="polite" hidden><h2 data-case-title></h2><p data-case-description></p></section>
         <p id="turn-status" class="turn-status" role="status"></p>
         <button id="continue-turn" class="button secondary" type="button" hidden>继续处理</button>
         <p id="last-action" class="last-action" hidden></p>

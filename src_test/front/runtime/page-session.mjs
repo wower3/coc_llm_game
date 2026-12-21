@@ -1,7 +1,8 @@
 /** Page coordination is about authority, delivery and UI state, never plot selection. */
 import { FeedClient, StorageJournal, MemoryJournal } from "./client.mjs?rev=d003-2";
 import { exactKeys, fingerprint, recordId } from "./sse.mjs";
-import { PageError, RuntimeApi, visibleMessage } from "./api.mjs?rev=d003-2";
+import { PageError, RuntimeApi, visibleMessage } from "./api.mjs?rev=case-1";
+import { isCaseClosed } from './case-status.mjs?rev=case-1';
 
 const blankMeta = () => ({ character: null, turn: null, command: null, reply: null });
 const validVersion = value => Number.isSafeInteger(value) && value >= 0;
@@ -48,9 +49,11 @@ export class StoryLog {
 
 const empty = () => ({ phase: "signed_out", loading: false, posting: false, identity: null, room: null,
   controls: [], members: [], character: null, initialized: false, occupied: false, turn: null,
-  connection: "idle", error: null, historyMore: false, uncertain: false, reply: null, lastAction: null, story: new StoryLog() });
+  connection: "idle", error: null, historyMore: false, uncertain: false, reply: null, lastAction: null, caseStatus: null, story: new StoryLog() });
 
 export function turnLabel(state, now = Date.now() / 1000) {
+  if (isCaseClosed(state) && !state.turn?.processing.needs_attention) return state.caseStatus.status === 'closing'
+    ? '调查已进入收尾，结局记录仍会继续送达。' : '本次调查已结案，可以回看记录与资料。';
   if (!state.initialized) return "房间尚未完成开局准备，请房主先确认开局。";
   if (!state.character) return "你还没有可操作的调查员，请联系房主分配。";
   if (state.uncertain) return "上次行动的接收结果尚未确认。请先重新读取，或重试原行动。";
@@ -66,7 +69,7 @@ export function turnLabel(state, now = Date.now() / 1000) {
 }
 
 export function canAct(state) {
-  return state.phase === "room" && state.connection === "live" && !state.loading && !state.posting
+  return !isCaseClosed(state) && state.phase === "room" && state.connection === "live" && !state.loading && !state.posting
     && !state.historyMore && state.initialized && !!state.character && !state.occupied && !state.uncertain
     && !state.turn?.pending && !state.turn?.processing.needs_attention
     && !(state.turn?.status === "completed" && state.turn.processing.publication !== "succeeded");
@@ -74,6 +77,7 @@ export function canAct(state) {
 
 export function canOfferContinuation(state) {
   return state.phase === "room" && !!state.turn?.continuation && !state.turn.pending
+    && (!isCaseClosed(state) || state.turn.continuation.kind === 'narration')
     && state.members.some(member => member.user_id === state.identity?.user_id && member.active && member.role === "owner");
 }
 
@@ -98,6 +102,9 @@ export class PageSession {
   stop() { this.generation++; this.roomAbort?.abort(); this.roomAbort = null; }
   fail(error) {
     if (["page_cancelled", "feed_cancelled"].includes(error?.code)) return;
+    if (error?.code === 'case_closed') {
+      this.state.error = 'case_closed'; this.state.posting = false; this.emit(); return;
+    }
     if ([401, 403].includes(error?.status) || error?.code === "feed_access_denied") {
       const signingIn = this.state.phase === "signed_out" && !this.state.identity;
       this.clear(); this.state.error = signingIn ? "page_login_failed" : "page_access_lost";
@@ -150,13 +157,13 @@ export class PageSession {
     this.meta = new PageMetadata(this.pageStorage, scope); this.saved = this.meta.load();
     if (this.pendingScope !== this.meta.key) this.pendingText = null;
     this.pendingScope = this.meta.key;
-    const [session, controls, members, opening] = await this.readRoom(room,user,signal); this.check(generation);
+    const [session, controls, members, opening, caseStatus = null] = await this.readRoom(room,user,signal); this.check(generation);
     const character = [preferred, this.saved.character, controls[0]?.character_id].find(id => controls.some(value => value.character_id === id)) ?? null;
     // Pending identity must not silently switch to a different actor.
     if ((this.saved.command || this.saved.reply) && this.saved.character !== character) throw new PageError("page_access_lost", 403);
     if (this.saved.character !== character) this.saved = this.meta.save({ ...blankMeta(), character });
     this.state = { ...empty(), phase: "room", identity: this.state.identity, room: session, controls, members,
-      character, initialized: opening.initialized, loading: true, connection: "connecting" };
+      character, initialized: opening.initialized, caseStatus, loading: true, connection: "connecting" };
     this.emit();
     await this.snapshot(generation);
     this.historyCursor = null;
@@ -169,7 +176,7 @@ export class PageSession {
     this.check(generation);
     const operation = this.operation;
     const room = this.state.room.session_id, character = this.state.character, signal = this.roomAbort.signal;
-    const [session, current] = await this.readCurrent(room, character, signal);
+    const [session, current, caseStatus = null] = await this.readCurrent(room, character, signal);
     this.check(generation);
     if (operation !== this.operation) return;
     let turn = current.turn;
@@ -177,6 +184,9 @@ export class PageSession {
       const recovered = await this.api.command(room, character, this.saved.command.id, signal); this.check(generation);
       if (operation !== this.operation) return;
       if (recovered) { this.adopt(recovered); if (!turn) turn = recovered; }
+      else if (isCaseClosed({caseStatus})) {
+        this.saved = this.meta.save({...this.saved, command:null}); this.pendingText = null;
+      }
     }
     if (!turn && this.saved.turn && character) {
       turn = await this.api.turn(room, character, this.saved.turn, signal); this.check(generation);
@@ -185,7 +195,7 @@ export class PageSession {
     if (turn) this.adopt(turn);
     if (this.saved.reply && turn && turn.pending?.request_id !== this.saved.reply.request_id)
       this.saved = this.meta.save({ ...this.saved, reply: null });
-    this.state.room = session; this.state.occupied = current.busy; this.state.turn = turn;
+    this.state.room = session; this.state.occupied = current.busy; this.state.turn = turn; this.state.caseStatus = caseStatus;
     this.state.uncertain = this.saved.command !== null; this.state.reply = this.saved.reply;
     this.emit();
   }
@@ -249,6 +259,7 @@ export class PageSession {
     await this.enter(this.state.room.session_id, character);
   }
   async send(text) {
+    if (isCaseClosed(this.state)) throw new PageError('case_closed', 409);
     const retry = this.state.uncertain && this.state.connection === "live" && !this.state.posting;
     if (!canAct(this.state) && !retry) throw new PageError("page_action_unavailable");
     const message = text.trim();
@@ -275,6 +286,7 @@ export class PageSession {
           const found = await this.api.command(room, character, command.id, signal); this.check(generation);
           if (found) { this.adopt(found); await this.snapshot(generation); return; }
           this.saved = this.meta.save({ ...this.saved, command: null }); this.state.uncertain = false;
+          if (error.code === 'case_closed') await this.snapshot(generation);
         }
         throw error;
       }

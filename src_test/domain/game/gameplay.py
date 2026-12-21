@@ -12,6 +12,10 @@ from .continuation import ContinuationOffer
 ProcessingStatus = Literal["not_queued", "queued", "running", "waiting", "succeeded", "failed", "cancelled"]
 
 
+class CaseStatusView(Contract):
+    status: Literal['open', 'closing', 'closed']
+
+
 class TurnProcessing(Contract):
     director: ProcessingStatus
     narration: ProcessingStatus

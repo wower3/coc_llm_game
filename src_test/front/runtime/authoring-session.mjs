@@ -1,6 +1,6 @@
 /** Explicit save/review/publish lifecycle; no semantic approval or plot decisions. */
-import { AuthoringApi, copy } from './authoring-api.mjs';
-import { PageError } from './api.mjs';
+import { AuthoringApi, copy } from './authoring-api.mjs?rev=case-1';
+import { PageError } from './api.mjs?rev=case-1';
 
 const empty = () => ({identity:null,busy:false,error:null,notice:null,drafts:[],preparations:[],releases:[],detail:null,
   editor:null,editorVersion:0,dirty:false,review:null,conflict:false,remote:null,revisions:[],confirmations:[],historical:null,

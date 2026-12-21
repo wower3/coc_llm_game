@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "SceneConditionEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_condition": {
+          "minLength": 1,
+          "title": "Entry Condition",
+          "type": "string"
+        },
+        "exit_condition": {
+          "minLength": 1,
+          "title": "Exit Condition",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "scene_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "source_refs": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,95}$",
+            "type": "string"
+          },
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "entry_condition",
+        "exit_condition",
+        "reason"
+      ],
+      "title": "SceneConditionEvaluation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evaluations": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/SceneConditionEvaluation"
+        },
+        {
+          "$ref": "#/$defs/SceneConditionEvaluation"
+        }
+      ],
+      "title": "Evaluations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "evaluations"
+  ],
+  "title": "SceneConditionResult",
+  "type": "object"
+}

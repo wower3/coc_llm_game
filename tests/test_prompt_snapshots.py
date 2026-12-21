@@ -36,7 +36,7 @@ class RetainedSnapshotTests(unittest.TestCase):
 
     def test_discarded_snapshots_are_refused_even_if_old_files_remain(self):
         # Physical cleanup can be blocked; availability must not depend on that cleanup.
-        for version in (0, 9, 31, 33):
+        for version in (0, 9, 31, 33, versions.PREVIOUS_DIRECTOR_VERSION - 1):
             with self.subTest(version=version), self.assertRaises(archived.SnapshotUnavailable):
                 archived.snapshot(version)
 

@@ -235,12 +235,44 @@ class OpeningService:
         return tuple(row for row in work.states.list(session_id, "director", after_entity_id=PLAN_PREFIX, limit=21)
                      if row.entity_id.startswith(PLAN_PREFIX))
 
+    @staticmethod
+    def _include_npc_stats(spec, package):
+        """Include source stats before hashing the plan. Explicit room values take priority."""
+        stats = {e.id: e.npc_stats for e in package.entities if e.npc_stats}
+        if not stats:
+            return spec
+        npcs = []
+        for npc in spec.npcs:
+            source = stats.get(npc.value.definition_id)
+            if not source:
+                npcs.append(npc)
+                continue
+            fields = source.model_dump(exclude_none=True)
+            variables = npc.value.variables
+            recorded = set(variables)
+            if isinstance(variables.get("vitals"), dict):
+                recorded.update(variables["vitals"])
+            for key, alias in (("hp", "hit_points"), ("mp", "magic_points"), ("sanity", "san")):
+                if alias in recorded:
+                    recorded.add(key)
+            for key in list(fields):
+                if key in ("attributes", "skills"):
+                    fields[key] = {k:v for k,v in fields[key].items() if k not in recorded}
+                    fields[key].update(variables.get(key, {}))
+                elif key in recorded:
+                    fields.pop(key)
+            fields = {**variables, **fields}
+            card = npc.value.model_copy(update={"variables": fields})
+            npcs.append(npc.model_copy(update={"value": card}))
+        return spec.model_copy(update={"npcs": tuple(npcs)})
+
     def prepare(self, actor, session_id, spec: OpeningSpec):
         """Trusted maintenance ONLY. Operator reviews snapshot provenance beforehand."""
         spec = OpeningSpec.model_validate(spec.model_dump(mode="json"))
         with self.work_factory() as work:
             session, release = self._authority(work, actor, session_id)
             self._pristine(work, session)
+            spec = self._include_npc_stats(spec, release.bundle.definition)
             plan_id = self._plan_id(session_id, actor.user_id, release.release_id, spec)
             plan = OpeningPlan(plan_id=plan_id, session_id=session_id, owner_user_id=actor.user_id,
                 release_id=release.release_id, created_at=work.jobs.now(), spec=spec)

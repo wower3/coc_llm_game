@@ -73,6 +73,9 @@
 .narrative { padding-top: 16px; }
 .scene-heading { margin-bottom: 12px; }
 .scene-resource:empty, .effect-records:empty { display: none; }
+.case-completion { padding: 12px 16px; margin-bottom: 10px; border-left: 2px solid var(--gold); color: var(--ink); }
+.case-completion h2 { margin: 0 0 4px; color: var(--gold); font-size: 16px; font-weight: 500; }
+.case-completion p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .game-settings { position: relative; flex: none; }
 .game-settings > summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; white-space: nowrap; }
 .game-settings > summary::-webkit-details-marker { display: none; }

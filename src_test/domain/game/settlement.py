@@ -83,8 +83,25 @@ class UpdateNPC(Contract):
     evidence: Evidence
 
 
+Number = Annotated[int, Field(strict=True)] | Annotated[float, Field(strict=True, allow_inf_nan=False)]
+
+
+class ModifyValue(Contract):
+    """An existing gameplay number, resolved and calculated by the server."""
+    kind: Literal["modify_value"] = "modify_value"
+    target_kind: Literal["character", "npc", "inventory", "world"]
+    target_id: RecordID
+    field: RecordID
+    operation: Literal["add", "set"]
+    amount: Number
+    before: Number
+    after: Number
+    reason: Annotated[Text, Field(max_length=300)]
+    evidence: Evidence
+
+
 Step = Annotated[RecordOccurrence | ReviseProgress | GrantKnowledge | MoveCharacter
-                 | TransferItem | UpdateWorld | UpdateNPC | AdvanceTime | TransferCash
+                 | TransferItem | UpdateWorld | UpdateNPC | ModifyValue | AdvanceTime | TransferCash
                  | TransferQuantity | SetCondition, Field(discriminator="kind")]
 
 
@@ -134,6 +151,7 @@ class SettlementProposal(Contract):
     fact_summary: Annotated[Text, Field(max_length=700)] | None = None
     # Director's own declaration that this turn ends the case. Zero is dropped from
     # serialisation so receipts written before the flag existed keep the same hash.
+    combat: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
     ending_flag: int = Field(default=0, ge=0, le=1, exclude_if=lambda value: not value)
     scene_path: tuple[DefinitionID, ...] = Field(default=(), max_length=64, exclude_if=lambda value: not value)
     shared_evidence: Annotated[tuple[EvidenceReference, ...], Field(max_length=32)] = ()
@@ -154,6 +172,8 @@ class SettlementProposal(Contract):
 
     @model_validator(mode="after")
     def unique_ids(self):
+        if self.combat and self.ending_flag:
+            raise ValueError("不能同时申请战斗和结案")
         event_ids, knowledge_ids = [], []
         for step in self.steps:
             if isinstance(step, RecordOccurrence):

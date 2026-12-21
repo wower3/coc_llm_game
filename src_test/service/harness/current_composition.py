@@ -16,6 +16,7 @@ from .skill_packages import load_skill_packages, dsh_skill_packages
 from .tool_contracts import CHECK, SCENE_FIND, declarations, skill_text
 from .context_manager import encode
 from .summary_memory import SummaryMemory
+from .versions import load_release
 
 HARNESS = Path('src_test/service/harness')
 
@@ -44,7 +45,12 @@ def compose(root, *, director_tag=None, review_tag=None):
               for key, value in skills.items()
               if key not in ('critical_progress_check', 'critical-progress-check')}
     prompt = '\n\n'.join(text(name).strip() for name in recipe['director'])
-    tag = director_tag or recipe['director_identity_tag']
+    # Offline comparisons follow the registry. A build supplies its candidate tags.
+    if director_tag is None or review_tag is None:
+        active = load_release(root)["current"]
+        director_tag = director_tag or f"scene-director-{active['version']}"
+        review_tag = review_tag or f"scene-review-{active['review_version']}"
+    tag = director_tag
     entries = declarations(SEPARATE_PROMPT_BASE, history_references=True)
     entries['check'] = CHECK
     entries.pop('find_scenario')
@@ -63,7 +69,7 @@ def compose(root, *, director_tag=None, review_tag=None):
             routed = {name: public.pop(name) for name in ('find_scenario', *ROUTED_SCENE_TOOLS)}
             public.update(declarations(INVESTIGATOR_VALUE_TOOL))
             public.update(routed)
-        tools = specs(public)
+        tools = specs(public, auto_bind=True)
         variants[''.join(str(int(flag)) for flag in flags)] = {
             'prompt': prompt, 'skills': skills, 'tools': list(tools),
             'profile': {'prompt_hash': digest([prompt, skills, tag]),
@@ -83,8 +89,8 @@ def compose(root, *, director_tag=None, review_tag=None):
         'director_schema': SceneDirectorDraft.model_json_schema(),
         'review_prompt': review_prompt, 'fact_summary': fact_summary, 'review_tools': [],
         'review_schema': review_schema,
-        'review_tag': review_tag or recipe['review_identity_tag'],
-        'review_profile': {'prompt_hash': digest([review_prompt, fact_summary, review_tag or recipe['review_identity_tag']]),
+        'review_tag': review_tag,
+        'review_profile': {'prompt_hash': digest([review_prompt, fact_summary, review_tag]),
                            'tools_hash': digest(()), 'schema_hash': digest(review_schema)},
         'condition': text(recipe['condition']),
         'condition_legacy': text(recipe['condition_legacy']),

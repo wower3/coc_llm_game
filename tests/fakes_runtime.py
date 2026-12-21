@@ -251,7 +251,7 @@ class MemoryWork:
     def _player_actions(self, room, user, *, limit, offset):
         from datetime import datetime, timedelta
         rows = [(index, row) for index, row in enumerate(self.data["turns"].values())
-                if row.session_id == room and row.user_id == user]
+                if row.session_id == room and row.user_id == user and not row.turn_id.startswith("post-combat-")]
         return tuple({"turn_id": row.turn_id, "command_id": row.command.command_id,
             "character_id": row.character_id, "base_state_version": row.command.expected_state_version,
             "text": row.command.message,

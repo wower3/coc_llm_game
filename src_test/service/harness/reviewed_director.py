@@ -9,6 +9,7 @@ from src_test.domain.scenario.preparation import digest
 from src_test.service.job_service import JobService
 from src_test.service.settlement_service import SettlementService
 from .director_runner import changed,work_id
+from .turn_scope import TurnScope
 from .director_settlement import DirectorSettlement
 from .semantic_reviewer import change,review_work_id,candidate_number
 from .scene_condition_agent import SceneConditionUnavailable
@@ -80,12 +81,15 @@ class ReviewedDirector:
             receipt=submit.submit(execution)
             return ReviewedTurnResult(status="completed",turn_id=receipt.turn_id,receipt_id=receipt.receipt_id,
                 review_id=receipt.review.review_id,state_version=receipt.state_version)
+        turn_scope = TurnScope()
         while True:
-            candidate=self.director.run(execution,retry_failed=retry_failed)
+            candidate=self.director.run(execution,retry_failed=retry_failed,turn_scope=turn_scope)
             if candidate.status=="waiting_input":return ReviewedTurnResult(status="waiting_input",turn_id=candidate.turn_id)
             if candidate.status!="draft_ready":return ReviewedTurnResult(status="director_stopped",turn_id=candidate.turn_id,error_code=candidate.error_code)
             if candidate.staged_proposal is None:return ReviewedTurnResult(status="no_settlement_proposal",turn_id=candidate.turn_id)
             try:
+                if hasattr(bound, "branch"):
+                    bound.branch = turn_scope.branch
                 receipt=submit.submit(execution)
                 return ReviewedTurnResult(status="completed",turn_id=receipt.turn_id,receipt_id=receipt.receipt_id,
                     review_id=receipt.review.review_id,state_version=receipt.state_version)

@@ -1,8 +1,8 @@
 /** Extend the stable D-003 session without changing its old preview behavior. */
-import { PageSession } from "./page-session.mjs?rev=d006-3";
-import { PageError } from "./api.mjs?rev=d003-2";
+import { PageSession } from "./page-session.mjs?rev=case-1";
+import { PageError } from "./api.mjs?rev=case-1";
 import { canonical } from "./sse.mjs";
-import { readDossier } from "./dossier-client.mjs?rev=scene-1";
+import { readDossier } from "./dossier-client.mjs?rev=case-1";
 
 function merge(items, incoming, id) {
   const values = new Map(items.map(item => [item[id], item]));

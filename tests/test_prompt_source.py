@@ -66,13 +66,13 @@ class IntegrityTests(SourceSwitchMixin):
 class CurrentSourceTests(unittest.TestCase):
     def test_only_current_version_is_available(self):
         self.assertEqual(prompt_source.available(), (CURRENT,))
-        for version in (0, 9, 31, 34, 99):
+        for version in (0, 9, 31, 34, versions.PREVIOUS_DIRECTOR_VERSION, 99):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 prompt_source.snapshot(version)
 
     def test_review_is_current_only(self):
-        self.assertEqual(prompt_source.review(22), prompt_source.snapshot().review)
-        for version in (6, 20, 21, 99):
+        self.assertEqual(prompt_source.review(versions.CURRENT_REVIEW_VERSION), prompt_source.snapshot().review)
+        for version in (6, 20, 21, versions.CURRENT_REVIEW_VERSION - 1, 99):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 prompt_source.review(version)
 

@@ -7,6 +7,7 @@ from src_test.domain.game.turns import ConfirmationReply
 from .confirmed_rolls import TurnRolls
 from .session_service import SessionService
 from .turn_service import TurnService
+from .harness.case_status import case_status_in
 
 
 class GameService:
@@ -41,7 +42,8 @@ class GameService:
         """Reload recovery: room occupancy is public, another actor's turn is not."""
         with self.read_factory() as work:
             SessionService.require_actor(work, actor, session_id, character_id)
-            turn = work.turns.active(session_id)
+            from .combat_return import awaiting_publication
+            turn = work.turns.active(session_id) or awaiting_publication(work,session_id)
             owned = turn is not None and turn.user_id == actor.user_id and turn.character_id == character_id
             return ActiveTurnView(busy=turn is not None, turn=self._view(work, turn) if owned else None)
 
@@ -68,9 +70,10 @@ class GameService:
         with self.read_factory() as work:
             SessionService.require_actor(work, actor, session_id, character_id)
             session = work.sessions.get(session_id)
-            turn = work.turns.active(session_id)
+            from .combat_return import awaiting_publication
+            turn = work.turns.active(session_id) or awaiting_publication(work,session_id)
             owned = turn is not None and turn.user_id == actor.user_id and turn.character_id == character_id
-            return {"schema_version": "play-view-1", "session": session,
+            return {"schema_version": "play-view-2", "session": session, "case_status": case_status_in(work,session_id),
                 "current": ActiveTurnView(busy=turn is not None, turn=self._view(work, turn) if owned else None)}
 
     def by_command(self, actor, session_id, character_id, command_id):

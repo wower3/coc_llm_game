@@ -1,0 +1,71 @@
+{
+  "auxiliary": {
+    "context.base.md": "f52621ec1652b7b3c0dab18fb2bc34c01004c7fe079ee8a895d2ff3618ecd2dc",
+    "narration.context.md": "85214fcdeb059f0c02941cbf690c77bf85b464df9d8219b8a6d3358946a2ee91",
+    "narration.review.md": "2afb3da58b321f713ba0561fc5384d0c1c4fd52e17711a75e5e4e0169532083c",
+    "summary.memory.md": "315cf99027abb4593e7c26943ae9c854070389feca47918408aacee5c309a812"
+  },
+  "director": {
+    "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
+    "context_chars": 2471,
+    "context_file": "director.context.md",
+    "context_sha256": "5d9ffe060071936ad08a3263bf89cc2456bd6ca639fbea3f6b62b8147109b6a5",
+    "prompt_chars": 5159,
+    "prompt_file": "director.prompt.md",
+    "prompt_hash": "0e0cefec7fa58731efbee17fa3ca6f3e58fa5e872670d40e87678696ee7662c9",
+    "prompt_hash_tag": "scene-director-47",
+    "prompt_sha256": "02e6d0da8496a1ce025836df8df345dedf9ecc963b44458993e250a13579ae48",
+    "schema_file": "director.schema.json",
+    "schema_hash": "f15f2dcdf4a0c6324348b76d8a11b2d3fc740a1c2f4ffa3e176ba730bda4da72",
+    "schema_sha256": "7cddb8d61ec38d74a223c7c95ec89aa4fb743fa69f8775d9c544cf761dc0714b",
+    "skills_count": 7,
+    "skills_file": "director.skills.json",
+    "skills_sha256": "683d7be58a639fba5e3c101f2f0a2d27f61da6119a426faf02755241218a2b98",
+    "tools_count": 12,
+    "tools_file": "director.tools.json",
+    "tools_hash": "addf9196f905ec69a638f93273a9d1e7a77143f4c6b9633e047d224e300c42f1",
+    "tools_sha256": "bc6b4c72dd6a954545e877dfaebc945e8d58c2bd7ab44a0618c70673a4fbc25e"
+  },
+  "narration": {
+    "context_chars": 834,
+    "context_sha256": "85214fcdeb059f0c02941cbf690c77bf85b464df9d8219b8a6d3358946a2ee91",
+    "review_chars": 1247,
+    "review_sha256": "2afb3da58b321f713ba0561fc5384d0c1c4fd52e17711a75e5e4e0169532083c"
+  },
+  "note": "prompt_hash / tools_hash / schema_hash / configuration_hash 是当时的身份记录。prompt_hash_tag 非空时（v31+），prompt_hash 与 tools_hash 可由本目录文件重算：digest([prompt, skills, tag]) 与 digest([tools, skills])；更早的版本哈希链式吸收上一版，无法重算，只作记录。文件负责喂模型，*_sha256 负责证明文件没被改过。",
+  "review": {
+    "configuration_hash": "cfcf7dcb318b8d7e2472744cf08717e5c7bb59d997c5ca3bc2105498683e4c31",
+    "fact_summary_chars": 111,
+    "fact_summary_file": "review.fact_summary.md",
+    "fact_summary_sha256": "1fc3a752e61903cf084852cd0ed2a2f11cfb2a0891b10ccc8d9829ac2c5e39fd",
+    "prompt_chars": 2247,
+    "prompt_file": "review.prompt.md",
+    "prompt_hash": "70faef5d47ee603140b31a4bf4c273635bdce9750f66fd1662c95de58edbb6f7",
+    "prompt_hash_tag": "scene-review-26",
+    "prompt_sha256": "8aafb088d9726c544d3b9eae590a2731e2a0acc622ae4d7825acfa327817be7d",
+    "schema_file": "review.schema.json",
+    "schema_hash": "e6a8e27a3e8520383b6aaf399b69ac10cb21bde482bd4e86d0648338c7299177",
+    "schema_sha256": "1aa57cad7ef1edd36dfaf37a1355290ed74818e3b6ede7214233c58a12b45933",
+    "tools_count": 0,
+    "tools_file": "review.tools.json",
+    "tools_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tools_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "review_version": 26,
+  "scene_condition": {
+    "legacy_file": "condition.legacy.md",
+    "legacy_profile": "ded47e84699641586693e22e4e317c91e51f992debc0c815bd9a13714ea4ea6c",
+    "legacy_prompt_sha256": "f720ec8a231ded6d93024ae618e7f71451a45d7c09776a7d632fa2f579272211",
+    "path_file": "condition.path.md",
+    "path_profile": "8fe68857f5e12266abb6ff9fd15c71e6453cdb9e364ef32d3876315b2a8c2eb4",
+    "path_prompt_sha256": "85a578673f17b4d767740818342c52cbb926296ab0b2890538907186d6f428a8",
+    "profile": "97cdaecb95939f20f80a7388802f4da0b77e5e0f02aa0a33db142a6f765782a0",
+    "prompt_chars": 818,
+    "prompt_file": "condition.prompt.md",
+    "prompt_sha256": "fa26b7988c2dc0dafd3c8b75aac195882df72794313433a127f9813b5a91911f",
+    "schema_file": "condition.schema.json",
+    "schema_sha256": "cd1fb58741fa82acc394f1947768d1c2dba384d4ae2a4368990926684fc2a0d7"
+  },
+  "schema": "harness-prompt-snapshot-1",
+  "version": 47
+}

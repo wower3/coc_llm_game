@@ -1,4 +1,4 @@
-"""The current runtime matches its archived reference without importing history."""
+"""The current runtime matches its maintained sources without importing history."""
 from itertools import product
 import json
 from pathlib import Path
@@ -11,13 +11,14 @@ from unittest.mock import patch
 
 from src_test.adapter.runtime_services import assemble_harness
 from src_test.config.settings import DatabaseSettings, Settings
+from src_test.domain.scenario.preparation import digest as profile_digest
 from src_test.infrastructure.llm.director_model import CompatibleDirectorModel
-from src_test.service.harness import prompt_source
+from src_test.service.harness import prompt_source, versions
 from tests.fakes_runtime import MemoryDatabase
 from tests.test_prompt_recovery import production_model, source
 
 
-def compose(version=35, flags=(True, True, True, False), tokens=16384, *, assembly=assemble_harness):
+def compose(version=versions.CURRENT_DIRECTOR_VERSION, flags=(True, True, True, False), tokens=16384, *, assembly=assemble_harness):
     model = production_model(tokens)
     settings = Settings(director=model.settings, summary=model.settings, review=model.settings,
                         database=DatabaseSettings('', 3306, '', '', ''), max_model_calls=48, max_revisions=4)
@@ -34,20 +35,34 @@ class SceneSnapshotAssemblyTests(unittest.TestCase):
         self.addCleanup(guard.stop)
         self.addCleanup(prompt_source.clear_cache)
 
-    def test_all_current_mounts_match_archived_reference(self):
-        from history.harness.assembly import assemble_harness as archived_assembly
+    def test_all_current_mounts_match_current_sources(self):
+        from src_test.service.harness.current_composition import compose as from_source
+        reference = from_source(versions.REPO_ROOT)
+        base, limits = reference['context'].rsplit('\n', 1)
+        expected_limits = {k: v * 2 for k, v in json.loads(limits).items()}
         for flags in product((False, True), repeat=4):
-            with self.subTest(flags=flags):
-                with source('code'):
-                    reference = compose(flags=flags, assembly=archived_assembly)
-                with source('snapshot'):
-                    current = compose(flags=flags)
-                for name in ('prompt', 'context_prompt', 'tools', 'skill_packages', 'progress_skill', 'profile'):
-                    self.assertEqual(getattr(reference.director, name), getattr(current.director, name), name)
-                for name in ('prompt', 'tools', 'profile', 'schema', 'fact_summary_prompt'):
-                    self.assertEqual(getattr(reference.reviewer, name), getattr(current.reviewer, name), name)
-                self.assertEqual(reference.condition_agent.profile, current.condition_agent.profile)
-                self.assertEqual(reference.condition_agent.prompt, current.condition_agent.prompt)
+            with self.subTest(flags=flags), source('snapshot'):
+                current = compose(flags=flags)
+                mounted = reference['director'][''.join(str(int(flag)) for flag in flags)]
+                self.assertEqual(current.director.prompt, mounted['prompt'])
+                self.assertEqual(current.director.skill_packages, mounted['skills'])
+                self.assertEqual(list(current.director.tools), mounted['tools'])
+                self.assertIsNone(current.director.progress_skill)
+                context, actual_limits = current.director.context_prompt.rsplit('\n', 1)
+                self.assertEqual(context, base)
+                self.assertEqual(json.loads(actual_limits), expected_limits)
+                self.assertEqual(current.reviewer.prompt, reference['review_prompt'])
+                self.assertEqual(list(current.reviewer.tools), reference['review_tools'])
+                self.assertEqual(current.reviewer.schema, reference['review_schema'])
+                self.assertEqual(current.reviewer.fact_summary_prompt, reference['fact_summary'])
+                for role, expected in ((current.director, mounted['profile']),
+                                       (current.reviewer, reference['review_profile'])):
+                    for name, digest in expected.items():
+                        self.assertEqual(getattr(role.profile, name), digest)
+                self.assertEqual(current.condition_agent.prompt, reference['condition'])
+                self.assertEqual(current.condition_agent.profile,
+                                 current.condition_agent._profile_for_approval(
+                                     profile_digest(current.reviewer.profile.model_dump(mode="json"))))
 
     def test_production_imports_never_load_history(self):
         result = subprocess.run([sys.executable, '-X', 'utf8', '-c',
@@ -57,7 +72,7 @@ class SceneSnapshotAssemblyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_old_versions_and_code_source_are_rejected(self):
-        for version in (9, 30, 31, 34, 36):
+        for version in (9, 30, 31, 34, versions.PREVIOUS_DIRECTOR_VERSION, versions.CURRENT_DIRECTOR_VERSION + 1):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 compose(version)
         with source('code'), self.assertRaises(ValueError):
@@ -67,7 +82,8 @@ class SceneSnapshotAssemblyTests(unittest.TestCase):
         original = prompt_source.ROOT
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            shutil.copytree(original / 'v35', root / 'v35')
+            versions_dir = f"v{versions.CURRENT_DIRECTOR_VERSION}"
+            shutil.copytree(original / versions_dir, root / versions_dir)
             shutil.copytree(original / 'variants', root / 'variants')
             with patch.object(prompt_source, 'ROOT', root), source('auto'):
                 index = json.loads((root / 'variants/index.json').read_text(encoding='utf-8'))

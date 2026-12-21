@@ -113,7 +113,7 @@ class DeclaredEnding(unittest.TestCase):
         runtime = assemble_harness(self.db.work, settings(), director_model=director, review_model=reviewer,
             condition_model=ScriptedDirectorModel([], database=self.db),
             narration_model=ScriptedDirectorModel([], database=self.db),
-            output_model=ScriptedDirectorModel([], database=self.db), director_semantic_version=35)
+            output_model=ScriptedDirectorModel([], database=self.db))
         return runtime, director, reviewer
 
     def closing_call(self):
@@ -132,3 +132,27 @@ class DeclaredEnding(unittest.TestCase):
             self.assertTrue(case_closed(work, self.f.room))
         review_request = json.dumps(reviewer.requests[-1], ensure_ascii=False)
         self.assertIn(ENDING_TEXT, review_request)
+
+    def test_closing_turn_still_publishes_its_approved_reply_and_acknowledges(self):
+        from src_test.domain.game.feed import FeedAcknowledgement
+        from src_test.service.feed_service import FeedService
+        from src_test.service.game_service import GameService
+        from src_test.service.job_service import JobExecution, JobService, job_id
+        runtime, _, _ = self.harness([self.closing_call()])
+        closing = execution(self.f, '交代调查结果。', self.version())
+        self.assertEqual(runtime.reviewed_director.run(closing).status,'completed')
+        game = GameService(self.db.work)
+        self.assertEqual(game.play_view(self.f.player,self.f.room,self.f.character)['case_status'].status,'closing')
+        jobs = JobService(self.db.work)
+        claim = jobs.claim(self.f.room,job_id(self.f.room,closing.claim.turn_id,'narration'),worker_id='closing-narrator')
+        narration = runtime.narrator.run(JobExecution(jobs,claim))
+        self.assertEqual(narration.status,'completed')
+        feeds = FeedService(self.db.work)
+        page = feeds.page(self.f.player,self.f.room)
+        self.assertEqual(len(page.items),1)
+        message = page.items[0]
+        self.assertEqual(message.payload.text,'你把结论说完，屋里安静下来。')
+        feeds.acknowledge(self.f.player,self.f.room,message.message_id,
+                          FeedAcknowledgement(receipt_token=message.receipt_token))
+        self.assertEqual(game.play_view(self.f.player,self.f.room,self.f.character)['case_status'].status,'closed')
+        self.assertEqual(feeds.history(self.f.player,self.f.room).items[0].payload.text,message.payload.text)

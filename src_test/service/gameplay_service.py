@@ -83,6 +83,16 @@ class StatePreview:
     def world(self):return self._read('world','current')
     def npc(self,key):return self._read('npc',key)
     def item(self,key):return self._read('inventory',key)
+    def encounter(self):
+        from src_test.domain.game.encounter_rules import EncounterState
+        row = self.rows.get(("gameplay", "encounter"))
+        if row is None:
+            return None
+        return StoredState[EncounterState](version=row[0], value=EncounterState.model_validate(row[1]))
+
+    def put_encounter(self,value,*,expected_version=None):
+        self._put("gameplay","encounter",value,expected_version)
+
     def gameplay(self):return self._read('gameplay','current')
     def _put(self,namespace,key,value,expected_version=None):
         row=self.rows.get((namespace,key))

@@ -47,6 +47,7 @@ function fixture(options = {}) {
     if (/\/commands\/[^/]+$/.test(path)) return json(f.turn?.command_id === decodeURIComponent(path.split("/").at(-1)) ? f.turn : null);
     if (/\/turns\/[^/]+$/.test(path)) return json(f.turn);
     if (path.endsWith("/commands") && method === "POST") {
+      if (f.closeOnSubmit) { f.commandPosts++; f.caseState = 'closing'; return json({error:'case_closed'},409); }
       f.commandPosts++; f.turn = makeTurn(body, character);
       if (f.lostSubmit) { f.lostSubmit = false; throw Error("controlled lost response"); }
       return json(f.turn, 202);
@@ -77,6 +78,63 @@ function fixture(options = {}) {
 const pausedTurn = () => ({ ...makeTurn({ command_id: "original-action", expected_state_version: 2 }),
   status: "ready", revision: 4, continuation: { kind: "director", job_revision: 9 },
   processing: { director: "failed", narration: "not_queued", publication: "not_queued", needs_attention: true } });
+
+function caseFixture() {
+  const f = fixture();
+  const read = f.app.readCurrent.bind(f.app);
+  f.app.readCurrent = async (...args) => [...await read(...args), {status:f.caseState ?? 'open'}];
+  return f;
+}
+
+test('closing and closed rooms stop new actions while preserving records across refresh', async () => {
+  const f = caseFixture(); await f.open(); assert.equal(canAct(f.app.state),true);
+  for (const status of ['closing','closed']) {
+    f.caseState = status; await f.app.snapshot();
+    assert.equal(canAct(f.app.state),false);
+    await assert.rejects(f.app.send('我再调查一下'),/case_closed/);
+    assert.equal(f.commandPosts,0);
+    assert.equal(f.app.state.story.items.size,1);
+    assert.match(turnLabel(f.app.state),/收尾|结案/);
+  }
+  await f.app.enter('room-a'); assert.equal(f.app.state.caseStatus.status,'closed');
+  assert.equal(f.app.state.story.items.size,1);
+  f.app.leave(); assert.equal(f.app.state.caseStatus,null);
+  f.caseState='open'; await f.app.enter('room-b'); assert.equal(canAct(f.app.state),true);
+});
+
+test('closure racing a submit refreshes authority and keeps final message reception running', async () => {
+  const f = caseFixture(); await f.open(); f.closeOnSubmit = true;
+  const generation = f.app.generation;
+  assert.equal(await f.app.attempt(()=>f.app.send('服务器已结案时提交的行动')),false);
+  assert.equal(f.commandPosts,1); assert.equal(f.turn,null);
+  assert.equal(f.app.state.caseStatus.status,'closing');
+  assert.equal(f.app.state.connection,'live'); assert.equal(f.app.generation,generation);
+  assert.equal(f.app.roomAbort.signal.aborted,false); assert.equal(f.app.state.uncertain,false);
+  f.app.state.story.upsert({...message('结局正文继续送达'),message_id:'final-message'});
+  assert.equal(f.app.state.story.items.get('final-message').payload.text,'结局正文继续送达');
+  await assert.rejects(f.app.send('重试'),/case_closed/); assert.equal(f.commandPosts,1);
+});
+
+test('a closing command with a lost response is recovered without replaying it', async () => {
+  const f = caseFixture(); await f.open(); f.lostSubmit = true;
+  await assert.rejects(f.app.send('交代结论'),/page_network_interrupted/);
+  assert.equal(f.app.state.uncertain,true); const original = f.turn.turn_id;
+  f.caseState='closing'; f.turn={...f.turn,status:'completed',result_state_version:2,
+    processing:{director:'succeeded',narration:'queued',publication:'not_queued',needs_attention:false}};
+  await f.app.snapshot(); assert.equal(f.app.state.turn.turn_id,original);
+  assert.equal(f.app.state.uncertain,false); assert.equal(f.commandPosts,1);
+  assert.equal(canAct(f.app.state),false);
+});
+
+test('closed cases retain narration continuation but never offer a new director attempt', async () => {
+  const f=caseFixture(); f.owner=true; f.turn=pausedTurn(); f.caseState='closing'; await f.open();
+  assert.equal(canContinue(f.app.state),false);
+  f.turn={...f.turn,status:'completed',result_state_version:2,continuation:{kind:'narration',job_revision:9},
+    processing:{director:'succeeded',narration:'failed',publication:'not_queued',needs_attention:true}};
+  await f.app.snapshot(); assert.equal(canContinue(f.app.state),true);
+  const button={}; renderContinuation(button,f.app.state); assert.equal(button.hidden,false);
+  assert.match(turnLabel(f.app.state),/继续处理/); assert.equal(canAct(f.app.state),false);
+});
 
 test("owner continuation uses the original turn, guards double clicks and never submits a command", async () => {
   const f = fixture(); f.owner = true; f.turn = pausedTurn(); await f.open();

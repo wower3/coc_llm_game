@@ -1,5 +1,5 @@
 /** Owner-only authoring transport. No credentials, sources or approvals in browser storage. */
-import { PageError, RuntimeApi, segment } from './api.mjs';
+import { PageError, RuntimeApi, segment } from './api.mjs?rev=case-1';
 import { exactKeys, recordId } from './sse.mjs';
 
 const require = value => { if (!value) throw new PageError('authoring_protocol_invalid'); };

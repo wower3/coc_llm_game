@@ -1,6 +1,6 @@
-import { renderContinuation } from "./continuation-control.mjs";
-import { canAct, turnLabel } from "./page-session.mjs?rev=d003-2";
-import { DossierSession } from "./dossier-session.mjs?rev=d004-1";
+import { renderContinuation } from "./continuation-control.mjs?rev=case-1";
+import { canAct, turnLabel } from "./page-session.mjs?rev=case-1";
+import { DossierSession } from "./dossier-session.mjs?rev=case-1";
 import { createDossierView } from "./dossier-view.mjs?rev=d004-1";
 import { renderPublicRolls } from "./roll-view.mjs";
 
