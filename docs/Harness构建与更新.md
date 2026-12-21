@@ -1,10 +1,10 @@
 # 当前Harness的构建与更新
 
-2026-12-03，CHG-294。统一入口为[scripts/harness_bundle.py](../scripts/harness_bundle.py)。本轮增加更新机制，实际游戏仍使用导演35／审阅22／条件v2，没有发布新的主持内容。
+统一入口为 [scripts/harness_bundle.py](../scripts/harness_bundle.py)。2026-12-21，CHG509a 已启用导演47／审阅26／条件v2。当前和上一版以版本登记为准。
 
 ## 源文件与实际运行包
 
-[current_inputs.json](../src_test/service/harness/current_inputs.json)列出当前导演、审阅、事实摘要、条件提示与Skill来源。提示正文在`prompts/`，工具参数和结果Schema来自程序实际解析使用的类型定义。平铺装配在[current_composition.py](../src_test/service/harness/current_composition.py)，不构造历史Runner、不执行旧版本阶梯、不连接模型或数据库。
+[current_inputs.json](../src_test/service/harness/current_inputs.json)列出当前导演、审阅、事实摘要、条件提示与Skill来源。提示正文在`prompts/`，工具参数和结果Schema来自程序实际解析使用的类型定义。平铺装配在[current_composition.py](../src_test/service/harness/current_composition.py)，源稿对照默认按 current_release.json 读取导演和审阅版号，构建下一版时使用候选身份。装配不构造历史Runner、不执行旧版本阶梯、不连接模型或数据库。
 
 程序运行读取已启用的冻结包。源稿是下一次构建的输入，修改源稿不会宣称已生效。版本及包位置统一登记在[current_release.json](../src_test/service/harness/current_release.json)，`versions.py`只读取该登记并提供各入口共用的常量；无需逐个修改启动器、保存点工具或角色默认值。
 
@@ -37,7 +37,7 @@
 
 `diff`列出导演/审阅/条件实际输入变化。新Harness代号使新导演身份明确区分于旧版；审阅内容、Schema或默认上下文变化时自动更新审阅组件代号，组件数字不要求与Harness发行号相同。存储线保留，修改存储格式须单独实施迁移。
 
-核验当前包从源文件复现时可用`build --version 35`（35替换为当前登记）。相同当前输入的`activate`返回无需切换；当前输入有变化时拒绝覆盖原版，要求构建下一版。
+核验当前包从源文件复现时可用`build --version 41`（41替换为当前登记）。相同当前输入的`activate`返回无需切换；当前输入有变化时拒绝覆盖原版，要求构建下一版。
 
 ## 启用与失败边界
 

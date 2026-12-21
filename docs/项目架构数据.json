@@ -2,8 +2,8 @@
   "schema": "coc-architecture-1",
   "title": "CoC 跑团引擎架构",
   "as_of": "2026-12-03",
-  "task": "CHG-292 / CHG-294 / CHG-297",
-  "basis": "8f2a51b及CHG-297删除后核验；图示不操作房间",
+  "task": "CHG-292 / CHG-294 / CHG-297 / CHG-299",
+  "basis": "aa4aade及CHG299结案前端/入口代码核对；不操作房间",
   "views": [
     {
       "id": "overview",
@@ -1771,13 +1771,13 @@
         },
         {
           "id": "ending",
-          "label": "结局标记与通用结案链",
+          "label": "结案展示与行动入口",
           "kind": "程序",
-          "file": "src_test/service/harness/case_status.py",
-          "detail": "ending_flag的提案、审阅和回执派生已实现；前端结案展示/入口限制仍待完善。",
-          "input": "获批ending_flag",
-          "output": "已结案事实",
-          "status": "部分实现"
+          "file": "src_test/front/runtime/case-status.mjs",
+          "detail": "批准回执和publication派生公开收尾/已结案；前端限制新行动，服务端锁内拒绝新命令，正文发布/签收、回看与正文恢复保留。不是剧情阶段，不加奖励。",
+          "input": "批准结案回执及发布状态",
+          "output": "结案展示与新命令限制",
+          "status": "已实现"
         },
         {
           "id": "rewards",
@@ -1803,8 +1803,8 @@
           "id": "verification",
           "label": "已验证与未覆盖边界",
           "kind": "数据",
-          "file": "docs/验收报告/CHG297_旧文件清理后核验.md",
-          "detail": "删除后26项定向及全量1313项通过1227/跳过86/失败0；81目标移除、790保护文件与5份来源绑定保持，不代表完整模组/生产部署验收。",
+          "file": "docs/结案前端与行动入口.md",
+          "detail": "本轮24 Python/37 Node定向及全量1320项通过1234/跳过86/失败0；批准结案→正文→签收通过，未原生视觉/实房或真实模型验收。",
           "input": "检查与独立测试证据",
           "output": "有范围的结论",
           "status": "已实现"
@@ -1862,7 +1862,7 @@
         {
           "from": "current",
           "to": "ending",
-          "label": "已有标记链",
+          "label": "公开状态与行动入口",
           "conditional": false
         },
         {

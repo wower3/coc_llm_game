@@ -2036,8 +2036,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   &quot;schema&quot;: &quot;coc-architecture-1&quot;,
   &quot;title&quot;: &quot;CoC 跑团引擎架构&quot;,
   &quot;as_of&quot;: &quot;2026-12-03&quot;,
-  &quot;task&quot;: &quot;CHG-292 / CHG-294 / CHG-297&quot;,
-  &quot;basis&quot;: &quot;8f2a51b及CHG-297删除后核验；图示不操作房间&quot;,
+  &quot;task&quot;: &quot;CHG-292 / CHG-294 / CHG-297 / CHG-299&quot;,
+  &quot;basis&quot;: &quot;aa4aade及CHG299结案前端/入口代码核对；不操作房间&quot;,
   &quot;views&quot;: [
     {
       &quot;id&quot;: &quot;overview&quot;,
@@ -3805,13 +3805,13 @@ html&gt;body{padding:0}&lt;/style&gt;
         },
         {
           &quot;id&quot;: &quot;ending&quot;,
-          &quot;label&quot;: &quot;结局标记与通用结案链&quot;,
+          &quot;label&quot;: &quot;结案展示与行动入口&quot;,
           &quot;kind&quot;: &quot;程序&quot;,
-          &quot;file&quot;: &quot;src_test/service/harness/case_status.py&quot;,
-          &quot;detail&quot;: &quot;ending_flag的提案、审阅和回执派生已实现；前端结案展示/入口限制仍待完善。&quot;,
-          &quot;input&quot;: &quot;获批ending_flag&quot;,
-          &quot;output&quot;: &quot;已结案事实&quot;,
-          &quot;status&quot;: &quot;部分实现&quot;
+          &quot;file&quot;: &quot;src_test/front/runtime/case-status.mjs&quot;,
+          &quot;detail&quot;: &quot;批准回执和publication派生公开收尾/已结案；前端限制新行动，服务端锁内拒绝新命令，正文发布/签收、回看与正文恢复保留。不是剧情阶段，不加奖励。&quot;,
+          &quot;input&quot;: &quot;批准结案回执及发布状态&quot;,
+          &quot;output&quot;: &quot;结案展示与新命令限制&quot;,
+          &quot;status&quot;: &quot;已实现&quot;
         },
         {
           &quot;id&quot;: &quot;rewards&quot;,
@@ -3837,8 +3837,8 @@ html&gt;body{padding:0}&lt;/style&gt;
           &quot;id&quot;: &quot;verification&quot;,
           &quot;label&quot;: &quot;已验证与未覆盖边界&quot;,
           &quot;kind&quot;: &quot;数据&quot;,
-          &quot;file&quot;: &quot;docs/验收报告/CHG297_旧文件清理后核验.md&quot;,
-          &quot;detail&quot;: &quot;删除后26项定向及全量1313项通过1227/跳过86/失败0；81目标移除、790保护文件与5份来源绑定保持，不代表完整模组/生产部署验收。&quot;,
+          &quot;file&quot;: &quot;docs/结案前端与行动入口.md&quot;,
+          &quot;detail&quot;: &quot;本轮24 Python/37 Node定向及全量1320项通过1234/跳过86/失败0；批准结案→正文→签收通过，未原生视觉/实房或真实模型验收。&quot;,
           &quot;input&quot;: &quot;检查与独立测试证据&quot;,
           &quot;output&quot;: &quot;有范围的结论&quot;,
           &quot;status&quot;: &quot;已实现&quot;
@@ -3896,7 +3896,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         {
           &quot;from&quot;: &quot;current&quot;,
           &quot;to&quot;: &quot;ending&quot;,
-          &quot;label&quot;: &quot;已有标记链&quot;,
+          &quot;label&quot;: &quot;公开状态与行动入口&quot;,
           &quot;conditional&quot;: false
         },
         {
