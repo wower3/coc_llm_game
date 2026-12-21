@@ -1,0 +1,31 @@
+{
+  "task": "CHG322",
+  "status": "applied_to_catalogue",
+  "applied_at": "2026-12-06T16:38:00.852479+08:00",
+  "review_id": "combat-weapon-adjudication-20261206-draft1",
+  "review_json_sha256": "7d740f6b4b4a38e21574dad27ce4922a16a7dd0cfa2543d1d00eab39d7b0e4bc",
+  "base_profiles_sha256": "f0cb82399e7c1efb67792488a328b00a4462012537861c51a7f9a432b10840a9",
+  "definition_revision": "coc7-reference-20261206-r2",
+  "profiles_sha256": "2582bc6f6f6049a8cc747b7e4908aaa9af1ec56da99b628becb509bdc50f1597",
+  "applied_ids": [
+    "weapon_019",
+    "weapon_027",
+    "weapon_046",
+    "weapon_090",
+    "weapon_091",
+    "weapon_093",
+    "weapon_094",
+    "weapon_095",
+    "weapon_101",
+    "weapon_102"
+  ],
+  "rows": 105,
+  "mysql_matches_export": true,
+  "existing_pending_core_list": 0,
+  "runtime_version": "0.3.0",
+  "engine_switched": false,
+  "notes": [
+    "本回执仅说明资料层应用；原审阅JSON保持原稿内容作为来源。",
+    "推断仍标为用户批准裁定，不改称官方逐字原文。"
+  ]
+}

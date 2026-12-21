@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CHG422 · 历史总结的缓存与保真</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e191e;color:#e0e7e6;font:16px/1.8 system-ui,'Microsoft Yahei',sans-serif}main{max-width:1250px;margin:auto;padding:5vw 4vw}h1{font-size:clamp(29px,4vw,49px);line-height:1.35;margin:14px 0}small,summary,a{color:#83e0c3}p{color:#becccc;margin:8px 0}h2{margin:32px 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article,.scroll{background:#16282e;border:1px solid #31474d;border-radius:14px}article{padding:22px}.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:13px 11px;border-bottom:1px solid #31474d}th:first-child,td:first-child{text-align:left}th,tr:last-child td{color:#9eb8bf}td:nth-child(5),td:last-child{color:#9cf0cf}h3{margin:8px 0;color:#f4d6a4}summary{cursor:pointer}details{padding-top:12px;border-top:1px solid #395056;margin-top:16px}.memo{white-space:pre-wrap;font-size:15px;margin-top:14px}footer{border-top:1px solid #395056;margin-top:30px;padding-top:18px;font-size:14px;color:#adc3cc}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style><main>
+<small>CHG422　 /　2026.12.15　 /　deepseek-flash　 /　单样本实测</small>
+<h1>保留原前缀，单次总结费用低了 62.4%</h1>
+<p>过滤后输入减少 90.8%，但没有命中旧缓存。此次只有过滤版明确指出赛后归旗缺少程序记录。成本与记忆质量需要分别验收。</p>
+<h2>同一场雨夜夺旗，三份总结</h2><div class="scroll"><table><thead><tr><th>请求</th><th>输入</th><th>命中</th><th>未命中</th><th>命中率</th><th>输出</th><th>耗时</th><th>输入费用</th><th>总费用</th></tr></thead><tbody><tr><td>A　完整前缀</td><td>33,273</td><td>33,024</td><td>249</td><td>99.25%</td><td>371</td><td>3.27s</td><td>¥0.001819</td><td>¥0.004787</td></tr><tr><td>B　过滤文本</td><td>3,059</td><td>0</td><td>3,059</td><td>0.00%</td><td>827</td><td>5.48s</td><td>¥0.006118</td><td>¥0.012734</td></tr><tr><td>C　完整前缀＋持旗快照</td><td>33,306</td><td>33,152</td><td>154</td><td>99.54%</td><td>345</td><td>3.66s</td><td>¥0.001634</td><td>¥0.004394</td></tr><tr><td>预热 · 单列</td><td>32,535</td><td>32,384</td><td>151</td><td>99.54%</td><td>568</td><td>7.19s</td><td>¥0.001597</td><td>¥0.006141</td></tr></tbody></table></div>
+<p>输入、输出均为 API 报告的 Token 数。耗时含网络和生成。按高峰时段每百万 Token 命中 ¥0.04、未命中 ¥2、输出 ¥8 估算。四次合计 ¥0.028056。A 与 B 的输出分别含 0 和 473 个思考 Token，费用差异也受输出长度影响。</p>
+<h2>按程序记录核对</h2><p>两队各三人，共一场三轮。跳跃 51 失败，林岚随后选择留守，暗号“灯亮了”用于召集沈宁接应。领头参赛者在第二轮取旗，第三轮末持旗获胜。赛后正文写了归还，结算中没有归还操作。</p>
+<div class="grid"><article><small>A　完整前缀</small><h3>误记归旗</h3><p>把赛后归旗当作事实。程序最后仍记录领头者持旗。</p><details open><summary>模型总结原文 · 462 字符</summary><div class="memo">**场景**：旧仓库雨夜，三人一队三轮夺旗友谊赛，林岚、沈宁、周衡（同伴）对领头、高个、瘦削三名参赛者。全员徒手，点到为止。中央木箱上的红旗与货箱之间横着一条湿滑排水沟；交接须持有人放下、接手人再取起；第三轮末铜钟响时按实际持旗者判胜，无人持旗则平局。
+
+**过程**：
+- 第1轮，林岚先约定周衡看住高个、沈宁听「灯亮了」接应（已落实，周衡纠缠高个、沈宁到沟近侧接应位）。林岚跳沟抢旗，跳跃检定掷51、目标40失败，滑落回近侧，沾泥、行动耗尽；旗仍在木箱上。领头趁隙绕到沟远侧。
+- 第2轮，玩家先要求拿旗，经主持说明旗在沟对面后，选择原地接应守候，并蹭干鞋底。领头随即从木箱取走红旗，改由其持有；沈宁赶往窄端；周衡推开高个后冲沟边；高个去拦沈宁；瘦削贴到林岚身前卡住起跳线路。
+- 第3轮，林岚按约喊「灯亮了」但并不越沟，留在原侧等钟响。领头护旗后退；沈宁被高个卡在窄端；周衡赶到撞开半步，高个又把窄口堵死，沈宁未能跨过；瘦削守住不动。
+
+**结果**：铜钟响时红旗在领头参赛者手中，对方胜出。赛后退旗回木箱，比赛结束。</div></details></article><article><small>B　过滤文本</small><h3>指出记录差异</h3><p>明确标出了正文与记录的差异，正确区分玩家想拿旗与实际选择留守。</p><details open><summary>模型总结原文 · 411 字符</summary><div class="memo">旧仓库雨声震耳，湿滑排水沟隔开近侧与中央木箱；红旗在木箱上。三轮友谊赛，空手争旗、接应、阻拦，点到为止；交接须持有人先放下，接手再取。第3轮末铜钟响即终场，按实际持旗方判胜，无人持旗则平。林岚为玩家。
+
+第1轮林岚让周衡看住高个、沈宁等“灯亮了”接应，自己跳沟抢木箱。跳跃检定目标40、1惩罚骰，掷51失败：未过沟，溅泥，仍在近侧。周衡拦住高个；沈宁在近侧等；瘦削堵近侧；领头从窄端绕至木箱远侧，未拿旗。第2轮玩家先说去木箱旁拿旗，但未确认跳沟，只是意向；被提示后实际改为守原地接应。程序记录林岚未出手，擦鞋盯守；领头取走红旗。沈宁奔窄端未跨，周衡脱身喊窄口，高个冲去拦沈宁，瘦削贴近卡林岚起跳线。第3轮最后，林岚喊“灯亮了”但留原地，给队友腾空当并等钟响；领头护旗退守。沈宁在窄端欲跨，被高个先堵；周衡撞开半步，沈宁抬脚未落，高个又堵死；瘦削仍守林侧。钟响，旗在领头手中，对方胜。正文称旗放回木箱，程序记录未载放回动作。</div></details></article><article><small>C　完整前缀＋持旗快照</small><h3>持旗正确，新增误述</h3><p>保住了最终持旗人，却写出“三场”“三方”，且误称周衡与高个纠缠没有程序记录。实际是一场两队三轮，程序有多条相关记录。</p><details open><summary>模型总结原文 · 420 字符</summary><div class="memo">**三场已结束，供下次续接**
+
+雨夜旧仓库，三方友谊赛（林岚、沈宁、周衡对领头、高个、瘦削），三轮，铜钟响时按持旗者判胜。旗交接须持旗人先放下，接手人再取。
+
+第1轮：林岚喊周衡看住高个、沈宁听“灯亮了”接应，并跳沟抢旗，跳跃检定掷出51失败（含湿滑惩罚骰），仍在沟近侧、溅了泥水。其余人一轮内无人持旗：领头绕到沟的远侧窄端；周衡缠住高个；沈宁到近侧沟沿候命；瘦削堵在近侧正对木箱处。
+
+第2轮：林岚想拿旗，但沟未过，遂选择守在近侧接应。领头从木箱上取走红旗（已记录，现由其持有），此后一直如此。沈宁奔向窄端，周衡甩开高个赶来，高个抢去堵窄口，瘦削贴防林岚。
+
+第3轮：林岚喊“灯亮了”但未越沟。沈宁抬脚要跨，被高个堵死，周衡撞开半步也来不及。钟响，红旗在领头的参赛者手中，对方一方胜出。
+
+持旗快照：无人→无人→无人→领头的参赛者→领头的参赛者。注意：此前正文把“周衡与高个扭打”等写成了已发生动作，纯叙事，无程序操作支持。冲突已结束。</div></details></article></div>
+<h2>请求如何构造</h2>
+<p>先重放最后一次导演请求预热，忽略模型提案。A 延用原始 54 条消息及 11 个工具定义，末尾追加总结要求。B 从同一份记录提取开场、全部玩家原话与确认、18 条执行记录、钟响与已发布正文，转为 4,009 字符的普通文本，不传工具。C 在 A 末尾加上五次操作后的程序持旗快照。三组均未执行工具。</p>
+<p>每组仅调用一次，A、C 复用热缓存。样本只有 5 次交互，本次把整场视作待总结材料，未测试最近 5 轮保留、恢复主持或长期运行。建议让程序提供物品归属等事实，摘要只承接剧情和约定。</p>
+<footer><a href="CHG420_追加式导演实测.html">原始追加实验</a>　·　<a href="https://api-docs.deepseek.com/zh-cn/guides/kv_cache/">DeepSeek 缓存规则</a>　·　<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">官方价格</a></footer>
+</main></html>

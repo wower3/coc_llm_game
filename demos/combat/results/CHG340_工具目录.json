@@ -1,0 +1,744 @@
+{
+  "protocol": "combat-demo-0.8.0",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "propose_combat_action",
+        "description": "提交玩家明确选择或NPC行动/回应及情境理由；新物品由导演判断后用acquire_item取得，无需预置清单；场景内自由行动用narrative_action，需要真实技能/属性检定用general_check，后续有用局面保存situation，实际变化用revise_situation。按分支填写，不指定成败/骰点/HP。",
+        "parameters": {
+          "$defs": {
+            "AcquireItem": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "acquire_item",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "weapon_type": {
+                  "anyOf": [
+                    {
+                      "maxLength": 500,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "普通物件填null；用作武器时填可信weapon_types的原型ID、规范名称或已有别名，程序核定技能/伤害。规则类型不证明现场存在物品。无需预置物件ID，不自填数值。"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "description": "结合场景和玩家明确行动说明该物件为何存在、可取得及行动成本。已持有/已登记的同一物件用equip_weapon/take_item，不重复创造。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "name",
+                "weapon_type",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "Attack": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "melee_attack",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "target_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_ref": {
+                  "description": "使用weapons目录的库存引用键，选实际持有且supported=true的武器；profile_ref是原型不能代替库存引用。程序绑定人物skills与DB，不接受自填目标/伤害。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "target_ref",
+                "weapon_ref"
+              ],
+              "type": "object"
+            },
+            "CheckModifier": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                }
+              },
+              "required": [
+                "reason",
+                "modifier"
+              ],
+              "type": "object"
+            },
+            "Circumstance": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                },
+                "applies_to": {
+                  "enum": [
+                    "acting_character_check",
+                    "opposing_character_check"
+                  ],
+                  "type": "string"
+                },
+                "scope": {
+                  "const": "this_check",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "modifier",
+                "applies_to",
+                "scope"
+              ],
+              "type": "object"
+            },
+            "Detail": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "establish_detail",
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "description": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "name",
+                "description"
+              ],
+              "type": "object"
+            },
+            "Dodge": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "dodge",
+                  "type": "string"
+                },
+                "respond_to": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "respond_to"
+              ],
+              "type": "object"
+            },
+            "EquipWeapon": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "equip_weapon",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_ref": {
+                  "description": "切换为该角色已持有的武器库存引用；已登记的掉落物用take_item取回，新物品用acquire_item取得；不能直接装备他人的武器。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "weapon_ref",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "FightBack": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "fight_back",
+                  "type": "string"
+                },
+                "respond_to": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_ref": {
+                  "description": "反击实际使用的已持有武器；按该武器专长检定，反击成功只造成普通伤害。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "respond_to",
+                "weapon_ref"
+              ],
+              "type": "object"
+            },
+            "FirstAid": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "first_aid",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "target_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "target_ref"
+              ],
+              "type": "object"
+            },
+            "GeneralCheck": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "general_check",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "statistic": {
+                  "description": "首包该人物skills的实际键，或实际存在的str/dex/con/siz/int/pow/edu/app/luck。目标值由程序读取，不能自填或用别的技能代替。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "difficulty": {
+                  "enum": [
+                    "regular",
+                    "hard",
+                    "extreme"
+                  ],
+                  "type": "string"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "modifiers": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/CheckModifier"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                },
+                "success_description": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "failure_description": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "success_situation": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/SituationNote"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "failure_situation": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/SituationNote"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "statistic",
+                "difficulty",
+                "reason",
+                "uses_action",
+                "success_description",
+                "failure_description"
+              ],
+              "type": "object"
+            },
+            "ItemAction": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "enum": [
+                    "take_item",
+                    "drop_item"
+                  ],
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "item_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "item_ref",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "MedicalTime": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "advance_medical_round",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type"
+              ],
+              "type": "object"
+            },
+            "Modifier": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bonus_die",
+                    "penalty_die"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 2,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "type": "object"
+            },
+            "NarrativeAction": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "narrative_action",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "description": {
+                  "description": "玩家明确选择或NPC实际执行的场景内行动，如退后/接近/绕位/掩护。由导演判断可行性和成本，不指定坐标或自动改变HP/装备；有不确定性用general_check。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "situation": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/SituationNote"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "有后续作用的掩护/站位/局面必须保存；仅一次动作且无需续接时显式填null。不得只在description答应保护却遗漏记录。"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "description",
+                "uses_action",
+                "situation"
+              ],
+              "type": "object"
+            },
+            "Pass": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "pass",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref"
+              ],
+              "type": "object"
+            },
+            "ReviseSituation": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "revise_situation",
+                  "type": "string"
+                },
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "description": "实际新变化为何使旧局面改变或结束；不为忽略承诺临时捏造理由，不回改已发生结果或冻结检定。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Attack"
+                },
+                {
+                  "$ref": "#/$defs/Dodge"
+                },
+                {
+                  "$ref": "#/$defs/FightBack"
+                },
+                {
+                  "$ref": "#/$defs/Pass"
+                },
+                {
+                  "$ref": "#/$defs/ItemAction"
+                },
+                {
+                  "$ref": "#/$defs/AcquireItem"
+                },
+                {
+                  "$ref": "#/$defs/EquipWeapon"
+                },
+                {
+                  "$ref": "#/$defs/NarrativeAction"
+                },
+                {
+                  "$ref": "#/$defs/ReviseSituation"
+                },
+                {
+                  "$ref": "#/$defs/GeneralCheck"
+                },
+                {
+                  "$ref": "#/$defs/Detail"
+                },
+                {
+                  "$ref": "#/$defs/FirstAid"
+                },
+                {
+                  "$ref": "#/$defs/MedicalTime"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish_combat_reply",
+        "description": "结束本段主持：普通叙述填reply，规则问答填rule_refs且reply为空，程序输出准确规则；关联真实result_refs和当前pending_ref，不改变数值或跳过NPC工作。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "reply": {
+              "description": "叙述或答疑使用面向玩家的完整Markdown正文，不把全文包进代码围栏。已有rule_explanations覆盖的规则问题填写rule_refs且reply为空；其他解释只依据本次提供的规则和公开资料，不另编规则。两种输出不能混填。",
+              "maxLength": 8000,
+              "type": "string"
+            },
+            "rule_refs": {
+              "default": [],
+              "description": "规则问答选择首包rule_explanations的对应id，程序原样输出已核规则；不调用额外查询工具。普通叙事留空。",
+              "items": {
+                "enum": [
+                  "melee_dodge",
+                  "melee_fight_back",
+                  "melee_damage",
+                  "weapon_skills"
+                ],
+                "type": "string"
+              },
+              "maxItems": 4,
+              "type": "array"
+            },
+            "result_refs": {
+              "default": [],
+              "items": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "type": "array"
+            },
+            "pending_ref": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "reply"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

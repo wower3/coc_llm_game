@@ -1,0 +1,467 @@
+{
+  "release": "0.4.0",
+  "protocol": "combat-demo-0.4.0",
+  "generated_from": "demos/combat/src/contracts.py",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "propose_combat_action",
+        "description": "提交玩家明确选择或NPC行动/回应及有据情境；按action_type填写对应分支。不是直接指定成败/骰点/HP。",
+        "parameters": {
+          "$defs": {
+            "Attack": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "melee_attack",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "target_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_ref": {
+                  "description": "使用weapons目录的库存引用键，选实际持有且supported=true的武器；profile_ref是原型不能代替库存引用。程序绑定人物skills与DB，不接受自填目标/伤害。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "target_ref",
+                "weapon_ref"
+              ],
+              "type": "object"
+            },
+            "Circumstance": {
+              "additionalProperties": false,
+              "properties": {
+                "basis_refs": {
+                  "description": "引用首包objects、持有武器weapons、positions的键，或recent_results的实际id；不得编造引用。发生记录仅为本次判断依据，不自动永久续用。",
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                },
+                "applies_to": {
+                  "enum": [
+                    "acting_character_check",
+                    "opposing_character_check"
+                  ],
+                  "type": "string"
+                },
+                "scope": {
+                  "const": "this_check",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "basis_refs",
+                "reason",
+                "modifier",
+                "applies_to",
+                "scope"
+              ],
+              "type": "object"
+            },
+            "Detail": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "establish_detail",
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "description": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "position_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "anchor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 4,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "name",
+                "description",
+                "position_ref",
+                "anchor_refs"
+              ],
+              "type": "object"
+            },
+            "Dodge": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "dodge",
+                  "type": "string"
+                },
+                "respond_to": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "respond_to"
+              ],
+              "type": "object"
+            },
+            "FightBack": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "fight_back",
+                  "type": "string"
+                },
+                "respond_to": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_ref": {
+                  "description": "反击实际使用的已持有武器；按该武器专长检定，反击成功只造成普通伤害。",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "circumstances": {
+                  "default": [],
+                  "items": {
+                    "$ref": "#/$defs/Circumstance"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "action_type",
+                "respond_to",
+                "weapon_ref"
+              ],
+              "type": "object"
+            },
+            "FirstAid": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "first_aid",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "target_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "target_ref"
+              ],
+              "type": "object"
+            },
+            "ItemAction": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "enum": [
+                    "take_item",
+                    "drop_item"
+                  ],
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "item_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "item_ref",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "MedicalTime": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "advance_medical_round",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type"
+              ],
+              "type": "object"
+            },
+            "Modifier": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bonus_die",
+                    "penalty_die"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 2,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "type": "object"
+            },
+            "Move": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "move",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "destination_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "destination_ref",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "Pass": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "pass",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Attack"
+                },
+                {
+                  "$ref": "#/$defs/Dodge"
+                },
+                {
+                  "$ref": "#/$defs/FightBack"
+                },
+                {
+                  "$ref": "#/$defs/Pass"
+                },
+                {
+                  "$ref": "#/$defs/ItemAction"
+                },
+                {
+                  "$ref": "#/$defs/Move"
+                },
+                {
+                  "$ref": "#/$defs/Detail"
+                },
+                {
+                  "$ref": "#/$defs/FirstAid"
+                },
+                {
+                  "$ref": "#/$defs/MedicalTime"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish_combat_reply",
+        "description": "结束本段主持：普通叙述填reply，规则问答填rule_refs且reply为空，程序输出准确规则；关联真实result_refs和当前pending_ref，不改变数值或跳过NPC工作。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "reply": {
+              "description": "普通主持使用面向玩家的完整Markdown叙述，不把全文包进代码围栏；不要在叙述中自行改写检定规则。规则问答时reply填空字符串、填写rule_refs，由程序提供准确规则文本，不能混填。",
+              "maxLength": 8000,
+              "type": "string"
+            },
+            "rule_refs": {
+              "default": [],
+              "description": "规则问答选择首包rule_explanations的对应id，程序原样输出已核规则；不调用额外查询工具。普通叙事留空。",
+              "items": {
+                "enum": [
+                  "melee_dodge",
+                  "melee_fight_back",
+                  "melee_damage",
+                  "weapon_skills"
+                ],
+                "type": "string"
+              },
+              "maxItems": 4,
+              "type": "array"
+            },
+            "result_refs": {
+              "default": [],
+              "items": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "type": "array"
+            },
+            "pending_ref": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "reply"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

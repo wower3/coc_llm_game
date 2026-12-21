@@ -1,0 +1,1027 @@
+{
+  "book": "Call of Cthulhu Investigator Handbook, 7th edition",
+  "checked_on": "2026-12-05",
+  "base_url": "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/",
+  "reading_scope": "pages250-255 indexed transcription; original PDF visual verification unavailable",
+  "weapons": {
+    "weapon_001": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "30 yards",
+        "impaling": false,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_002": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_003": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "10 feet",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_004": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_005": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_006": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_007": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_008": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_009": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1/2",
+        "range_text": "50 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_010": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_011": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_012": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_013": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_014": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_015": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_016": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "6 feet",
+        "impaling": false,
+        "malfunction_threshold": null
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_017": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_018": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "STR feet",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_019": {
+      "page": 250,
+      "fields": {},
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "identity_pending": true,
+      "source_note": "原目录名称与书中Shuriken/.22 Bolt-Action不同；未按排列位置静默替换。"
+    },
+    "weapon_020": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "书中Spear未标(i)，官方Wiki标(i)，需锁定所采用版本。"
+    },
+    "weapon_021": {
+      "page": 250,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "STR yards",
+        "impaling": true,
+        "malfunction_threshold": null
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "not_applicable_fields": [
+        "malfunction_threshold"
+      ]
+    },
+    "weapon_022": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "重剑行未标(i)，与现行Demo的旧穿刺绑定不同；本次只更新资料表，不改旧回合或运行配置。"
+    },
+    "weapon_023": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_024": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_025": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_026": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "15 feet",
+        "impaling": false,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_027": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "STR yards",
+        "impaling": false
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "旧表/本页是halfSTR与STR yards；修订版规则书检索文本为halfDB与20 yards，未取得原页视觉核验，保留待核。"
+    },
+    "weapon_028": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "Touch",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_029": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1/4",
+        "range_text": "10 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_030": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "10 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_031": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "3 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_032": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_033": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_034": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_035": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_036": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_037": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_038": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_039": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_040": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_041": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_042": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_043": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_044": {
+      "page": 251,
+      "fields": {
+        "uses_per_round_text": "1 (3)",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_045": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1/4",
+        "range_text": "60 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_046": {
+      "page": 252,
+      "fields": {
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "identity_pending": true,
+      "source_note": "原目录名称与书中Shuriken/.22 Bolt-Action不同；未按排列位置静默替换。"
+    },
+    "weapon_047": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "50 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_048": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1/3",
+        "range_text": "80 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_049": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1/3",
+        "range_text": "20 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_050": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_051": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 (2)",
+        "range_text": "90 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_052": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "110 yards",
+        "impaling": true,
+        "ammo_capacity_options": [
+          5
+        ],
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "该字段与官方Wiki值不同，现有官方值保留并标记来源冲突，不能静默作为统一规则。"
+    },
+    "weapon_053": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_054": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_055": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_056": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "100 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_057": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_058": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_059": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_060": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_061": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "该字段与官方Wiki值不同，现有官方值保留并标记来源冲突，不能静默作为统一规则。"
+    },
+    "weapon_062": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "5/10 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_063": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_064": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1 or 2",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_065": {
+      "page": 252,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "10/20/50 yards",
+        "impaling": false,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_066": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "100 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_067": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_068": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "250 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_069": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or burst 3",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_070": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 or full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_071": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or burst 3",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_072": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 or burst 3",
+        "range_text": "90 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_073": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_074": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 or full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 25
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_075": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "20 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_076": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "20 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_077": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (3) or full auto",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_078": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (3) or full auto",
+        "range_text": "15 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_079": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 or full auto",
+        "range_text": "20 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_080": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "20 yards",
+        "impaling": true,
+        "base_skill_percent": 15
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_081": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "100 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_082": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 (2) or full auto",
+        "range_text": "90 yards",
+        "impaling": true,
+        "ammo_capacity_options": [
+          20
+        ],
+        "ammo_capacity_text": "20",
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_083": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "150 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_084": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "1 or full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_085": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "ammo_capacity_options": [
+          27,
+          97
+        ],
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "该字段与官方Wiki值不同，现有官方值保留并标记来源冲突，不能静默作为统一规则。"
+    },
+    "weapon_086": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "200 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_087": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_088": {
+      "page": 253,
+      "fields": {
+        "uses_per_round_text": "Full auto",
+        "range_text": "110 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_089": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/2",
+        "range_text": "STR feet",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_090": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/2",
+        "range_text": "10",
+        "impaling": true,
+        "base_skill_percent": 20
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "转录表的基础射程数值未带单位，未擅自填写yard。"
+    },
+    "weapon_091": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/3",
+        "range_text": "20",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy",
+      "source_note": "转录表的基础射程数值未带单位，未擅自填写yard。"
+    },
+    "weapon_092": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/2",
+        "range_text": "STR feet",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_093": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "N/A",
+        "range_text": "N/A"
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_094": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "One use",
+        "range_text": "In place"
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_095": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "One use",
+        "range_text": "In place"
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_096": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/2",
+        "range_text": "STR feet",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_097": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "2",
+        "range_text": "500 yards",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_098": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1/4",
+        "range_text": "500 yards",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_099": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "2000 yards",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_100": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "2",
+        "range_text": "3000 yards",
+        "impaling": true
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_101": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "In place",
+        "range_text": "In place"
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_102": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "In place",
+        "range_text": "In place"
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_103": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "25 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    },
+    "weapon_104": {
+      "page": 254,
+      "fields": {
+        "uses_per_round_text": "1",
+        "range_text": "150 yards",
+        "impaling": true,
+        "base_skill_percent": 10
+      },
+      "verification": "book_text_transcription_cross_checked_with_legacy"
+    }
+  }
+}

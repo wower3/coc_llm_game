@@ -1,0 +1,1363 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "request_combat_check",
+      "description": "发起普通技能/属性检定。导演判断必要性、项目、难度、成本与成败后果，程序查真实值并生成确认卡；不代替攻击对抗、医疗或装备操作。",
+      "parameters": {
+        "$defs": {
+          "CheckModifier": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "modifier": {
+                "$ref": "#/$defs/Modifier"
+              }
+            },
+            "required": [
+              "reason",
+              "modifier"
+            ],
+            "type": "object"
+          },
+          "Modifier": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bonus_die",
+                  "penalty_die"
+                ],
+                "type": "string"
+              },
+              "count": {
+                "maximum": 2,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object"
+          },
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "actor_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "statistic": {
+            "description": "填写共用检定目录的规范名称，如攀爬、敏捷、格斗（斧）。程序唯一解析后读取人物实际值；未知、歧义或缺值不掷骰、不消耗行动，不换技能代算。",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "regular",
+              "hard",
+              "extreme"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "uses_action": {
+            "type": "boolean"
+          },
+          "success_description": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "failure_description": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "modifiers": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/CheckModifier"
+            },
+            "maxItems": 6,
+            "type": "array"
+          },
+          "success_situation": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SituationNote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "failure_situation": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SituationNote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "actor_ref",
+          "statistic",
+          "difficulty",
+          "reason",
+          "uses_action",
+          "success_description",
+          "failure_description"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "declare_melee_attack",
+      "description": "声明玩家明确选择或NPC的近战攻击；按人物和武器名称绑定规则，等待目标回应，不提前判定命中或伤害。",
+      "parameters": {
+        "$defs": {
+          "Circumstance": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "modifier": {
+                "$ref": "#/$defs/Modifier"
+              },
+              "applies_to": {
+                "enum": [
+                  "acting_character_check",
+                  "opposing_character_check"
+                ],
+                "type": "string"
+              },
+              "scope": {
+                "const": "this_check",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason",
+              "modifier",
+              "applies_to",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "Modifier": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bonus_die",
+                  "penalty_die"
+                ],
+                "type": "string"
+              },
+              "count": {
+                "maximum": 2,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object"
+          },
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "actor_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "target_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "weapon_name": {
+            "description": "填写行动者当前使用或另持有的武器名称，徒手填“徒手”。程序在该人物持有范围唯一解析并绑定技能/伤害；同名歧义按反馈区分，不填装备ID或数值。",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "circumstances": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Circumstance"
+            },
+            "maxItems": 6,
+            "type": "array"
+          }
+        },
+        "required": [
+          "actor_ref",
+          "target_ref",
+          "weapon_name"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "respond_to_attack",
+      "description": "为当前已声明攻击选择闪避或反击；反击填写实际武器名，由程序组织交锋检定，不另调用普通check。",
+      "parameters": {
+        "$defs": {
+          "Circumstance": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "modifier": {
+                "$ref": "#/$defs/Modifier"
+              },
+              "applies_to": {
+                "enum": [
+                  "acting_character_check",
+                  "opposing_character_check"
+                ],
+                "type": "string"
+              },
+              "scope": {
+                "const": "this_check",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason",
+              "modifier",
+              "applies_to",
+              "scope"
+            ],
+            "type": "object"
+          },
+          "Modifier": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bonus_die",
+                  "penalty_die"
+                ],
+                "type": "string"
+              },
+              "count": {
+                "maximum": 2,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "count"
+            ],
+            "type": "object"
+          },
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "respond_to": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "response": {
+            "enum": [
+              "dodge",
+              "fight_back"
+            ],
+            "type": "string"
+          },
+          "weapon_name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "circumstances": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Circumstance"
+            },
+            "maxItems": 6,
+            "type": "array"
+          }
+        },
+        "required": [
+          "respond_to",
+          "response"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "manage_equipment",
+      "description": "一次获取/取回/放下/换用操作。按人物和装备名称定位；新普通物件由导演判断可及性和成本，程序保存实际持有与类型绑定。",
+      "parameters": {
+        "$defs": {
+          "ItemSelection": {
+            "additionalProperties": false,
+            "properties": {
+              "action_type": {
+                "enum": [
+                  "take_item",
+                  "drop_item"
+                ],
+                "type": "string"
+              },
+              "actor_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "item_name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "uses_action": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "action_type",
+              "actor_ref",
+              "item_name",
+              "uses_action",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "NamedAcquisition": {
+            "additionalProperties": false,
+            "properties": {
+              "action_type": {
+                "const": "acquire_item",
+                "type": "string"
+              },
+              "actor_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              "weapon_type": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "普通物件填null；作为武器时填写weapon_types中的规范类型名称或登记别名。类型目录不表示现场存在对应物品，程序绑定实际技能和伤害。"
+              },
+              "uses_action": {
+                "type": "boolean"
+              },
+              "reason": {
+                "description": "结合场景和玩家明确行动说明该物件为何存在、可取得及行动成本。已持有/已登记的同一物件用equip_weapon/take_item，不重复创造。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "action_type",
+              "actor_ref",
+              "name",
+              "weapon_type",
+              "uses_action",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          },
+          "WeaponSelection": {
+            "additionalProperties": false,
+            "properties": {
+              "action_type": {
+                "const": "equip_weapon",
+                "type": "string"
+              },
+              "actor_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "weapon_name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "uses_action": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "action_type",
+              "actor_ref",
+              "weapon_name",
+              "uses_action",
+              "reason"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NamedAcquisition"
+              },
+              {
+                "$ref": "#/$defs/ItemSelection"
+              },
+              {
+                "$ref": "#/$defs/WeaponSelection"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "first_aid",
+      "description": "对指定人物实施急救，程序读取急救技能并按已有伤势规则生成确认和处理结果。",
+      "parameters": {
+        "$defs": {
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "actor_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "target_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor_ref",
+          "target_ref"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "complete_action",
+      "description": "放弃当前主动行动，或完成无需检定但占用主动行动的实际行为，并推进到下一位；免费演绎直接写正文。",
+      "parameters": {
+        "$defs": {
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "actor_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "放弃主动行动时省略或填null；完成无需检定但占用主动行动的行为时说明实际做到的内容。固定消耗本次主动行动，不用于免费演绎、攻击、装备变化或医疗。"
+          }
+        },
+        "required": [
+          "actor_ref"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "finish_combat_reply",
+      "description": "提交本段正文或选择规则主题，交回玩家控制。仅有后续作用的已成立局面随结算保存；不能跳过NPC工作或改变已发生骰点。",
+      "parameters": {
+        "$defs": {
+          "SituationChange": {
+            "additionalProperties": false,
+            "properties": {
+              "situation_ref": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "reason": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "situation_ref",
+              "text",
+              "active",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "SituationNote": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "actor_refs": {
+                "items": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              "duration": {
+                "default": "until_changed",
+                "enum": [
+                  "until_changed",
+                  "round_end",
+                  "next_action"
+                ],
+                "type": "string"
+              },
+              "rounds": {
+                "default": 1,
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "until_actor_ref": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "text",
+              "actor_refs"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "situations": {
+            "default": [],
+            "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+            "items": {
+              "$ref": "#/$defs/SituationNote"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "situation_updates": {
+            "default": [],
+            "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+            "items": {
+              "$ref": "#/$defs/SituationChange"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "reply": {
+            "description": "面向玩家的完整Markdown正文。规则问题被rule_explanations主题覆盖时填写rule_refs且reply为空，由程序输出原文；目录外只依据本轮明确规则和公开事实，缺依据说明资料未覆盖，不凭记忆补规则。两种输出不能混填。",
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "rule_refs": {
+            "default": [],
+            "description": "选择rule_explanations短主题目录的对应id，程序输出保存的原文。普通叙事留空。",
+            "items": {
+              "enum": [
+                "melee_dodge",
+                "melee_fight_back",
+                "melee_damage",
+                "weapon_skills"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "result_refs": {
+            "default": [],
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "maxItems": 64,
+            "type": "array"
+          },
+          "pending_ref": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "type": "object"
+      }
+    }
+  }
+]

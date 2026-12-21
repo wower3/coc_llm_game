@@ -1,0 +1,2389 @@
+{
+  "schema": 1,
+  "task": "CHG365",
+  "as_of": "2026-12-11",
+  "release": "0.10.1",
+  "protocol": "combat-demo-0.10.1",
+  "verified_against": "CHG365:218 Python/20 Node passed; final5 isolated real HTTP/model cases +8 boundary checks passed,14 final requests/45 total, earlier failures retained; no user service deployment.",
+  "nodes": [
+    {
+      "id": "web",
+      "title": "玩家网页",
+      "sub": "自然语言 / 快捷按钮 / 确认卡",
+      "kind": "interface",
+      "x": 20,
+      "y": 170,
+      "responsibility": "同一输入框配提交行动和询问主持，显示公开局面与逐项确认卡；提问时保留原待办。",
+      "inputs": [
+        "public公开角色/历史/骰点",
+        "allowed行动、confirmation确认卡",
+        "version、work_ref及用量",
+        "equipment：自己持有或现场无人持有的武器目录"
+      ],
+      "outputs": [
+        "带command_id与expected_version的HTTP命令",
+        "confirm只引用confirmation_ref",
+        "continue只引用原work_ref",
+        "request_kind由发送按钮确定；询问POST /api/question",
+        "当前有效局面；一般检定难度、原值/阈值、成败及成本"
+      ],
+      "boundaries": [
+        "Markdown仅支持安全子集：自然段、加粗与引用，文本通过textContent加入。",
+        "当前人物、装备和遭遇是合成演练，尚未接正式角色/房间。"
+      ],
+      "sources": [
+        {
+          "path": "src/web/page.mjs",
+          "href": "../src/web/page.mjs",
+          "line": 1,
+          "symbol": "src/web/page.mjs"
+        },
+        {
+          "path": "src/web/index.html",
+          "href": "../src/web/index.html",
+          "line": 1,
+          "symbol": "src/web/index.html"
+        },
+        {
+          "path": "src/web/style.css",
+          "href": "../src/web/style.css",
+          "line": 1,
+          "symbol": "src/web/style.css"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "本机HTTP入口",
+      "sub": "FastAPI · 127.0.0.1:15830",
+      "kind": "interface",
+      "x": 240,
+      "y": 170,
+      "responsibility": "提供网页、会话、公开状态与行动/询问入口，统一执行本机来源和会话认证。",
+      "inputs": [
+        "本机HTTP请求、同源POST",
+        "HttpOnly会话Cookie",
+        "NewSession / Command严格参数"
+      ],
+      "outputs": [
+        "路由至Combat.new / public / submit",
+        "设置随机会话凭据Cookie",
+        "公开JSON、错误与静态资源"
+      ],
+      "boundaries": [
+        "Cookie令牌只在数据库保存哈希；这里不是正式账号权限体系。",
+        "没有公开给模型的HTTP掷骰或任意改HP接口。",
+        "默认从MySQL加载只读资料快照；临时测试端口15831不替换正式演练15830。"
+      ],
+      "sources": [
+        {
+          "path": "src/app.py",
+          "href": "../src/app.py",
+          "line": 22,
+          "symbol": "create_app"
+        },
+        {
+          "path": "src/contracts.py",
+          "href": "../src/contracts.py",
+          "line": 254,
+          "symbol": "Command"
+        },
+        {
+          "path": "src/contracts.py",
+          "href": "../src/contracts.py",
+          "line": 276,
+          "symbol": "NewSession"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "title": "会话与执行协调",
+      "sub": "Combat · 唯一状态提交入口",
+      "kind": "coordination",
+      "x": 460,
+      "y": 170,
+      "responsibility": "协调七工具及统一授权/结算，名称和紧凑目录投影，动作/问答隔离，保留幂等/接续。",
+      "inputs": [
+        "当前存档和命令版本",
+        "原处理段/模型消息及执行证据",
+        "工具反馈与规则结果"
+      ],
+      "outputs": [
+        "分开的previous_results/current_command_results/pending_decision",
+        "逐项工具调度及精确回执",
+        "玩家公开投影与暂停状态",
+        "question仅公开投影、自身属性/武器、当前快捷选项和能力说明"
+      ],
+      "boundaries": [
+        "先查精确旧命令回执，再校验当前profile/版本；回放不能当新行动。",
+        "确认后的纯机械步骤可以直接返回程序结果，无需每次再问模型。",
+        "profile绑定定义修订/整体指纹；资料变化或旧0.3.0在途工作明确拒绝，不重签。",
+        "work保存本次命令的事件起点；在确认步骤前捕获，接续/重启不重算，不把旧结果重当本次新发生。",
+        "返回修改依据程序当前状态分别提示撤回主动攻击/闪避/反击；玩家damage确认步骤明确提示伤害等待。",
+        "question固定只读：只挂finish，执行入口拦截全部变更；机械状态指纹排除history/work并在结束前核对。"
+      ],
+      "sources": [
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 76,
+          "symbol": "Combat"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 231,
+          "symbol": "submit"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 421,
+          "symbol": "_run"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 169,
+          "symbol": "context"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 131,
+          "symbol": "public"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "单一导演Agent",
+      "sub": "一个角色 / 行动与答疑两任务",
+      "kind": "coordination",
+      "x": 460,
+      "y": 20,
+      "responsibility": "同一导演理解行动、NPC决策和叙述；固定action七工具、question仅finish，按名称提交，不读取整张数值卡。",
+      "inputs": [
+        "common.md共享底座＋director.md行动或question.md询问任务段",
+        "本局角色/装备/环境/实际结果",
+        "规则摘要、可选规则原文和待办"
+      ],
+      "outputs": [
+        "propose_combat_action",
+        "finish_combat_reply",
+        "原生工具消息，继续循环或结束本段"
+      ],
+      "boundaries": [
+        "没有独立审阅Agent；结构校验不等于完整语义审阅。",
+        "不是一直运行等待玩家：finish保存并返回，本段停止，后续命令再进入。",
+        "request_kind由程序指定，不允许模型升权；action两工具、question仅finish。询问历史标记不能成为已执行行动。",
+        "取放/换用以具体uses_action及reason解释时机；不固定全免费，不通过叙述换装。"
+      ],
+      "sources": [
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 29,
+          "symbol": "Agent"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 48,
+          "symbol": "respond"
+        },
+        {
+          "path": "prompts/director.md",
+          "href": "../prompts/director.md",
+          "line": 1,
+          "symbol": "prompts/director.md"
+        },
+        {
+          "path": "prompts/common.md",
+          "href": "../prompts/common.md",
+          "line": 1,
+          "symbol": "prompts/common.md"
+        },
+        {
+          "path": "prompts/question.md",
+          "href": "../prompts/question.md",
+          "line": 1,
+          "symbol": "prompts/question.md"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "现有模型连接",
+      "sub": "CompatibleDirectorModel",
+      "kind": "dependency",
+      "x": 680,
+      "y": 20,
+      "responsibility": "沿用项目现有配置与模型传输，发送原生工具请求。不是复用正式Harness工具。",
+      "inputs": [
+        "当前模型配置（不写入本文）",
+        "按request_kind选择的schema：action两个、question一个",
+        "32768输出token / 360秒"
+      ],
+      "outputs": [
+        "实际模型回复、tool_calls及用量",
+        "失败状态供原工作接续"
+      ],
+      "boundaries": [
+        "当前沿用deepseek-flash / provider_default；没有强制JSON或新思考参数。",
+        "认证头、密钥不进入图或模型证据。",
+        "普通assistant无工具调用时，HTTP发送副本省略空tool_calls；原消息/证据保持，避免供应商400阻断接续。"
+      ],
+      "sources": [
+        {
+          "path": "src_test/infrastructure/llm/director_model.py",
+          "href": "../../../src_test/infrastructure/llm/director_model.py",
+          "line": 33,
+          "symbol": "CompatibleDirectorModel"
+        },
+        {
+          "path": "src/runtime.py",
+          "href": "../src/runtime.py",
+          "line": 29,
+          "symbol": "Agent"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "七个原生工具",
+      "sub": "严格schema + 当前机会校验",
+      "kind": "coordination",
+      "x": 680,
+      "y": 170,
+      "responsibility": "按职责接收导演操作，名称解析后统一进入既有授权、规则和保存链。",
+      "inputs": [
+        "按职责的七工具参数",
+        "人物/技能/属性/装备名称",
+        "正文/规则主题与必要有效局面"
+      ],
+      "outputs": [
+        "接受：实际新上下文或保存正文",
+        "拒绝：具体参数/权限/状态反馈"
+      ],
+      "boundaries": [
+        "question只挂finish并拒绝局面变更。",
+        "不接受自填骰点、HP或技能目标。",
+        "同人同名先区分；实例、资料身份和计算留程序。",
+        "无需检定但占行动用complete_action；免费叙述直接finish。",
+        "无独立环境登记/演绎记录/医疗时间工具。"
+      ],
+      "sources": [
+        {
+          "path": "src/contracts.py",
+          "href": "../src/contracts.py",
+          "line": 225,
+          "symbol": "MODELS"
+        },
+        {
+          "path": "src/tool_actions.py",
+          "href": "../src/tool_actions.py",
+          "line": 5,
+          "symbol": "action_for"
+        },
+        {
+          "path": "src/names.py",
+          "href": "../src/names.py",
+          "line": 80,
+          "symbol": "resolve_item"
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "CoC规则执行",
+      "sub": "Engine · 计划 / 真骰 / 后果",
+      "kind": "rules",
+      "x": 900,
+      "y": 170,
+      "responsibility": "执行近战/伤势/装备、真实一般技能属性检定及行动成本；situations.py保存简明裁定并按战斗时点到期。 新物件由acquire_item落实最小持有记录，无须预置；已持有物误拾返回already_owned且不耗行动。",
+      "inputs": [
+        "已批准执行的行动提案",
+        "当前人物/装备与同一MySQL定义快照",
+        "玩家有效确认及真实骰点"
+      ],
+      "outputs": [
+        "保存的checks / steps / confirmation",
+        "实际rolls / results / HP与伤势变化",
+        "流程转换请求及当前decision"
+      ],
+      "boundaries": [
+        "玩家技能、实际伤害骰、强制后续分别确认；NPC适用步骤自动执行。",
+        "未实现射击、战技、完整脱离、特殊伤害或完整治疗，不按普通近战代算。",
+        "squad为独立六人耐受测试夹具：玩家30、两队友各16、三敌各18；HP为用户指定测试值。",
+        "场景内位置/可及性和语义效果由导演判断，无move/固定区域；不强制basis_refs或续用旧引用缓存。",
+        "一般检定只落实对应描述/局面；不凭描述改HP/装备或替代未接战技。"
+      ],
+      "sources": [
+        {
+          "path": "src/engine.py",
+          "href": "../src/engine.py",
+          "line": 21,
+          "symbol": "Engine"
+        },
+        {
+          "path": "src/engine.py",
+          "href": "../src/engine.py",
+          "line": 296,
+          "symbol": "_checks_plan"
+        },
+        {
+          "path": "src/engine.py",
+          "href": "../src/engine.py",
+          "line": 374,
+          "symbol": "_execute"
+        },
+        {
+          "path": "src/engine.py",
+          "href": "../src/engine.py",
+          "line": 62,
+          "symbol": "decision"
+        },
+        {
+          "path": "src/situations.py",
+          "href": "../src/situations.py",
+          "line": 1,
+          "symbol": "src/situations.py"
+        }
+      ]
+    },
+    {
+      "id": "weapons",
+      "title": "武器规则与资料",
+      "sub": "105规范定义 · 15项已接线",
+      "kind": "rules",
+      "x": 900,
+      "y": 20,
+      "responsibility": "启动时从MySQL combat_weapon_profiles只读加载、校验并冻结资料快照；按当前人物与装备绑定技能、DB和伤害计划。 可信原型ID/规范名/别名核定规则类型；不证明场景存在物品。实际物件名称保留，技能伤害仍取可信定义。",
+      "inputs": [
+        "MySQL105条规范定义及修订/记录指纹",
+        "库存实例profile_ref",
+        "人物当前skills / STR / SIZ"
+      ],
+      "outputs": [
+        "共享catalogue修订与整体指纹",
+        "skill_key / target / DB / impaling",
+        "普通、最大或穿刺伤害计划及未实现拒绝"
+      ],
+      "boundaries": [
+        "14种普通近战＋徒手可执行，90条其他资料不代算。",
+        "资料加载失败明确拒绝启动，不静默回退旧绑定；离线测试显式注入校验导出。",
+        "导演只看到当前库存实例描述与快照元信息，不注入105条全文。"
+      ],
+      "sources": [
+        {
+          "path": "src/weapons.py",
+          "href": "../src/weapons.py",
+          "line": 25,
+          "symbol": "Catalogue"
+        },
+        {
+          "path": "src/weapons.py",
+          "href": "../src/weapons.py",
+          "line": 74,
+          "symbol": "mysql_catalogue"
+        },
+        {
+          "path": "src/weapons.py",
+          "href": "../src/weapons.py",
+          "line": 139,
+          "symbol": "bind"
+        },
+        {
+          "path": "src/weapons.py",
+          "href": "../src/weapons.py",
+          "line": 153,
+          "symbol": "damage_plan"
+        },
+        {
+          "path": "src/weapons.py",
+          "href": "../src/weapons.py",
+          "line": 104,
+          "symbol": "describe"
+        },
+        {
+          "path": "catalogue/repository.py",
+          "href": "../catalogue/repository.py",
+          "line": 37,
+          "symbol": "WeaponCatalogue"
+        }
+      ]
+    },
+    {
+      "id": "fixtures",
+      "title": "合成开局资料",
+      "sub": "alley.json + 初始选项",
+      "kind": "data",
+      "x": 20,
+      "y": 340,
+      "responsibility": "创建一对一/四人/六人合成遭遇、真实技能/属性、普通货箱和装备；无固定角色区域。",
+      "inputs": [
+        "duel / team / squad",
+        "attack / defend",
+        "club / axe / knife"
+      ],
+      "outputs": [
+        "actors / objects / weapons / situations",
+        "开场历史与初始流程快照"
+      ],
+      "boundaries": [
+        "不读取主游戏角色、当前调查场景或历史会话。",
+        "开场装备选择不是105条规范定义搜索功能。"
+      ],
+      "sources": [
+        {
+          "path": "fixtures/alley.json",
+          "href": "../fixtures/alley.json",
+          "line": 1,
+          "symbol": "fixtures/alley.json"
+        },
+        {
+          "path": "src/engine.py",
+          "href": "../src/engine.py",
+          "line": 27,
+          "symbol": "initial"
+        },
+        {
+          "path": "src/contracts.py",
+          "href": "../src/contracts.py",
+          "line": 276,
+          "symbol": "NewSession"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "title": "SQLite权威存档",
+      "sub": "Store · 状态 / 回执 / 执行证据",
+      "kind": "data",
+      "x": 460,
+      "y": 340,
+      "responsibility": "以一次提交入口保存状态和回执，并在产生结果后先保存骰点/模型证据，供失败后复用。",
+      "inputs": [
+        "带版本的状态快照",
+        "稳定操作身份与shape",
+        "请求/回复/工具/骰点及用量"
+      ],
+      "outputs": [
+        "sessions / commands",
+        "evidence / model_calls",
+        "一次结果的持久化复用"
+      ],
+      "boundaries": [
+        "默认combat-0.4.2.sqlite3，旧库保留。",
+        "只读MySQL资料已经接入；战斗结算仍非正式MySQL/SettlementService；没有第二个Node存档。"
+      ],
+      "sources": [
+        {
+          "path": "src/storage.py",
+          "href": "../src/storage.py",
+          "line": 17,
+          "symbol": "Store"
+        },
+        {
+          "path": "src/storage.py",
+          "href": "../src/storage.py",
+          "line": 77,
+          "symbol": "save"
+        },
+        {
+          "path": "src/storage.py",
+          "href": "../src/storage.py",
+          "line": 91,
+          "symbol": "once"
+        },
+        {
+          "path": "src/storage.py",
+          "href": "../src/storage.py",
+          "line": 105,
+          "symbol": "start_call"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "内部流程计算",
+      "sub": "Node + boardgame.io Core/Flow",
+      "kind": "rules",
+      "x": 680,
+      "y": 340,
+      "responsibility": "以纯转换方式核对行动/stage权限、攻击声明、回应、结算、轮次和冲突结束。",
+      "inputs": [
+        "完整流程快照",
+        "player / move / args",
+        "disabled与ending"
+      ],
+      "outputs": [
+        "新的G / ctx / _stateID",
+        "不合法转换则拒绝"
+      ],
+      "boundaries": [
+        "每次由Python启动隐藏子进程，经stdin/stdout传JSON，不另开端口。",
+        "DEX/CoC轮次/Game由本项目编写；未接Master/Lobby/网络Client/Storage/Bot。"
+      ],
+      "sources": [
+        {
+          "path": "src/flow.py",
+          "href": "../src/flow.py",
+          "line": 20,
+          "symbol": "run"
+        },
+        {
+          "path": "src/flow.cjs",
+          "href": "../src/flow.cjs",
+          "line": 1,
+          "symbol": "src/flow.cjs"
+        },
+        {
+          "path": "package.json",
+          "href": "../package.json",
+          "line": 1,
+          "symbol": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "dice",
+      "title": "现有可信规则原语",
+      "sub": "百分骰 / 骰式 / 近战对抗",
+      "kind": "dependency",
+      "x": 900,
+      "y": 340,
+      "responsibility": "复用项目已有的百分骰、伤害表达式及近战对抗原语；Demo引擎负责可信调用与结果持久化。",
+      "inputs": [
+        "程序绑定的target与修正",
+        "可信伤害表达式",
+        "真实随机源"
+      ],
+      "outputs": [
+        "骰点与候选值/成功等级",
+        "伤害骰组",
+        "近战哪一方造成伤害"
+      ],
+      "boundaries": [
+        "不是让模型掷骰或指定成败。",
+        "复用计算原语和模型传输，不复用正式Harness工具注册/处理器。"
+      ],
+      "sources": [
+        {
+          "path": "src_test/domain/dice/trusted.py",
+          "href": "../../../src_test/domain/dice/trusted.py",
+          "line": 1,
+          "symbol": "roll_percentile / parse_expression"
+        },
+        {
+          "path": "src_test/domain/dice/adjudication.py",
+          "href": "../../../src_test/domain/dice/adjudication.py",
+          "line": 1,
+          "symbol": "adjudicate_melee"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "web",
+      "b": "api",
+      "label": "HTTP",
+      "path": "M180 209 H240",
+      "lx": 210,
+      "ly": 198
+    },
+    {
+      "a": "api",
+      "b": "runtime",
+      "label": "命令",
+      "path": "M400 209 H460",
+      "lx": 430,
+      "ly": 198
+    },
+    {
+      "a": "runtime",
+      "b": "agent",
+      "label": "上下文",
+      "path": "M540 170 V98",
+      "lx": 509,
+      "ly": 134
+    },
+    {
+      "a": "agent",
+      "b": "transport",
+      "label": "请求",
+      "path": "M620 59 H680",
+      "lx": 650,
+      "ly": 48
+    },
+    {
+      "a": "runtime",
+      "b": "tools",
+      "label": "调度",
+      "path": "M620 209 H680",
+      "lx": 650,
+      "ly": 198
+    },
+    {
+      "a": "tools",
+      "b": "engine",
+      "label": "提案",
+      "path": "M840 209 H900",
+      "lx": 870,
+      "ly": 198
+    },
+    {
+      "a": "engine",
+      "b": "weapons",
+      "label": "绑定",
+      "path": "M980 170 V98",
+      "lx": 1007,
+      "ly": 134
+    },
+    {
+      "a": "engine",
+      "b": "dice",
+      "label": "掷骰",
+      "path": "M980 248 V340",
+      "lx": 1007,
+      "ly": 299
+    },
+    {
+      "a": "engine",
+      "b": "flow",
+      "label": "流程转换",
+      "path": "M950 248 V280 H760 V340",
+      "lx": 815,
+      "ly": 270
+    },
+    {
+      "a": "runtime",
+      "b": "store",
+      "label": "读写",
+      "path": "M540 248 V340",
+      "lx": 568,
+      "ly": 300
+    },
+    {
+      "a": "engine",
+      "b": "store",
+      "label": "骰点证据",
+      "path": "M900 229 H875 V312 H650 V379 H620",
+      "lx": 774,
+      "ly": 303
+    },
+    {
+      "a": "fixtures",
+      "b": "engine",
+      "label": "开局资料由Engine加载",
+      "path": "M100 418 V451 H1080 V209 H1060",
+      "lx": 736,
+      "ly": 441
+    }
+  ],
+  "flows": {
+    "attack": {
+      "title": "玩家主动攻击",
+      "note": "以玩家持斧攻击为例。命中、伤害、强制后续是不同步骤；具体分支以真实骰点为准。",
+      "steps": [
+        [
+          "玩家",
+          "自然语言选武器和目标",
+          "“我用手里的斧头攻击拦路者。”网页发送带command_id与expected_version的命令，不含骰点。",
+          "web"
+        ],
+        [
+          "协调器",
+          "读取存档并建立work",
+          "校验会话/profile/状态版本，保存玩家请求、允许执行的当前选择及处理身份。主动提供完整内部上下文。",
+          "runtime"
+        ],
+        [
+          "导演 + 工具",
+          "提交攻击，再选择NPC回应",
+          "先propose(melee_attack)，收到实际新上下文后再propose(dodge或fight_back)。两次提案都不是玩家掷骰。",
+          "tools"
+        ],
+        [
+          "规则程序",
+          "绑定武器并保存双方检定计划",
+          "从库存实例找到武器原型，以人物skills.axe取得20。保存checks及装备/有效DB依据，再生成玩家技能确认卡。",
+          "engine"
+        ],
+        [
+          "玩家确认",
+          "第一处暂停：技能检定",
+          "finish提交准备阶段正文并结束本段。玩家点击确认后，程序校验当前卡，保存实际双方百分骰并对抗。",
+          "engine"
+        ],
+        [
+          "规则程序",
+          "按结果决定伤害步骤",
+          "玩家需要掷伤害时生成另一张确认卡；主动穿刺会包含一次额外武器骰。固定最大伤害或NPC骰按规则自动处理。",
+          "weapons"
+        ],
+        [
+          "玩家确认",
+          "必要时再确认伤害与强制后续",
+          "命中已保存，不会为伤害重掷技能。程序扣HP、处理伤势；玩家涉及的重伤/濒死等检定另行确认。",
+          "engine"
+        ],
+        [
+          "协调器",
+          "推进NPC，停在下一玩家决策",
+          "Engine与Node计算流程，轮到NPC则导演继续选择。遇到玩家回应、主动行动或确认点就交回。纯机械结果可直接发布，不保证每步都调用模型。",
+          "runtime"
+        ]
+      ]
+    },
+    "defend": {
+      "title": "对手攻击，玩家回应",
+      "note": "默认开场已经保存NPC攻击声明，尚未掷骰。不能先出骰点再替玩家选择闪避/反击。",
+      "steps": [
+        [
+          "当前状态",
+          "NPC攻击已声明",
+          "exchange保留攻击者、目标、实际武器与攻击依据；decision为玩家response。",
+          "engine"
+        ],
+        [
+          "玩家",
+          "明确选择闪避或反击",
+          "自然语言或按钮均可。反击选择实际持有武器；闪避使用独立Dodge技能。",
+          "web"
+        ],
+        [
+          "导演 + 工具",
+          "提交对应回应",
+          "dodge / fight_back用respond_to引用当前攻击。程序拒绝替换玩家按钮选择或引用其他攻击。",
+          "tools"
+        ],
+        [
+          "规则程序",
+          "保存计划，等待玩家确认",
+          "生成exchange_check。玩家确认后，实际执行已绑定双方检定；NPC的适用骰不需要额外玩家批准。",
+          "engine"
+        ],
+        [
+          "规则程序",
+          "对抗与后果",
+          "闪避同级避开；反击须更高等级、同级攻击者赢。反击获胜始终普通伤害，攻击失败而反击成功仍可造成伤害。",
+          "engine"
+        ],
+        [
+          "协调器",
+          "继续或等待",
+          "玩家伤害骰/强制后续仍分别确认。骰前返回修改会保留NPC原攻击；已经掷出的结果不能撤销。",
+          "runtime"
+        ]
+      ]
+    },
+    "rules": {
+      "title": "询问主持：局面或规则",
+      "note": "由询问按钮选择question，不消费行动；确认卡存在或冲突结束后仍可提问。",
+      "steps": [
+        [
+          "玩家",
+          "同一输入框，点击询问主持",
+          "发送request_kind=question；Ctrl+Shift+Enter亦可，中文组字期间不提交。",
+          "web"
+        ],
+        [
+          "协调器",
+          "固定只读任务与公开上下文",
+          "共享底座＋询问任务，仅挂finish。传公开角色/位置/骰点/卡、自身属性/武器、已知历史和规则；不传NPC内部HP/技能或未发布结果。",
+          "runtime"
+        ],
+        [
+          "导演＋工具",
+          "只解释，提交finish",
+          "规则匹配已有条目时用rule_refs和空reply；其余只据已给规则或公开事实解释，不作新行动。",
+          "tools"
+        ],
+        [
+          "程序",
+          "核对状态，保留原待办",
+          "全部变更工具先拒绝，再核对机械状态指纹。history/work与技术版本可更新；行动、确认卡、骰点和医疗时间保持。",
+          "runtime"
+        ]
+      ]
+    },
+    "resume": {
+      "title": "暂停后继续处理",
+      "note": "接续的是同一work及同一配置；新处理段提供同样完整额度，但不会清空旧累计或重掷。",
+      "steps": [
+        [
+          "协调器",
+          "调用失败或本段额度耗尽",
+          "保存work.status=paused及原因、消息、iteration、原操作与已经发生的结果。",
+          "runtime"
+        ],
+        [
+          "玩家",
+          "点击继续处理",
+          "网页发送新command_id、当前expected_version、原work_ref。原工作未完时其他新行动不能插入。",
+          "web"
+        ],
+        [
+          "协调器",
+          "校验身份并新增处理段",
+          "profile必须与原工作完全一致，segment加1；新段最多24次实际调用，32768输出token/请求与360秒/请求保持。 question同时保留原request_kind、单工具权限及公开上下文，不能在接续时切为action。",
+          "runtime"
+        ],
+        [
+          "持久化",
+          "复用已经保存的执行证据",
+          "模型回复以work+iteration寻址，骰点按稳定步骤身份与shape复用；segment变化不让既有结果重生成。",
+          "store"
+        ],
+        [
+          "协调器",
+          "从原位置继续，结算一次",
+          "精确旧命令回放已保存回执。状态采用版本条件更新，完成状态与相关命令回执同事务保存。跨profile在途工作保留并拒绝执行。",
+          "runtime"
+        ]
+      ]
+    },
+    "narrative": {
+      "title": "自由行动与持续掩护",
+      "note": "场景内无需坐标或move；保护需在承诺范围兑现，具体含义由导演理解。",
+      "steps": [
+        [
+          "玩家",
+          "自然语言提出战术",
+          "如退到周衡身后，请他接住正面威胁。",
+          "web"
+        ],
+        [
+          "导演",
+          "判断可行性与成本",
+          "普通动作可直接成立，条件不足具体说明；有不确定性用一般检定。",
+          "agent"
+        ],
+        [
+          "工具",
+          "narrative_action保存裁定",
+          "description记实际动作，uses_action记成本，situation明确填有效局面或null。",
+          "tools"
+        ],
+        [
+          "程序",
+          "保存与按成本推进",
+          "无固定区域或引用白名单；免费动作交回主要机会，不能擅自pass。",
+          "engine"
+        ],
+        [
+          "导演",
+          "NPC承接有效局面",
+          "每次回包供active_situations，后续目标/动作兑现保护；实际变化说明理由并revise_situation。",
+          "agent"
+        ],
+        [
+          "程序",
+          "约定时点到期",
+          "next_action或round_end由situations.py处理；until_changed由导演按事实调整。",
+          "engine"
+        ]
+      ]
+    },
+    "general": {
+      "title": "一般技能/属性检定",
+      "note": "真实值、难度、确认与证据持久化。",
+      "steps": [
+        [
+          "导演",
+          "提出需要检定的尝试",
+          "填写实际statistic键、常规/困难/极难、成本、成败描述及对应局面。",
+          "agent"
+        ],
+        [
+          "程序",
+          "读取真实值准备计划",
+          "例如跳跃40/困难20，暂不掷骰或保存成功局面；缺数值拒绝。",
+          "engine"
+        ],
+        [
+          "网页",
+          "展示卡片与等待确认",
+          "显示原值/阈值、成败和费用，可询问或在骰前返回修改。",
+          "web"
+        ],
+        [
+          "程序",
+          "实掷并持久化",
+          "玩家确认后掷骰；NPC自动实掷。一次结果先保存，提交失败重用原证据。",
+          "store"
+        ],
+        [
+          "程序",
+          "只落实对应分支",
+          "成败按本次难度判断，实际分支形成局面，消耗已说明的机会。",
+          "engine"
+        ],
+        [
+          "导演",
+          "承接结果继续主持",
+          "需要新玩家选择时交回，NPC按最新局面推进；恢复不重掷。",
+          "runtime"
+        ]
+      ]
+    }
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "request_combat_check",
+        "description": "发起普通技能/属性检定。导演判断必要性、项目、难度、成本与成败后果，程序查真实值并生成确认卡；不代替攻击对抗、医疗或装备操作。",
+        "parameters": {
+          "$defs": {
+            "CheckModifier": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                }
+              },
+              "required": [
+                "reason",
+                "modifier"
+              ],
+              "type": "object"
+            },
+            "Modifier": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bonus_die",
+                    "penalty_die"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 2,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "type": "object"
+            },
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "actor_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "statistic": {
+              "description": "填写共用检定目录的规范名称，如攀爬、敏捷、格斗（斧）。程序唯一解析后读取人物实际值；未知、歧义或缺值不掷骰、不消耗行动，不换技能代算。",
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "difficulty": {
+              "enum": [
+                "regular",
+                "hard",
+                "extreme"
+              ],
+              "type": "string"
+            },
+            "reason": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "uses_action": {
+              "type": "boolean"
+            },
+            "success_description": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "failure_description": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "modifiers": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/CheckModifier"
+              },
+              "maxItems": 6,
+              "type": "array"
+            },
+            "success_situation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SituationNote"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "failure_situation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SituationNote"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "actor_ref",
+            "statistic",
+            "difficulty",
+            "reason",
+            "uses_action",
+            "success_description",
+            "failure_description"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "declare_melee_attack",
+        "description": "声明玩家明确选择或NPC的近战攻击；按人物和武器名称绑定规则，等待目标回应，不提前判定命中或伤害。",
+        "parameters": {
+          "$defs": {
+            "Circumstance": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                },
+                "applies_to": {
+                  "enum": [
+                    "acting_character_check",
+                    "opposing_character_check"
+                  ],
+                  "type": "string"
+                },
+                "scope": {
+                  "const": "this_check",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "modifier",
+                "applies_to",
+                "scope"
+              ],
+              "type": "object"
+            },
+            "Modifier": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bonus_die",
+                    "penalty_die"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 2,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "type": "object"
+            },
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "actor_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "target_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "weapon_name": {
+              "description": "填写行动者当前使用或另持有的武器名称，徒手填“徒手”。程序在该人物持有范围唯一解析并绑定技能/伤害；同名歧义按反馈区分，不填装备ID或数值。",
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "circumstances": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Circumstance"
+              },
+              "maxItems": 6,
+              "type": "array"
+            }
+          },
+          "required": [
+            "actor_ref",
+            "target_ref",
+            "weapon_name"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "respond_to_attack",
+        "description": "为当前已声明攻击选择闪避或反击；反击填写实际武器名，由程序组织交锋检定，不另调用普通check。",
+        "parameters": {
+          "$defs": {
+            "Circumstance": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "modifier": {
+                  "$ref": "#/$defs/Modifier"
+                },
+                "applies_to": {
+                  "enum": [
+                    "acting_character_check",
+                    "opposing_character_check"
+                  ],
+                  "type": "string"
+                },
+                "scope": {
+                  "const": "this_check",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "modifier",
+                "applies_to",
+                "scope"
+              ],
+              "type": "object"
+            },
+            "Modifier": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bonus_die",
+                    "penalty_die"
+                  ],
+                  "type": "string"
+                },
+                "count": {
+                  "maximum": 2,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "type": "object"
+            },
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "respond_to": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "response": {
+              "enum": [
+                "dodge",
+                "fight_back"
+              ],
+              "type": "string"
+            },
+            "weapon_name": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "circumstances": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Circumstance"
+              },
+              "maxItems": 6,
+              "type": "array"
+            }
+          },
+          "required": [
+            "respond_to",
+            "response"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "manage_equipment",
+        "description": "一次获取/取回/放下/换用操作。按人物和装备名称定位；新普通物件由导演判断可及性和成本，程序保存实际持有与类型绑定。",
+        "parameters": {
+          "$defs": {
+            "ItemSelection": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "enum": [
+                    "take_item",
+                    "drop_item"
+                  ],
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "item_name": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "item_name",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "NamedAcquisition": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "acquire_item",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "weapon_type": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "普通物件填null；作为武器时填写weapon_types中的规范类型名称或登记别名。类型目录不表示现场存在对应物品，程序绑定实际技能和伤害。"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "description": "结合场景和玩家明确行动说明该物件为何存在、可取得及行动成本。已持有/已登记的同一物件用equip_weapon/take_item，不重复创造。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "name",
+                "weapon_type",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            },
+            "WeaponSelection": {
+              "additionalProperties": false,
+              "properties": {
+                "action_type": {
+                  "const": "equip_weapon",
+                  "type": "string"
+                },
+                "actor_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "weapon_name": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "uses_action": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action_type",
+                "actor_ref",
+                "weapon_name",
+                "uses_action",
+                "reason"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NamedAcquisition"
+                },
+                {
+                  "$ref": "#/$defs/ItemSelection"
+                },
+                {
+                  "$ref": "#/$defs/WeaponSelection"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "first_aid",
+        "description": "对指定人物实施急救，程序读取急救技能并按已有伤势规则生成确认和处理结果。",
+        "parameters": {
+          "$defs": {
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "actor_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "target_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actor_ref",
+            "target_ref"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "complete_action",
+        "description": "放弃当前主动行动，或完成无需检定但占用主动行动的实际行为，并推进到下一位；免费演绎直接写正文。",
+        "parameters": {
+          "$defs": {
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "actor_ref": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "type": "string"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "放弃主动行动时省略或填null；完成无需检定但占用主动行动的行为时说明实际做到的内容。固定消耗本次主动行动，不用于免费演绎、攻击、装备变化或医疗。"
+            }
+          },
+          "required": [
+            "actor_ref"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish_combat_reply",
+        "description": "提交本段正文或选择规则主题，交回玩家控制。仅有后续作用的已成立局面随结算保存；不能跳过NPC工作或改变已发生骰点。",
+        "parameters": {
+          "$defs": {
+            "SituationChange": {
+              "additionalProperties": false,
+              "properties": {
+                "situation_ref": {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "situation_ref",
+                "text",
+                "active",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "SituationNote": {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "description": "已经成立、玩家可知且后续有用的局面裁定。自然语言说明范围，不填NPC私有数值或未发生的计划。",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "actor_refs": {
+                  "items": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "type": "string"
+                  },
+                  "maxItems": 8,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "duration": {
+                  "default": "until_changed",
+                  "enum": [
+                    "until_changed",
+                    "round_end",
+                    "next_action"
+                  ],
+                  "type": "string"
+                },
+                "rounds": {
+                  "default": 1,
+                  "maximum": 20,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "until_actor_ref": {
+                  "anyOf": [
+                    {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                }
+              },
+              "required": [
+                "text",
+                "actor_refs"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "situations": {
+              "default": [],
+              "description": "仅提交已成立且后续仍有用的局面约定；普通环境描写无需登记，不写未发生的检定成功。",
+              "items": {
+                "$ref": "#/$defs/SituationNote"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "situation_updates": {
+              "default": [],
+              "description": "实际变化使已有局面改变或结束时更新，说明理由；不回改已发生结果。",
+              "items": {
+                "$ref": "#/$defs/SituationChange"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "reply": {
+              "description": "面向玩家的完整Markdown正文。规则问题被rule_explanations主题覆盖时填写rule_refs且reply为空，由程序输出原文；目录外只依据本轮明确规则和公开事实，缺依据说明资料未覆盖，不凭记忆补规则。两种输出不能混填。",
+              "maxLength": 8000,
+              "type": "string"
+            },
+            "rule_refs": {
+              "default": [],
+              "description": "选择rule_explanations短主题目录的对应id，程序输出保存的原文。普通叙事留空。",
+              "items": {
+                "enum": [
+                  "melee_dodge",
+                  "melee_fight_back",
+                  "melee_damage",
+                  "weapon_skills"
+                ],
+                "type": "string"
+              },
+              "maxItems": 4,
+              "type": "array"
+            },
+            "result_refs": {
+              "default": [],
+              "items": {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_-]+$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "type": "array"
+            },
+            "pending_ref": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "reply"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "sources": {
+    "demos/combat/fixtures/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "demos/combat/fixtures/alley.json": "24f0e67e28277bb4a3f955388b10cebc76894d59d68181778a5bd5ab54032aca",
+    "demos/combat/fixtures/squad.json": "d09b7c11fc44ff84b8cf948051c8ab1c1e288682e230bb052d929a87c4829e68",
+    "demos/combat/fixtures/weapons.json": "fa4899c11c00af3996658eeee0c0caa597282e67b8e2e3b6b22a5741745736bc",
+    "demos/combat/package-lock.json": "be9828db31650829b555b62d9117fd714ad903a64ffc4bb0ffb63ea8757cd41e",
+    "demos/combat/package.json": "0a2e8367959615334be2f11f3c306563161aa73772c62deb569bee821690b0e8",
+    "demos/combat/prompts/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "demos/combat/prompts/common.md": "7ef03dca71be5936b6b4a092dc737bf134b600bd3e7246246d170e13e7977ebb",
+    "demos/combat/prompts/director.md": "3c0eb76625cd8ac72613035176543895414427fe9781246996dad68ad7663f3f",
+    "demos/combat/prompts/question.md": "b04d73f85acf84c909c25d9ef07429f70b8a0ee1d2e4f6de2b3e25baf6224dca",
+    "demos/combat/src/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "demos/combat/src/app.py": "1ec50b23fc29e2fd95cbd7ccb6ed7ed10b47b1f581d8be47b6dd1a85a8cbc558",
+    "demos/combat/src/context_view.py": "386a3ed80f322493725b9225ea506f190ccce04e883860b20d66198463e6ae05",
+    "demos/combat/src/contracts.py": "b2b0d64f739ce96bc37d418097a32080d6aaeedfdd044969645f462f1ac539f4",
+    "demos/combat/src/engine.py": "b3783cfd8629e40c529c02c4a6456e636d9a4b7457f6ec6901563baa0d8f4747",
+    "demos/combat/src/flow.cjs": "ff67c330c8de2cc6170741dfde802b35de29cd1451753086a7388c9d0b04b4d2",
+    "demos/combat/src/flow.py": "720b1c401c3b8d3f8353c15564289830b2a3956cb6e868379d022341efc354b6",
+    "demos/combat/src/names.py": "c28161b7160cd97ff39971e968894c7cc46b12eb42cd4b8fba8869a33f562c8b",
+    "demos/combat/src/runtime.py": "5a428655d1dafdd392b64b2ae5990bd7ff0b591a352da1bc69b1974372b75055",
+    "demos/combat/src/situations.py": "54c823e8e52f7e9e3e215543d7ef3e7c6466bc5ba62a91af12b6b22f55726377",
+    "demos/combat/src/storage.py": "4593acbac814b33aad22c83fbce5c1a9b9abbb752aa42d1236863968af6246ee",
+    "demos/combat/src/tool_actions.py": "1f595861f3676690009b20469b01f26666021bbd228c7ec8b10f45b0e17a2f36",
+    "demos/combat/src/weapons.py": "686750db7665ea984eca7a1166a52067a71a8e8b6c81270cfd298e8020451b26",
+    "demos/combat/src/web/index.html": "173d58f9793c107a59aac583c48e4cefeef8790e1f5c4dca109553e7490fbf2d",
+    "demos/combat/src/web/page.mjs": "3e054ae525326c8b80ff22ddf855a1e7d32e483c8578eecfa47abdf85c60f8f5",
+    "demos/combat/src/web/style.css": "b2f60f3e9ce4611f46ceb6465e88b2645675670fee08a9515a1bb0ead89c9b7c"
+  },
+  "weapon_counts": {
+    "catalogue": 105,
+    "bound_database": 14,
+    "unarmed": 1,
+    "unsupported_database": 90
+  },
+  "context_keys": [
+    "protocol",
+    "request_kind",
+    "rules",
+    "player_request",
+    "pending_decision",
+    "rule_explanations",
+    "history",
+    "weapon_types",
+    "check_names",
+    "missing_check_data",
+    "player_action_used",
+    "actors",
+    "exchange",
+    "confirmation",
+    "active_situations",
+    "previous_results",
+    "current_command_results"
+  ],
+  "sqlite_tables": [
+    "sessions",
+    "commands",
+    "evidence",
+    "model_calls"
+  ],
+  "request_tool_names": {
+    "action": [
+      "request_combat_check",
+      "declare_melee_attack",
+      "respond_to_attack",
+      "manage_equipment",
+      "first_aid",
+      "complete_action",
+      "finish_combat_reply"
+    ],
+    "question": [
+      "finish_combat_reply"
+    ]
+  },
+  "question_context_keys": [
+    "protocol",
+    "request_kind",
+    "rules",
+    "player_request",
+    "pending_decision",
+    "rule_explanations",
+    "history",
+    "public_state",
+    "action_capabilities",
+    "player_attributes",
+    "player_weapons"
+  ],
+  "scenarios": {
+    "duel": "1对1",
+    "team": "玩家＋1同伴对2敌",
+    "squad": "玩家HP30＋2同伴各16对3敌各18；仅场景环境描写，不预置地面武器清单"
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "source_url": "https://cthulhuwiki.chaosium.com/equipment/weapons.html",
+  "checked_on": "2026-12-05",
+  "source_html_sha256": "c84cdd5f0641e115d870b25e170c48d9062351050f6cb91b6786c37e1cbfe4d7",
+  "rows": [
+    [
+      "Bow and Arrows",
+      "Firearms (Bow)",
+      "1D6+half DB",
+      "30 yards",
+      "1",
+      "1",
+      "$7",
+      "97"
+    ],
+    [
+      "Brass Knuckles",
+      "Fighting (Brawl)",
+      "1D3+1+DB",
+      "Touch",
+      "1",
+      "-",
+      "$1",
+      "-"
+    ],
+    [
+      "Bullwhip",
+      "Fighting (Whip)",
+      "1D3+half DB",
+      "10 feet",
+      "1",
+      "-",
+      "$5",
+      "-"
+    ],
+    [
+      "Burning Torch",
+      "Fighting (Brawl)",
+      "1D6+burn",
+      "Touch",
+      "1",
+      "=",
+      "$0.05",
+      "-"
+    ],
+    [
+      "Blackjack (Cosh, life-preserver)",
+      "Fighting (Brawl)",
+      "1D8+DB",
+      "Touch",
+      "1",
+      "-",
+      "$2",
+      "-"
+    ],
+    [
+      "Club, large (baseball, cricket bat, poker)",
+      "Fighting (Brawl)",
+      "1D8+DB",
+      "Touch",
+      "1",
+      "-",
+      "$3",
+      "-"
+    ],
+    [
+      "Club,small (nightstick)",
+      "Fighting (Brawl)",
+      "1D6+DB",
+      "Touch",
+      "1",
+      "-",
+      "$3",
+      "-"
+    ],
+    [
+      "Crossbow (i)",
+      "Firearms (Bow)",
+      "1D8+2",
+      "50 yards",
+      "1/2",
+      "1",
+      "$10",
+      "96"
+    ],
+    [
+      "Garrote*(i)",
+      "Fighting (Garrote)",
+      "1D6+DB",
+      "Touch",
+      "1",
+      "-",
+      "$0.50",
+      "-"
+    ],
+    [
+      "Hatchet/Sickle (i)",
+      "Fighting (Axe)",
+      "1D6+1+DB",
+      "Touch",
+      "1",
+      "-",
+      "$3",
+      "-"
+    ],
+    [
+      "Knife, Large (machete, etc.) (i)",
+      "Fighting (Brawl)",
+      "1D8+DB",
+      "Touch",
+      "1",
+      "-",
+      "$4",
+      "-"
+    ],
+    [
+      "Knife,Medium (carving knife, etc.) (i)",
+      "Fighting (Brawl)",
+      "1D4+2+DB",
+      "Touch",
+      "1",
+      "-",
+      "$2",
+      "-"
+    ],
+    [
+      "Knife, Small (switchblade, etc.) (i)",
+      "Fighting (Brawl)",
+      "1D4+DB",
+      "Touch",
+      "1",
+      "-",
+      "$2",
+      "-"
+    ],
+    [
+      "Nunchaku",
+      "Fighting (Flail)",
+      "1D8+DB",
+      "Touch",
+      "1",
+      "-",
+      "$1",
+      "-"
+    ],
+    [
+      "Rock, Thrown",
+      "Throw",
+      "1D4+half DB",
+      "STR/ 5 yards",
+      "1",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "Spear (cavalry lance)(i)",
+      "Fighting (Spear)",
+      "1D8+1",
+      "Touch",
+      "1",
+      "-",
+      "$25",
+      "-"
+    ],
+    [
+      "Spear, Thrown (i)",
+      "Throw",
+      "1D8+half DB",
+      "STR/ 5 yards",
+      "1",
+      "-",
+      "$1",
+      ""
+    ],
+    [
+      ".22 Short Automatic",
+      "Firearms (handgun)",
+      "1D6",
+      "10 yards",
+      "1 (3)",
+      "6",
+      "$25",
+      "100"
+    ],
+    [
+      ".25 Derringer (1B)",
+      "Firearms (handgun)",
+      "1D6",
+      "3 yards",
+      "1",
+      "1",
+      "$12",
+      "100"
+    ],
+    [
+      ".32 or 7.65mm Revolver",
+      "Firearms (handgun)",
+      "1D8",
+      "15 yards",
+      "1 (3)",
+      "6",
+      "$15",
+      "100"
+    ],
+    [
+      ".32 or 7.65mm Automatic",
+      "Firearms (handgun)",
+      "1D8",
+      "15 yards",
+      "1 (3)",
+      "8",
+      "$20",
+      "99"
+    ],
+    [
+      "Model P08 Luger",
+      "Firearms (handgun)",
+      "1D10",
+      "15 yards",
+      "1 (3)",
+      "8",
+      "$75",
+      "99"
+    ],
+    [
+      ".45 Revolver",
+      "Firearms (handgun)",
+      "1D10+2",
+      "15 yards",
+      "1 (3)",
+      "6",
+      "$30",
+      "100"
+    ],
+    [
+      ".45 Automatic",
+      "Firearms (handgun)",
+      "1D10+2",
+      "15 yards",
+      "1 (3)",
+      "7",
+      "$40",
+      "100"
+    ],
+    [
+      ".30 Lever-Action Carbine",
+      "Firearms (rifle)",
+      "2D6",
+      "50 yards",
+      "1",
+      "6",
+      "$19",
+      "98"
+    ],
+    [
+      ".45 Martini-Henry Rifle",
+      "Firearms (rifle)",
+      "1D8+1D6+3",
+      "80 yards",
+      "1/3",
+      "1",
+      "$20",
+      "100"
+    ],
+    [
+      "Col. Moran's Air Rifle",
+      "Firearms (rifle)",
+      "2D6+1",
+      "20 yards",
+      "1/3",
+      "1",
+      "$200",
+      "88"
+    ],
+    [
+      ".303 Lee-Enfield",
+      "Firearms (rifle)",
+      "2D6+4",
+      "110 yards",
+      "1",
+      "10",
+      "$50",
+      "100"
+    ],
+    [
+      ".30-06 Bolt-Action Rifle",
+      "Firearms (rifle)",
+      "2D6+4",
+      "110 yards",
+      "1",
+      "5",
+      "$75",
+      "100"
+    ],
+    [
+      "Elephant Gun (2B)",
+      "Firearms (rifle)",
+      "3D6+4",
+      "100 yards",
+      "1 or 2",
+      "2",
+      "$400",
+      "100"
+    ],
+    [
+      "20-gauge Shotgun (2B)",
+      "Firearms (shotgun)",
+      "2D6/1D6/1D3",
+      "10/20/50 yards",
+      "1 or 2",
+      "2",
+      "$35",
+      "100"
+    ],
+    [
+      "16-gauge Shotgun (2B)",
+      "Firearms (shotgun)",
+      "2D6+2/1D6+1/1D4",
+      "10/20/50 yards",
+      "1 or 2",
+      "2",
+      "$40",
+      "100"
+    ],
+    [
+      "12-gauge Shotgun (2B)",
+      "Firearms (shotgun)",
+      "4D6/2D6/1D6",
+      "10/20/50 yards",
+      "1 or 2",
+      "2",
+      "$40",
+      "100"
+    ],
+    [
+      "12-gauge Shotgun (semi-auto)",
+      "Firearms (shotgun)",
+      "4D6/2D6/1D6",
+      "10/20/50 yards",
+      "1 (2)",
+      "5",
+      "$45",
+      "100"
+    ],
+    [
+      "12-gauge Shotgun (2B sawed off)",
+      "Firearms (shotgun)",
+      "4D6/1D6",
+      "5/10 yards",
+      "1 or 2",
+      "2",
+      "N/A",
+      "100"
+    ],
+    [
+      "Bergmann MP181/MP2811",
+      "Firearms (SMG)",
+      "1D10",
+      "20 yards",
+      "1 (2) or full auto",
+      "20/30/32",
+      "$1,000",
+      "96"
+    ],
+    [
+      "Thompson",
+      "Firearms (SMG)",
+      "1D10+2",
+      "20 yards",
+      "1 or full auto",
+      "20/30/50",
+      "$200+",
+      "96"
+    ],
+    [
+      ".30 Browning M1917A1",
+      "Firearms (MG)",
+      "2D6+4",
+      "150 yards",
+      "Full auto",
+      "250",
+      "$3,000",
+      "96"
+    ],
+    [
+      "Bren Gun",
+      "Firearms (MG)",
+      "2D6+4",
+      "110 yards",
+      "1 or full auto",
+      "30/100",
+      "$3,000",
+      "96"
+    ],
+    [
+      "Mark I Lewis Gun",
+      "Firearms (MG)",
+      "2D6+4",
+      "110 yards",
+      "Full auto",
+      "47/97",
+      "$3,000",
+      "96"
+    ],
+    [
+      "Shuriken (i)",
+      "Throw",
+      "1D3+half DB",
+      "STR/ 5 yards",
+      "2",
+      "One Use",
+      "$0.50",
+      "100"
+    ],
+    [
+      ".22 Bolt-Action Rifle",
+      "Firearms (rifle)",
+      "1D6+1",
+      "30 yards",
+      "1",
+      "6",
+      "$13",
+      "99"
+    ]
+  ]
+}

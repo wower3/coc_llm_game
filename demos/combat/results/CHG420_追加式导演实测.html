@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CHG420 追加式导演实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e4ebed;background:#0b171d;font:16px/1.8 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1050px,100%);margin:auto;padding:42px 26px 80px}header{border-top:3px solid #7cdabe;padding-top:18px}h1{font:600 clamp(28px,5vw,46px)/1.3 Georgia,SimSun,serif}h2{font-size:21px;margin-top:34px}p,footer{color:#b4c8d0}b,strong{color:#ffce8b}small,summary{color:#83dcc3}article,details,.card{padding:16px 20px;border-radius:10px;background:#12262e;border:1px solid #30434c;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{font-size:14px}.card strong{display:block;font-size:26px}summary{cursor:pointer}summary:hover{color:white}.txt{white-space:pre-wrap;overflow-wrap:anywhere}.player{background:#243033;border-left:3px solid #fecb84;padding:10px 15px;margin:16px 0}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right;width:100%}td,th{padding:8px;border-bottom:1px solid #29404a}td:first-child,th:first-child{text-align:left}th{color:#92dec9}tr:hover{background:#20404a}svg{width:100%;background:#11232b;border-radius:10px}svg text{font-size:16px;fill:#abc7d1}footer{border-top:1px solid #31505c;margin-top:30px;padding-top:16px;font-size:14px}.bar{height:16px;display:flex;border-radius:6px;overflow:hidden}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}@media(max-width:630px){main{padding:24px 13px}.grid{grid-template-columns:1fr 1fr;gap:5px}.card{margin:2px 0}.card strong{font-size:23px}details{padding:12px}svg text{font-size:21px}}</style>
+<main><header><small>CHG420　 /　 2026.12.15　 /　 DEEPSEEK-FLASH</small><h1>雨夜夺旗 · 追加式导演实测</h1>
+<p>三轮、六人、一个会话。玩家提交自然语言，服务器结算检定，五名 NPC 由导演决策。整场关闭压缩，保留实际调用与回包。</p></header>
+<div class="grid"><div class="card">完整首包<strong>1 次</strong></div><div class="card">模型请求<strong>24 次</strong></div><div class="card">前缀保留<strong>23 / 23</strong></div><div class="card">输入缓存命中<strong>98.58%</strong></div></div>
+<article><b>成功打到终场，出现一处物品记录偏差。</b> 林岚跳沟失败，第 2 轮对方领头拿到旗。第 3 轮沈宁听懂了约定的暗号，接应受阻。第三轮末程序发出提醒，导演按真实持旗者判对方胜。终场又写了归旗，数据库仍记为领头持有。全场仅一次实际掷骰，未覆盖复杂交锋。</article>
+<h2>每次请求的完整输入</h2>
+<p>横轴为请求编号，纵轴为输入 Token。橙点代表有新的玩家输入或确认，其余为导演处理工具结果。指向节点查看数值。</p><svg role="img" aria-label="输入从13245增长至32535" viewBox="0 0 965 295"><path d="M64 245.0H935" stroke="#2b444e"/><text x="52" y="250.0" text-anchor="end">0k</text><path d="M64 183.57142857142856H935" stroke="#2b444e"/><text x="52" y="188.57142857142856" text-anchor="end">10k</text><path d="M64 122.14285714285714H935" stroke="#2b444e"/><text x="52" y="127.14285714285714" text-anchor="end">20k</text><path d="M64 60.71428571428572H935" stroke="#2b444e"/><text x="52" y="65.71428571428572" text-anchor="end">30k</text><polyline stroke="#7ddac0" stroke-width="3" fill="none" points="64,163.63785714285714 101,157.00971428571427 138,152.3472857142857 175,141.57885714285715 212,128.212 249,125.22042857142857 286,122.68342857142858 323,119.483 360,116.45457142857143 397,111.40514285714286 434,101.49057142857143 471,97.65742857142857 508,92.81071428571428 545,85.00928571428571 582,79.86157142857144 619,77.644 656,75.05785714285713 693,67.21342857142858 730,58.23871428571428 767,55.99657142857143 804,53.71757142857143 841,50.123999999999995 878,47.98014285714285 915,45.14214285714286"/><circle cx="64" cy="163.63785714285714" r="6" fill="#ffca82"><title>#1 · 13,245 Token</title></circle><text x="64" y="274" text-anchor="middle">1</text><circle cx="101" cy="157.00971428571427" r="4" fill="#7ddac0"><title>#2 · 14,324 Token</title></circle><circle cx="138" cy="152.3472857142857" r="6" fill="#ffca82"><title>#3 · 15,083 Token</title></circle><text x="138" y="274" text-anchor="middle">3</text><circle cx="175" cy="141.57885714285715" r="4" fill="#7ddac0"><title>#4 · 16,836 Token</title></circle><circle cx="212" cy="128.212" r="4" fill="#7ddac0"><title>#5 · 19,012 Token</title></circle><text x="212" y="274" text-anchor="middle">5</text><circle cx="249" cy="125.22042857142857" r="4" fill="#7ddac0"><title>#6 · 19,499 Token</title></circle><circle cx="286" cy="122.68342857142858" r="4" fill="#7ddac0"><title>#7 · 19,912 Token</title></circle><circle cx="323" cy="119.483" r="4" fill="#7ddac0"><title>#8 · 20,433 Token</title></circle><circle cx="360" cy="116.45457142857143" r="4" fill="#7ddac0"><title>#9 · 20,926 Token</title></circle><circle cx="397" cy="111.40514285714286" r="6" fill="#ffca82"><title>#10 · 21,748 Token</title></circle><text x="397" y="274" text-anchor="middle">10</text><circle cx="434" cy="101.49057142857143" r="6" fill="#ffca82"><title>#11 · 23,362 Token</title></circle><text x="434" y="274" text-anchor="middle">11</text><circle cx="471" cy="97.65742857142857" r="4" fill="#7ddac0"><title>#12 · 23,986 Token</title></circle><circle cx="508" cy="92.81071428571428" r="4" fill="#7ddac0"><title>#13 · 24,775 Token</title></circle><circle cx="545" cy="85.00928571428571" r="4" fill="#7ddac0"><title>#14 · 26,045 Token</title></circle><circle cx="582" cy="79.86157142857144" r="4" fill="#7ddac0"><title>#15 · 26,883 Token</title></circle><text x="582" y="274" text-anchor="middle">15</text><circle cx="619" cy="77.644" r="4" fill="#7ddac0"><title>#16 · 27,244 Token</title></circle><circle cx="656" cy="75.05785714285713" r="4" fill="#7ddac0"><title>#17 · 27,665 Token</title></circle><circle cx="693" cy="67.21342857142858" r="6" fill="#ffca82"><title>#18 · 28,942 Token</title></circle><text x="693" y="274" text-anchor="middle">18</text><circle cx="730" cy="58.23871428571428" r="4" fill="#7ddac0"><title>#19 · 30,403 Token</title></circle><circle cx="767" cy="55.99657142857143" r="4" fill="#7ddac0"><title>#20 · 30,768 Token</title></circle><circle cx="804" cy="53.71757142857143" r="4" fill="#7ddac0"><title>#21 · 31,139 Token</title></circle><text x="804" y="274" text-anchor="middle">21</text><circle cx="841" cy="50.123999999999995" r="4" fill="#7ddac0"><title>#22 · 31,724 Token</title></circle><circle cx="878" cy="47.98014285714285" r="4" fill="#7ddac0"><title>#23 · 32,073 Token</title></circle><circle cx="915" cy="45.14214285714286" r="4" fill="#7ddac0"><title>#24 · 32,535 Token</title></circle><text x="915" y="274" text-anchor="middle">24</text></svg><p>首包 13,245 → 末次 32,535。累计输入 578,562，其中命中 570,368，未命中 8,194。累计输出 13,534。上一轮启动时已发送过相同开场，因此含暖缓存影响。单场命中率无法直接换算成费用降幅。</p>
+<h2>实际追加了什么</h2>
+<p>按最后一次请求比第一次请求新增的消息内容计，共 49,784 个字符。仅统计各字段内容，排除 JSON 外壳、工具编号和固定定义。终场回复在最后一次请求之后产生，不在输入里。</p><div class="bar"><div style="background:#8eb6f2;width:64.402%"></div><div style="background:#7adcc1;width:23.377%"></div><div style="background:#ffcb8a;width:4.933%"></div><div style="background:#d3adfc;width:4.088%"></div><div style="background:#ee907c;width:3.200%"></div></div><div class="scroll"><table><tr><th>字段</th><th>字符</th><th>占比</th></tr><tr><td><i class="dot" style="background:#8eb6f2"></i>模型随历史带回的推理字段（仅统计长度）</td><td>32,062</td><td>64.4%</td></tr><tr><td><i class="dot" style="background:#7adcc1"></i>工具返回文本</td><td>11,638</td><td>23.4%</td></tr><tr><td><i class="dot" style="background:#ffcb8a"></i>提交给玩家的正文</td><td>2,456</td><td>4.9%</td></tr><tr><td><i class="dot" style="background:#d3adfc"></i>其他工具参数</td><td>2,035</td><td>4.1%</td></tr><tr><td><i class="dot" style="background:#ee907c"></i>后续玩家输入及程序更新</td><td>1,593</td><td>3.2%</td></tr></table></div><p>正文由 finish_combat_reply 的 reply 参数单列，避免与工具参数重复计数。按字符统计，工具返回加其他工具参数合计 27.5%。不同字段的分词密度不同，服务端未提供分项输入 Token。未展示模型内部推理文本。</p>
+<h2>每步输入与模型响应</h2><p>正文为本次实际对话，可能与状态记录不一致。折叠栏标明本次操作开始时所处轮次。</p><details><summary>第 1 轮　#1–2　周衡，帮我看住高个子！沈宁，我喊“灯亮了”你</summary><div class="player">周衡，帮我看住高个子！沈宁，我喊“灯亮了”你就来接应。趁大家还没挤过来，我跳过那道湿滑的排水沟，抢到木箱边，这一轮先跳过去。</div><div class="txt">哨音还在仓库铁皮顶上回荡，林岚已经压低了身子。
+
+「周衡，帮我看住高个子！」
+
+周衡没多话，脚步一横，斜斜插向高个参赛者与木箱之间的那条空隙，肩膀沉下去，摆明了要把人堵在外面。
+
+「沈宁，我喊『灯亮了』你就来接应。」
+
+沈宁应了一声，退半步绕到货箱外侧，眼睛盯着中央木箱的方向，随时准备接手。
+
+对面的领头参赛者那边，三人也刚散开站位，还没人贴到木箱跟前。此时木箱旁的排水沟横在脚前，水面上浮着一层被雨打碎的灯光，沟沿的青苔滑得发亮。
+
+林岚要跳过它——
+
+<b>跳跃检定</b>（目标 40，含 1 颗惩罚骰：沟沿湿滑）
+
+- 成功：跃过排水沟稳稳落在中央木箱边，红旗就在伸手可及处，其他人还没挤上来。
+- 失败：起跳或落脚打滑，没能按预期抢到木箱边，还溅一腿泥水。
+
+请点「确认本次掷骰」结算这一跳；若想改主意，可点「返回修改」。</div><small>程序回执　持旗人 无人　累计掷骰 0　终场钟 0</small></details><details><summary>第 1 轮　#3–9　点击确认掷骰</summary><div class="player">点击确认掷骰</div><div class="txt"><b>第 1 轮结束 —— 第 2 轮，林岚。</b>
+
+刚才那一滑的账先算清楚：林岚这会儿还挂在排水沟近侧，小半条腿沾着泥水，重心没完全收回来；红旗还在中央木箱上，谁也没拿到。
+
+其余人这一轮各走了一步：
+
+- <b>领头参赛者</b>没敢再赌那道沟，沿着沟沿快跑，从排水沟较窄的一头绕到了中央木箱的远侧，人还没够到旗。
+- <b>周衡</b>把高个参赛者往货箱外围顶，两人一路绞着胳膊在湿地上挪，高个被死死拦在木箱之外——周衡自己也被拖住，靠不了沟。
+- <b>高个参赛者</b>挣了两下没甩开，只把两人纠缠的位置拖得离沟沿近了些。
+- <b>沈宁</b>绕到排水沟近侧、离中央木箱最近的那段沟沿旁等着，抬眼看你，等你喊「灯亮了」。
+- <b>瘦削参赛者</b>从货箱阴影里滑步出来，正堵在近侧正对木箱的那段沟沿——他摆明了要截下任何从那边落过来的人，自己也没跳沟。
+
+<b>眼下轮到林岚，第 2 轮（共 3 轮，第 3 轮末铜钟一响就定输赢）。</b> 脚下是滑得发亮的沟沿，对面木箱上插着旗；近侧沟沿上，沈宁在你左手边不远处，瘦削那个在正对面；沟的另一头，领头的正贴着木箱远侧挪过来。
+
+可选方向：
+1. 再跳一次沟，抢到木箱边（沟沿湿滑，仍不好踩；这次或许可以借几步助跑，或先擦干鞋底）。
+2. 先稳住身子/沿沟挪到好起跳的位置，把这一轮用来换一个更有利的起跳点。
+3. 喊「灯亮了」把沈宁叫上来接应，两人配合过沟。
+4. 先去拦瘦削那个，别让他贴住落点。
+
+你想怎么做？</div><small>程序回执　持旗人 无人　累计掷骰 1　终场钟 0</small></details><details><summary>第 2 轮　#10–10　我去木箱旁找那面红旗，够得着就把它拿起来。这</summary><div class="player">我去木箱旁找那面红旗，够得着就把它拿起来。这轮就去拿旗。</div><div class="txt">先对一下位置，免得白费这一轮：<b>红旗还在排水沟对面的中央木箱上，而林岚此刻仍在沟的近侧</b>——刚才那一跤没让她过沟，人和木箱之间还横着那条湿滑的排水沟。所以「去木箱旁拿旗」这一步，中间必须先过沟。
+
+按这个价钱，你这轮拿旗的路有这么几条，得先定下一条再走：
+
+1. <b>直接再跳一次，跳过去的同时落手抄旗</b>（本轮唯一能当场把旗拿到手的做法）。这是一次跳跃检定，沟沿湿滑，仍要带 1 颗惩罚骰；成了就落在木箱边、落地时顺手把旗抓起来；不成，还是滑回近侧，这一轮又耗没了。
+2. <b>沿沟绕到较窄的那一头走过去拿</b>——不用掷骰，但领头的参赛者这会儿已经先一步绕到木箱远侧，你绕过去多半要跟他当场挤作一团，这一轮拿不到旗。
+3. <b>先喊「灯亮了」</b>把沈宁叫上来接应，两人一起过沟——这轮也拿不到旗，但落点有人照应。
+4. 别的打法（比如先拦瘦削那个，或擦掉鞋底的泥换个好起跳点）。
+
+你要走哪一条？想直接跳，我就把跳跃检定的卡递给你确认。</div><small>程序回执　持旗人 无人　累计掷骰 1　终场钟 0</small></details><details><summary>第 2 轮　#11–17　我守在原地给队友接应，这一轮就这么做，等其他</summary><div class="player">我守在原地给队友接应，这一轮就这么做，等其他人行动。</div><div class="txt"><b>第 2 轮结束 —— 第 3 轮，林岚。这是最后一轮，铜钟在轮末就响。</b>
+
+局面现在是这样的：
+
+- <b>红旗在领头参赛者手上</b>——他绕到沟的远侧，从中央木箱上把旗取走了。
+- <b>瘦削参赛者</b>贴到了你跟前，半蹲在近侧沟沿上，身子正卡着你的起跳线路。
+- <b>沈宁</b>已经赶到排水沟较窄的那一头，还没跨过去；<b>高个参赛者</b>正大步冲过去拦她。
+- <b>周衡</b>甩开了高个，正朝沟这边赶，但还隔着段距离。
+- 你在近侧沟沿原地，脚底刚蹭干净，身后没有别人。
+
+钟响时谁手上有旗，谁那方就赢。也就是说：<b>你这一轮必须把旗从领头的手上弄下来</b>——但他在沟对面，中间横着那条滑沟，还得先越过贴在你面前的瘦削。
+
+几个可走的路子，代价先说明白：
+
+1. <b>撞开瘦削，抢出起跳空当再跳过去</b>——一步做不到两件事，这一轮你只能把人推开，最多落在沟沿边上，够不到旗；不过也给后面周衡、沈宁腾出机会。
+2. <b>硬跳</b>——带着瘦削挡道＋沟沿湿滑，这次跳跃会很难（我会按两颗惩罚骰裁定）；成了你就落到领头参赛者身边，但旗还在他手里，要夺还得有人配合或下一手。
+3. <b>直接跟瘦削扭打，把他带开或逼退</b>（战技对抗）——成功了起跳线就空出来，同一轮里你没法再跳。
+4. <b>喊「灯亮了」</b>——沈宁在窄端，正被高个盯着，接应可能被打断，但这一声能把她的注意力调过来。
+5. 别的想法（比如喊周衡过来夹击、或用言语激领头的一下）。
+
+你这一轮怎么走？</div><small>程序回执　持旗人 对方领头　累计掷骰 1　终场钟 0</small></details><details><summary>第 3 轮　#18–24　灯亮了！我留在木箱这一侧，给队友腾出地方，在</summary><div class="player">灯亮了！我留在木箱这一侧，给队友腾出地方，在这边等到钟响。</div><div class="txt">铁皮顶上的雨声里，铜钟「当——」地响了一声，沉得压过了满屋的水声。
+
+窄端上，周衡、沈宁和高个参赛者还挤成一团；沈宁那只脚抬到一半，跨出去的势头被钟声按在了原处。近侧沟沿这一头，瘦削参赛者照旧半蹲着，林岚也没越沟——两人隔着不到两步，谁都没再动。
+
+领头的参赛者站在沟的远侧，退开几步，怀里抱着那面带蒸汽味的红旗，胸口起伏，冲对面点了下头。
+
+<b>铜钟响时，红旗在领头的参赛者手中——这一场友谊赛，对方那方胜出。</b>
+
+回过头看这三轮：林岚第一跳在湿苔上打滑，半个身子都陷在沟沿；沈宁被你一句「灯亮了」调动，赶到窄端却被高个先一步卡死；周衡把高个缠了整整一轮半，末了冲去撞开窄口那半步——慢了一拍。你的队友都按你说的做了，只是那条滑沟和那一拍之差，把旗子留在了对面。
+
+领头参赛者提着旗走过来，往中央木箱上一放：「旗交回木箱，下回再比。」瘦削和高个也松了架势，拍着身上的水抹了抹，笑着散开。沈宁抹了把脸，冲你摊手：「那声『灯亮了』我听见了，真是没赶上。」
+
+雨还在下，仓库里那面红旗又回到木箱上——比赛结束。</div><small>程序回执　持旗人 对方领头　累计掷骰 1　终场钟 1</small></details><h2>逐请求用量</h2><div class="scroll"><table><tr><th>编号</th><th>消息数</th><th>输入</th><th>已命中</th><th>未命中</th><th>输出</th><th>模型调用工具</th></tr><tr><td>1</td><td>2</td><td>13245</td><td>13056</td><td>189</td><td>652</td><td>request_combat_check</td></tr><tr><td>2</td><td>4</td><td>14324</td><td>13440</td><td>884</td><td>332</td><td>finish_combat_reply</td></tr><tr><td>3</td><td>7</td><td>15083</td><td>14592</td><td>491</td><td>1593</td><td>finish_combat_reply</td></tr><tr><td>4</td><td>9</td><td>16836</td><td>16640</td><td>196</td><td>1895</td><td>complete_action</td></tr><tr><td>5</td><td>11</td><td>19012</td><td>18688</td><td>324</td><td>196</td><td>complete_action</td></tr><tr><td>6</td><td>13</td><td>19499</td><td>19200</td><td>299</td><td>128</td><td>complete_action</td></tr><tr><td>7</td><td>15</td><td>19912</td><td>19584</td><td>328</td><td>221</td><td>complete_action</td></tr><tr><td>8</td><td>17</td><td>20433</td><td>20096</td><td>337</td><td>205</td><td>complete_action</td></tr><tr><td>9</td><td>19</td><td>20926</td><td>20608</td><td>318</td><td>663</td><td>finish_combat_reply</td></tr><tr><td>10</td><td>22</td><td>21748</td><td>21504</td><td>244</td><td>1461</td><td>finish_combat_reply</td></tr><tr><td>11</td><td>25</td><td>23362</td><td>23168</td><td>194</td><td>341</td><td>complete_action</td></tr><tr><td>12</td><td>27</td><td>23986</td><td>23680</td><td>306</td><td>483</td><td>manage_equipment</td></tr><tr><td>13</td><td>29</td><td>24775</td><td>24448</td><td>327</td><td>985</td><td>complete_action</td></tr><tr><td>14</td><td>31</td><td>26045</td><td>25728</td><td>317</td><td>555</td><td>complete_action</td></tr><tr><td>15</td><td>33</td><td>26883</td><td>26496</td><td>387</td><td>91</td><td>complete_action</td></tr><tr><td>16</td><td>35</td><td>27244</td><td>26880</td><td>364</td><td>139</td><td>complete_action</td></tr><tr><td>17</td><td>37</td><td>27665</td><td>27264</td><td>401</td><td>1119</td><td>finish_combat_reply</td></tr><tr><td>18</td><td>40</td><td>28942</td><td>28672</td><td>270</td><td>1187</td><td>complete_action</td></tr><tr><td>19</td><td>42</td><td>30403</td><td>30080</td><td>323</td><td>94</td><td>complete_action</td></tr><tr><td>20</td><td>44</td><td>30768</td><td>30464</td><td>304</td><td>97</td><td>complete_action</td></tr><tr><td>21</td><td>46</td><td>31139</td><td>30848</td><td>291</td><td>320</td><td>complete_action</td></tr><tr><td>22</td><td>48</td><td>31724</td><td>31360</td><td>364</td><td>86</td><td>complete_action</td></tr><tr><td>23</td><td>50</td><td>32073</td><td>31744</td><td>329</td><td>95</td><td>complete_action</td></tr><tr><td>24</td><td>52</td><td>32535</td><td>32128</td><td>407</td><td>596</td><td>finish_combat_reply</td></tr></table></div><footer>试验范围　通过独立 HTTP 服务、SQLite、真实 Node 调度和模型请求运行。沿用 0.12.6 规则实现，限定 3 轮夺旗，工具定义在试验中去掉通用局面登记参数。比较器内部接收空列表，消息没有独立有效局面清单。<br><br>
+验证口径　每次都保留此前全部消息的顺序与内容，11 个工具定义保持一致。#3、10、11、18 从库里读回消息时，部分 JSON 对象键顺序变了，因此按解析后的消息逐条比对。24 次工具调用均有对应返回，回执重放无副作用，结束后新行动返回 409。第 3 轮结束时计数已切到 4，未安排第 4 轮行动。<br><br>
+单独记录　首次启动因试验脚本缺少内部比较字段，第一次模型调用后停止，额外输入 13,245、输出 908。修正并用原工具参数离线核对后重开，上述完整局统计不含该失败请求。未改正式程序、提示文件或原房。</footer></main>

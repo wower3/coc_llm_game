@@ -1,0 +1,169 @@
+{
+  "title": "仓库外的六人对峙",
+  "location": "旧仓库外 · 雨巷",
+  "opening": "雨水顺着仓库的檐角落下。你刚走到巷口，一个拦路者便从货箱旁跨出来，木棍已经挥向你的肩头。你手里也握着一根短棍。\n\n这一击尚未掷骰。你要侧身闪避，还是迎上去反击？",
+  "actors": {
+    "0": {
+      "name": "林岚",
+      "side": "pc",
+      "dex": 60,
+      "hp": 30,
+      "max_hp": 30,
+      "con": 60,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 60,
+      "siz": 60,
+      "skills": {
+        "brawl": 60,
+        "dodge": 45,
+        "first_aid": 40,
+        "axe": 20,
+        "sword": 20,
+        "flail": 20,
+        "spear": 20,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    },
+    "1": {
+      "name": "领头的拦路者",
+      "side": "enemy",
+      "dex": 65,
+      "hp": 18,
+      "max_hp": 18,
+      "con": 50,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 50,
+      "siz": 60,
+      "skills": {
+        "brawl": 45,
+        "dodge": 35,
+        "first_aid": 40,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    },
+    "2": {
+      "name": "周衡",
+      "side": "pc",
+      "dex": 55,
+      "hp": 16,
+      "max_hp": 16,
+      "con": 60,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 60,
+      "siz": 60,
+      "skills": {
+        "brawl": 55,
+        "dodge": 45,
+        "first_aid": 40,
+        "axe": 20,
+        "sword": 20,
+        "flail": 20,
+        "spear": 20,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    },
+    "3": {
+      "name": "高个拦路者",
+      "side": "enemy",
+      "dex": 50,
+      "hp": 18,
+      "max_hp": 18,
+      "con": 50,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 50,
+      "siz": 60,
+      "skills": {
+        "brawl": 45,
+        "dodge": 35,
+        "first_aid": 40,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    },
+    "4": {
+      "name": "沈宁",
+      "side": "pc",
+      "dex": 60,
+      "hp": 16,
+      "max_hp": 16,
+      "con": 60,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 60,
+      "siz": 60,
+      "skills": {
+        "brawl": 50,
+        "dodge": 45,
+        "first_aid": 40,
+        "axe": 20,
+        "sword": 20,
+        "flail": 20,
+        "spear": 20,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    },
+    "5": {
+      "name": "瘦削拦路者",
+      "side": "enemy",
+      "dex": 45,
+      "hp": 18,
+      "max_hp": 18,
+      "con": 50,
+      "status": "active",
+      "major_wound": false,
+      "defenses": 0,
+      "str": 50,
+      "siz": 60,
+      "skills": {
+        "brawl": 45,
+        "dodge": 35,
+        "first_aid": 40,
+        "jump": 40,
+        "climb": 40
+      },
+      "starting_weapon": "weapon_008",
+      "skill_labels": {
+        "jump": "跳跃",
+        "climb": "攀爬"
+      }
+    }
+  }
+}

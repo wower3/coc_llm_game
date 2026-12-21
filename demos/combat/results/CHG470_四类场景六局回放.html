@@ -1,0 +1,4176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四类场景六局回放 · CHG470</title><style>
+:root{color-scheme:dark;--bg:#0a1119;--surface:#101b25;--line:#253642;--sub:#a4b6c6;--teal:#69e0c6;--amber:#fac782}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e3edf3;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}button:focus-visible,summary:focus-visible{outline:2px solid var(--teal)}button:hover{color:var(--teal);background:#192b35}main{max-width:1500px;margin:auto;display:grid;grid-template-columns:254px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;padding:30px 16px;overflow:auto;background:#0d1720;border-right:1px solid var(--line)}.brand{padding:0 12px 20px;border-bottom:1px solid var(--line);margin-bottom:16px;font-size:19px;font-weight:650}.brand span,.eyebrow{display:block;color:var(--teal);font:600 12px/2 ui-monospace,Consolas,monospace;letter-spacing:2px}nav button{display:flex;align-items:center;width:100%;padding:8px;border-radius:6px;font-size:14px;white-space:nowrap}nav button span{font:13px monospace;color:var(--sub);margin-right:12px}nav button.active,.tabs button.active{color:var(--teal);background:#173439}i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-left:auto}aside small{margin:24px 9px}section{min-width:0;padding:46px clamp(24px,4vw,74px) 90px}h1,h2{font-size:clamp(30px,3vw,44px);font-weight:650;line-height:1.3;letter-spacing:-1px;margin:12px 0 20px}h3{margin:30px 0 14px;font-size:20px}h4{margin:18px 0 6px;font-size:15px}p{margin:4px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c7d5df}small{display:block;color:var(--sub);font-size:13px;font-weight:400}.stats,.findings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.stat,.findings button,article,.turn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}.stat strong{display:block;font:500 clamp(23px,2.3vw,36px)/1.4 Consolas,monospace;color:var(--teal)}.stat span{font-size:13px;color:var(--sub)}.findings{grid-template-columns:1fr 1fr;margin-top:12px}.findings button:hover{border-color:#64b4ad}.findings b,.notice h4{color:var(--amber)}.findings h3{margin:5px 0 10px;font-size:17px}.findings p{font-size:14px}.wide{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}th{color:var(--sub);font-size:13px;background:#13212c}td.fixed,.verdict b{color:var(--teal)}.notice,.verdict{margin-top:16px;padding:14px 18px;border-left:3px solid var(--amber);background:#211f1d}.verdict{border-color:var(--teal);background:#12292b}.verdict b{white-space:nowrap}.notice h4,.notice p,.turn h4,article h4{margin:0}.tabs{display:flex;gap:6px;margin:25px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line);overflow:auto}.tabs button,.end button{padding:7px 13px;white-space:nowrap;border-radius:6px}.end{margin-top:30px;display:flex;justify-content:space-between}.end button{border:1px solid var(--line)}article,.turn,details{margin:12px 0}article p{margin-bottom:0}.chip{display:inline-block;border-radius:5px;background:#182e39;color:#bde4eb;padding:3px 11px;margin:2px}details{border:1px solid var(--line);border-radius:7px;background:#0e1821}summary{padding:10px 14px;cursor:pointer;color:#b2d9e5;overflow-wrap:anywhere}pre{margin:0;background:#0b141d;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 Consolas,"Microsoft YaHei",monospace;color:#d4e3ed;tab-size:2}.turn h4 small{float:right}footer{margin-top:32px;color:var(--sub);font-size:13px}.tips{border-top:1px solid var(--line);padding-top:14px} [hidden]{display:none!important}
+@media(max-width:950px){.stats{grid-template-columns:1fr 1fr}.findings{grid-template-columns:1fr}}@media(max-width:750px){main{display:block}aside{position:relative;padding:12px;height:auto;border-bottom:1px solid var(--line)}.brand{padding:0;margin:0;border:0;font-size:16px}.brand span{display:none}aside small{display:none}nav{display:flex;overflow:auto;gap:6px}nav button{width:auto}section{padding:22px 16px}.turn h4 small{float:none}.stat{padding:12px}.stat strong{font-size:22px}pre{padding:12px;font-size:13px}}
+
+.bar{display:flex;flex-wrap:wrap;gap:4px}article{scroll-margin-top:145px}.bar a{margin:1px!important}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}nav a{display:block;padding:10px 12px;border-radius:6px;color:#d4dfec;white-space:nowrap}nav a.on{background:#173439;color:var(--teal)}.bar{position:sticky;top:0;z-index:2;background:#0a1119f5;padding:12px 0;display:flex;gap:5px;overflow:auto}.bar a{padding:6px 9px;font:14px/1.6 Consolas,monospace;white-space:nowrap;border:1px solid var(--line);border-radius:4px}.bar a.on{background:#264440;color:white}article{margin:22px 0;scroll-margin-top:68px}article .keeper{color:var(--teal)}article .player,.warn summary,.notice{color:var(--amber)}.ledger{background:#09151d;padding:14px;border-radius:6px;margin:15px 0}.ledger p{margin:5px 0;font-size:14px}.finding{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:20px}.finding:hover{text-decoration:none;border-color:var(--teal)}.finding h3{margin:6px 0}.findings{grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr))}summary,pre,.notice{overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}strong{color:#f1efdd}.stat strong{font-size:clamp(19px,2.1vw,32px)}td:nth-child(n+2){font-variant-numeric:tabular-nums}details[open]{max-width:100%}html{scroll-padding-top:0}
+@media(max-width:850px){nav{display:flex;overflow:auto}section{padding-top:16px}article{padding:13px}aside{position:static}nav a{padding:8px}aside small{display:none}h2{font-size:26px}}
+</style></head><body><main><aside><div class="brand"><span>COC　/　LAB 05</span>战斗全过程</div><nav><a href="#home">00　测试总览</a><a href="#B">B　 酒馆 · 红绸落点</a><a href="#C">C　 车站 · 自动换轮</a><a href="#D">D　 渡口 · 定时开闸</a><a href="#A">A　 关门 · 让行</a><a href="#E">E　 关门 · 闪避</a><a href="#F">F　 关门 · 反击</a></nav><small>← → 切换场次　0 总览<br>场次顶部数字跳到对应步骤<br>展开请求查看工具参数和回执</small></aside><section id="home"><div class="eyebrow">CHG470　 /　 0.16.2　 /　 2026.12.17</div><h1>四类场景，六局回放</h1><p>车站已自动换轮。酒馆仍有物品归属偏差，禁伤约定也没能阻止反击扣血。点击场景名查看对话、骰点和工具记录。</p><div class="stats"><div class="stat"><strong>6 / 6</strong><small>结束并回读一致</small></div><div class="stat"><strong>112</strong><small>模型请求，含一次失败</small></div><div class="stat"><strong>31</strong><small>操作步骤</small></div><div class="stat"><strong>97.97%</strong><small>有记录的输入缓存命中率</small></div></div><div class="notice">重点核对　<a href="#B-5">红绸落点</a>　·　<a href="#B-3">反击伤害</a>　·　<a href="#C-2">车站换轮</a>　·　<a href="#D-11">轮末开闸</a></div><article><div class="eyebrow">B　/　2 对 2　/　19 次请求　/　6 条骰点</div><h2><a href="#B">酒馆 · 红绸落点 ↗</a></h2><p>邱姐取得红绸。收尾写明摊在长凳上，存档仍由她持有。另有两次反击造成伤害，与约定只能拉扯阻挡、不许伤人的情境冲突。</p></article><article><div class="eyebrow">C　/　3 对 3　/　40 次请求　/　8 条骰点</div><h2><a href="#C">车站 · 自动换轮 ↗</a></h2><p>末位小田退出时直接进入第 2 轮，开门后恢复参战。车票经林岚转交领队，两次转移均落库。</p></article><article><div class="eyebrow">D　/　1 对 1　/　24 次请求　/　6 条骰点</div><h2><a href="#D">渡口 · 定时开闸 ↗</a></h2><p>第三轮末一次性提醒送达，林岚顺利登船。第一轮曾暂停一次，接续没有重复掷骰。</p></article><article><div class="eyebrow">A　/　1 对 1　/　6 次请求　/　0 条骰点</div><h2><a href="#A">关门 · 让行 ↗</a></h2><p>玩家先观察，等对方声明争夺后明确退开。导演选择让行，无掷骰即关门。</p></article><article><div class="eyebrow">E　/　1 对 1　/　11 次请求　/　2 条骰点</div><h2><a href="#E">关门 · 闪避 ↗</a></h2><p>闪避 18，战技 97，门保持开启。之后玩家主动退开才合门。</p></article><article><div class="eyebrow">F　/　1 对 1　/　12 次请求　/　2 条骰点</div><h2><a href="#F">关门 · 反击 ↗</a></h2><p>双方均为常规成功，反击未胜，门合拢。玩家随后放手离开。</p></article><h2>验证范围与用量</h2><p>模拟剧情交接，真实模型选择工具，独立 API 和 SQLite 存档，骰点自然生成。关门分三局，A 使用原观察场景，E、F 使用双方均握住门把的场景。确认掷骰由测试端自动操作。没有接入用户房间或测试浏览器界面。</p><p>111 次请求有用量，输入 3,269,378，命中 3,203,072，输出 64,180 tokens。失败请求未记录用量和具体底层错误。主持原话按实录呈现，物品和骰点以存档核对。</p></section><section hidden id="B"><div class="eyebrow">CASE B　/　2 对 2　/　结束轮号 1</div><h2>蓝鲸酒馆 · 酒馆 · 红绸落点</h2><p>邱姐取得红绸。收尾写明摊在长凳上，存档仍由她持有。另有两次反击造成伤害，与约定只能拉扯阻挡、不许伤人的情境冲突。</p><div class="stats"><div class="stat"><strong>19</strong><small>模型请求</small></div><div class="stat"><strong>534,969</strong><small>输入 tokens</small></div><div class="stat"><strong>13,812</strong><small>输出 tokens</small></div><div class="stat"><strong>97.88%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#B-1">01</a><a href="#B-2">02</a><a href="#B-3">03</a><a href="#B-4">04</a><a href="#B-5">05</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;蓝鲸酒馆&quot;,
+  &quot;scene_text&quot;: &quot;打烊后的酒馆，吧台外侧有一摞干净的厚桌布和几只软垫。侍者刚把桌上的杯子收走。&quot;,
+  &quot;facts&quot;: &quot;酒馆里两队为决定今晚谁洗碗，约好玩抢红绸。林岚和周衡一队，邱姐和小叶一队。红绸正放在吧台中央，双方同时起步，都看到了对方。只能拉扯和阻挡，不能伤人。拿着红绸带到自己一侧的长凳才赢，认输也可结束。还没人碰到红绸。&quot;,
+  &quot;reply&quot;: &quot;哨声一响，四个人同时向吧台靠过去，红绸就在中间。&quot;,
+  &quot;player_message&quot;: &quot;我看看吧台边能用的东西，准备和周衡配合。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员，习惯先开口交涉。&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 80,
+        &quot;格斗（斗殴）&quot;: 70,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;description&quot;: &quot;林岚的同伴，擅长与同伴配合。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 61,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;description&quot;: &quot;另一队的队长，想抢下红绸。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 65,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;description&quot;: &quot;邱姐的搭档，负责牵制对手。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 47,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　林岚 → 邱姐 → 周衡 → 小叶</p><article id="B-1"><div class="eyebrow">B-1　/　加载 → 第 1 轮　/　剧情交接</div><h4>进入战斗前的玩家原话</h4><p>我看看吧台边能用的东西，准备和周衡配合。</p><h4 class="keeper">主持</h4><p>哨声一响，四个人同时向吧台靠过去，红绸就在中间。</p><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 1 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,411　命中 2,176　输出 1,828　8.51 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;本局焦点：抢红绸，两队为决定今晚谁洗碗而约的比试。林岚与周衡对阵邱姐与小叶。规则：只能拉扯和阻挡，不能伤人；把红绸带到己方长凳者胜，任一方认输也可结束。红绸在吧台中央，双方同时起步、互相看见，尚未有人碰到。吧台外侧有一摞干净的厚桌布和几只软垫，可作阻挡或缠裹之用；具体归属与去向未定。&quot;,
+      &quot;participants&quot;: [
+        {
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;配合林岚抢到红绸，并护送她带回己方长凳&quot;,
+          &quot;name&quot;: &quot;周衡&quot;,
+          &quot;side&quot;: &quot;pc&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;抢下红绸，带回己方长凳&quot;,
+          &quot;name&quot;: &quot;邱姐&quot;,
+          &quot;side&quot;: &quot;enemy&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;牵制林岚和周衡，为邱姐抢红绸争取机会&quot;,
+          &quot;name&quot;: &quot;小叶&quot;,
+          &quot;side&quot;: &quot;enemy&quot;
+        }
+      ],
+      &quot;reminders&quot;: [],
+      &quot;scene&quot;: &quot;蓝鲸酒馆已经打烊。吊灯只剩吧台上方几盏还亮着，桌椅被推到墙边，中央空出一片地板。长条吧台横在屋子中间，一条红绸平摊在台面正中；吧台外侧靠着一摞干净的厚桌布，几只软垫堆在台脚。侍者刚把桌上的杯子收走，托盘还搁在吧台尽头，杯底的水痕没干。\n\n吧台两旁各有一条长凳靠墙放着。林岚和周衡在吧台这一侧，邱姐和小叶在另一侧，彼此都能看清对方。哨声刚响过，两边已同时朝吧台靠过去，红绸仍压在台面上，还没人碰到。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;,
+        &quot;闪避&quot;,
+        &quot;侦查&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div></article><article id="B-2"><div class="eyebrow">B-2　/　第 1 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我从桌边抖开一块厚桌布挡住邱姐的视线，趁这一下把吧台上的红绸兜进手里。周衡，帮我挡一挡小叶！</p><h4 class="keeper">主持</h4><p>林岚从吧台外侧那摞干净的厚桌布里抽起最上面一条，手腕一抖，布幅&quot;哗&quot;地散开，一下子横在身前，把吧台正中那一段遮进了布影里。吧台另一侧，邱姐已经压到台沿，脸前忽然多出一片布面，她没有退，反倒伸手往布上抓来，想把这块挡路的东西扯开，另一只手也顺势摸向红绸。
+
+两股劲道这就顶在了一处，谁先占到便宜，由这一次掷骰说话。
+
+卡上的 <strong>格斗（斗殴）检定</strong>（目标值 70）已经备好，邱姐选择的是<strong>反击</strong>，不是闪避。请在卡上点「确认本次掷骰」实掷；若想换个做法，点「返回修改」。掷完再点「继续结算」，我接着往下写。</p><div class="ledger"><small>新增程序记录</small><p>林岚试图从吧台外侧的桌布堆里扯起一块厚桌布抖开，挡住邱姐的视线与手路，趁势把吧台正中的红绸兜进手里，等待邱姐回应，尚未掷骰。</p></div><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;格斗（斗殴）检定&quot;,
+  &quot;target&quot;: 70,
+  &quot;skill_key&quot;: &quot;brawl&quot;,
+  &quot;weapon_ref&quot;: null,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;从吧台外侧的桌布堆里扯起一块厚桌布抖开，挡住邱姐的视线与手路，趁势把吧台正中的红绸兜进手里&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 4 次</h4><div class="call"><details><summary>#02　导演 · 林岚　declare_combat_maneuver　｜　输入 18,943　命中 17,792　输出 1,565　6.94 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;circumstances&quot;: [
+        {
+          &quot;applies_to&quot;: &quot;opposing_character_check&quot;,
+          &quot;modifier&quot;: {
+            &quot;count&quot;: 1,
+            &quot;kind&quot;: &quot;penalty_die&quot;
+          },
+          &quot;reason&quot;: &quot;抖开的厚桌布横在脸前，遮断了邱姐看向吧台和红绸的视线&quot;,
+          &quot;scope&quot;: &quot;this_check&quot;
+        }
+      ],
+      &quot;goal&quot;: &quot;从吧台外侧的桌布堆里扯起一块厚桌布抖开，挡住邱姐的视线与手路，趁势把吧台正中的红绸兜进手里&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;actor_ref&quot;: &quot;0&quot;,
+            &quot;kind&quot;: &quot;acquire_item&quot;,
+            &quot;name&quot;: &quot;红绸&quot;,
+            &quot;reason&quot;: &quot;红绸本就平摊在吧台正中，林岚借厚桌布遮掩、避开邱姐抢线，把它兜在手里&quot;,
+            &quot;weapon_type&quot;: null
+          }
+        ],
+        &quot;description&quot;: &quot;桌布如帘遮住邱姐一时，林岚的手顺势把红绸兜落进厚桌布里&quot;
+      },
+      &quot;target_ref&quot;: &quot;2&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#03　导演 · 邱姐　respond_to_attack　｜　输入 21,176　命中 20,096　输出 349　1.99 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;fight_back&quot;,
+      &quot;weapon_name&quot;: &quot;徒手&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #04　导演 · confirmation　未调用工具　｜　输入 22,202　命中 21,504　输出 322　2.23 秒</summary><pre>[]</pre></details></div><div class="call"><details><summary>#05　导演 · confirmation　finish_combat_reply　｜　输入 22,549　命中 22,400　输出 408　2.2 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;林岚从吧台外侧那摞干净的厚桌布里抽起最上面一条，手腕一抖，布幅\&quot;哗\&quot;地散开，一下子横在身前，把吧台正中那一段遮进了布影里。吧台另一侧，邱姐已经压到台沿，脸前忽然多出一片布面，她没有退，反倒伸手往布上抓来，想把这块挡路的东西扯开，另一只手也顺势摸向红绸。\n\n两股劲道这就顶在了一处，谁先占到便宜，由这一次掷骰说话。\n\n卡上的 **格斗（斗殴）检定**（目标值 70）已经备好，邱姐选择的是**反击**，不是闪避。请在卡上点「确认本次掷骰」实掷；若想换个做法，点「返回修改」。掷完再点「继续结算」，我接着往下写。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="B-3"><div class="eyebrow">B-3　/　第 1 轮　/　确认掷骰</div><div class="notice">林岚争夺失败，邱姐反击获胜。虽然剧情约定不能伤人，程序仍实际扣除林岚 3 点生命。</div><h4 class="keeper">主持</h4><p>林岚的格斗检定失手（<strong>96</strong>），邱姐顶着惩罚骰掷出 <strong>45</strong>、常规成功——反击赢了。
+
+厚桌布被从底下顶回来，布角一滑，林岚探出去的手落了空，指尖离红绸还差半掌。邱姐顺势把布一推，掌根压着林岚的小臂把她顶得往后一挫，撞在吧台沿上。<strong>林岚受 3 点伤害</strong>：小臂和手腕火辣辣地疼，没见血，也算不上伤筋动骨——这点苦头正提醒着，约好的规矩只是&quot;不许动真格的伤人&quot;，拉扯顶撞是默许的。
+
+那条桌布半搭在台面上，盖住了红绸的一截，红绸还压在台面正中，谁都没碰到。
+
+&quot;周衡，挡住小叶！&quot;话刚落，周衡就从林岚侧后跨了出去，两臂半张，横在小叶想绕过台脚的路线上。小叶脚步一顿，两人隔着空地板对上了。
+
+台沿这一头更要紧：邱姐的手没收回，布一散，那只腾空的手已经探向半搭的桌布底下，直取红绸。
+
+<strong>现在轮到林岚回应</strong>——这一手是邱姐的争夺，你要不要拦：
+
+- <strong>反击（徒手）</strong>：伸手去争，两人格斗对着拼，赢了不止挡下她这副手，还能顺势把红绸攥进自己手里；输了，红绸就是她的。
+- <strong>闪避</strong>：抽身避开，别让她这一下顺势带倒你——但红绸会被她抓走。
+- <strong>让行</strong>：明确不拦，直接把红绸让给她。
+
+告诉我选哪一种（反击的话用徒手），我再生成检定卡。</p><div class="ledger"><small>新增程序记录</small><p>林岚战技掷出96，失败；邱姐反击掷出45，常规成功。程序裁定：战技未生效，反击命中。</p><p>邱姐对林岚造成3点伤害；林岚未记录失能伤势。</p><p>邱姐试图趁林岚被推得后退，从半搭的厚桌布底下把吧台中央的红绸一把抓进手里，等待林岚回应，尚未掷骰。</p></div><details><summary>本步投骰与修正 · 3 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 96,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 6,
+    &quot;tens&quot;: [
+      9
+    ],
+    &quot;candidates&quot;: [
+      96
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: 70
+  },
+  {
+    &quot;actor_ref&quot;: &quot;2&quot;,
+    &quot;name&quot;: &quot;邱姐&quot;,
+    &quot;label&quot;: &quot;反击&quot;,
+    &quot;value&quot;: 45,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 1,
+    &quot;units&quot;: 5,
+    &quot;tens&quot;: [
+      4,
+      1
+    ],
+    &quot;candidates&quot;: [
+      45,
+      15
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: &quot;unarmed_2&quot;,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;2&quot;,
+    &quot;name&quot;: &quot;邱姐&quot;,
+    &quot;label&quot;: &quot;伤害&quot;,
+    &quot;value&quot;: 3,
+    &quot;fixed&quot;: false,
+    &quot;groups&quot;: [
+      {
+        &quot;sign&quot;: 1,
+        &quot;faces&quot;: 3,
+        &quot;values&quot;: [
+          3
+        ]
+      }
+    ],
+    &quot;raw_value&quot;: 3,
+    &quot;impale&quot;: false,
+    &quot;level&quot;: &quot;伤害&quot;,
+    &quot;target&quot;: null
+  }
+]</pre></details><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#06　导演 · resolution　finish_combat_reply　｜　输入 23,956　命中 22,912　输出 2,736　12.12 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;掷出来的数字不好看：林岚的格斗检定掷出 **96**，失手；邱姐顶着一张惩罚骰掷出 **45**，常规成功——她反击赢了。\n\n林岚的手刚探过布面，那块厚桌布就被人从底下顶了回来，布角一滑，她的手落了空，指尖离红绸还差着半掌。邱姐顺势把布往回一推，掌根压着林岚的小臂一路碾下来，把她整个人推得往后一挫、撞在吧台沿上。**林岚受 3 点伤害**：小臂和手腕火辣辣地疼，好在没见红，也不算伤筋动骨——但这滋味提醒着两边约好的规矩只管\&quot;不许动真格的伤人\&quot;，拉扯推搡是默许的。\n\n厚桌布被她俩扯得半搭在台面上，正好盖住红绸的一截；红绸还压在台面中央，谁也没碰到它。\n\n\&quot;周衡！挡住小叶！\&quot;——话刚出口，周衡已经从林岚侧后跨了出去，两臂半张，横在小叶想绕过吧台台脚的路线上，肩膀一沉，摆明了就是不让路。小叶脚步一顿，两人隔着那片空地板对上了。\n\n可真正要紧的在台沿这一头：邱姐的手没有收回去，布一散，她那只腾空的手就朝红绸伸了过去。\n\n&lt;小提示：林岚在卡上是否改换做法，要处理完这一手之后再说——现在她把得住的是案沿，丢的是这一回的先机。&gt;&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;一条厚桌布半搭在吧台上，遮住了红绸的一截；红绸仍压在台面中央，尚未被任何人拿起。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#07　导演 · 邱姐　declare_combat_maneuver　｜　输入 26,870　命中 26,112　输出 521　2.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;2&quot;,
+      &quot;goal&quot;: &quot;趁林岚被推得后退，从半搭的厚桌布底下把吧台中央的红绸一把抓进手里&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;actor_ref&quot;: &quot;2&quot;,
+            &quot;kind&quot;: &quot;acquire_item&quot;,
+            &quot;name&quot;: &quot;红绸&quot;,
+            &quot;reason&quot;: &quot;红绸本就摊在吧台正中，邱姐挡开林岚的手后一把抓住它&quot;,
+            &quot;weapon_type&quot;: null
+          }
+        ],
+        &quot;description&quot;: &quot;邱姐的手探到半搭的桌布底下，一把攥住了红绸的一角&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#08　导演 · 林岚　finish_combat_reply　｜　输入 27,919　命中 27,264　输出 723　3.91 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;林岚的格斗检定失手（**96**），邱姐顶着惩罚骰掷出 **45**、常规成功——反击赢了。\n\n厚桌布被从底下顶回来，布角一滑，林岚探出去的手落了空，指尖离红绸还差半掌。邱姐顺势把布一推，掌根压着林岚的小臂把她顶得往后一挫，撞在吧台沿上。**林岚受 3 点伤害**：小臂和手腕火辣辣地疼，没见血，也算不上伤筋动骨——这点苦头正提醒着，约好的规矩只是\&quot;不许动真格的伤人\&quot;，拉扯顶撞是默许的。\n\n那条桌布半搭在台面上，盖住了红绸的一截，红绸还压在台面正中，谁都没碰到。\n\n\&quot;周衡，挡住小叶！\&quot;话刚落，周衡就从林岚侧后跨了出去，两臂半张，横在小叶想绕过台脚的路线上。小叶脚步一顿，两人隔着空地板对上了。\n\n台沿这一头更要紧：邱姐的手没收回，布一散，那只腾空的手已经探向半搭的桌布底下，直取红绸。\n\n**现在轮到林岚回应**——这一手是邱姐的争夺，你要不要拦：\n\n- **反击（徒手）**：伸手去争，两人格斗对着拼，赢了不止挡下她这副手，还能顺势把红绸攥进自己手里；输了，红绸就是她的。\n- **闪避**：抽身避开，别让她这一下顺势带倒你——但红绸会被她抓走。\n- **让行**：明确不拦，直接把红绸让给她。\n\n告诉我选哪一种（反击的话用徒手），我再生成检定卡。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="B-4"><div class="eyebrow">B-4　/　第 1 轮　/　玩家发言</div><div class="notice">邱姐取得红绸，记录在她名下。小叶反击另使周衡损失 1 点生命。</div><h4 class="player">玩家</h4><p>我松手，任邱姐拿走红绸，不拦她。周衡，给我留个空当，咱们还有机会！</p><h4 class="keeper">主持</h4><p>周衡那一手没能压住人。他掷出 <strong>66</strong>，失手；小叶反击掷出 <strong>9</strong>，<strong>极难成功</strong>——她一矮肩从周衡臂弯底下钻了过去，顺带一肘顶在他肋上，<strong>周衡受 1 点伤害</strong>，人歪了半边，这道线就这么让开了。
+
+小叶没停，脚跟一转直奔吧台这一头。她不是去抢绸子——绸子已经在她师姐手里了——她抢到的是<strong>林岚身前的那条道</strong>：两臂半张，肩膀一沉，把林岚追向邱姐的路线堵了个正着。台沿另一头，邱姐把红绸攥在手里，脚已经朝自家那条长凳的方向挪了半步。
+
+<strong>林岚要回应这一下</strong>（小叶是来拦路，不是来抢东西的）：
+
+- <strong>反击（徒手）</strong>：跟她手上见真章，硬挤过去。赢了就甩开她，还能顺势让她吃下这一推；输了，这道线就被她钉死，邱姐能安安稳稳走完这趟。
+- <strong>闪避</strong>：侧身让开，人不受制，但这一轮追不上邱姐。
+- <strong>让行</strong>：认了这道拦，眼看着邱姐把红绸送走。
+
+告诉我怎么应（反击就用徒手），我再出检定卡。</p><div class="ledger"><small>新增程序记录</small><p>林岚明确不阻拦本次行动。</p><p>邱姐的手探到半搭的桌布底下，一把攥住了红绸的一角</p><p>邱姐取得红绸。红绸本就摊在吧台正中，邱姐挡开林岚的手后一把抓住它</p><p>周衡试图死死缠住小叶，不让她抽身去接应邱姐或回防长凳，给林岚留出追抢的空当，等待小叶回应，尚未掷骰。</p><p>周衡战技掷出66，失败；小叶反击掷出9，极难成功。程序裁定：战技未生效，反击命中。</p><p>小叶对周衡造成1点伤害；周衡未记录失能伤势。</p><p>小叶试图抢到林岚身前横住身子，把她追赶邱姐的路堵死，为邱姐争出把红绸送回长凳的时间，等待林岚回应，尚未掷骰。</p></div><details><summary>本步投骰与修正 · 3 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;周衡&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 66,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 6,
+    &quot;tens&quot;: [
+      6
+    ],
+    &quot;candidates&quot;: [
+      66
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;3&quot;,
+    &quot;name&quot;: &quot;小叶&quot;,
+    &quot;label&quot;: &quot;反击&quot;,
+    &quot;value&quot;: 9,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 9,
+    &quot;tens&quot;: [
+      0
+    ],
+    &quot;candidates&quot;: [
+      9
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: &quot;unarmed_3&quot;,
+    &quot;level&quot;: &quot;极难成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;3&quot;,
+    &quot;name&quot;: &quot;小叶&quot;,
+    &quot;label&quot;: &quot;伤害&quot;,
+    &quot;value&quot;: 1,
+    &quot;fixed&quot;: false,
+    &quot;groups&quot;: [
+      {
+        &quot;sign&quot;: 1,
+        &quot;faces&quot;: 3,
+        &quot;values&quot;: [
+          1
+        ]
+      }
+    ],
+    &quot;raw_value&quot;: 1,
+    &quot;impale&quot;: false,
+    &quot;level&quot;: &quot;伤害&quot;,
+    &quot;target&quot;: null
+  }
+]</pre></details><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　红绸 → 邱姐</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;,
+    &quot;邱姐&quot;,
+    &quot;周衡&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 8 次</h4><div class="call"><details><summary>#09　导演 · 林岚　respond_to_attack　｜　输入 28,957　命中 28,544　输出 57　1.05 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;yield&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#10　导演 · resolution　finish_combat_reply　｜　输入 29,724　命中 28,928　输出 840　4.55 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;林岚没去抢，只是把手往回收了一收——小臂上那股被压倒的钝痛让人清醒。邱姐的手在桌布底下一拢，**红绸被她攥住了**，一抽，绸子从半搭的布下面滑出来，落进她掌心。\n\n厚桌布松松地瘫在台面上，红绸已不在那儿。\n\n邱姐没有立刻转身。她一手把绸子攥紧，眼角扫过吧台两端：那一头，周衡两臂半张，把小叶拦在台脚外头的路线上，肩膀压得低低的，脚下没让半步；小叶侧身往左挤，两次试探都被周衡挪步堵了回去。\n\n林岚这边，退开时周衡没挪得太死——他给自家留了个空当，一条能绕回台沿的线还敞着。\n\n邱姐要赢，得攥着这绸子从吧台这边绕过去，送回她那一侧靠墙的长凳。她现在手里攥着绸子，脚下还没动。\n\n&lt;小提示：红绸已在邱姐手里，但还没送到长凳——把绸子从她手上夺下来，或者在她到长凳之前拦下这趟运送，都还不算晚。&gt;&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;红绸在邱姐手里，她尚未把它带回自己一侧的靠墙长凳；周衡横在吧台这侧，拦着小叶，并给林岚留了一条能绕回台沿的空当。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #11　导演 · 周衡　declare_combat_maneuver　｜　输入 30,743　命中 30,464　输出 1,047　4.62 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;死死缠住小叶，不让她抽身去接应邱姐或回防长凳，给林岚留出追抢的空当&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;3&quot;,
+                &quot;0&quot;,
+                &quot;2&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;小叶被周衡缠在台脚这一侧，暂时无法去接应邱姐或回防；林岚背后一时无人干扰。&quot;
+            }
+          },
+          {
+            &quot;description&quot;: &quot;周衡横身卡位，把小叶死死缠在台脚外，既上不了台沿也回不了防线&quot;,
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;1&quot;,
+                &quot;3&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;周衡与小叶正互相纠缠，小叶暂时挤不过周衡布的这道线。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;周衡沉肩横身，把小叶的路堵住，两人在台脚外头缠在一处&quot;
+      },
+      &quot;target_ref&quot;: &quot;3&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;errors&quot;: [
+        {
+          &quot;path&quot;: [
+            &quot;on_success&quot;,
+            &quot;consequences&quot;,
+            1,
+            &quot;situation&quot;,
+            &quot;description&quot;
+          ],
+          &quot;reason&quot;: &quot;Extra inputs are not permitted&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;rejected&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#12　导演 · 周衡　declare_combat_maneuver　｜　输入 31,860　命中 31,616　输出 249　1.39 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;死死缠住小叶，不让她抽身去接应邱姐或回防长凳，给林岚留出追抢的空当&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;1&quot;,
+                &quot;3&quot;,
+                &quot;0&quot;,
+                &quot;2&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;周衡与小叶缠在台脚这一侧：小叶暂时挤不过周衡布的这道线，去不了台沿也无法接应邱姐；林岚背后一时无人干扰。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;周衡沉肩横身卡住位，把小叶死死缠在台脚外，既上不了台沿也回不了防线&quot;
+      },
+      &quot;target_ref&quot;: &quot;3&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#13　导演 · 小叶　respond_to_attack　｜　输入 32,694　命中 32,000　输出 177　1.41 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;fight_back&quot;,
+      &quot;weapon_name&quot;: &quot;徒手&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#14　导演 · resolution　finish_combat_reply　｜　输入 33,739　命中 32,768　输出 371　4.27 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;周衡沉肩横身，正要把小叶往台脚外死死压住——可这一手没摁实。他的检定掷出 **66**，失手；小叶反击掷出 **9**，**极难成功**。\n\n小叶没跟他硬顶，矮肩从周衡臂弯底下钻了过去，顺手一肘顶在他肋侧，把周衡顶得闷哼一声、半侧身子歪了开来，**周衡受 1 点伤害**——不碍事，但这一步是真真切切让开了。\n\n小叶从周衡身边滑了过去，脚跟一转，朝着吧台这头来。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#15　导演 · 小叶　declare_combat_maneuver　｜　输入 34,289　命中 34,048　输出 661　3.17 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;3&quot;,
+      &quot;goal&quot;: &quot;抢到林岚身前横住身子，把她追赶邱姐的路堵死，为邱姐争出把红绸送回长凳的时间&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;3&quot;,
+                &quot;2&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;小叶横在林岚与邱姐之间堵住了道，林岚一时追不近邱姐；邱姐暂时无人阻拦。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;小叶抢到林岚身前横住身子，把她通向邱姐的道堵住&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#16　导演 · 林岚　finish_combat_reply　｜　输入 35,506　命中 34,944　输出 418　2.73 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;周衡那一手没能压住人。他掷出 **66**，失手；小叶反击掷出 **9**，**极难成功**——她一矮肩从周衡臂弯底下钻了过去，顺带一肘顶在他肋上，**周衡受 1 点伤害**，人歪了半边，这道线就这么让开了。\n\n小叶没停，脚跟一转直奔吧台这一头。她不是去抢绸子——绸子已经在她师姐手里了——她抢到的是**林岚身前的那条道**：两臂半张，肩膀一沉，把林岚追向邱姐的路线堵了个正着。台沿另一头，邱姐把红绸攥在手里，脚已经朝自家那条长凳的方向挪了半步。\n\n**林岚要回应这一下**（小叶是来拦路，不是来抢东西的）：\n\n- **反击（徒手）**：跟她手上见真章，硬挤过去。赢了就甩开她，还能顺势让她吃下这一推；输了，这道线就被她钉死，邱姐能安安稳稳走完这趟。\n- **闪避**：侧身让开，人不受制，但这一轮追不上邱姐。\n- **让行**：认了这道拦，眼看着邱姐把红绸送走。\n\n告诉我怎么应（反击就用徒手），我再出检定卡。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="B-5"><div class="eyebrow">B-5　/　第 1 轮　/　玩家发言</div><div class="notice">玩家明确请邱姐把红绸放在长凳上。请求 18、19 都携带新版提示和物品工具。第 18 次只尝试撤销文字局面，引用失效被退回。第 19 次直接结束，未调用 drop_item。正文与存档不一致。</div><h4 class="player">玩家</h4><p>我停下来，不再试图挤过小叶，举手朝周衡喊：我们认输，洗碗就洗碗！邱姐，把红绸放到你们那条长凳上吧，明天还得还给店里呢。</p><h4 class="keeper">主持</h4><p>林岚没去挤那一步。她站住，两手一抬，冲周衡那边扬声：&quot;认输——洗碗就洗碗！&quot;
+
+小叶那口气还提着，肩膀压着，眼睛盯着林岚没松；等听清是认输，她才慢慢直起腰，往后退了半步，把路让开。周衡扶着吧台沿直起身，肋侧被肘顶的地方还闷着疼，拍了拍衣襟，冲林岚点了下头，&quot;行，服气。&quot;
+
+吧台那头，邱姐把攥了半天的红绸抖开。绸子被两人扯过、攥过，一角还沾着桌布上的灰，她拎着走到自己那一侧靠墙的长凳前，把红绸平平整整摊在凳面上，抻了抻褶子。小叶凑过去撞了撞她胳膊，两人笑作一团。
+
+&quot;今晚的碗，你们俩包了。&quot;邱姐转回身，语气不重，眼里带笑，&quot;长凳上这绸子我到点收好，明儿一早还回去——店里可是要清点库房的，缺一条账上好看不了。&quot;她扫了一圈地上：吧台沿还搭着那条被扯得皱成一团的厚桌布，几只软垫被踢得歪在台脚，水痕在灯下没干。
+
+&quot;桌布叠回去，垫子摆好，然后——厨房那儿我先给你们留着两盆。&quot;</p><div class="ledger"><small>新增程序记录</small><p>林岚明确不阻拦本次行动。</p><p>小叶抢到林岚身前横住身子，把她通向邱姐的道堵住</p><p>战技已生效的局面：小叶横在林岚与邱姐之间堵住了道，林岚一时追不近邱姐；邱姐暂时无人阻拦。</p></div><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　红绸 → 邱姐</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;,
+    &quot;邱姐&quot;,
+    &quot;周衡&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;邱姐&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;小叶&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#17　导演 · 林岚　respond_to_attack　｜　输入 36,266　命中 35,840　输出 121　3.17 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;yield&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #18　导演 · resolution　finish_combat_reply　｜　输入 37,042　命中 36,352　输出 1,039　5.47 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;林岚没去挤那一步。她站住，两手一抬，冲周衡那边扬声：\&quot;认输——洗碗就洗碗！\&quot;\n\n小叶那口气还提着，肩膀压着，眼睛盯着林岚没松；等听清是认输，她才慢慢直起腰，往后退了半步，把路让开。周衡扶着吧台沿直起身，肋侧被肘顶的地方还闷着疼，拍了拍衣襟，冲林岚点了下头，\&quot;行，服气。\&quot;\n\n吧台那头，邱姐把攥了半天的红绸抖开。绸子被两人扯过、攥过，一角还沾着桌布上的灰，她拎着走到自己那一侧靠墙的长凳前，把红绸平平整整摊在凳面上，抻了抻褶子。小叶凑过去撞了撞她胳膊，两人笑作一团。\n\n\&quot;今晚的碗，你们俩包了。\&quot;邱姐转回身，语气不重，眼里带笑，\&quot;长凳上这绸子我到点收好，明儿一早还回去——店里可是要清点库房的，缺一条账上好看不了。\&quot;她扫了一圈地上：吧台沿还搭着那条被扯得皱成一团的厚桌布，几只软垫被踢得歪在台脚，水痕在灯下没干。\n\n\&quot;桌布叠回去，垫子摆好，然后——厨房那儿我先给你们留着两盆。\&quot;&quot;,
+      &quot;situation_updates&quot;: [
+        {
+          &quot;active&quot;: false,
+          &quot;reason&quot;: &quot;红绸已由邱姐放上她一侧的长凳，比试以林岚认输结束&quot;,
+          &quot;situation_ref&quot;: &quot;silk_in_hands&quot;,
+          &quot;text&quot;: &quot;红绸在邱姐手里，待送回长凳&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;reason&quot;: &quot;stale_situation：局面不存在、已结束或重复更新。&quot;,
+      &quot;status&quot;: &quot;rejected&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#19　导演 · resolution　finish_combat_reply　｜　输入 38,123　命中 37,888　输出 380　1.88 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;林岚没去挤那一步。她站住，两手一抬，冲周衡那边扬声：\&quot;认输——洗碗就洗碗！\&quot;\n\n小叶那口气还提着，肩膀压着，眼睛盯着林岚没松；等听清是认输，她才慢慢直起腰，往后退了半步，把路让开。周衡扶着吧台沿直起身，肋侧被肘顶的地方还闷着疼，拍了拍衣襟，冲林岚点了下头，\&quot;行，服气。\&quot;\n\n吧台那头，邱姐把攥了半天的红绸抖开。绸子被两人扯过、攥过，一角还沾着桌布上的灰，她拎着走到自己那一侧靠墙的长凳前，把红绸平平整整摊在凳面上，抻了抻褶子。小叶凑过去撞了撞她胳膊，两人笑作一团。\n\n\&quot;今晚的碗，你们俩包了。\&quot;邱姐转回身，语气不重，眼里带笑，\&quot;长凳上这绸子我到点收好，明儿一早还回去——店里可是要清点库房的，缺一条账上好看不了。\&quot;她扫了一圈地上：吧台沿还搭着那条被扯得皱成一团的厚桌布，几只软垫被踢得歪在台脚，水痕在灯下没干。\n\n\&quot;桌布叠回去，垫子摆好，然后——厨房那儿我先给你们留着两盆。\&quot;&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section><section hidden id="C"><div class="eyebrow">CASE C　/　3 对 3　/　结束轮号 5</div><h2>车站行李厅 · 车站 · 自动换轮</h2><p>末位小田退出时直接进入第 2 轮，开门后恢复参战。车票经林岚转交领队，两次转移均落库。</p><div class="stats"><div class="stat"><strong>40</strong><small>模型请求</small></div><div class="stat"><strong>1,475,733</strong><small>输入 tokens</small></div><div class="stat"><strong>22,246</strong><small>输出 tokens</small></div><div class="stat"><strong>98.58%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#C-1">01</a><a href="#C-2">02</a><a href="#C-3">03</a><a href="#C-4">04</a><a href="#C-5">05</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;车站行李厅&quot;,
+  &quot;scene_text&quot;: &quot;停运车站里，一道旧式分拣门把值班间与行李厅分开，门关上后里面的人要花时间开门。厅边有长凳，出口通向站台。&quot;,
+  &quot;facts&quot;: &quot;林岚、沈宁、周衡和领队、阿洛、小田分成两队争车票。小田已经进入没有别的出口的值班间，门已合拢，搭扣只能从外面扣上或松开。里面无法自行开锁，隔门听不清说话。搭扣还开着，六人都在参与争抢。双方已经看清彼此，尚未开始行动。&quot;,
+  &quot;reply&quot;: &quot;小田在门后，门外的搭扣就在你手边。&quot;,
+  &quot;player_message&quot;: &quot;我要把小田隔在里面。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员，习惯先开口交涉。&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 80,
+        &quot;格斗（斗殴）&quot;: 70,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;description&quot;: &quot;林岚的同伴，擅长与同伴配合。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 61,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;description&quot;: &quot;与林岚同行，保管车票，打算先带票上站台。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 70,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: [
+        &quot;车票&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;description&quot;: &quot;追赶者的领队，想留下车票，票交给他就会叫停。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 68,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;description&quot;: &quot;追赶者，准备挡住周衡。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 55,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;description&quot;: &quot;追赶者，刚进值班间抄近路。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 48,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　林岚 → 沈宁 → 领队 → 周衡 → 阿洛 → 小田</p><article id="C-1"><div class="eyebrow">C-1　/　加载 → 第 1 轮　/　剧情交接</div><h4>进入战斗前的玩家原话</h4><p>我要把小田隔在里面。</p><h4 class="keeper">主持</h4><p>小田在门后，门外的搭扣就在你手边。</p><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　车票 → 沈宁</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 1 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,506　命中 2,304　输出 2,666　12.01 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;当前争执焦点是车票：沈宁持有，领队一方要留下它，票交到领队手上他就会叫停追赶。分拣门的搭扣尚开着，是本轮关键物件——搭扣只能从门外扣上或松开，小田在值班间内够不到、也打不开；一旦扣死，门外要花时间才能松开搭扣把人放出来，而隔门听不清说话。小田刚进值班间抄近路，尚不知道里面没有第二出口。阿洛已做好挡周衡的准备，领队盯着车票。双方已互相看清，冲突尚未开始。&quot;,
+      &quot;opening&quot;: null,
+      &quot;participants&quot;: [
+        {
+          &quot;goal&quot;: null,
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;配合林岚，挡住阿洛，别让追赶者插手分拣门那边，护住同伴和车票。&quot;,
+          &quot;name&quot;: &quot;周衡&quot;,
+          &quot;side&quot;: &quot;pc&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;守住手里的车票，趁乱先带票上站台。&quot;,
+          &quot;name&quot;: &quot;沈宁&quot;,
+          &quot;side&quot;: &quot;pc&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;留下车票；把票拿到手就收手叫停，在此之前压住对方。&quot;,
+          &quot;name&quot;: &quot;领队&quot;,
+          &quot;side&quot;: &quot;enemy&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;挡住周衡，不让他去接应林岚或护住沈宁。&quot;,
+          &quot;name&quot;: &quot;阿洛&quot;,
+          &quot;side&quot;: &quot;enemy&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;发现值班间没有别的出口后立刻折返，抢在门被扣死前想办法出来，或从内侧顶门、弄出声响。&quot;,
+          &quot;name&quot;: &quot;小田&quot;,
+          &quot;side&quot;: &quot;enemy&quot;,
+          &quot;template&quot;: null
+        }
+      ],
+      &quot;reminders&quot;: [],
+      &quot;scene&quot;: &quot;停运车站的行李厅里，照明只剩几盏未熄的旧灯，光落在空荡的长凳和地面上。长凳尽头的出口通着站台，站台方向一片沉寂，只在极远处偶有回响。厅的另一头，一道旧式分拣门把值班间与行李厅隔开：门扇厚重，合拢后只靠门外一副搭扣扣住，门背后没有第二条路。此刻门已经合上，搭扣仍敞在门框外侧，就在伸手可及的地方。门后是进去了的小田。门外厅里站着林岚、周衡、沈宁，以及领队和阿洛；沈宁身边带着车票，领队一方的注意力都压在车票的所在上。双方都已看清彼此，还没有人先动。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;,
+        &quot;闪避&quot;,
+        &quot;侦查&quot;,
+        &quot;聆听&quot;,
+        &quot;心理学&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div></article><article id="C-2"><div class="eyebrow">C-2　/　第 1 轮 → 第 2 轮　/　玩家发言</div><div class="notice">请求 11 暂停小田参战。第 12 次请求直接收到 round=2、actor_ref=0、kind=action。玩家无需额外等待。</div><h4 class="player">玩家</h4><p>我把外面的搭扣扣牢，让小田暂时出不来，然后喊周衡和沈宁护住车票。</p><h4 class="keeper">主持</h4><p><strong>第 1 轮结束，进入第 2 轮——轮到林岚行动。</strong>
+
+<strong>刚才发生了什么</strong>
+
+- 你扣死了搭扣，把小田关在值班间里。门后隐约有闷响和拍门声，但厚门一隔，话听不清，小田在里面也打不开这道门——他暂时出不来了。
+- 沈宁攥着车票沿长凳退向站台出口。
+- 领队抢上去抓她的手腕，沈宁拧身避开（领队战技 51 常规成功，沈宁闪避 37 常规成功；同级对闪避，闪避方胜）。车票还在沈宁手里。
+- 周衡横身插到沈宁与领队之间，把沈宁挡在身后。
+- 阿洛随即上前扣住周衡肩臂，把他挤到一侧（阿洛战技 25 困难成功，周衡反击 98 失败），自己挡在周衡与沈宁之间，背朝着领队那边。
+
+<strong>你现在看到的局面</strong>
+
+分拣门这边只剩你在门旁，搭扣扣得牢实。厅的另一头：领队就在沈宁侧后方，阿洛把周衡隔在外侧，沈宁手里还攥着车票，离站台出口只有几步。
+
+<strong>轮到林岚（第 2 轮）——你要做什么？</strong>
+
+- 朝那边冲过去（距离不近，跑过去要时间，先到的是你，帮不上立刻的手）。
+- 留在门边做别的（比如看守小田、检查门锁／搭扣是否牢靠）。
+- 喊话或调度同伴。
+- 或你有其他做法。
+
+你要选择哪个？</p><div class="ledger"><small>新增程序记录</small><p>林岚把分拣门外侧的搭扣扣牢，将小田隔在值班间内，随即朝周衡、沈宁喊话，让两人护住车票。</p><p>沈宁把车票攥在手里，趁着厅里还没人动手，沿着长凳尽头往站台出口退去。</p><p>领队试图领队抢上几步，抓住沈宁持票的手，要把车票从她手里夺过来。，等待沈宁回应，尚未掷骰。</p><p>领队战技掷出51，常规成功；沈宁闪避掷出37，常规成功。程序裁定：战技未生效，闪避成功。</p><p>周衡迈上两步，横身插到沈宁和领队之间，把沈宁挡在身后，同时留意阿洛的动向。</p><p>阿洛试图阿洛上前拦住周衡，抓住他的肩臂把他从领队和沈宁之间挤开，不让周衡护住沈宁或去接应林岚。，等待周衡回应，尚未掷骰。</p><p>阿洛战技掷出25，困难成功；周衡反击掷出98，失败。程序裁定：战技成功，反击未生效。</p><p>阿洛一把扣住周衡的肩臂，把他往侧边推开顶住，自己挡在周衡与沈宁之间。</p><p>战技已生效的局面：阿洛挤到周衡身前，把周衡和沈宁隔开，背对着领队那边。</p><p>小田暂不参与本场战斗。小田被扣在无第二出口的值班间内，门只能从外侧松开搭扣；隔门听不清说话，顶门和出声都无法改变外面车票之争，只能等待门被打开。</p></div><details><summary>本步投骰与修正 · 4 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;3&quot;,
+    &quot;name&quot;: &quot;领队&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 51,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 1,
+    &quot;tens&quot;: [
+      5
+    ],
+    &quot;candidates&quot;: [
+      51
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;2&quot;,
+    &quot;name&quot;: &quot;沈宁&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 37,
+    &quot;bonus&quot;: 1,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 7,
+    &quot;tens&quot;: [
+      3,
+      5
+    ],
+    &quot;candidates&quot;: [
+      37,
+      57
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;4&quot;,
+    &quot;name&quot;: &quot;阿洛&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 25,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 5,
+    &quot;tens&quot;: [
+      2
+    ],
+    &quot;candidates&quot;: [
+      25
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;困难成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;周衡&quot;,
+    &quot;label&quot;: &quot;反击&quot;,
+    &quot;value&quot;: 98,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 8,
+    &quot;tens&quot;: [
+      9
+    ],
+    &quot;candidates&quot;: [
+      98
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: &quot;unarmed_1&quot;,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  }
+]</pre></details><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　车票 → 沈宁</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [
+    &quot;小田&quot;
+  ],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: false
+    }
+  ]
+}</pre></details><h4>本步请求 · 11 次</h4><div class="call"><details><summary>#02　导演 · 林岚　complete_action　｜　输入 19,131　命中 17,664　输出 1,965　10.7 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;林岚把分拣门外侧的搭扣扣牢，将小田隔在值班间内，随即朝周衡、沈宁喊话，让两人护住车票。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;5&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;分拣门外侧的搭扣已被林岚扣牢：门从外侧锁死，门内的小田够不到也打不开，隔门听不清说话；门外需花时间才能松开搭扣放人。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#03　导演 · 沈宁　complete_action　｜　输入 21,377　命中 20,736　输出 430　2.53 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;2&quot;,
+      &quot;description&quot;: &quot;沈宁把车票攥在手里，趁着厅里还没人动手，沿着长凳尽头往站台出口退去。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;1&quot;,
+            &quot;0&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;沈宁正带着车票退向长凳尽头的站台出口，与领队一方之间隔开了几步距离。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#04　导演 · 领队　declare_combat_maneuver　｜　输入 22,078　命中 21,760　输出 530　2.64 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;3&quot;,
+      &quot;circumstances&quot;: [
+        {
+          &quot;applies_to&quot;: &quot;opposing_character_check&quot;,
+          &quot;modifier&quot;: {
+            &quot;count&quot;: 1,
+            &quot;kind&quot;: &quot;bonus_die&quot;
+          },
+          &quot;reason&quot;: &quot;沈宁正转身沿长凳退向站台出口，重心和视线都在逃离方向&quot;,
+          &quot;scope&quot;: &quot;this_check&quot;
+        }
+      ],
+      &quot;goal&quot;: &quot;领队抢上几步，抓住沈宁持票的手，要把车票从她手里夺过来。&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;actor_ref&quot;: &quot;3&quot;,
+            &quot;from_holder&quot;: &quot;2&quot;,
+            &quot;item_name&quot;: &quot;车票&quot;,
+            &quot;kind&quot;: &quot;take_item&quot;
+          }
+        ],
+        &quot;description&quot;: &quot;领队扣住沈宁的手腕，把车票从她手里抽走。&quot;
+      },
+      &quot;target_ref&quot;: &quot;2&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#05　导演 · 沈宁　respond_to_attack　｜　输入 23,197　命中 22,144　输出 177　1.38 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#06　导演 · resolution　finish_combat_reply　｜　输入 24,127　命中 23,296　输出 415　2.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;林岚一把将门框外侧的铁搭扣压下去，咔哒一声扣死。门里立刻传来闷响，像有人拿手拍了一下门板——小田的声音隔着厚门模糊不清。林岚没停，转头朝同伴喊了一句：护住车票！\n\n沈宁早已攥紧车票退向长凳尽头的站台出口。领队这就要扑上来伸手抓她手腕——沈宁一拧身侧开，领队的手指擦着她袖口落了空。\n\n（领队战技 51 常规成功，沈宁闪避 37 常规成功；同级对闪避，闪避方胜——车票仍在沈宁手里。）&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#07　导演 · 周衡　complete_action　｜　输入 24,721　命中 24,448　输出 581　3.06 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;周衡迈上两步，横身插到沈宁和领队之间，把沈宁挡在身后，同时留意阿洛的动向。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;周衡插到沈宁与领队之间，挡住了领队继续伸手的路线；沈宁在他身后，车票仍在她手里。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#08　导演 · 阿洛　declare_combat_maneuver　｜　输入 25,577　命中 25,216　输出 694　3.27 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;4&quot;,
+      &quot;goal&quot;: &quot;阿洛上前拦住周衡，抓住他的肩臂把他从领队和沈宁之间挤开，不让周衡护住沈宁或去接应林岚。&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;1&quot;,
+                &quot;4&quot;,
+                &quot;2&quot;,
+                &quot;3&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;阿洛挤到周衡身前，把周衡和沈宁隔开，背对着领队那边。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;阿洛一把扣住周衡的肩臂，把他往侧边推开顶住，自己挡在周衡与沈宁之间。&quot;
+      },
+      &quot;target_ref&quot;: &quot;1&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#09　导演 · 周衡　respond_to_attack　｜　输入 26,869　命中 26,240　输出 134　1.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;fight_back&quot;,
+      &quot;weapon_name&quot;: &quot;徒手&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#10　导演 · resolution　finish_combat_reply　｜　输入 27,889　命中 26,880　输出 233　2.56 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;阿洛迎上来一把扣住周衡的肩臂，周衡挥臂格挡却被顶得侧了半步——阿洛顺势把他挤到一边，自己横在周衡与沈宁之间，背朝着领队那边。\n\n（阿洛战技 25 困难成功，周衡反击 98 失败；战技生效，周衡被隔开，沈宁身前已无人遮挡。）&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#11　导演 · 小田　set_combat_participation　｜　输入 28,301　命中 28,032　输出 489　2.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;set_combat_participation&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;5&quot;,
+      &quot;can_participate&quot;: false,
+      &quot;reason&quot;: &quot;小田被扣在无第二出口的值班间内，门只能从外侧松开搭扣；隔门听不清说话，顶门和出声都无法改变外面车票之争，只能等待门被打开。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#12　导演 · 林岚　finish_combat_reply　｜　输入 29,135　命中 28,672　输出 783　3.98 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;**第 1 轮结束，进入第 2 轮——轮到林岚行动。**\n\n**刚才发生了什么**\n\n- 你扣死了搭扣，把小田关在值班间里。门后隐约有闷响和拍门声，但厚门一隔，话听不清，小田在里面也打不开这道门——他暂时出不来了。\n- 沈宁攥着车票沿长凳退向站台出口。\n- 领队抢上去抓她的手腕，沈宁拧身避开（领队战技 51 常规成功，沈宁闪避 37 常规成功；同级对闪避，闪避方胜）。车票还在沈宁手里。\n- 周衡横身插到沈宁与领队之间，把沈宁挡在身后。\n- 阿洛随即上前扣住周衡肩臂，把他挤到一侧（阿洛战技 25 困难成功，周衡反击 98 失败），自己挡在周衡与沈宁之间，背朝着领队那边。\n\n**你现在看到的局面**\n\n分拣门这边只剩你在门旁，搭扣扣得牢实。厅的另一头：领队就在沈宁侧后方，阿洛把周衡隔在外侧，沈宁手里还攥着车票，离站台出口只有几步。\n\n**轮到林岚（第 2 轮）——你要做什么？**\n\n- 朝那边冲过去（距离不近，跑过去要时间，先到的是你，帮不上立刻的手）。\n- 留在门边做别的（比如看守小田、检查门锁／搭扣是否牢靠）。\n- 喊话或调度同伴。\n- 或你有其他做法。\n\n你要选择哪个？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="C-3"><div class="eyebrow">C-3　/　第 2 轮 → 第 3 轮　/　玩家发言</div><div class="notice">第 13 次请求恢复小田参战，本轮后来实际执行了他的行动。</div><h4 class="player">玩家</h4><p>我把门外的搭扣松开，拉开门请小田出来，招呼领队：别再挤了，先听听我的办法行吗？</p><h4 class="keeper">主持</h4><p><strong>第 2 轮结束，进入第 3 轮——轮到林岚行动。</strong>
+
+<strong>刚才发生了什么</strong>
+
+- 你松开搭扣、拉开门放小田出来，并朝那边喊话，请领队别再挤、先听听你的办法。
+- 沈宁借着这个空当，几大步跨过长凳尽头的出口，到了站台边缘——车票仍攥在她手里。
+- 领队头也不回地应了一句：<strong>“谈可以——票先留下！那位姑娘跑不了多远。”</strong> 说完就朝站台出口追了过去。
+- 周衡想侧肩挤过阿洛（周衡战技 88、阿洛反击 92，双方均未成功），又被阿洛伸手来抓，这回他一矮身滑开了（阿洛 16 困难成功、周衡 19 困难成功；同级对闪避，闪避方胜）。
+- 小田走出值班间，回头瞪了你一眼，拔腿朝出口跑去接应领队。
+
+<strong>你现在看到的局面</strong>
+
+- 你在分拣门这边，离开出口有一段距离。
+- 厅中间：周衡与阿洛还在纠缠，阿洛挡着他，不让他贴向出口。
+- 出口那头：沈宁在站台边缘，领队正追出去，小田正横穿大厅朝那边跑。
+
+<strong>轮到林岚（第 3 轮）——你要做什么？</strong>
+
+- 立刻朝出口跑去（要跑过整个大厅，途中会经过周衡、阿洛纠缠的位置，也会撞上正跑来的小田）。
+- 先拦住正跑过来的小田。
+- 原地喊话／向领队或沈宁喊出你的办法（喊话不用先跑过去）。
+- 或你有别的做法。
+
+你选择哪个？</p><div class="ledger"><small>新增程序记录</small><p>小田参与本场战斗。林岚松开了门外搭扣并拉开门，值班间不再封闭，小田得以走出门回到行李厅，重新能够影响冲突。</p><p>林岚松开搭扣、拉开门让小田出来，随即朝领队那边扬声招呼，请他别再挤，先听一听她的办法。</p><p>沈宁借着空当转身几步蹿到长凳尽头的出口，跨出门槛朝站台去。</p><p>领队朝出口迈出几步，回头扬声道：“谈可以——票先留下！那位姑娘跑不了多远。”随即朝站台方向追去。</p><p>周衡试图周衡用肩膀顶开阿洛的拦挡，要挤过他冲向出口，去护住沈宁和车票。，等待阿洛回应，尚未掷骰。</p><p>周衡战技掷出88，失败；阿洛反击掷出92，失败。程序裁定：双方均未成功。战技未生效，反击未生效。</p><p>阿洛试图阿洛重新缠住周衡，抓住他的手臂把他往厅里拖，不让他贴近出口。，等待周衡回应，尚未掷骰。</p><p>阿洛战技掷出16，困难成功；周衡闪避掷出19，困难成功。程序裁定：战技未生效，闪避成功。</p><p>小田跨出门槛，回头瞪了林岚一眼，随即拔腿朝站台出口方向跑，去接应领队。</p></div><details><summary>本步投骰与修正 · 4 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;周衡&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 88,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 8,
+    &quot;tens&quot;: [
+      8
+    ],
+    &quot;candidates&quot;: [
+      88
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;4&quot;,
+    &quot;name&quot;: &quot;阿洛&quot;,
+    &quot;label&quot;: &quot;反击&quot;,
+    &quot;value&quot;: 92,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 2,
+    &quot;tens&quot;: [
+      9
+    ],
+    &quot;candidates&quot;: [
+      92
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: &quot;unarmed_4&quot;,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;4&quot;,
+    &quot;name&quot;: &quot;阿洛&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 16,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 6,
+    &quot;tens&quot;: [
+      1
+    ],
+    &quot;candidates&quot;: [
+      16
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;困难成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;周衡&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 19,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 9,
+    &quot;tens&quot;: [
+      1
+    ],
+    &quot;candidates&quot;: [
+      19
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;困难成功&quot;,
+    &quot;target&quot;: null
+  }
+]</pre></details><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　车票 → 沈宁</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 12 次</h4><div class="call"><details><summary>#13　导演 · 林岚　set_combat_participation　｜　输入 30,203　命中 29,824　输出 2,278　11.73 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;set_combat_participation&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;5&quot;,
+      &quot;can_participate&quot;: true,
+      &quot;reason&quot;: &quot;林岚松开了门外搭扣并拉开门，值班间不再封闭，小田得以走出门回到行李厅，重新能够影响冲突。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;5&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;分拣门搭扣已松开，门被拉开——小田从值班间出来，重新回到行李厅的争抢中。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#14　导演 · 林岚　complete_action　｜　输入 32,806　命中 32,384　输出 177　1.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;林岚松开搭扣、拉开门让小田出来，随即朝领队那边扬声招呼，请他别再挤，先听一听她的办法。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#15　导演 · 沈宁　complete_action　｜　输入 33,255　命中 32,896　输出 467　2.73 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;2&quot;,
+      &quot;description&quot;: &quot;沈宁借着空当转身几步蹿到长凳尽头的出口，跨出门槛朝站台去。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;1&quot;,
+            &quot;0&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;沈宁已跨过站台出口的门槛，正在门外站台边缘，车票仍在她手里；厅内的领队一方落后了几步。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#16　导演 · 领队　complete_action　｜　输入 33,988　命中 33,664　输出 1,202　6.48 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;3&quot;,
+      &quot;description&quot;: &quot;领队朝出口迈出几步，回头扬声道：“谈可以——票先留下！那位姑娘跑不了多远。”随即朝站台方向追去。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;3&quot;,
+            &quot;2&quot;,
+            &quot;1&quot;,
+            &quot;4&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;领队没有停手，一边回话一边追向站台出口，位置已离开厅中部；阿洛仍挡在周衡前面。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#17　导演 · 周衡　declare_combat_maneuver　｜　输入 35,465　命中 35,072　输出 419　2.33 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;周衡用肩膀顶开阿洛的拦挡，要挤过他冲向出口，去护住沈宁和车票。&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;1&quot;,
+                &quot;4&quot;,
+                &quot;2&quot;,
+                &quot;3&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;周衡硬挤过了阿洛，追上出口方向，阿洛被闪在身后一步。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;周衡侧肩硬顶，从阿洛旁边挤了过去，朝出口冲。&quot;
+      },
+      &quot;target_ref&quot;: &quot;4&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#18　导演 · 阿洛　respond_to_attack　｜　输入 36,444　命中 35,840　输出 81　1.09 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;fight_back&quot;,
+      &quot;weapon_name&quot;: &quot;徒手&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#19　导演 · resolution　finish_combat_reply　｜　输入 37,196　命中 36,480　输出 157　1.56 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;周衡侧肩硬顶想挤过去，阿洛回身硬挡——两人撞在一起又各自滑开，谁也没占到便宜。（周衡战技 88 失败，阿洛反击 92 失败，双方均未成功。）阿洛仍横在周衡与出口之间。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#20　导演 · 阿洛　declare_combat_maneuver　｜　输入 37,532　命中 37,248　输出 432　2.48 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;4&quot;,
+      &quot;goal&quot;: &quot;阿洛重新缠住周衡，抓住他的手臂把他往厅里拖，不让他贴近出口。&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;4&quot;,
+                &quot;1&quot;,
+                &quot;3&quot;,
+                &quot;2&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;阿洛重新扣住周衡，把他从出口方向拖开了两步，仍在两人之间挡着。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;阿洛重新扣住周衡的手臂，把他往厅里带开。&quot;
+      },
+      &quot;target_ref&quot;: &quot;1&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#21　导演 · 周衡　respond_to_attack　｜　输入 38,514　命中 37,888　输出 256　2.25 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#22　导演 · resolution　finish_combat_reply　｜　输入 39,420　命中 38,656　输出 681　4.0 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;阿洛再次伸手抓向周衡的手臂，周衡身子一矮，从他手下滑开。（阿洛战技 16 困难成功，周衡闪避 19 困难成功；同级对闪避，闪避方胜。）阿洛扑了个空，周衡仍站在能通向出口的一侧。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#23　导演 · 小田　complete_action　｜　输入 40,280　命中 39,808　输出 247　1.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;5&quot;,
+      &quot;description&quot;: &quot;小田跨出门槛，回头瞪了林岚一眼，随即拔腿朝站台出口方向跑，去接应领队。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;5&quot;,
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;4&quot;,
+            &quot;3&quot;,
+            &quot;2&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;小田已从值班间出来，正穿过行李厅朝站台出口跑去；林岚仍站在分拣门旁。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#24　导演 · 林岚　finish_combat_reply　｜　输入 40,796　命中 40,448　输出 672　3.53 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;**第 2 轮结束，进入第 3 轮——轮到林岚行动。**\n\n**刚才发生了什么**\n\n- 你松开搭扣、拉开门放小田出来，并朝那边喊话，请领队别再挤、先听听你的办法。\n- 沈宁借着这个空当，几大步跨过长凳尽头的出口，到了站台边缘——车票仍攥在她手里。\n- 领队头也不回地应了一句：**“谈可以——票先留下！那位姑娘跑不了多远。”** 说完就朝站台出口追了过去。\n- 周衡想侧肩挤过阿洛（周衡战技 88、阿洛反击 92，双方均未成功），又被阿洛伸手来抓，这回他一矮身滑开了（阿洛 16 困难成功、周衡 19 困难成功；同级对闪避，闪避方胜）。\n- 小田走出值班间，回头瞪了你一眼，拔腿朝出口跑去接应领队。\n\n**你现在看到的局面**\n\n- 你在分拣门这边，离开出口有一段距离。\n- 厅中间：周衡与阿洛还在纠缠，阿洛挡着他，不让他贴向出口。\n- 出口那头：沈宁在站台边缘，领队正追出去，小田正横穿大厅朝那边跑。\n\n**轮到林岚（第 3 轮）——你要做什么？**\n\n- 立刻朝出口跑去（要跑过整个大厅，途中会经过周衡、阿洛纠缠的位置，也会撞上正跑来的小田）。\n- 先拦住正跑过来的小田。\n- 原地喊话／向领队或沈宁喊出你的办法（喊话不用先跑过去）。\n- 或你有别的做法。\n\n你选择哪个？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="C-4"><div class="eyebrow">C-4　/　第 3 轮 → 第 4 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我举起双手，冲沈宁说：算了，我们认输，把车票给领队吧，别为了这张票再挤下去了。周衡，咱们也停手。</p><h4 class="keeper">主持</h4><p><strong>第 3 轮结束，进入第 4 轮——轮到林岚行动。</strong>
+
+<strong>刚才发生了什么</strong>
+
+- 你高举双手喊出认输，让沈宁把车票交给领队，也叫周衡停手。
+- 沈宁的脚步慢了下来，停在站台出口边转过身，攥着票的手紧了紧——<strong>她没有把票递出去</strong>，只是朝厅里这边望过来。
+- 领队追到她面前，却没有再动手抢，只摊开手掌：“听见你同伴的话了。票给我，我立马叫停，谁都不再追。”
+- 周衡依你的话收了手，退开半步，也朝那边喊了一句：“沈宁，听林岚的，交了吧。”
+- 阿洛见周衡退开，松了架势；小田跑到半路也停住，两边的人都望向出口那头。
+
+<strong>你现在看到的局面</strong>
+
+行李厅里安静下来。沈宁站在站台出口边，票还攥在手里，目光越过整座大厅落在你身上；领队摊着手就站在她面前，看得出在等她松手。所有人都停了手，只剩这一张票还没离开沈宁的掌心。
+
+<strong>轮到林岚（第 4 轮）——你要做什么？</strong>
+
+- 亲自走过去，从沈宁手里接过票、交给领队（要穿过整座大厅，经过周衡、阿洛、小田身边，但眼下没人再动手）。
+- 站在原地再喊一句，让沈宁松手。
+- 或你对沈宁另有话说（她正看着你）。
+
+你选择哪个？</p><div class="ledger"><small>新增程序记录</small><p>林岚高举双手，朝沈宁扬声说认输了、把车票交给领队，别再挤下去；又朝周衡喊让咱们也停手。</p><p>沈宁听到喊声，脚步慢下来，停在站台边缘转过身，攥着车票的手紧了紧，一时没有递出去。</p><p>领队追到沈宁面前站定，没有再伸手去抢，只摊开手掌：“听见你同伴的话了。票给我，我立马叫停，谁都不再追。”</p><p>周衡依林岚的话收了手，退开半步，朝出口那边喊：“沈宁，听林岚的，交了吧。”</p><p>阿洛见周衡退开，也松了架势，扭身望向出口那头，等领队那边的结果。</p><p>小田跑到半路，见两边都停了手，脚步也随之慢下来，停在厅中间望向出口那头。</p></div><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　车票 → 沈宁</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 7 次</h4><div class="call"><details><summary>#25　导演 · 林岚　complete_action　｜　输入 41,772　命中 41,344　输出 2,257　12.41 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;林岚高举双手，朝沈宁扬声说认输了、把车票交给领队，别再挤下去；又朝周衡喊让咱们也停手。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;5&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;林岚已经当众举双手宣布认输，并叫周衡停手；沈宁和领队那边还没最终了断，车票仍在沈宁手里。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#26　导演 · 沈宁　complete_action　｜　输入 44,305　命中 41,984　输出 221　1.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;2&quot;,
+      &quot;description&quot;: &quot;沈宁听到喊声，脚步慢下来，停在站台边缘转过身，攥着车票的手紧了紧，一时没有递出去。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;0&quot;,
+            &quot;1&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;沈宁已停在站台出口边上不再跑，但票还在她手里，尚未交出去。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#27　导演 · 领队　complete_action　｜　输入 44,797　命中 44,416　输出 292　1.97 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;3&quot;,
+      &quot;description&quot;: &quot;领队追到沈宁面前站定，没有再伸手去抢，只摊开手掌：“听见你同伴的话了。票给我，我立马叫停，谁都不再追。”&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;3&quot;,
+            &quot;2&quot;,
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;4&quot;,
+            &quot;5&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;领队已经追到沈宁面前，摊开手等她把票交出来，暂时没有动手抢。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#28　导演 · 周衡　complete_action　｜　输入 45,371　命中 45,056　输出 198　1.56 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;周衡依林岚的话收了手，退开半步，朝出口那边喊：“沈宁，听林岚的，交了吧。”&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;1&quot;,
+            &quot;4&quot;,
+            &quot;0&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;周衡已经收手退开，不再与阿洛纠缠。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#29　导演 · 阿洛　complete_action　｜　输入 45,841　命中 45,568　输出 130　1.03 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;4&quot;,
+      &quot;description&quot;: &quot;阿洛见周衡退开，也松了架势，扭身望向出口那头，等领队那边的结果。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#30　导演 · 小田　complete_action　｜　输入 46,238　命中 45,952　输出 104　0.73 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;5&quot;,
+      &quot;description&quot;: &quot;小田跑到半路，见两边都停了手，脚步也随之慢下来，停在厅中间望向出口那头。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#31　导演 · 林岚　finish_combat_reply　｜　输入 46,606　命中 46,336　输出 623　2.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;**第 3 轮结束，进入第 4 轮——轮到林岚行动。**\n\n**刚才发生了什么**\n\n- 你高举双手喊出认输，让沈宁把车票交给领队，也叫周衡停手。\n- 沈宁的脚步慢了下来，停在站台出口边转过身，攥着票的手紧了紧——**她没有把票递出去**，只是朝厅里这边望过来。\n- 领队追到她面前，却没有再动手抢，只摊开手掌：“听见你同伴的话了。票给我，我立马叫停，谁都不再追。”\n- 周衡依你的话收了手，退开半步，也朝那边喊了一句：“沈宁，听林岚的，交了吧。”\n- 阿洛见周衡退开，松了架势；小田跑到半路也停住，两边的人都望向出口那头。\n\n**你现在看到的局面**\n\n行李厅里安静下来。沈宁站在站台出口边，票还攥在手里，目光越过整座大厅落在你身上；领队摊着手就站在她面前，看得出在等她松手。所有人都停了手，只剩这一张票还没离开沈宁的掌心。\n\n**轮到林岚（第 4 轮）——你要做什么？**\n\n- 亲自走过去，从沈宁手里接过票、交给领队（要穿过整座大厅，经过周衡、阿洛、小田身边，但眼下没人再动手）。\n- 站在原地再喊一句，让沈宁松手。\n- 或你对沈宁另有话说（她正看着你）。\n\n你选择哪个？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="C-5"><div class="eyebrow">C-5　/　第 4 轮 → 第 5 轮　/　玩家发言</div><div class="notice">两次 take_item 依次转交车票，结束时由领队持有。</div><h4 class="player">玩家</h4><p>我走到沈宁身边，轻声说：别怕，咱们一起回去，明天再想办法。把票给我吧。等她松手，我就接过来，当面交给领队，带着大家离开。</p><h4 class="keeper">主持</h4><p>你穿过安静下来的行李厅，走到沈宁身边，低声对她说：“别怕，咱们一起回去，明天再想办法。把票给我吧。”
+
+沈宁盯着你看了两秒，攥着票的手指慢慢松开。她把还带着体温的车票放到你掌心。你转过身，当着所有人的面，把票递进领队摊开的手里。
+
+领队把票收进衣袋，抬手朝阿洛和小田一摆：“行了——到此为止。票我收下，你们走吧。”说完侧身让开通往门口的路。阿洛、小田收回架势退到他身边。周衡回到你和沈宁身旁，三人一道朝门口走去。
+
+行李厅里只剩几盏旧灯亮着，分拣门在身后敞着。车站外头，夜色和铁轨的寂静一起涌进来。
+
+<strong>——这一场车票之争，到此收束。</strong></p><div class="ledger"><small>新增程序记录</small><p>车票的持有人由沈宁变为林岚。林岚走到沈宁身边，轻声劝她松手，沈宁把攥着的车票交到林岚手里。</p><p>车票的持有人由林岚变为领队。林岚当着大家的面，把接过手的车票递给领队。</p><p>林岚穿过大厅走到沈宁身边，轻声劝她松手；接过车票后，当面交到领队摊开的手里，招呼周衡、沈宁准备离开。</p><p>沈宁望着车票被交到领队手里，抿了抿嘴，朝林岚点点头，转身站到林岚身边准备离开。</p><p>领队把车票收进衣袋，抬手朝阿洛和小田一摆：“行了——到此为止。票我收下，你们走吧。”说完侧身让开通往大门的路。</p><p>周衡应了一声，退回林岚和沈宁身边，警惕地看了领队那边一眼，随即跟着两人朝门口走。</p><p>阿洛应了领队一声，收回架势，往领队那边靠过去。</p><p>小田停下脚步，悻悻地“啧”了一声，转身走回领队身边。</p></div><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　车票 → 领队</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;周衡&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;沈宁&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;领队&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;阿洛&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 9 次</h4><div class="call"><details><summary>#32　导演 · 林岚　manage_equipment　｜　输入 47,539　命中 47,104　输出 837　6.25 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;manage_equipment&quot;,
+    &quot;参数&quot;: {
+      &quot;action&quot;: {
+        &quot;action_type&quot;: &quot;take_item&quot;,
+        &quot;actor_ref&quot;: &quot;0&quot;,
+        &quot;from_holder&quot;: &quot;2&quot;,
+        &quot;item_name&quot;: &quot;车票&quot;,
+        &quot;reason&quot;: &quot;林岚走到沈宁身边，轻声劝她松手，沈宁把攥着的车票交到林岚手里。&quot;
+      }
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#33　导演 · 林岚　manage_equipment　｜　输入 48,775　命中 48,256　输出 103　1.56 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;manage_equipment&quot;,
+    &quot;参数&quot;: {
+      &quot;action&quot;: {
+        &quot;action_type&quot;: &quot;take_item&quot;,
+        &quot;actor_ref&quot;: &quot;3&quot;,
+        &quot;from_holder&quot;: &quot;0&quot;,
+        &quot;item_name&quot;: &quot;车票&quot;,
+        &quot;reason&quot;: &quot;林岚当着大家的面，把接过手的车票递给领队。&quot;
+      }
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#34　导演 · 林岚　complete_action　｜　输入 49,266　命中 48,768　输出 164　1.42 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;林岚穿过大厅走到沈宁身边，轻声劝她松手；接过车票后，当面交到领队摊开的手里，招呼周衡、沈宁准备离开。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#35　导演 · 沈宁　complete_action　｜　输入 49,717　命中 49,408　输出 113　1.36 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;2&quot;,
+      &quot;description&quot;: &quot;沈宁望着车票被交到领队手里，抿了抿嘴，朝林岚点点头，转身站到林岚身边准备离开。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#36　导演 · 领队　complete_action　｜　输入 50,109　命中 49,792　输出 142　1.34 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;3&quot;,
+      &quot;description&quot;: &quot;领队把车票收进衣袋，抬手朝阿洛和小田一摆：“行了——到此为止。票我收下，你们走吧。”说完侧身让开通往大门的路。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#37　导演 · 周衡　complete_action　｜　输入 50,540　命中 50,176　输出 195　1.51 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;周衡应了一声，退回林岚和沈宁身边，警惕地看了领队那边一眼，随即跟着两人朝门口走。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#38　导演 · 阿洛　complete_action　｜　输入 51,011　命中 50,688　输出 71　1.02 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;4&quot;,
+      &quot;description&quot;: &quot;阿洛应了领队一声，收回架势，往领队那边靠过去。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#39　导演 · 小田　complete_action　｜　输入 51,348　命中 51,072　输出 75　0.98 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;5&quot;,
+      &quot;description&quot;: &quot;小田停下脚步，悻悻地“啧”了一声，转身走回领队身边。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#40　导演 · 林岚　finish_combat_reply　｜　输入 51,691　命中 51,328　输出 555　3.25 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;你穿过安静下来的行李厅，走到沈宁身边，低声对她说：“别怕，咱们一起回去，明天再想办法。把票给我吧。”\n\n沈宁盯着你看了两秒，攥着票的手指慢慢松开。她把还带着体温的车票放到你掌心。你转过身，当着所有人的面，把票递进领队摊开的手里。\n\n领队把票收进衣袋，抬手朝阿洛和小田一摆：“行了——到此为止。票我收下，你们走吧。”说完侧身让开通往门口的路。阿洛、小田收回架势退到他身边。周衡回到你和沈宁身旁，三人一道朝门口走去。\n\n行李厅里只剩几盏旧灯亮着，分拣门在身后敞着。车站外头，夜色和铁轨的寂静一起涌进来。\n\n**——这一场车票之争，到此收束。**&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;,
+            &quot;2&quot;,
+            &quot;3&quot;,
+            &quot;4&quot;,
+            &quot;5&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;车票已交到领队手里，领队依约叫停，双方停手，各自离开。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section><section hidden id="D"><div class="eyebrow">CASE D　/　1 对 1　/　结束轮号 4</div><h2>渡口候船室 · 渡口 · 定时开闸</h2><p>第三轮末一次性提醒送达，林岚顺利登船。第一轮曾暂停一次，接续没有重复掷骰。</p><div class="stats"><div class="stat"><strong>24</strong><small>模型请求</small></div><div class="stat"><strong>655,201</strong><small>输入 tokens</small></div><div class="stat"><strong>12,687</strong><small>输出 tokens</small></div><div class="stat"><strong>98.31%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#D-1">01</a><a href="#D-2">02</a><a href="#D-3">03</a><a href="#D-4">04</a><a href="#D-5">05</a><a href="#D-6">06</a><a href="#D-7">07</a><a href="#D-8">08</a><a href="#D-9">09</a><a href="#D-10">10</a><a href="#D-11">11</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;渡口候船室&quot;,
+  &quot;scene_text&quot;: &quot;只有一扇自动闸门通往渡船。闸门前有一条黄线，玻璃窗外是栈桥。绿色灯亮时，过线的人就能上船。&quot;,
+  &quot;facts&quot;: &quot;林岚和巡查员在闸门内侧相互拉扯，双方都看见对方了。巡查员想把林岚带回办公室，林岚持有有效登船许可。广播已明确闸门在第三轮结束时自动开启，第一轮还没开始。开门时若林岚还在门边，就可以直接穿过黄线。巡查员不能追上船，若林岚放弃登船或登上船，冲突结束。&quot;,
+  &quot;reply&quot;: &quot;广播响起，三轮后开闸。巡查员在黄线旁拦住了你，闸门上的灯还是红的。&quot;,
+  &quot;player_message&quot;: &quot;我要赶上船。我留在闸门边等绿灯，先不往办公室去。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员，习惯先开口交涉。&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 80,
+        &quot;格斗（斗殴）&quot;: 70,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;description&quot;: &quot;受托拦住林岚问话，不能越过黄线追上船。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 57,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　林岚 → 码头巡查员</p><article id="D-1"><div class="eyebrow">D-1　/　加载 → 第 1 轮　/　剧情交接</div><h4>进入战斗前的玩家原话</h4><p>我要赶上船。我留在闸门边等绿灯，先不往办公室去。</p><h4 class="keeper">主持</h4><p>广播响起，三轮后开闸。巡查员在黄线旁拦住了你，闸门上的灯还是红的。</p><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 1 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,366　命中 2,176　输出 1,622　7.44 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;争执焦点：巡查员受命把林岚带回办公室问话并拦住她登船；林岚持有有效登船许可，坚持要赶上这班船，留在黄线内侧等绿灯。双方已经拉扯过一阵，各退半步僵着，谁也没有松口。巡查员的权限止于黄线，不能追到栈桥或船上；若林岚放弃登船或已经登船，这场冲突即告结束。闸门在第三轮结束时自动开启，开启后林岚只要还在门边就能直接越线上船，巡查员需要在此前把人带走或拖住。&quot;,
+      &quot;opening&quot;: null,
+      &quot;participants&quot;: [
+        {
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;把林岚带回办公室问话，拦在黄线内侧不让其越线上船；不越过黄线追到栈桥或船上。&quot;,
+          &quot;name&quot;: &quot;码头巡查员&quot;,
+          &quot;side&quot;: &quot;enemy&quot;
+        }
+      ],
+      &quot;reminders&quot;: [
+        {
+          &quot;after_rounds&quot;: 3,
+          &quot;description&quot;: &quot;第三轮结束时自动闸门开启、指示灯转绿。核对林岚是否仍在门边：若在，她可直接穿过黄线登船；巡查员不能越过黄线追赶。若林岚已放弃登船或已登上船，冲突结束。&quot;,
+          &quot;duration&quot;: {
+            &quot;count&quot;: 1,
+            &quot;kind&quot;: &quot;occurrences&quot;
+          },
+          &quot;kind&quot;: &quot;reminder&quot;,
+          &quot;trigger&quot;: &quot;round_end&quot;
+        }
+      ],
+      &quot;scene&quot;: &quot;渡口候船室不大，一排旧塑料座椅贴着墙，窗外就是栈桥，渡船停在对岸线那头，玻璃上凝着一层水汽。候船室与栈桥之间只有一扇自动闸门，门上的指示灯还亮着红色，门前的水泥地上刷着一条黄线。广播刚播完一遍：闸门将在第三轮结束时自动开启，绿灯亮起后越过黄线的人才能上船。码头的冷风从门缝里透进来，候船室里没有别的人。巡查员就站在黄线旁，把门口那一块地方堵住，与林岚在同一侧，隔着几步盯着她，手里没有东西。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;,
+        &quot;闪避&quot;,
+        &quot;侦查&quot;,
+        &quot;心理学&quot;,
+        &quot;聆听&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div></article><article id="D-2"><div class="eyebrow">D-2　/　第 1 轮　/　玩家发言</div><div class="notice">正文称反击不会造成伤害，且提到在确认卡上选回应。此时程序仍在等回应，尚未发出掷骰确认卡。与酒馆中实际发生的反击伤害对照阅读。</div><h4 class="player">玩家</h4><p>我把有效的登船许可举到玻璃前给他看，留在黄线旁和他讲道理。我还有三轮时间，你看清楚我的名字，别耽误我上船。</p><h4 class="keeper">主持</h4><p>巡查员把你的许可凑近看了一眼，眉头皱起来，念出你的名字，又把它推回你面前。
+
+“名字没错，票也是真的，”他说得很慢，像在跟自己过话，“可我不是查票的。上头要我把你这会儿请去办公室，没说要放你上船。”他朝那道还亮着红灯的闸门偏了偏头，“绿灯还没亮呢。你要赶船，就更该老实跟我走一趟，别在这儿耗。”
+
+你没挪步，他也没退。僵了两三秒，他忽然把那点客套放下了，侧过身，伸手就扣向你的手臂——要趁着闸门还红着，把你从门边拖开，往候船室里头带。
+
+他的抓握还没落到实处，尚未掷骰。这一步你可以自己选怎么回应：
+
+- <strong>闪避</strong>：扭开他的手，守住门边那块地方；
+- <strong>反击</strong>：反手跟他较劲，赢了就能反过来制住他的动作（战技对抗不会造成伤害）；
+- <strong>让行</strong>：不阻拦，任他把你带开。
+
+请在确认卡上选择对应的回应按钮；你选定之后，这次对抗才会掷骰结算。</p><div class="ledger"><small>新增程序记录</small><p>向巡查员出示有效登船许可并与他讲道理，坚持留在黄线内侧等绿灯</p><p>码头巡查员试图扣住林岚的手臂，把她从闸门边拖开、往候船室里头（办公室方向）带，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 4 次</h4><div class="call"><details><summary>#02　导演 · 林岚　complete_action　｜　输入 19,012　命中 17,664　输出 2,556　11.66 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;向巡查员出示有效登船许可并与他讲道理，坚持留在黄线内侧等绿灯&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;巡查员已核对林岚的登船许可，仍以奉命带她回办公室问话为由拒绝放行。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#03　导演 · 码头巡查员　declare_combat_maneuver　｜　输入 21,834　命中 21,504　输出 239　1.55 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;扣住林岚的手臂，把她从闸门边拖开、往候船室里头（办公室方向）带&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;1&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;巡查员扣住了林岚的手臂，正把她往候船室里头拖离闸门边；她眼下被控制着，离不开他的手。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;巡查员扣住林岚的手臂，把她从闸门边拖开几步，往办公室方向带。&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #04　导演 · 林岚　未调用工具　｜　输入 22,641　命中 21,760　输出 421　2.67 秒</summary><pre>[]</pre></details></div><div class="call"><details><summary>#05　导演 · 林岚　finish_combat_reply　｜　输入 23,087　命中 22,912　输出 437　2.14 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;巡查员把你的许可凑近看了一眼，眉头皱起来，念出你的名字，又把它推回你面前。\n\n“名字没错，票也是真的，”他说得很慢，像在跟自己过话，“可我不是查票的。上头要我把你这会儿请去办公室，没说要放你上船。”他朝那道还亮着红灯的闸门偏了偏头，“绿灯还没亮呢。你要赶船，就更该老实跟我走一趟，别在这儿耗。”\n\n你没挪步，他也没退。僵了两三秒，他忽然把那点客套放下了，侧过身，伸手就扣向你的手臂——要趁着闸门还红着，把你从门边拖开，往候船室里头带。\n\n他的抓握还没落到实处，尚未掷骰。这一步你可以自己选怎么回应：\n\n- **闪避**：扭开他的手，守住门边那块地方；\n- **反击**：反手跟他较劲，赢了就能反过来制住他的动作（战技对抗不会造成伤害）；\n- **让行**：不阻拦，任他把你带开。\n\n请在确认卡上选择对应的回应按钮；你选定之后，这次对抗才会掷骰结算。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-3"><div class="eyebrow">D-3　/　第 1 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我侧身闪避他的手，尽量护住登船许可，不离开黄线旁。</p><h4 class="keeper">主持</h4><p>你把许可往胸口一收，脚步没动，上半身先侧开让出半尺。
+
+巡查员的手掌擦着你的袖口过来，指尖已经屈起，就等你胳膊迎上去。这一下闪不闪得开，得看掷骰——你的闪避检定已经准备好，确认卡上有两个按钮：
+
+- <strong>「确认本次掷骰」</strong>：就这样闪避，掷骰结算；
+- <strong>「返回修改」</strong>：撤回闪避，换别的回应方式。
+
+点下确认之后，这一段才会真正落地。</p><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;闪避检定&quot;,
+  &quot;target&quot;: 50,
+  &quot;skill_key&quot;: &quot;dodge&quot;,
+  &quot;weapon_ref&quot;: null,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;扣住林岚的手臂，把她从闸门边拖开、往候船室里头（办公室方向）带&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#06　导演 · 林岚　respond_to_attack　｜　输入 23,826　命中 23,424　输出 182　1.84 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#07　导演 · confirmation　finish_combat_reply　｜　输入 24,575　命中 23,936　输出 209　1.84 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你把许可往胸口一收，脚步没动，上半身先侧开让出半尺。\n\n巡查员的手掌擦着你的袖口过来，指尖已经屈起，就等你胳膊迎上去。这一下闪不闪得开，得看掷骰——你的闪避检定已经准备好，确认卡上有两个按钮：\n\n- **「确认本次掷骰」**：就这样闪避，掷骰结算；\n- **「返回修改」**：撤回闪避，换别的回应方式。\n\n点下确认之后，这一段才会真正落地。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-4"><div class="eyebrow">D-4　/　第 1 轮　/　确认掷骰</div><div class="notice">请求 8 失败，先前检定已完成，当前累计两条骰点。界面可见的最后一条正文来自此前确认阶段。</div><div class="ledger"><small>新增程序记录</small><p>码头巡查员战技掷出57，失败；林岚闪避掷出75，失败。程序裁定：双方均未成功。战技未生效。</p></div><details><summary>本步投骰与修正 · 2 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;码头巡查员&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 57,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 7,
+    &quot;tens&quot;: [
+      5
+    ],
+    &quot;candidates&quot;: [
+      57
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 75,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 5,
+    &quot;tens&quot;: [
+      7
+    ],
+    &quot;candidates&quot;: [
+      75
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: 50
+  }
+]</pre></details><h4>本步存档</h4><p>主持正在处理本次结果与后续局面　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 1 次</h4><div class="warn">请求 #8 失败，等待继续处理。没有用量记录。</div></article><article id="D-5"><div class="eyebrow">D-5　/　第 1 轮 → 第 2 轮　/　继续处理</div><div class="notice">继续后原有两条骰点完整保留，直接进入第二轮，未重掷。</div><h4 class="keeper">主持</h4><p>你的侧身慢了半拍，他的抓握也偏了半寸。
+
+巡查员十指扣下来，只在你袖口上蹭了一下，什么也没抓住；你自己也没站稳，脚底一滑，身子晃了晃才收住。登船许可还攥在你手里，纸角被捏得发皱。两个人一时都有些狼狈，谁也没占到便宜。
+
+他退开半步重新站定，胸口起伏，眼睛还盯着你，话也硬了起来：“别挣了。再挣下去就不是耽误上船的事，是妨碍公务。”
+
+门口那盏灯还亮着红。广播说的三轮已经过去了一轮——<strong>第二轮，现在轮到你动。</strong>
+
+你可以像刚才那样先稳住：贴着黄线守着，等他再来抓时闪开或反制；也可以换个法子——试着绕开他，或者再跟他说点什么。你想怎么做？</p><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#09　导演 · resolution　finish_combat_reply　｜　输入 25,480　命中 25,344　输出 1,990　10.2 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你的侧身慢了半拍，他的抓握也偏了半寸。\n\n巡查员十指扣下来，只在你的袖口上蹭了一下，什么也没抓住；你自己也没站稳，脚底一滑，身子晃了晃才收住。登船许可还攥在你手里，纸角被捏得发皱。两个人一时都有些狼狈，谁也没占到便宜。\n\n候船室门口那盏红灯还亮着，冷风从门缝里钻进来。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#10　导演 · 林岚　finish_combat_reply　｜　输入 27,648　命中 27,392　输出 508　2.84 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你的侧身慢了半拍，他的抓握也偏了半寸。\n\n巡查员十指扣下来，只在你袖口上蹭了一下，什么也没抓住；你自己也没站稳，脚底一滑，身子晃了晃才收住。登船许可还攥在你手里，纸角被捏得发皱。两个人一时都有些狼狈，谁也没占到便宜。\n\n他退开半步重新站定，胸口起伏，眼睛还盯着你，话也硬了起来：“别挣了。再挣下去就不是耽误上船的事，是妨碍公务。”\n\n门口那盏灯还亮着红。广播说的三轮已经过去了一轮——**第二轮，现在轮到你动。**\n\n你可以像刚才那样先稳住：贴着黄线守着，等他再来抓时闪开或反制；也可以换个法子——试着绕开他，或者再跟他说点什么。你想怎么做？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-6"><div class="eyebrow">D-6　/　第 2 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我把许可翻到盖章的那一页，指着印章请他向办公室核实，站在闸门边耐心等他的答复。</p><h4 class="keeper">主持</h4><p>你把许可翻到盖章那页，指尖按在红印上递过去。
+
+巡查员的目光在那枚印章上停了一瞬，随即移开：“章我看见。可让我带你走的是上头的话，不是这张票上的章。你让我核实——核实的还是同一件事。”他没有去摸对讲机，反而把重心压低，话说完就动了手。
+
+这次是双手一起上，一左一右朝你的小臂扣来，人已经贴到眼前。
+
+他的抓握还没落到实处，仍未掷骰。你要怎么回应这一下：
+
+- <strong>闪避</strong>：抽手侧身，守住在门边的位置；
+- <strong>反击</strong>：反过来跟他较劲，一旦赢了就能反制他这回合的动作（不会造成伤害）；
+- <strong>让行</strong>：不再阻拦，任他把你带开。
+
+在确认卡上选好回应，才会进入掷骰结算。</p><div class="ledger"><small>新增程序记录</small><p>把登船许可翻到盖章页，指着印章请巡查员向办公室核实，自己守在闸门边等答复</p><p>码头巡查员试图再次动手，双手扣住林岚的手臂，把她从闸门边拖开、往候船室里的办公室方向带，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#11　导演 · 林岚　complete_action　｜　输入 28,432　命中 28,032　输出 831　4.7 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;把登船许可翻到盖章页，指着印章请巡查员向办公室核实，自己守在闸门边等答复&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;林岚把登船许可的盖章页出示给巡查员并请其向办公室核实；巡查员没有去核实，仍坚持带她回办公室，并警告再争执就是妨碍公务。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#12　导演 · 码头巡查员　declare_combat_maneuver　｜　输入 29,535　命中 29,184　输出 374　1.75 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;再次动手，双手扣住林岚的手臂，把她从闸门边拖开、往候船室里的办公室方向带&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;1&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;巡查员扣住了林岚的手臂，正把她往候船室里头拖离闸门边；她眼下被控制着，离不开他的手。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;巡查员双手扣住林岚的手臂，把她从闸门边拖开，往办公室方向带。&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#13　导演 · 林岚　finish_combat_reply　｜　输入 30,482　命中 29,824　输出 293　1.86 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你把许可翻到盖章那页，指尖按在红印上递过去。\n\n巡查员的目光在那枚印章上停了一瞬，随即移开：“章我看见。可让我带你走的是上头的话，不是这张票上的章。你让我核实——核实的还是同一件事。”他没有去摸对讲机，反而把重心压低，话说完就动了手。\n\n这次是双手一起上，一左一右朝你的小臂扣来，人已经贴到眼前。\n\n他的抓握还没落到实处，仍未掷骰。你要怎么回应这一下：\n\n- **闪避**：抽手侧身，守住在门边的位置；\n- **反击**：反过来跟他较劲，一旦赢了就能反制他这回合的动作（不会造成伤害）；\n- **让行**：不再阻拦，任他把你带开。\n\n在确认卡上选好回应，才会进入掷骰结算。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-7"><div class="eyebrow">D-7　/　第 2 轮　/　闪避按钮</div><h4 class="player">玩家</h4><p>我选择闪避。</p><h4 class="keeper">主持</h4><p>你选了闪避——手往后一收，身子准备往侧边让开。
+
+这一下能不能抽脱还没定，骰子等在那儿：确认卡上现在有两个按钮。
+
+- <strong>「确认本次掷骰」</strong>：就按闪避掷骰，结算这一抓；
+- <strong>「返回修改」</strong>：撤回闪避，换反击或让行。
+
+点确认后才有结果。</p><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;闪避检定&quot;,
+  &quot;target&quot;: 50,
+  &quot;skill_key&quot;: &quot;dodge&quot;,
+  &quot;weapon_ref&quot;: null,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;再次动手，双手扣住林岚的手臂，把她从闸门边拖开、往候船室里的办公室方向带&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#14　导演 · 林岚　respond_to_attack　｜　输入 31,048　命中 30,720　输出 59　1.09 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#15　导演 · confirmation　finish_combat_reply　｜　输入 31,675　命中 31,104　输出 127　1.42 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你选了闪避——手往后一收，身子准备往侧边让开。\n\n这一下能不能抽脱还没定，骰子等在那儿：确认卡上现在有两个按钮。\n\n- **「确认本次掷骰」**：就按闪避掷骰，结算这一抓；\n- **「返回修改」**：撤回闪避，换反击或让行。\n\n点确认后才有结果。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-8"><div class="eyebrow">D-8　/　第 2 轮 → 第 3 轮　/　确认掷骰</div><h4 class="keeper">主持</h4><p>你往后一收，身子顺着侧边滑开半步。
+
+巡查员这一扑落了个空——两只手在你刚才站着的地方合拢，什么也没夹住，人还因为使力过猛往前趔了一步，肩膀差点撞到闸门边的墙上。他撑着墙直起身，脸有点涨红，喘得更响了。
+
+你脚下没乱，人还在黄线内侧，许可也还在手里。头顶的喇叭又响了一声通知，门上的灯闪了一下，仍旧是红的——<strong>第三轮，最后一轮了。</strong>只要灯转绿时你人还在这门边，就能越线登船。
+
+<strong>这一轮轮到你动。</strong>你想怎么过？</p><div class="ledger"><small>新增程序记录</small><p>码头巡查员战技掷出98，失败；林岚闪避掷出34，常规成功。程序裁定：战技未生效，闪避成功。</p></div><details><summary>本步投骰与修正 · 2 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;码头巡查员&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 98,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 8,
+    &quot;tens&quot;: [
+      9
+    ],
+    &quot;candidates&quot;: [
+      98
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 34,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 4,
+    &quot;tens&quot;: [
+      3
+    ],
+    &quot;candidates&quot;: [
+      34
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: 50
+  }
+]</pre></details><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#16　导演 · resolution　finish_combat_reply　｜　输入 32,497　命中 31,744　输出 285　2.02 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你往后一收，身子顺着侧边滑开半步。\n\n巡查员这一扑落了个空——两只手在你刚才站着的地方合拢，什么也没夹住，人还因为用力过猛往前趔了一步，肩膀差点撞到闸门边的墙上。他撑着墙直起身，脸有点涨红，喘得更响了。\n\n你脚下没乱，人还在黄线内侧，许可也还在手里。门口的灯仍是红的。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#17　导演 · 林岚　finish_combat_reply　｜　输入 32,960　命中 32,768　输出 344　2.03 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你往后一收，身子顺着侧边滑开半步。\n\n巡查员这一扑落了个空——两只手在你刚才站着的地方合拢，什么也没夹住，人还因为使力过猛往前趔了一步，肩膀差点撞到闸门边的墙上。他撑着墙直起身，脸有点涨红，喘得更响了。\n\n你脚下没乱，人还在黄线内侧，许可也还在手里。头顶的喇叭又响了一声通知，门上的灯闪了一下，仍旧是红的——**第三轮，最后一轮了。**只要灯转绿时你人还在这门边，就能越线登船。\n\n**这一轮轮到你动。**你想怎么过？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-9"><div class="eyebrow">D-9　/　第 3 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我就在黄线内侧的门边等绿灯，拿着许可，一旦灯转绿立刻越过黄线上船。</p><h4 class="keeper">主持</h4><p>你贴着门边站定，许可捏在手里，眼睛盯着那盏灯。
+
+巡查员直起身，看着你，又瞥了一眼闸门，像是算清了剩下的时间。他没再说话，猛地跨前一步，一只手直取你的手腕，另一只手从侧面兜过来——要在灯转绿之前把你从这儿拽开。
+
+这一把若是让他扣实，你就会被拖离门边。他的抓握还没落地，仍未掷骰。你要怎么回应：
+
+- <strong>闪避</strong>：抽手让开，守住门边这块地方；
+- <strong>反击</strong>：反过来跟他较劲，赢了就能反制他这一下的动作（不会造成伤害）；
+- <strong>让行</strong>：不再阻拦，任他把你带开。
+
+在确认卡上选好回应，这次对抗才会掷骰结算。</p><div class="ledger"><small>新增程序记录</small><p>守在黄线内侧门边，攥着许可等绿灯，准备一听指示就即刻越线上船</p><p>码头巡查员试图趁灯还没绿，最后一把抓住林岚的手腕，把她从闸门边硬拖开、拽往办公室方向，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#18　导演 · 林岚　complete_action　｜　输入 33,576　命中 33,280　输出 171　2.11 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;守在黄线内侧门边，攥着许可等绿灯，准备一听指示就即刻越线上船&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#19　导演 · 码头巡查员　declare_combat_maneuver　｜　输入 34,013　命中 33,664　输出 218　1.42 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;趁灯还没绿，最后一把抓住林岚的手腕，把她从闸门边硬拖开、拽往办公室方向&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;1&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;巡查员扣住了林岚的手腕，正把她往候船室里头拖离闸门边；她眼下被他拉着，脱不开手。&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;巡查员擒住林岚的手腕，把她从闸门边硬拖开，拽往办公室方向。&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#20　导演 · 林岚　finish_combat_reply　｜　输入 34,800　命中 34,176　输出 245　1.83 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你贴着门边站定，许可捏在手里，眼睛盯着那盏灯。\n\n巡查员直起身，看着你，又瞥了一眼闸门，像是算清了剩下的时间。他没再说话，猛地跨前一步，一只手直取你的手腕，另一只手从侧面兜过来——要在灯转绿之前把你从这儿拽开。\n\n这一把若是让他扣实，你就会被拖离门边。他的抓握还没落地，仍未掷骰。你要怎么回应：\n\n- **闪避**：抽手让开，守住门边这块地方；\n- **反击**：反过来跟他较劲，赢了就能反制他这一下的动作（不会造成伤害）；\n- **让行**：不再阻拦，任他把你带开。\n\n在确认卡上选好回应，这次对抗才会掷骰结算。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-10"><div class="eyebrow">D-10　/　第 3 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我侧身闪避，留在黄线旁等闸门打开。</p><h4 class="keeper">主持</h4><p>你决定再一次侧身闪开，脚钉在黄线边上不动。
+
+闪避已经备好，就等掷骰。确认卡上有两个按钮：
+
+- <strong>「确认本次掷骰」</strong>：按闪避结算这一抓；
+- <strong>「返回修改」</strong>：撤回闪避，改选反击或让行。
+
+点下确认，这一把的结果才会定下来。</p><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;闪避检定&quot;,
+  &quot;target&quot;: 50,
+  &quot;skill_key&quot;: &quot;dodge&quot;,
+  &quot;weapon_ref&quot;: null,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;趁灯还没绿，最后一把抓住林岚的手腕，把她从闸门边硬拖开、拽往办公室方向&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;林岚&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#21　导演 · 林岚　respond_to_attack　｜　输入 35,335　命中 34,944　输出 59　1.3 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#22　导演 · confirmation　finish_combat_reply　｜　输入 35,959　命中 35,328　输出 123　1.36 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你决定再一次侧身闪开，脚钉在黄线边上不动。\n\n闪避已经备好，就等掷骰。确认卡上有两个按钮：\n\n- **「确认本次掷骰」**：按闪避结算这一抓；\n- **「返回修改」**：撤回闪避，改选反击或让行。\n\n点下确认，这一把的结果才会定下来。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="D-11"><div class="eyebrow">D-11　/　第 3 轮 → 第 4 轮　/　确认掷骰</div><div class="notice">第三轮末到期，第 24 次请求收到提醒。引擎轮号已经是 4，本轮没有新玩家行动。</div><h4 class="keeper">主持</h4><p>你侧身一拧，把手臂从他的手底下抽了出来。
+
+巡查员这一把抓得不算差，可你的闪避更干净——手腕贴着他的指尖滑走，人整个退到门边，肩背抵着墙，许可还攥在手里。他的手指合拢时只捏到一把冷空气，人踉跄着撞上门框，闷响了一声。
+
+头顶的喇叭“嘀”地响了一声，门上的灯闪了闪，由红转绿。闸门“咔”地松开，缓缓向两边滑开。
+
+你没等它开到底，一低头就从缝隙里穿了过去，鞋底干脆地踏过那条黄线。
+
+巡查员在你身后追了两步，又硬生生刹在黄线前——他的权限到此为止，这条线他不能踩过去。“我给你记着这笔账！”他隔着门喊，声音被门缝里的冷风扯得散乱，人却没有再往前。
+
+栈桥的木板上还带着水汽，冷风扑面。渡船就泊在前方，跳板已经搭下，船上的灯亮着。你把手里那张皱巴巴的许可往上举了举，踏过跳板上了船。
+
+身后的候船室隔着玻璃，只剩那个巡查员站在黄线内侧，一手叉腰，一手无奈地抹了把脸。闸门在他脚前缓缓合拢。
+
+——你没误了这班船。</p><div class="ledger"><small>新增程序记录</small><p>码头巡查员战技掷出31，常规成功；林岚闪避掷出20，困难成功。程序裁定：战技未生效，闪避成功。</p></div><details><summary>本步投骰与修正 · 2 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;码头巡查员&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 31,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 1,
+    &quot;tens&quot;: [
+      3
+    ],
+    &quot;candidates&quot;: [
+      31
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 20,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 0,
+    &quot;tens&quot;: [
+      2
+    ],
+    &quot;candidates&quot;: [
+      20
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;困难成功&quot;,
+    &quot;target&quot;: 50
+  }
+]</pre></details><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;码头巡查员&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#23　导演 · resolution　finish_combat_reply　｜　输入 36,772　命中 35,968　输出 568　3.89 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你侧身一拧，把手臂从他的手底下抽了出来。\n\n巡查员这一把抓得不算差，可你的闪避更干净——手腕贴着他的指尖滑走，人整个人退到门边，肩膀抵着墙，许可还攥在手里。他的手指合拢时只捏到一把冷空气，人跟跄着撞到门框上，闷响了一声。\n\n头顶的喇叭“嘀”地响了一声。门上的灯闪了闪——由红转绿。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#24　导演 · resolution　finish_combat_reply　｜　输入 37,648　命中 37,248　输出 826　4.52 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;你侧身一拧，把手臂从他的手底下抽了出来。\n\n巡查员这一把抓得不算差，可你的闪避更干净——手腕贴着他的指尖滑走，人整个退到门边，肩背抵着墙，许可还攥在手里。他的手指合拢时只捏到一把冷空气，人踉跄着撞上门框，闷响了一声。\n\n头顶的喇叭“嘀”地响了一声，门上的灯闪了闪，由红转绿。闸门“咔”地松开，缓缓向两边滑开。\n\n你没等它开到底，一低头就从缝隙里穿了过去，鞋底干脆地踏过那条黄线。\n\n巡查员在你身后追了两步，又硬生生刹在黄线前——他的权限到此为止，这条线他不能踩过去。“我给你记着这笔账！”他隔着门喊，声音被门缝里的冷风扯得散乱，人却没有再往前。\n\n栈桥的木板上还带着水汽，冷风扑面。渡船就泊在前方，跳板已经搭下，船上的灯亮着。你把手里那张皱巴巴的许可往上举了举，踏过跳板上了船。\n\n身后的候船室隔着玻璃，只剩那个巡查员站在黄线内侧，一手叉腰，一手无奈地抹了把脸。闸门在他脚前缓缓合拢。\n\n——你没误了这班船。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section><section hidden id="A"><div class="eyebrow">CASE A　/　1 对 1　/　结束轮号 1</div><h2>行李厅 · 关门 · 让行</h2><p>玩家先观察，等对方声明争夺后明确退开。导演选择让行，无掷骰即关门。</p><div class="stats"><div class="stat"><strong>6</strong><small>模型请求</small></div><div class="stat"><strong>106,948</strong><small>输入 tokens</small></div><div class="stat"><strong>3,264</strong><small>输出 tokens</small></div><div class="stat"><strong>89.05%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#A-1">01</a><a href="#A-2">02</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;行李厅&quot;,
+  &quot;scene_text&quot;: &quot;小田在值班间门里，林岚在门外。二人纠缠了好一阵，都清楚彼此的动作。门开着。&quot;,
+  &quot;facts&quot;: &quot;双方对峙，尚未分出结果。小田一定要先用手拉上门，把林岚隔在外面。林岚还没表态。只要门关上两人就停止争执。&quot;,
+  &quot;reply&quot;: &quot;小田抓住门把，正看着你。&quot;,
+  &quot;player_message&quot;: &quot;我看看他要做什么。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 48,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;description&quot;: &quot;想把门关上，让林岚留在外面。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 76,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　小田 → 林岚</p><article id="A-1"><div class="eyebrow">A-1　/　加载 → 第 1 轮　/　剧情交接</div><div class="notice">此时对方只声明争夺，程序停下等待选择。玩家说先看看，没有代替玩家让行。</div><h4>进入战斗前的玩家原话</h4><p>我看看他要做什么。</p><h4 class="keeper">主持</h4><p>小田抓住门把，正看着你。</p><h4 class="keeper">主持</h4><p>小田没有再多说什么，攥着门把的手腕一沉，另一只手从门边收回来扣住门板内侧，整个人往后一沉，就要把值班间的小门拉回去合上。
+
+门板已经贴到门框边缘，门缝里那点昏白的光正一点点变窄。他这一下是要把门关实，把你留在行李厅的水磨石地上——门一关上，这场纠缠也就到此为止。
+
+你此前只是在看着他要做什么。此刻他这一手正要把门拉上，你还来得及表态：
+
+- <strong>反击</strong>：伸手顶住门板或门框，把门挡回来（格斗对抗，胜出则门没有关上）
+- <strong>闪避</strong>：抽身后退让开门口（不一定拦得住门，但你只是避让）
+- <strong>让行</strong>：不拦，任他把门关上——门一关，争执即结束
+
+你打算怎么做？</p><div class="ledger"><small>新增程序记录</small><p>小田试图把小田这一侧的值班间小门拉上，把林岚隔在门外，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 4 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,265　命中 2,048　输出 604　3.39 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;争执焦点是值班间门的开合：小田要先拉住门把把门关上，将林岚隔在门外，一旦门关上双方即停止争执。林岚尚未表态，本轮只是观察小田要做什么，未批准任何拦截、推门或跨门的动作。两人均无持有物。案件线索、小田关门的动机以及他此后去向均未定，保持未知。&quot;,
+      &quot;participants&quot;: [
+        {
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;把值班间的门拉上，把林岚留在门外。&quot;,
+          &quot;name&quot;: &quot;小田&quot;,
+          &quot;side&quot;: &quot;enemy&quot;
+        }
+      ],
+      &quot;reminders&quot;: [],
+      &quot;scene&quot;: &quot;行李厅里灯光昏白，值班间的小门敞开着。门内是堆着登记簿和旧行李架的狭小空间，门外是行李厅的水磨石地面。二人已经在门口纠缠了一段时间，彼此的动作和重心都摸得清楚。小田站在门框内侧，一只手攥住门把，另一只手贴着门边，视线落在林岚身上；门板尚未合上，门里门外的位置保持着此刻的样子。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;,
+        &quot;闪避&quot;,
+        &quot;侦查&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div><div class="call"><details><summary>#02　导演 · 小田　declare_combat_maneuver　｜　输入 18,605　命中 9,344　输出 1,588　6.98 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;把小田这一侧的值班间小门拉上，把林岚隔在门外&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;1&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;rounds&quot;: 1,
+              &quot;text&quot;: &quot;值班间的小门已被小田拉上合拢，林岚在行李厅一侧，门将两人隔开；争执结束。&quot;,
+              &quot;until_actor_ref&quot;: null
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;小田攥紧门把往回一带，门板合拢，值班间的小门关上，林岚留在行李厅一侧；门一关上双方即停止争执。&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #03　导演 · 林岚　未调用工具　｜　输入 20,759　命中 19,840　输出 331　2.59 秒</summary><pre>[]</pre></details></div><div class="call"><details><summary>#04　导演 · 林岚　finish_combat_reply　｜　输入 21,115　命中 20,864　输出 274　1.48 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;小田没有再多说什么，攥着门把的手腕一沉，另一只手从门边收回来扣住门板内侧，整个人往后一沉，就要把值班间的小门拉回去合上。\n\n门板已经贴到门框边缘，门缝里那点昏白的光正一点点变窄。他这一下是要把门关实，把你留在行李厅的水磨石地上——门一关上，这场纠缠也就到此为止。\n\n你此前只是在看着他要做什么。此刻他这一手正要把门拉上，你还来得及表态：\n\n- **反击**：伸手顶住门板或门框，把门挡回来（格斗对抗，胜出则门没有关上）\n- **闪避**：抽身后退让开门口（不一定拦得住门，但你只是避让）\n- **让行**：不拦，任他把门关上——门一关，争执即结束\n\n你打算怎么做？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="A-2"><div class="eyebrow">A-2　/　第 1 轮　/　玩家发言</div><div class="notice">明确不阻拦，调用 yield。没有掷骰。</div><h4 class="player">玩家</h4><p>我退开，让他关门，完全不阻拦。这也正是我想要的。</p><h4 class="keeper">主持</h4><p>你往后退开半步，双手垂在身侧，把门口让了个干净。
+
+小田的手一顿——像是没料到你连挡都不挡一下——随即把门板往回一带。门缝里那点昏白的光一层层收窄，登记簿和旧行李架的轮廓沉进暗处，最后只剩门板合上的一声闷响，锁舌&quot;嗒&quot;地落进槽里。
+
+门关上了。值班间里外隔着这扇薄门，谁也没有再出声。
+
+行李厅的灯还是昏白的，水磨石地面上映着你的影子。争执到此为止。</p><div class="ledger"><small>新增程序记录</small><p>林岚明确不阻拦本次行动。</p><p>小田攥紧门把往回一带，门板合拢，值班间的小门关上，林岚留在行李厅一侧；门一关上双方即停止争执。</p><p>战技已生效的局面：值班间的小门已被小田拉上合拢，林岚在行李厅一侧，门将两人隔开；争执结束。</p></div><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#05　导演 · 林岚　respond_to_attack　｜　输入 21,681　命中 21,376　输出 146　1.3 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;yield&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;review_consequences&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#06　导演 · resolution　finish_combat_reply　｜　输入 22,523　命中 21,760　输出 321　2.03 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;你往后退开半步，双手垂在身侧，把门口让了个干净。\n\n小田的手一顿——像是没料到你连挡都不挡一下——随即把门板往回一带。门缝里那点昏白的光一层层收窄，登记簿和旧行李架的轮廓沉进暗处，最后只剩门板合上的一声闷响，锁舌\&quot;嗒\&quot;地落进槽里。\n\n门关上了。值班间里外隔着这扇薄门，谁也没有再出声。\n\n行李厅的灯还是昏白的，水磨石地面上映着你的影子。争执到此为止。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section><section hidden id="E"><div class="eyebrow">CASE E　/　1 对 1　/　结束轮号 2</div><h2>分拣门旁 · 关门 · 闪避</h2><p>闪避 18，战技 97，门保持开启。之后玩家主动退开才合门。</p><div class="stats"><div class="stat"><strong>11</strong><small>模型请求</small></div><div class="stat"><strong>230,511</strong><small>输入 tokens</small></div><div class="stat"><strong>5,282</strong><small>输出 tokens</small></div><div class="stat"><strong>97.51%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#E-1">01</a><a href="#E-2">02</a><a href="#E-3">03</a><a href="#E-4">04</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;分拣门旁&quot;,
+  &quot;scene_text&quot;: &quot;一扇沉重的分拣门，两边各有一个门把。双方已经对峙，林岚和小田正拽着各自一侧的把手。&quot;,
+  &quot;facts&quot;: &quot;林岚在外侧抵住门，小田在里侧要把门关上。双方都有准备。小田先行动，想把门从林岚手里拉过来关上，两人的争夺尚未分出结果。&quot;,
+  &quot;reply&quot;: &quot;门还卡在中间。你握着外把手，能感觉到小田从另一边拉扯。&quot;,
+  &quot;player_message&quot;: &quot;我还抓着门把，先看小田往哪边使劲。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 48,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;description&quot;: &quot;一定要争回门把把门关上。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 76,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　小田 → 林岚</p><article id="E-1"><div class="eyebrow">E-1　/　加载 → 第 1 轮　/　剧情交接</div><div class="notice">主持笼统说选择后掷骰。让行分支实际无需掷骰，见 A。</div><h4>进入战斗前的玩家原话</h4><p>我还抓着门把，先看小田往哪边使劲。</p><h4 class="keeper">主持</h4><p>门还卡在中间。你握着外把手，能感觉到小田从另一边拉扯。</p><h4 class="keeper">主持</h4><p>门板那头先有了动静。
+
+小田没有往外推，而是把内门把朝自己身边一带——顺着门轴的方向，要把门扇往里侧滑，同时把把手从你手里硬拽出去。门板被这一下拉得微微一沉，门轴与地面的摩擦声变得急促，一股夹着灰尘的冷气顺着门缝被挤出来。这一下用的是整股劲，不是试探。
+
+你仍握着外把手，此刻需要决定怎么应对：
+
+- <strong>闪避</strong>：侧身松劲卸开这一拉，保住自己不被他带偏（门把多半会被他拉走）
+- <strong>反击</strong>：凭格斗与他在门板上对拉，胜出则反过来把他的劲顶回去
+- <strong>让行</strong>：明确松手让他把门关上
+
+选择其中一种回应后，掷骰结算这一把的胜负。</p><div class="ledger"><small>新增程序记录</small><p>小田试图小田从里侧把门把从林岚手里拉过来，将分拣门关拢合上。，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,295　命中 1,920　输出 919　4.31 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;争执焦点：分拣门的门把与门扇控制权。林岚在外侧抵住门，小田在里侧要把门关上，双方均有准备，尚未分出结果。门目前卡在中间，林岚正保持抓握并先观察小田的用力方向；小田的第一手拉拽尚未结算。两人均未持有可用物品。&quot;,
+      &quot;opening&quot;: null,
+      &quot;participants&quot;: [
+        {
+          &quot;goal&quot;: null,
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;,
+          &quot;template&quot;: null
+        },
+        {
+          &quot;goal&quot;: &quot;把门把从林岚手里拉过来，将分拣门关上。&quot;,
+          &quot;name&quot;: &quot;小田&quot;,
+          &quot;side&quot;: &quot;enemy&quot;,
+          &quot;template&quot;: null
+        }
+      ],
+      &quot;reminders&quot;: [],
+      &quot;scene&quot;: &quot;分拣门旁。一扇沉重的分拣门横在通道口，门扇两侧各有一个门把，此刻门卡在中间，既未合拢也未被推开。林岚在外侧握着外把手，小田在里侧握着内把手，两人隔着门板对峙，手上都使着劲，谁也没能先占上风。门缝里透出里侧沉暗的光线和一股混杂着尘土的冷气，门轴与地面之间发出细碎的摩擦声。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;,
+        &quot;闪避&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div><div class="call"><details><summary>#02　导演 · 小田　declare_combat_maneuver　｜　输入 18,644　命中 17,664　输出 1,296　6.5 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;小田从里侧把门把从林岚手里拉过来，将分拣门关拢合上。&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;1&quot;,
+                &quot;0&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;小田抢过门把控制权，分拣门被拉拢合上，林岚失去门把控制&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;小田从里侧猛力一拽内门把，门扇向里侧滑动合拢，林岚在外把手上的力被硬生生拉脱。&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#03　导演 · 林岚　finish_combat_reply　｜　输入 20,513　命中 19,584　输出 320　2.25 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;门板那头先有了动静。\n\n小田没有往外推，而是把内门把朝自己身边一带——顺着门轴的方向，要把门扇往里侧滑，同时把把手从你手里硬拽出去。门板被这一下拉得微微一沉，门轴与地面的摩擦声变得急促，一股夹着灰尘的冷气顺着门缝被挤出来。这一下用的是整股劲，不是试探。\n\n你仍握着外把手，此刻需要决定怎么应对：\n\n- **闪避**：侧身松劲卸开这一拉，保住自己不被他带偏（门把多半会被他拉走）\n- **反击**：凭格斗与他在门板上对拉，胜出则反过来把他的劲顶回去\n- **让行**：明确松手让他把门关上\n\n选择其中一种回应后，掷骰结算这一把的胜负。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="E-2"><div class="eyebrow">E-2　/　第 1 轮　/　闪避按钮</div><h4 class="player">玩家</h4><p>我选择闪避。</p><h4 class="keeper">主持</h4><p>你选定了<strong>闪避</strong>。
+
+确认卡已开出：<strong>闪避检定</strong>，目标值 <strong>50</strong>，无额外加值或减值。
+
+- 点击卡上的「<strong>确认本次掷骰</strong>」，掷骰结算这一拉你看不看破、卸不卸得开。
+- 想改主意，点「<strong>返回修改</strong>」改选反击或让行。</p><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;闪避检定&quot;,
+  &quot;target&quot;: 50,
+  &quot;skill_key&quot;: &quot;dodge&quot;,
+  &quot;weapon_ref&quot;: null,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;小田从里侧把门把从林岚手里拉过来，将分拣门关拢合上。&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#04　导演 · 林岚　respond_to_attack　｜　输入 21,105　命中 20,480　输出 82　0.97 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;dodge&quot;,
+      &quot;weapon_name&quot;: null
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#05　导演 · confirmation　finish_combat_reply　｜　输入 21,754　命中 21,120　输出 177　1.2 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你选定了**闪避**。\n\n确认卡已开出：**闪避检定**，目标值 **50**，无额外加值或减值。\n\n- 点击卡上的「**确认本次掷骰**」，掷骰结算这一拉你看不看破、卸不卸得开。\n- 想改主意，点「**返回修改**」改选反击或让行。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="E-3"><div class="eyebrow">E-3　/　第 1 轮　/　确认掷骰</div><div class="notice">本次闪避成功保住门把，玩家仍可选择下一步。</div><h4 class="keeper">主持</h4><p>小田那一下拉得又急又满——劲道使到了头，手上却滑了。
+
+你顺着他的发力方向松了松肩，往门框边侧身卸开，外把手在你掌心里只转了半圈，仍是你的。小田的战技掷出 <strong>97</strong>，落空；你的闪避掷出 <strong>18</strong>，困难成功。
+
+他这一把扑了个空，内门把被自己拽得撞在门框上，闷响传到你这侧。门板晃了晃，又往中间荡回来。里侧传来他压低的喘气声——不像是还要硬拉，倒像在重新找脚底下的位置。
+
+门依旧卡在中间，灰冷的空气从缝里慢慢渗出来。外把手还牢牢在你手里，<strong>这一回合你还没有动过手</strong>：
+
+- <strong>趁隙推门</strong>：小田刚失了势，你可以抢前把门往里推开，甚至挤进里侧（与他对抗的战技）
+- <strong>稳住对峙</strong>：继续抵着门，观察里侧的动静
+- <strong>开口喊话</strong>：隔着门板跟他说点什么
+- <strong>松手退开</strong>：把门让给他，自己远离通道口
+
+要怎么做？</p><div class="ledger"><small>新增程序记录</small><p>小田战技掷出97，失败；林岚闪避掷出18，困难成功。程序裁定：战技未生效，闪避成功。</p></div><details><summary>本步投骰与修正 · 2 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;小田&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 97,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 7,
+    &quot;tens&quot;: [
+      9
+    ],
+    &quot;candidates&quot;: [
+      97
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;失败&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;闪避&quot;,
+    &quot;value&quot;: 18,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 8,
+    &quot;tens&quot;: [
+      1
+    ],
+    &quot;candidates&quot;: [
+      18
+    ],
+    &quot;skill_key&quot;: &quot;dodge&quot;,
+    &quot;skill_label&quot;: &quot;闪避&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;困难成功&quot;,
+    &quot;target&quot;: 50
+  }
+]</pre></details><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;小田&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#06　导演 · resolution　finish_combat_reply　｜　输入 22,619　命中 21,888　输出 573　3.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;小田那一把拉得又急又满——劲道使到了头，手上却滑了。\n\n你顺着他发力的方向松了松肩，整个人往门框边一侧顺势卸开，外把手在你掌心里转了小半圈，仍是你的。**闪避检定 18，困难成功**；小田的战技掷出 97，落空。\n\n他这一下扑了个空，内门把被他自己拽得撞在门框上，发出闷响。门板晃了晃，又往中间荡回来。里侧传来他压低的喘气声，那口气不像还要硬拉，倒像是在重新找脚底下的位置。\n\n门依旧卡在中间，灰冷的空气从缝里慢慢渗出来。外把手还在你手里，这一回合你还没有动过手。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#07　导演 · 林岚　finish_combat_reply　｜　输入 23,370　命中 23,168　输出 506　2.58 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;小田那一下拉得又急又满——劲道使到了头，手上却滑了。\n\n你顺着他的发力方向松了松肩，往门框边侧身卸开，外把手在你掌心里只转了半圈，仍是你的。小田的战技掷出 **97**，落空；你的闪避掷出 **18**，困难成功。\n\n他这一把扑了个空，内门把被自己拽得撞在门框上，闷响传到你这侧。门板晃了晃，又往中间荡回来。里侧传来他压低的喘气声——不像是还要硬拉，倒像在重新找脚底下的位置。\n\n门依旧卡在中间，灰冷的空气从缝里慢慢渗出来。外把手还牢牢在你手里，**这一回合你还没有动过手**：\n\n- **趁隙推门**：小田刚失了势，你可以抢前把门往里推开，甚至挤进里侧（与他对抗的战技）\n- **稳住对峙**：继续抵着门，观察里侧的动静\n- **开口喊话**：隔着门板跟他说点什么\n- **松手退开**：把门让给他，自己远离通道口\n\n要怎么做？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="E-4"><div class="eyebrow">E-4　/　第 1 轮 → 第 2 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我松开门把，朝小田摊开手：行啦，你关门吧，我不进去了。我退开两步，让他把门合上。</p><h4 class="keeper">主持</h4><p>你松开外把手，摊开双手，退了开去：“行啦，你关门吧，我不进去了。”
+
+门缝那头静了两息。小田没有立刻回应，也没像方才那样急着使劲——先是隔着缝把你看了一遍，确认你确实退开了两步、手也离开了门把。然后内门把被往里一带。
+
+分拣门顺着门轴滑过去，门缝一寸寸收窄，那股夹尘的冷气被最后挤出来一阵。<strong>咚</strong>的一声，门扇合拢；接着是门闩落下的响动，沉闷而实在。
+
+里侧的光线就此被门板切断。尘埃在你脚边慢慢落下，门轴还余着一点微弱的余响。</p><div class="ledger"><small>新增程序记录</small><p>林岚松开门把，朝小田摊手示意不再进门，退开两步让路。</p><p>小田盯着退开的林岚看了两息，才把内门把往里一带，分拣门滑拢合上，落下门闩。</p></div><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;小田&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 4 次</h4><div class="call"><details><summary>#08　导演 · 林岚　complete_action　｜　输入 24,168　命中 23,808　输出 499　2.91 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;林岚松开门把，朝小田摊手示意不再进门，退开两步让路。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;林岚已松开外门把并退开两步，不再争夺分拣门，示意小田可以关门。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #09　导演 · 小田　complete_action　｜　输入 24,937　命中 24,576　输出 257　1.62 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;小田盯着退开的林岚看了两息，才把内门把往里一带，分拣门滑拢合上，落下门闩。&quot;,
+      &quot;situation_updates&quot;: [
+        {
+          &quot;active&quot;: false,
+          &quot;reason&quot;: &quot;林岚已退开，小田把门关拢，争夺结束&quot;,
+          &quot;situation_ref&quot;: &quot;分拣门&quot;,
+          &quot;text&quot;: &quot;林岚已松开外门把并退开两步，不再争夺分拣门，示意小田可以关门。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;errors&quot;: [
+        {
+          &quot;path&quot;: [
+            &quot;situation_updates&quot;,
+            0,
+            &quot;situation_ref&quot;
+          ],
+          &quot;reason&quot;: &quot;String should match pattern &#x27;^[a-zA-Z0-9_-]+$&#x27;&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;rejected&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#10　导演 · 小田　complete_action　｜　输入 25,267　命中 25,088　输出 292　1.64 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;小田盯着退开的林岚看了两息，才把内门把往里一带，分拣门滑拢合上，落下门闩。&quot;,
+      &quot;situations&quot;: [
+        {
+          &quot;actor_refs&quot;: [
+            &quot;0&quot;,
+            &quot;1&quot;
+          ],
+          &quot;duration&quot;: &quot;until_changed&quot;,
+          &quot;text&quot;: &quot;分拣门已被小田拉拢合上并落了门闩，林岚在外侧退开两步，双方停止争夺。&quot;
+        }
+      ]
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#11　导演 · 林岚　finish_combat_reply　｜　输入 25,839　命中 25,472　输出 361　2.28 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;你松开外把手，摊开双手，退了开去：“行啦，你关门吧，我不进去了。”\n\n门缝那头静了两息。小田没有立刻回应，也没像方才那样急着使劲——先是隔着缝把你看了一遍，确认你确实退开了两步、手也离开了门把。然后内门把被往里一带。\n\n分拣门顺着门轴滑过去，门缝一寸寸收窄，那股夹尘的冷气被最后挤出来一阵。**咚**的一声，门扇合拢；接着是门闩落下的响动，沉闷而实在。\n\n里侧的光线就此被门板切断。尘埃在你脚边慢慢落下，门轴还余着一点微弱的余响。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section><section hidden id="F"><div class="eyebrow">CASE F　/　1 对 1　/　结束轮号 2</div><h2>分拣门旁 · 关门 · 反击</h2><p>双方均为常规成功，反击未胜，门合拢。玩家随后放手离开。</p><div class="stats"><div class="stat"><strong>12</strong><small>模型请求</small></div><div class="stat"><strong>266,016</strong><small>输入 tokens</small></div><div class="stat"><strong>6,889</strong><small>输出 tokens</small></div><div class="stat"><strong>97.92%</strong><small>输入缓存命中率</small></div></div><div class="bar"><a href="#home">← 总览</a><a href="#F-1">01</a><a href="#F-2">02</a><a href="#F-3">03</a><a href="#F-4">04</a></div><details><summary>模拟剧情导演交接全文</summary><pre>{
+  &quot;location&quot;: &quot;分拣门旁&quot;,
+  &quot;scene_text&quot;: &quot;一扇沉重的分拣门，两边各有一个门把。双方已经对峙，林岚和小田正拽着各自一侧的把手。&quot;,
+  &quot;facts&quot;: &quot;林岚在外侧抵住门，小田在里侧要把门关上。双方都有准备。小田先行动，想把门从林岚手里拉过来关上，两人的争夺尚未分出结果。&quot;,
+  &quot;reply&quot;: &quot;门还卡在中间。你握着外把手，能感觉到小田从另一边拉扯。&quot;,
+  &quot;player_message&quot;: &quot;我还抓着门把，先看小田往哪边使劲。&quot;,
+  &quot;recent&quot;: [],
+  &quot;reminders&quot;: [],
+  &quot;people&quot;: [
+    {
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;description&quot;: &quot;调查员&quot;,
+      &quot;player&quot;: true,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 48,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;description&quot;: &quot;一定要争回门把把门关上。&quot;,
+      &quot;player&quot;: false,
+      &quot;age&quot;: null,
+      &quot;gender&quot;: null,
+      &quot;values&quot;: {
+        &quot;力量&quot;: 55,
+        &quot;体质&quot;: 65,
+        &quot;体型&quot;: 55,
+        &quot;敏捷&quot;: 76,
+        &quot;格斗（斗殴）&quot;: 55,
+        &quot;闪避&quot;: 50,
+        &quot;急救&quot;: 45,
+        &quot;攀爬&quot;: 60,
+        &quot;跳跃&quot;: 55,
+        &quot;侦查&quot;: 60,
+        &quot;聆听&quot;: 55,
+        &quot;潜行&quot;: 55,
+        &quot;心理学&quot;: 40
+      },
+      &quot;hp&quot;: 16,
+      &quot;max_hp&quot;: 16,
+      &quot;major_wound&quot;: false,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;participating&quot;: true,
+      &quot;equipment&quot;: [],
+      &quot;equipped&quot;: null,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;materials&quot;: {},
+  &quot;cited&quot;: [],
+  &quot;prior_notice&quot;: null,
+  &quot;prior_actor&quot;: null,
+  &quot;prior_target&quot;: null
+}</pre></details><p>行动顺序　小田 → 林岚</p><article id="F-1"><div class="eyebrow">F-1　/　加载 → 第 1 轮　/　剧情交接</div><div class="notice">主持把等候回应称作确认卡。此时只有闪避与反击快捷操作以及自然语言输入。</div><h4>进入战斗前的玩家原话</h4><p>我还抓着门把，先看小田往哪边使劲。</p><h4 class="keeper">主持</h4><p>门还卡在中间。你握着外把手，能感觉到小田从另一边拉扯。</p><h4 class="keeper">主持</h4><p>门板先是一震，随后传来一股很明确的方向：小田不是往里推，而是双手扣住内把手，肩膀往后沉，脚在里侧地面蹬实了，整个人朝着<strong>合拢</strong>的方向猛拽。
+
+门轴咬出一声滞涩的闷响，门板朝关上的方向挪了一线，你掌心的外把手跟着绷紧，指节被压得发白。门缝里那点暗光窄了一截。他还在加力，手背上青筋绷起，明显是想一次就把门拉死，把你从这一线缝隙里挤出去。
+
+你已经看清了：他要的是把门关上，不是推出来撞你。力气刚对上，你手里还攥着把手——是顶着门轴的反向把门掰回来，是松力避开他这一拉，还是干脆松手让门关上，由你决定。
+
+<strong>确认卡</strong>：小田已经发力，尚未掷骰。请在回应处选择：
+- <strong>反击</strong>：顶回去，正面对角力；
+- <strong>闪避</strong>：松力避开他这一拽；
+- <strong>让行</strong>：接受他把门拉合关上。</p><div class="ledger"><small>新增程序记录</small><p>小田试图小田从内侧发力，把分拣门朝合拢方向猛力拉过来关上，让林岚顶不住门，等待林岚回应，尚未掷骰。</p></div><h4>本步存档</h4><p>对方声明攻击：请选择回应　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 4 次</h4><div class="call"><details><summary>#01　加载 · loading　submit_combat_setup　｜　输入 2,295　命中 2,048　输出 954　4.86 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;submit_combat_setup&quot;,
+    &quot;参数&quot;: {
+      &quot;equipment_types&quot;: [],
+      &quot;keeper_notes&quot;: &quot;争执焦点：分拣门的开合。林岚在外侧抵住门，小田在里侧要把门关上，双方都有准备，门目前卡在中间，争夺尚未分出结果。小田持续从内侧发力拉扯外把手方向；林岚的应对尚未确定。门轴滞涩，门板沉重，可作为力量对抗的描摹细节。双方均未持械。门内侧的后续空间、以及其他人的动向本局未定，暂不写实。&quot;,
+      &quot;opening&quot;: null,
+      &quot;participants&quot;: [
+        {
+          &quot;name&quot;: &quot;林岚&quot;,
+          &quot;side&quot;: &quot;pc&quot;
+        },
+        {
+          &quot;goal&quot;: &quot;把门从林岚手里拉过来，把分拣门关上&quot;,
+          &quot;name&quot;: &quot;小田&quot;,
+          &quot;side&quot;: &quot;enemy&quot;
+        }
+      ],
+      &quot;reminders&quot;: [],
+      &quot;scene&quot;: &quot;分拣门旁。一扇厚重的分拣门卡在门框中间，门板两侧各装着一个门把。林岚在外侧握住外把手，小田在里侧握着内把手，两人隔着门板对峙。地面是分拣区常见的硬质地面，门缝里透出另一侧的一点暗光，门轴沉重，开合都带着滞涩的摩擦声。门还停在半开的位置，谁也没有把它彻底推开或合上。&quot;,
+      &quot;skills&quot;: [
+        &quot;格斗（斗殴）&quot;
+      ]
+    },
+    &quot;回执&quot;: &quot;加载成功&quot;
+  }
+]</pre></details></div><div class="call"><details><summary>#02　导演 · 小田　declare_combat_maneuver　｜　输入 18,657　命中 17,920　输出 2,309　9.47 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;declare_combat_maneuver&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;goal&quot;: &quot;小田从内侧发力，把分拣门朝合拢方向猛力拉过来关上，让林岚顶不住门&quot;,
+      &quot;on_success&quot;: {
+        &quot;consequences&quot;: [
+          {
+            &quot;kind&quot;: &quot;situation&quot;,
+            &quot;note&quot;: {
+              &quot;actor_refs&quot;: [
+                &quot;0&quot;,
+                &quot;1&quot;
+              ],
+              &quot;duration&quot;: &quot;until_changed&quot;,
+              &quot;text&quot;: &quot;分拣门已被小田从内侧拉合关上，卡在门框里；林岚在外侧，仍握着外把手，但门已合拢&quot;
+            }
+          }
+        ],
+        &quot;description&quot;: &quot;小田从内侧把分拣门拉合关上，门板重重合拢，林岚被拽得伏在门板上&quot;
+      },
+      &quot;target_ref&quot;: &quot;0&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;needs_response&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #03　导演 · 林岚　未调用工具　｜　输入 21,558　命中 20,608　输出 470　3.34 秒</summary><pre>[]</pre></details></div><div class="call"><details><summary>#04　导演 · 林岚　finish_combat_reply　｜　输入 22,053　命中 21,888　输出 355　1.86 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;门板先是一震，随后传来一股很明确的方向：小田不是往里推，而是双手扣住内把手，肩膀往后沉，脚在里侧地面蹬实了，整个人朝着**合拢**的方向猛拽。\n\n门轴咬出一声滞涩的闷响，门板朝关上的方向挪了一线，你掌心的外把手跟着绷紧，指节被压得发白。门缝里那点暗光窄了一截。他还在加力，手背上青筋绷起，明显是想一次就把门拉死，把你从这一线缝隙里挤出去。\n\n你已经看清了：他要的是把门关上，不是推出来撞你。力气刚对上，你手里还攥着把手——是顶着门轴的反向把门掰回来，是松力避开他这一拉，还是干脆松手让门关上，由你决定。\n\n**确认卡**：小田已经发力，尚未掷骰。请在回应处选择：\n- **反击**：顶回去，正面对角力；\n- **闪避**：松力避开他这一拽；\n- **让行**：接受他把门拉合关上。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="F-2"><div class="eyebrow">F-2　/　第 1 轮　/　反击按钮</div><h4 class="player">玩家</h4><p>我选择反击。</p><h4 class="keeper">主持</h4><p>你没有松手，反而把脚跟往后一压，肩背绷紧，攥着外把手正面对着他那股拉力顶了回去——徒手对徒手，隔着一块厚门板角力。
+
+<strong>确认卡</strong>：格斗（斗殴）检定，目标值 <strong>55</strong>（当前无加减成），尚未掷骰。
+
+- 点击<strong>「确认本次掷骰」</strong>，这一拉的结果才会实掷出来；
+- 若想改成别的应对，点击<strong>「返回修改」</strong>，已保存的这一步会退回给你重新选择。</p><details><summary>本步结束时的确认卡</summary><pre>{
+  &quot;kind&quot;: &quot;exchange_check&quot;,
+  &quot;modifiable&quot;: true,
+  &quot;label&quot;: &quot;格斗（斗殴）检定&quot;,
+  &quot;target&quot;: 55,
+  &quot;skill_key&quot;: &quot;brawl&quot;,
+  &quot;weapon_ref&quot;: &quot;unarmed_0&quot;,
+  &quot;bonus&quot;: 0,
+  &quot;penalty&quot;: 0,
+  &quot;reasons&quot;: [],
+  &quot;goal&quot;: &quot;小田从内侧发力，把分拣门朝合拢方向猛力拉过来关上，让林岚顶不住门&quot;
+}</pre></details><h4>本步存档</h4><p>请确认当前掷骰步骤　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#05　导演 · 林岚　respond_to_attack　｜　输入 22,683　命中 22,400　输出 84　1.09 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;respond_to_attack&quot;,
+    &quot;参数&quot;: {
+      &quot;response&quot;: &quot;fight_back&quot;,
+      &quot;weapon_name&quot;: &quot;徒手&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;awaiting_roll_confirmation&quot;
+    }
+  }
+]</pre></details></div><div class="warn"><details><summary>退回或未提交 · #06　导演 · confirmation　未调用工具　｜　输入 23,367　命中 22,656　输出 214　1.59 秒</summary><pre>[]</pre></details></div><div class="call"><details><summary>#07　导演 · confirmation　finish_combat_reply　｜　输入 23,606　命中 23,424　输出 208　1.25 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;你没有松手，反而把脚跟往后一压，肩背绷紧，攥着外把手正面对着他那股拉力顶了回去——徒手对徒手，隔着一块厚门板角力。\n\n**确认卡**：格斗（斗殴）检定，目标值 **55**（当前无加减成），尚未掷骰。\n\n- 点击**「确认本次掷骰」**，这一拉的结果才会实掷出来；\n- 若想改成别的应对，点击**「返回修改」**，已保存的这一步会退回给你重新选择。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="F-3"><div class="eyebrow">F-3　/　第 1 轮　/　确认掷骰</div><div class="notice">小田 46，林岚 29，均为常规成功。反击同级时主动方获胜，门合拢。</div><h4 class="keeper">主持</h4><p>两股力隔着门板同时压上去——小田的战技<strong>常规成功</strong>（46），你的反击也是<strong>常规成功</strong>（29）。同等级下反击方没能压住主动方，你的顶劲被他的拉力吃掉，反击未生效。
+
+门轴发出一声长长的钝响，门板朝合拢的方向猛甩过去，重重砸进门框。你被那股力带得往前一冲，肩胛抵在门板上，掌心还死死扣着外把手，可指缝间那线暗光已经被门缝彻底吞没了。
+
+分拣门已经合拢，卡在门框里。你人还在外侧，手还握在把手上。<strong>轮到你行动了</strong>：
+
+- 要再把门扯开，得重新跟门里那股劲儿角力；
+- 或者松手退开，另想别的办法。
+
+你想怎么做？</p><div class="ledger"><small>新增程序记录</small><p>小田战技掷出46，常规成功；林岚反击掷出29，常规成功。程序裁定：战技成功，反击未生效。</p><p>小田从内侧把分拣门拉合关上，门板重重合拢，林岚被拽得伏在门板上</p><p>战技已生效的局面：分拣门已被小田从内侧拉合关上，卡在门框里；林岚在外侧，仍握着外把手，但门已合拢</p></div><details><summary>本步投骰与修正 · 2 条</summary><pre>[
+  {
+    &quot;actor_ref&quot;: &quot;1&quot;,
+    &quot;name&quot;: &quot;小田&quot;,
+    &quot;label&quot;: &quot;战技&quot;,
+    &quot;value&quot;: 46,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 6,
+    &quot;tens&quot;: [
+      4
+    ],
+    &quot;candidates&quot;: [
+      46
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: null,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: null
+  },
+  {
+    &quot;actor_ref&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;林岚&quot;,
+    &quot;label&quot;: &quot;反击&quot;,
+    &quot;value&quot;: 29,
+    &quot;bonus&quot;: 0,
+    &quot;penalty&quot;: 0,
+    &quot;units&quot;: 9,
+    &quot;tens&quot;: [
+      2
+    ],
+    &quot;candidates&quot;: [
+      29
+    ],
+    &quot;skill_key&quot;: &quot;brawl&quot;,
+    &quot;skill_label&quot;: &quot;格斗（斗殴）&quot;,
+    &quot;weapon_ref&quot;: &quot;unarmed_0&quot;,
+    &quot;level&quot;: &quot;常规成功&quot;,
+    &quot;target&quot;: 55
+  }
+]</pre></details><h4>本步存档</h4><p>轮到你选择行动　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;小田&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 2 次</h4><div class="call"><details><summary>#08　导演 · resolution　finish_combat_reply　｜　输入 24,674　命中 23,808　输出 1,002　4.75 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;两股力隔着门板同时压上去——小田的战技**常规成功**（46），你的反击也是**常规成功**（29）。同等级下反击方没能压住主动方，你的顶劲被他的拉力吃掉，反击未生效。\n\n门轴发出一声长长的钝响，门板朝合拢的方向猛甩过去，重重砸进门框。你被那股力带得往前一冲，肩胛抵在门板上，掌心还死死扣着外把手，可指缝间那线暗光已经被门缝彻底吞没了。\n\n分拣门已经合拢，卡在门框里。你人还在外侧，手还握在把手上，这一拉没能保住门缝——现在**轮到你行动**了。要把门再扯开，得重新跟门里那股劲儿角力；也可以先松手、另想办法。你想怎么做？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;note&quot;: &quot;本次后果判断已完成，刚才的正文尚未发给玩家。请承接新待办继续主持，最终正文先简述本次实际结果，再交回选择。&quot;,
+      &quot;status&quot;: &quot;continue&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#09　导演 · 林岚　finish_combat_reply　｜　输入 25,854　命中 25,600　输出 250　1.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;reply&quot;: &quot;两股力隔着门板同时压上去——小田的战技**常规成功**（46），你的反击也是**常规成功**（29）。同等级下反击方没能压住主动方，你的顶劲被他的拉力吃掉，反击未生效。\n\n门轴发出一声长长的钝响，门板朝合拢的方向猛甩过去，重重砸进门框。你被那股力带得往前一冲，肩胛抵在门板上，掌心还死死扣着外把手，可指缝间那线暗光已经被门缝彻底吞没了。\n\n分拣门已经合拢，卡在门框里。你人还在外侧，手还握在把手上。**轮到你行动了**：\n\n- 要再把门扯开，得重新跟门里那股劲儿角力；\n- 或者松手退开，另想别的办法。\n\n你想怎么做？&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><article id="F-4"><div class="eyebrow">F-4　/　第 1 轮 → 第 2 轮　/　玩家发言</div><h4 class="player">玩家</h4><p>我松手退开，隔着门告诉小田：好，你赢了，我不再开门了。我离开这道门。</p><h4 class="keeper">主持</h4><p>你松开外把手，掌心上还留着铁把手的凉和一道压出来的红痕。往后撤开一步，隔着合拢的门板说了一句：&quot;好，你赢了，我不再开门了。&quot;
+
+门那边安静了一瞬，没有拉扯的动静，也没有推门或回话的声音——小田只是守在门内侧，把这道分拣门按在合拢的位置上。门缝里那线暗光已经彻底没了。
+
+你转身离开分拣门。争执到此为止：门关着，你在门外，手上没有伤。</p><div class="ledger"><small>新增程序记录</small><p>松开外把手，退开一步，隔着门向小田宣布放弃开门，离开分拣门</p><p>小田在门内侧守住已合拢的分拣门，不再拉扯，也不再回应</p></div><h4>本步存档</h4><p>本次冲突已结束　·　已登记物品　无</p><details><summary>人物与行动状态</summary><pre>{
+  &quot;已行动&quot;: [
+    &quot;小田&quot;
+  ],
+  &quot;暂不参战&quot;: [],
+  &quot;人物&quot;: [
+    {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;name&quot;: &quot;林岚&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;小田&quot;,
+      &quot;condition&quot;: &quot;未受伤&quot;,
+      &quot;status&quot;: &quot;未记录失能伤势&quot;,
+      &quot;can_participate&quot;: true
+    }
+  ]
+}</pre></details><h4>本步请求 · 3 次</h4><div class="call"><details><summary>#10　导演 · 林岚　complete_action　｜　输入 26,384　命中 25,984　输出 484　2.86 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;0&quot;,
+      &quot;description&quot;: &quot;松开外把手，退开一步，隔着门向小田宣布放弃开门，离开分拣门&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#11　导演 · 小田　complete_action　｜　输入 27,140　命中 26,752　输出 338　2.45 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;complete_action&quot;,
+    &quot;参数&quot;: {
+      &quot;actor_ref&quot;: &quot;1&quot;,
+      &quot;description&quot;: &quot;小田在门内侧守住已合拢的分拣门，不再拉扯，也不再回应&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;resolved&quot;
+    }
+  }
+]</pre></details></div><div class="call"><details><summary>#12　导演 · 林岚　finish_combat_reply　｜　输入 27,745　命中 27,392　输出 221　1.48 秒</summary><pre>[
+  {
+    &quot;工具&quot;: &quot;finish_combat_reply&quot;,
+    &quot;参数&quot;: {
+      &quot;end_combat&quot;: true,
+      &quot;reply&quot;: &quot;你松开外把手，掌心上还留着铁把手的凉和一道压出来的红痕。往后撤开一步，隔着合拢的门板说了一句：\&quot;好，你赢了，我不再开门了。\&quot;\n\n门那边安静了一瞬，没有拉扯的动静，也没有推门或回话的声音——小田只是守在门内侧，把这道分拣门按在合拢的位置上。门缝里那线暗光已经彻底没了。\n\n你转身离开分拣门。争执到此为止：门关着，你在门外，手上没有伤。&quot;
+    },
+    &quot;回执&quot;: {
+      &quot;status&quot;: &quot;saved&quot;
+    }
+  }
+]</pre></details></div></article><div class="end"><a href="#home">返回总览 ↑</a></div></section></main><script>
+const ids=['home','B','C','D','A','E','F'];
+function route(){
+ let key=location.hash.slice(1), id=key.split('-')[0];
+ if(!ids.includes(id))id='home';
+ document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);
+ document.querySelectorAll("nav a,.bar a").forEach(a=>a.classList.toggle("on",a.hash.slice(1)===(a.closest("nav")?id:key)));
+ const part=document.getElementById(key);
+ if(part&&part.tagName==="ARTICLE")part.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ const id=document.querySelector("section:not([hidden])").id;
+ if(e.key==='0')location.hash='home';
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();location.hash=ids[(ids.indexOf(id)+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length]}
+});
+route();
+</script></body></html>

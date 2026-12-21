@@ -1,0 +1,1053 @@
+{
+  "schema": 1,
+  "source": "read_only_database_weapons",
+  "source_rows_sha256": "952c5b55784376e71bfa4de306f342446edbfdc2e2ffa90095028b2fc3ef7a5b",
+  "rule_sources": [
+    "https://cthulhuwiki.chaosium.com/equipment/weapons.html",
+    "https://cthulhuwiki.chaosium.com/rules/combat.html",
+    "https://cthulhuwiki.chaosium.com/investigators/step-two-secondary-attributes.html"
+  ],
+  "note": "Historical104-row source only, retained for legacy_source comparison. Current execution reads combat_weapon_profiles; no independent numeric bindings.",
+  "catalogue": [
+    {
+      "id": "weapon_001",
+      "name": "弓箭",
+      "skill_used": "射击（弓）",
+      "damage": "1D6+一半DB",
+      "use_range": "30码",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_002",
+      "name": "指虎",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D3+1+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_003",
+      "name": "长鞭",
+      "skill_used": "格斗（鞭)",
+      "damage": "1D3+一半DB",
+      "use_range": "10步",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_004",
+      "name": "燃烧的火炬",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D6+燃烧",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_005",
+      "name": "电锯",
+      "skill_used": "格斗（链锯）",
+      "damage": "2D8",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_006",
+      "name": "包皮铁棍",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D8+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_007",
+      "name": "大型棍状物",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D8+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_008",
+      "name": "小型棍状物",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D6+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_009",
+      "name": "十字弩",
+      "skill_used": "火器（弓）",
+      "damage": "1D8+2",
+      "use_range": "50码",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_010",
+      "name": "绞具",
+      "skill_used": "格斗（绞具）",
+      "damage": "1D6+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_011",
+      "name": "斧头/镰刀",
+      "skill_used": "格斗（斧）",
+      "damage": "1D6+1+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_012",
+      "name": "大型刀具",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D8+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_013",
+      "name": "中型刀具",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D4+2+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_014",
+      "name": "小型刀具",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D4+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_015",
+      "name": "220v通电导线",
+      "skill_used": "格斗（斗殴）",
+      "damage": "2D8+眩晕",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_016",
+      "name": "催泪瓦斯",
+      "skill_used": "格斗（斗殴）",
+      "damage": "眩晕",
+      "use_range": "6步",
+      "penetration": 1,
+      "ammo_capacity": "25次",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_017",
+      "name": "双截棍",
+      "skill_used": "格斗（链枷）",
+      "damage": "1D8+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_018",
+      "name": "抛出的石块",
+      "skill_used": "投掷",
+      "damage": "1D4+一半DB",
+      "use_range": "STR步",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_019",
+      "name": "苦无",
+      "skill_used": "投掷",
+      "damage": "1D3+一半DB",
+      "use_range": "20码",
+      "penetration": 2,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_020",
+      "name": "矛(枪骑兵)",
+      "skill_used": "格斗（矛）",
+      "damage": "1D8+1",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_021",
+      "name": "掷矛",
+      "skill_used": "投掷",
+      "damage": "1D8+一半DB",
+      "use_range": "STR码",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_022",
+      "name": "大型剑",
+      "skill_used": "格斗（剑）",
+      "damage": "1D8+1+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_023",
+      "name": "中型剑",
+      "skill_used": "格斗（剑）",
+      "damage": "1D6+1+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_024",
+      "name": "轻剑",
+      "skill_used": "格斗（剑）",
+      "damage": "1D6+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_025",
+      "name": "电棍",
+      "skill_used": "格斗（斗殴）",
+      "damage": "1D3+眩晕",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "不定",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_026",
+      "name": "泰瑟枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D3+眩晕",
+      "use_range": "15步",
+      "penetration": 1,
+      "ammo_capacity": "3",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_027",
+      "name": "利刃回旋镖",
+      "skill_used": "投掷",
+      "damage": "1D8+halfSTR",
+      "use_range": "STR码",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_028",
+      "name": "伐木斧",
+      "skill_used": "格斗（斧）",
+      "damage": "1D8+2+DB",
+      "use_range": "接触",
+      "penetration": 1,
+      "ammo_capacity": "-",
+      "malfunction_rating": -1
+    },
+    {
+      "id": "weapon_029",
+      "name": "燧发枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D6+1",
+      "use_range": "10",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_030",
+      "name": ".22短口自动手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D6",
+      "use_range": "10",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_031",
+      "name": ".25短口手枪(单管)",
+      "skill_used": "射击（手枪）",
+      "damage": "1D6",
+      "use_range": "3",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_032",
+      "name": ".32or7.65mm左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D8",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_033",
+      "name": ".32or7.65mm自动手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D8",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_034",
+      "name": ".357Magnum左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D8+1D4",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_035",
+      "name": ".38or9mm左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_036",
+      "name": ".38自动手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_037",
+      "name": "贝雷塔M9",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "15",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_038",
+      "name": "格洛克179mm自动手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "17",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_039",
+      "name": "鲁格P08",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_040",
+      "name": ".41左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_041",
+      "name": ".44马格南左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10+1D4+2",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_042",
+      "name": ".45左轮手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10+2",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_043",
+      "name": ".45自动手枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10+2",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "7",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_044",
+      "name": "沙漠之鹰",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10+1D6+3",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "7",
+      "malfunction_rating": 94
+    },
+    {
+      "id": "weapon_045",
+      "name": ".58斯普林菲尔德步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "1D10+4",
+      "use_range": "60",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_046",
+      "name": ".22杠杆式步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "1D6+1",
+      "use_range": "30",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_047",
+      "name": ".30卡宾枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "50",
+      "penetration": 1,
+      "ammo_capacity": "6",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_048",
+      "name": ".45马提尼·亨利步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "1D8+1D6+3",
+      "use_range": "80",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_049",
+      "name": "莫兰上校气动步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+1",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 88
+    },
+    {
+      "id": "weapon_050",
+      "name": "加兰德M1、M2步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_051",
+      "name": "SKS半自动步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+1",
+      "use_range": "90",
+      "penetration": 1,
+      "ammo_capacity": "10",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_052",
+      "name": ".303(7.7mm)李恩菲尔德",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_053",
+      "name": ".30-06(7.62mm)栓式枪机步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_054",
+      "name": ".30-06(7.62mm)半自动步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_055",
+      "name": ".444(11.28mm)马林步枪",
+      "skill_used": "射击（步枪）",
+      "damage": "2D8+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_056",
+      "name": "猎象枪(双管)",
+      "skill_used": "射击（步枪）",
+      "damage": "3D6+4",
+      "use_range": "100",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_057",
+      "name": "20号霰弹枪(双管)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "2D6/1D6/1D3",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_058",
+      "name": "16号霰弹枪(双管)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "2D6+2/1D6+1/1D4",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_059",
+      "name": "12号霰弹枪(双管)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/2D6/1D6",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_060",
+      "name": "12号泵动霰弹枪",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/2D6/1D6",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_061",
+      "name": "12号半自动霰弹枪",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/2D6/1D6",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "5",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_062",
+      "name": "削短12号双管霰弹枪",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/1D6",
+      "use_range": "5/10",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_063",
+      "name": "10号霰弹枪(双管)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6+2/2D6+1/1D4",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "2",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_064",
+      "name": "12号贝里尼M3(折叠式枪托)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/2D6/1D6",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "7",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_065",
+      "name": "12号SPAS(折叠式枪托)",
+      "skill_used": "射击（霰弹枪）",
+      "damage": "4D6/2D6/1D6",
+      "use_range": "10/20/50",
+      "penetration": 1,
+      "ammo_capacity": "8",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_066",
+      "name": "AK-47orAKM",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+1",
+      "use_range": "100",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_067",
+      "name": "AK-74",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_068",
+      "name": "巴雷特M82",
+      "skill_used": "射击（步枪）",
+      "damage": "2D10+1D8+6",
+      "use_range": "250",
+      "penetration": 1,
+      "ammo_capacity": "11",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_069",
+      "name": "FNFALLightAutomatic",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "20",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_070",
+      "name": "GalilAssaultRifle",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "20",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_071",
+      "name": "M16A2",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_072",
+      "name": "M4",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "90",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_073",
+      "name": "SteyrAUG",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_074",
+      "name": "巴雷特M70/90",
+      "skill_used": "射击（步枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_075",
+      "name": "贝格曼MP181/MP2811",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D10",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "20/30/32",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_076",
+      "name": "黑克勒-科赫MP5",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D10",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "15/30",
+      "malfunction_rating": 97
+    },
+    {
+      "id": "weapon_077",
+      "name": "MAC-11",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D10",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "32",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_078",
+      "name": "蝎式冲锋枪",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D8",
+      "use_range": "15",
+      "penetration": 1,
+      "ammo_capacity": "20",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_079",
+      "name": "汤普森冲锋枪",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D10+2",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "20/30/50",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_080",
+      "name": "乌兹微型冲锋枪",
+      "skill_used": "射击（冲锋枪）",
+      "damage": "1D10",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "32",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_081",
+      "name": "M1882加特林机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "100",
+      "penetration": 1,
+      "ammo_capacity": "200",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_082",
+      "name": "M1918式勃朗宁自动步枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "90",
+      "penetration": 1,
+      "ammo_capacity": "20",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_083",
+      "name": "M1917A1式勃朗宁重机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "150",
+      "penetration": 1,
+      "ammo_capacity": "250",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_084",
+      "name": "布伦式轻机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30/100",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_085",
+      "name": "刘易斯式轻机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "27/97",
+      "malfunction_rating": 96
+    },
+    {
+      "id": "weapon_086",
+      "name": "Minigun",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "200",
+      "penetration": 1,
+      "ammo_capacity": "4000",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_087",
+      "name": "FNMinimi5.56mm轻机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "30/200",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_088",
+      "name": "维克斯MK1式机枪",
+      "skill_used": "射击（机枪）",
+      "damage": "2D6+4",
+      "use_range": "110",
+      "penetration": 1,
+      "ammo_capacity": "250",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_089",
+      "name": "燃烧瓶",
+      "skill_used": "投掷",
+      "damage": "2D6+燃烧",
+      "use_range": "STR码",
+      "penetration": 1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_090",
+      "name": "信号枪",
+      "skill_used": "射击（手枪）",
+      "damage": "1D10+1D3+燃烧",
+      "use_range": "10",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_091",
+      "name": "M79榴弹发射器",
+      "skill_used": "射击（重武器）",
+      "damage": "3D10/2码",
+      "use_range": "20",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_092",
+      "name": "土制炸药",
+      "skill_used": "投掷",
+      "damage": "4D10/3码",
+      "use_range": "STR步",
+      "penetration": 1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_093",
+      "name": "雷管",
+      "skill_used": "电器维修",
+      "damage": "2D10/1码",
+      "use_range": "N/A",
+      "penetration": -1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_094",
+      "name": "管状炸弹",
+      "skill_used": "爆破",
+      "damage": "1D10/3码",
+      "use_range": "布置",
+      "penetration": -1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 95
+    },
+    {
+      "id": "weapon_095",
+      "name": "塑胶炸弹(C4)100克",
+      "skill_used": "爆破",
+      "damage": "6D10/3码",
+      "use_range": "布置",
+      "penetration": -1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_096",
+      "name": "手榴弹",
+      "skill_used": "投掷",
+      "damage": "4D10/3码",
+      "use_range": "STR步",
+      "penetration": 1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_097",
+      "name": "81mm迫击炮",
+      "skill_used": "炮术",
+      "damage": "6D10/6码",
+      "use_range": "500码",
+      "penetration": 2,
+      "ammo_capacity": "独立",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_098",
+      "name": "75mm野战炮",
+      "skill_used": "炮术",
+      "damage": "10D10/2码",
+      "use_range": "500码",
+      "penetration": 1,
+      "ammo_capacity": "独立",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_099",
+      "name": "120mm坦克炮(稳定)",
+      "skill_used": "炮术",
+      "damage": "15D10/4码",
+      "use_range": "2000码",
+      "penetration": 1,
+      "ammo_capacity": "独立",
+      "malfunction_rating": 100
+    },
+    {
+      "id": "weapon_100",
+      "name": "5英寸舰载炮(稳定)",
+      "skill_used": "炮术",
+      "damage": "12D10/4码",
+      "use_range": "3000码",
+      "penetration": 2,
+      "ammo_capacity": "自动",
+      "malfunction_rating": 98
+    },
+    {
+      "id": "weapon_101",
+      "name": "反步兵地雷",
+      "skill_used": "爆破",
+      "damage": "4D10/5码",
+      "use_range": "布置",
+      "penetration": -1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_102",
+      "name": "阔剑地雷",
+      "skill_used": "爆破",
+      "damage": "6D6/20码",
+      "use_range": "布置",
+      "penetration": -1,
+      "ammo_capacity": "一次性",
+      "malfunction_rating": 99
+    },
+    {
+      "id": "weapon_103",
+      "name": "火焰喷射器",
+      "skill_used": "射击(火焰喷射器)",
+      "damage": "2D6+燃烧",
+      "use_range": "25码",
+      "penetration": 1,
+      "ammo_capacity": "至少10",
+      "malfunction_rating": 93
+    },
+    {
+      "id": "weapon_104",
+      "name": "轻型反坦克武器",
+      "skill_used": "射击（重武器）",
+      "damage": "8d10/1码",
+      "use_range": "150码",
+      "penetration": 1,
+      "ammo_capacity": "1",
+      "malfunction_rating": 98
+    }
+  ]
+}

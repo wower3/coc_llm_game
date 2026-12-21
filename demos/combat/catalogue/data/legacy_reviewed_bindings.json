@@ -1,0 +1,96 @@
+{
+  "source": "CHG317 reviewed normalization input only; not a runtime binding table",
+  "bindings": {
+    "unarmed": {
+      "name": "徒手",
+      "skill_key": "brawl",
+      "base_damage": "1d3",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_002": {
+      "skill_key": "brawl",
+      "base_damage": "1d3+1",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_006": {
+      "skill_key": "brawl",
+      "base_damage": "1d8",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_007": {
+      "skill_key": "brawl",
+      "base_damage": "1d8",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_008": {
+      "skill_key": "brawl",
+      "base_damage": "1d6",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_011": {
+      "skill_key": "axe",
+      "base_damage": "1d6+1",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_012": {
+      "skill_key": "brawl",
+      "base_damage": "1d8",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_013": {
+      "skill_key": "brawl",
+      "base_damage": "1d4+2",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_014": {
+      "skill_key": "brawl",
+      "base_damage": "1d4",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_017": {
+      "skill_key": "flail",
+      "base_damage": "1d8",
+      "db_mode": "full",
+      "impaling": false
+    },
+    "weapon_020": {
+      "skill_key": "spear",
+      "base_damage": "1d8+1",
+      "db_mode": "none",
+      "impaling": true
+    },
+    "weapon_022": {
+      "skill_key": "sword",
+      "base_damage": "1d8+1",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_023": {
+      "skill_key": "sword",
+      "base_damage": "1d6+1",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_024": {
+      "skill_key": "sword",
+      "base_damage": "1d6",
+      "db_mode": "full",
+      "impaling": true
+    },
+    "weapon_028": {
+      "skill_key": "axe",
+      "base_damage": "1d8+2",
+      "db_mode": "full",
+      "impaling": true
+    }
+  }
+}

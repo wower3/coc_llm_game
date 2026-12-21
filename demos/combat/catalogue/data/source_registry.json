@@ -1,0 +1,104 @@
+{
+  "ruleset": "coc7",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "id": "official_weapon_table",
+      "url": "https://cthulhuwiki.chaosium.com/equipment/weapons.html",
+      "scope": "公开1920s武器表、字段和特殊弹药说明",
+      "html_sha256": "c84cdd5f0641e115d870b25e170c48d9062351050f6cb91b6786c37e1cbfe4d7"
+    },
+    {
+      "id": "official_combat",
+      "url": "https://cthulhuwiki.chaosium.com/rules/combat.html",
+      "scope": "近战/射击/战技和徒手基础规则"
+    },
+    {
+      "id": "official_skills",
+      "url": "https://cthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html",
+      "scope": "技能及步枪/霰弹枪专长、手枪基础几率"
+    },
+    {
+      "id": "official_secondary",
+      "url": "https://cthulhuwiki.chaosium.com/investigators/step-two-secondary-attributes.html",
+      "scope": "STR/SIZ推导DB与体格、HP"
+    },
+    {
+      "id": "legacy_weapons",
+      "scope": "现有104条武器表完整行；不是全部经官方重新核实"
+    },
+    {
+      "id": "CHG317",
+      "path": "../../results/CHG317_武器工具修订.md",
+      "scope": "当前近战已审绑定，保留其验证边界"
+    },
+    {
+      "id": "handbook_transcription",
+      "book": "Call of Cthulhu Investigator Handbook, 7th edition",
+      "urls": [
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/106/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/107/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/250/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/251/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/252/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/253/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/254/",
+        "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/255/"
+      ],
+      "scope": "原书表格/技能的网页转录；非官方托管页面，未原PDF视觉核验"
+    },
+    {
+      "id": "licensed_roll20_weapons",
+      "url": "https://roll20.net/compendium/coc/Ammunition%20%26%20Weapons?expansion=0",
+      "scope": "授权Free Basic Rules资料，补查投掷石块与Lewis47/97；可能与官方Wiki共用底稿，不当独立勘误"
+    },
+    {
+      "id": "revised_keeper_transcription",
+      "book": "Call of Cthulhu Keeper Rulebook (Revised)，网页转录",
+      "urls": [
+        "https://anyflip.com/mffqc/joew/basic/401-448",
+        "https://studylib.net/doc/27001757/call-of-cthulhu---7th-ed-core-rulebook--revised-"
+      ],
+      "scope": "定向补查武器表及故障、投掷规则。索引显示回旋镖halfDB与旧halfSTR差异；未取得可逐页确认的原PDF，不据搜索摘录覆盖数据"
+    },
+    {
+      "id": "official_masks_reference",
+      "url": "https://www.chaosium.com/content/FreePDFs/CoC/CHA23153%20-%20Masks%20of%20Nyarlathop/CHA23153%20-%20Masks%20of%20Nyarlathotep%20-%20Keeper%20Reference%20Booklet.pdf",
+      "scope": "官方模组参考PDF第60页的回旋镖人物实例，支持halfDB用法的旁证；不是通用武器全表，未用它覆盖全部武器规则"
+    },
+    {
+      "id": "mike_mason_errata_index",
+      "url": "https://basicroleplaying.org/profile/3780-mike-m/content/page/18/?all_activity=1",
+      "scope": "作者发布记录确认存在20 Oct 2022七版勘误；附件本轮未取得全文，只作为下一步核对入口，不能记为勘误全文已读"
+    },
+    {
+      "id": "raven_errata_research",
+      "url": "https://www.ravendistribution.it/wp-content/uploads/2022/02/Errata-Corrige-del-220620.pdf",
+      "scope": "意大利发行方五页勘误PDF；可见条目未解决当前弹容量/印次差异，不直接据此覆盖英文七版武器值"
+    },
+    {
+      "id": "CHG322_approved_adjudications",
+      "path": "adjudications.json",
+      "scope": "用户批准CHG321十条裁定后应用；包含名称对应、上下文补全及类别规则解释，原审阅JSON指纹保留，不冒称全部官方逐字确认。"
+    },
+    {
+      "id": "legacy_reviewed_bindings",
+      "path": "legacy_reviewed_bindings.json",
+      "scope": "CHG317已审规则作为规范化来源保留，不再是Demo运行绑定；运行0.4从MySQL当前规范表取值。"
+    }
+  ],
+  "limitations": [
+    "表结构覆盖核心武器属性与扩展槽位；原始104行全部保留，42条明确名称匹配与全量表格转录交叉核对，但转录不等于原PDF逐页视觉验收",
+    "官方公开值与转录不同时按CHG320选择官方，原值保留对照；官方未覆盖的身份/字段仍待核",
+    "两项名称与回旋镖差异已按CHG322裁定，旧资料留存；原10条核心待核已处理",
+    "人物实时技能/当前弹药/持有状态不存入定义表",
+    "ammo_kind仍未补核；weapon_mechanism目前仅栓动式一条已填，现有核心清单归零不等于全量扩展字段官方核实",
+    "补充研究入口不等于每个来源都参与取值；逐条采用来源仍以field_sources/source_refs为准"
+  ],
+  "authority_policy": {
+    "decision": "CHG320",
+    "date": "2026-12-06",
+    "rule": "Official Chaosium public values take precedence over conflicting third-party book transcription. Keep both source values, resolve the field to official, leave unmatched/unsupported fields unresolved.",
+    "approved_adjudication": "CHG322 applies user-approved CHG321 decisions; direct sources, identity inference, contextual completion and rule interpretation remain distinct."
+  }
+}

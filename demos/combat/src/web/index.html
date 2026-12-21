@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐秘档案 · 战斗演练</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/page.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="sigil" aria-hidden="true">◈</span><div><small>THE CASEBOOK</small><strong>隐秘档案 <span>战斗演练</span></strong></div></div>
+    <div class="location" id="location">旧仓库外 · 雨巷</div>
+    <button class="quiet" id="settings-open" type="button">设置与新演练</button>
+  </header>
+  <main>
+    <aside class="case-panel">
+      <small class="eyebrow">A SEPARATE ENCOUNTER</small>
+      <h1 id="case-title">雨巷里的木棍</h1>
+      <p class="muted">独立演练，不接续原游戏。</p>
+      <div class="round-line"><span id="round">第 1 轮</span><span class="mode" id="mode">正在读取</span></div>
+      <div id="actors" class="actors"></div>
+      <details class="help" id="effect-details" open hidden><summary>持续效果</summary><div id="effects"></div></details>
+      <details class="help" open><summary>已持有与掉落的装备</summary><div id="equipment"></div><p>可用自然语言拾取、放下或换用已持有的武器；具体耗时由主持结合当前局面判断。</p></details>
+      <details class="help"><summary>本次演练怎么玩</summary>
+        <p>先选择行动，查看计划后再确认掷骰。你的检定、伤害和强制后续分别确认；敌方和同伴以真实骰点自动判定。</p>
+        <p>闪避的成功等级须不低于来袭攻击，单纯成功不能保证避开更高等级的攻击；反击需要更高的成功等级。反击不会消耗你接下来的主动行动。</p>
+        <p>支持近战、战技、环境利用、物件取放、急救和持续伤害。敌方技能值和HP隐藏，实际骰点和伤害可查。</p>
+      </details>
+      <p class="usage" id="usage"></p>
+    </aside>
+    <section class="conversation" aria-label="战斗对话">
+      <div class="conversation-heading"><span>遭遇记录</span><span class="muted">ENCOUNTER NOTES</span><span id="mobile-vitals" class="mobile-vitals"></span><button id="refresh" class="quiet" type="button">重新读取</button></div>
+      <div id="history" class="history" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <details id="roll-details" class="roll-details" hidden><summary id="roll-summary">本次检定</summary><div id="rolls" class="rolls"></div></details>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section class="decision-panel" aria-label="你的选择">
+        <div class="decision-heading"><span class="small-diamond" aria-hidden="true">◇</span><strong id="decision">正在准备演练……</strong><span id="busy" hidden>主持处理中<span class="dots">…</span></span></div>
+        <div id="choices" class="choices"></div>
+        <section id="confirmation" class="confirmation" hidden aria-label="掷骰确认">
+          <strong id="confirmation-label"></strong><p id="confirmation-plan"></p>
+          <button id="confirm-roll" type="button" class="primary">确认本次掷骰</button>
+          <button id="modify" type="button">返回修改</button>
+        </section>
+        <button id="continue" type="button" class="primary" hidden>继续处理这次行动</button>
+        <form id="command-form">
+          <label class="sr-only" for="message">描述你的行动</label>
+          <textarea id="message" rows="2" maxlength="2000" placeholder="也可以直接说你的打算，例如：我侧身躲开这一棍。"></textarea>
+          <div class="composer-footer"><span id="input-hint">提交行动推进战斗；询问主持保留当前选择。</span><div class="send-options"><button id="ask" type="submit">询问主持</button><button id="send" class="send" type="submit">提交行动 ↑</button></div></div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <dialog id="settings">
+    <form id="new-form">
+      <div class="dialog-top"><h2>设置与新演练</h2><button id="settings-close" type="button" class="quiet" aria-label="关闭设置">✕</button></div>
+      <div class="muted" id="service-switch">
+        切换服务：
+        <a href="http://127.0.0.1:15832/" target="_blank" rel="noopener">演练入口 · 15832</a>
+        <p>重新开始会建立独立演练，已有记录保留。</p>
+      </div>
+      <label>主持方式<select id="new-mode"><option value="model">导演主持 · 自然语言与规则程序</option><option value="rules">规则演练 · 固定对手策略，无模型调用</option></select></label>
+      <label>参与者<select id="new-scenario"><option value="warehouse">旧仓库 · 账本争夺与开场判定</option><option value="duel">一名调查员对一名敌人</option><option value="team">调查员与同伴对两名敌人</option><option value="squad">六人耐受测试 · 你＋两队友对三敌人</option></select></label>
+      <label>你的武器<select id="new-loadout"><option value="club">短棍 · 斗殴60</option><option value="axe">斧头 · 格斗斧20</option><option value="knife">小刀 · 斗殴60，可穿刺</option></select></label>
+      <label>开场方式<select id="new-opening"><option value="normal" hidden>双方已警觉，正常排序</option><option value="defend" selected>对手先攻击，先体验闪避或反击</option><option value="attack">你先行动，先体验主动攻击</option></select></label>
+      <p class="muted">开始一场新的独立演练。已有演练保留在本机，原游戏房间不受影响。</p>
+      <p class="muted" id="limits-copy">正在读取主持用量配置。规则演练不调用模型。</p>
+      <button class="primary" id="new-submit" type="submit">开始新演练</button>
+    </form>
+  </dialog>
+</body>
+</html>

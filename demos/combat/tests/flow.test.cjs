@@ -1,0 +1,60 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { initial, transition: move } = require('../src/flow.cjs');
+const people = [{ id: '0', dex: 60, side: 'pc' }, { id: '1', dex: 50, side: 'enemy' }];
+test('DEX order and defender stage; no attacker choice on behalf of defender', () => {
+  let s = initial(people);
+  assert.equal(s.ctx.currentPlayer, '0');
+  s = move(s, '0', 'declare', ['1']);
+  assert.deepEqual(s.ctx.activePlayers, { '1': 'respond' });
+  assert.throws(() => move(s, '0', 'respond', ['dodge']));
+  assert.throws(() => move(s, '0', 'declare', ['1']));
+  s = move(s, '1', 'respond', ['fight_back']);
+  assert.equal(s.G.pending.response, 'fight_back');
+  assert.deepEqual(s.ctx.activePlayers, { '0': 'resolve' });
+  s = move(s, '0', 'settle', [{ disabled: [], ending: null }]);
+  assert.equal(s.ctx.currentPlayer, '1');
+  assert.equal(s.G.round, 1);
+  s = move(s, '1', 'pass');
+  assert.equal(s.ctx.currentPlayer, '0');
+  assert.equal(s.G.round, 2);
+});
+test('multiple NPC seats, skip disabled and preserve CoC round', () => {
+  let s = initial([...people, { id: '2', dex: 40, side: 'enemy' }]);
+  s = move(s, '0', 'declare', ['1']);
+  s = move(s, '1', 'respond', ['dodge']);
+  s = move(s, '0', 'settle', [{ disabled: ['1'], ending: null }]);
+  assert.equal(s.ctx.currentPlayer, '2');
+  assert.equal(s.G.round, 1);
+  s = move(s, '2', 'pass');
+  assert.equal(s.G.round, 2);
+});
+test('cannot attack ally or act after encounter has ended', () => {
+  let s = initial([...people, { id: '2', dex: 40, side: 'pc' }]);
+  assert.throws(() => move(s, '0', 'declare', ['2']));
+  s = move(s, '0', 'declare', ['1']);
+  s = move(s, '1', 'respond', ['dodge']);
+  s = move(s, '0', 'settle', [{ disabled: ['1'], advance: false }]);
+  assert.equal(s.ctx.gameover, undefined);
+  s = move(s, '0', 'synchronize', [{ disabled: ['1'], end: true }]);
+  assert.deepEqual(s.ctx.gameover, { reason: 'director_ended' });
+  assert.throws(() => move(s, '0', 'pass'));
+});
+
+test('revise before rolling preserves incoming attack or restores own action', () => {
+  let s = initial(people);
+  s = move(s, '0', 'declare', ['1']);
+  s = move(s, '1', 'respond', ['dodge']);
+  const previous = s._stateID;
+  s = move(s, '0', 'revise', [false]);
+  assert.equal(s.G.pending, null);
+  assert.equal(s.ctx.currentPlayer, '0');
+  assert.ok(s._stateID > previous);
+  s = move(s, '0', 'declare', ['1']);
+  s = move(s, '1', 'respond', ['dodge']);
+  s = move(s, '0', 'revise', [true]);
+  assert.equal(s.G.pending.attacker, '0');
+  assert.equal(s.G.pending.response, null);
+  assert.deepEqual(s.ctx.activePlayers, { '1': 'respond' });
+});

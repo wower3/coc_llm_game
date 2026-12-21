@@ -1,0 +1,498 @@
+{
+  "task": "CHG321",
+  "draft_id": "combat-weapon-adjudication-20261206-draft1",
+  "status": "review_only_not_applied",
+  "date": "2026-12-06",
+  "base_definition_revision": "coc7-reference-20261206",
+  "base_profiles_sha256": "f0cb82399e7c1efb67792488a328b00a4462012537861c51a7f9a432b10840a9",
+  "scope": "当前10条核心待核的候选裁定；非安装数据，不能交给导入器直接应用。",
+  "cases": [
+    {
+      "id": "weapon_019",
+      "title": "苦无 → 手里剑（Shuriken）",
+      "kind": "名称匹配裁定",
+      "summary": "把本记录视为误译的Shuriken，改名；投掷，1D3＋半DB，STR÷5码，每轮2次，可穿刺。",
+      "patch": {
+        "name": "手里剑",
+        "aliases": [
+          "Shuriken"
+        ],
+        "range_kind": "formula",
+        "range_value": null,
+        "range_unit": "yard",
+        "range_formula": "STR/5",
+        "uses_per_round_text": "2",
+        "attacks_per_round_min": 2,
+        "attacks_per_round_max": 2,
+        "rounds_per_attack": 1,
+        "attack_modes": [
+          {
+            "mode": "standard",
+            "maximum": 2,
+            "skill_key": "throw"
+          }
+        ],
+        "impaling": true
+      },
+      "reason": "旧记录的1D3＋半DB、一次性、1920s价格0.50/现代3、故障100及旧20码，与手册Shuriken行成套对应。我据此判断旧中文名称错误；不是将现实中的苦无与手里剑视为同物。对应关系一经接受，射程按官方公开表STR÷5码更新，替代旧手册20码。",
+      "boundary": "稳定ID保留，错误旧名只留原始记录追溯，不作为官方同义名。若玩家实际拿到的是苦无，应另建对应定义，不能自动套此手里剑。每轮2次仍需有足够枚数并符合实际取用；不承诺同一枚投出后自动返回。",
+      "sources": [
+        "official_weapons",
+        "handbook250"
+      ],
+      "current_name": "苦无",
+      "current_pending": [
+        "uses_per_round_text",
+        "impaling",
+        "identity"
+      ],
+      "base_record_sha256": "088b7271ea0a238fa793515e76a4f9da23dac7c317609a294aea8c8a1a7cc7ea",
+      "changes": [
+        {
+          "field": "name",
+          "before": "苦无",
+          "proposed": "手里剑"
+        },
+        {
+          "field": "aliases",
+          "before": [],
+          "proposed": [
+            "Shuriken"
+          ]
+        },
+        {
+          "field": "range_kind",
+          "before": "fixed",
+          "proposed": "formula"
+        },
+        {
+          "field": "range_value",
+          "before": "20",
+          "proposed": null
+        },
+        {
+          "field": "range_formula",
+          "before": null,
+          "proposed": "STR/5"
+        },
+        {
+          "field": "uses_per_round_text",
+          "before": null,
+          "proposed": "2"
+        },
+        {
+          "field": "attacks_per_round_min",
+          "before": null,
+          "proposed": 2
+        },
+        {
+          "field": "attacks_per_round_max",
+          "before": null,
+          "proposed": 2
+        },
+        {
+          "field": "rounds_per_attack",
+          "before": null,
+          "proposed": 1
+        },
+        {
+          "field": "attack_modes",
+          "before": [],
+          "proposed": [
+            {
+              "mode": "standard",
+              "maximum": 2,
+              "skill_key": "throw"
+            }
+          ]
+        },
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "id": "weapon_046",
+      "title": ".22杠杆式 → .22栓动式步枪",
+      "kind": "名称匹配裁定",
+      "summary": "更正为.22 Bolt-Action Rifle；步枪/霰弹枪专长，1D6＋1，30码，每轮1次，容量6发，可穿刺。",
+      "patch": {
+        "name": ".22栓动式步枪",
+        "aliases": [
+          ".22 Bolt-Action Rifle"
+        ],
+        "range_unit": "yard",
+        "uses_per_round_text": "1",
+        "attacks_per_round_min": 1,
+        "attacks_per_round_max": 1,
+        "rounds_per_attack": 1,
+        "attack_modes": [
+          {
+            "mode": "standard",
+            "maximum": 1,
+            "skill_key": "rifle_shotgun"
+          }
+        ],
+        "weapon_mechanism": "bolt_action"
+      },
+      "reason": "原记录的伤害1D6＋1、距离30、容量6、价格13/70、故障99与手册.22 Bolt-Action行一致，官方公开表也给出相应武器；我裁定“杠杆式”为翻译/录入错误。",
+      "boundary": "这不是把杠杆机构与栓动机构统一成一种。人物实际取得杠杆式型号时仍需另定义；更名后的本记录按栓动处理，不增加本稿未核的完整装填/故障执行。",
+      "sources": [
+        "official_weapons",
+        "handbook252"
+      ],
+      "current_name": ".22杠杆式步枪",
+      "current_pending": [
+        "uses_per_round_text",
+        "range_unit",
+        "identity"
+      ],
+      "base_record_sha256": "621332e74d0e0dd5a622616fb8d70fab9ce4f4b69ee0ecbfc30a4ed79a59713d",
+      "changes": [
+        {
+          "field": "name",
+          "before": ".22杠杆式步枪",
+          "proposed": ".22栓动式步枪"
+        },
+        {
+          "field": "aliases",
+          "before": [],
+          "proposed": [
+            ".22 Bolt-Action Rifle"
+          ]
+        },
+        {
+          "field": "range_unit",
+          "before": null,
+          "proposed": "yard"
+        },
+        {
+          "field": "uses_per_round_text",
+          "before": null,
+          "proposed": "1"
+        },
+        {
+          "field": "attacks_per_round_min",
+          "before": null,
+          "proposed": 1
+        },
+        {
+          "field": "attacks_per_round_max",
+          "before": null,
+          "proposed": 1
+        },
+        {
+          "field": "rounds_per_attack",
+          "before": null,
+          "proposed": 1
+        },
+        {
+          "field": "attack_modes",
+          "before": [],
+          "proposed": [
+            {
+              "mode": "standard",
+              "maximum": 1,
+              "skill_key": "rifle_shotgun"
+            }
+          ]
+        },
+        {
+          "field": "weapon_mechanism",
+          "before": null,
+          "proposed": "bolt_action"
+        }
+      ]
+    },
+    {
+      "id": "weapon_027",
+      "title": "利刃回旋镖 → 战斗回旋镖",
+      "kind": "公式与适用规则裁定",
+      "summary": "伤害裁为1D8＋半DB；基础射程STR÷5码，每轮1次，不穿刺。",
+      "patch": {
+        "name": "战斗回旋镖",
+        "aliases": [
+          "War Boomerang"
+        ],
+        "damage_formula": "1d8",
+        "db_mode": "half",
+        "range_kind": "formula",
+        "range_value": null,
+        "range_unit": "yard",
+        "range_formula": "STR/5"
+      },
+      "reason": "把halfSTR解释为旧资料错误，按CoC投掷武器伤害加值机制改为半DB；官方Masks人物实例提供半DB旁证。射程采用官方Throw说明：其中明确列出回旋镖，按STR÷5码。这个射程选择不是照抄旧STR码或尚未锁定印次的20码条目。",
+      "boundary": "保留1D8基础伤害和当前不穿刺；更名避免仅因旧译名带“利刃”就推导出穿刺。不额外假定投出后自动回手。若以后采用的已核印次有明确专用射程，按该条目重新裁定。",
+      "sources": [
+        "official_throw",
+        "official_masks",
+        "official_weapons"
+      ],
+      "current_name": "利刃回旋镖",
+      "current_pending": [
+        "damage_formula",
+        "db_mode"
+      ],
+      "base_record_sha256": "092715ccdd14589680420e21d0570d8b002f16441157cc6a402643d02b40b89e",
+      "changes": [
+        {
+          "field": "name",
+          "before": "利刃回旋镖",
+          "proposed": "战斗回旋镖"
+        },
+        {
+          "field": "aliases",
+          "before": [],
+          "proposed": [
+            "War Boomerang"
+          ]
+        },
+        {
+          "field": "damage_formula",
+          "before": null,
+          "proposed": "1d8"
+        },
+        {
+          "field": "db_mode",
+          "before": "unresolved",
+          "proposed": "half"
+        },
+        {
+          "field": "range_formula",
+          "before": "STR",
+          "proposed": "STR/5"
+        }
+      ]
+    },
+    {
+      "id": "weapon_090",
+      "title": "信号枪",
+      "kind": "上下文补全",
+      "summary": "基础射程裁为10码；保留现有伤害、手枪专长和每两轮可使用一次的表列间隔。",
+      "patch": {
+        "range_unit": "yard"
+      },
+      "reason": "该行只缺单位，同表固定火器距离大多以码记录。我选择补齐单位，而不是长期阻塞这个字段。10码是本稿上下文裁定，原转录格只写10。",
+      "boundary": "这里是作为武器的基础有效射程，不是信号弹发光可见距离、升空高度或最大飞行距离。1/2不被展开成一套未经核对的完整装填动作。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "信号枪",
+      "current_pending": [
+        "range_unit"
+      ],
+      "base_record_sha256": "da1bbc996d0a167ab7c4574a3393261c39f18588eb8d71910f352db781c933e7",
+      "changes": [
+        {
+          "field": "range_unit",
+          "before": null,
+          "proposed": "yard"
+        }
+      ]
+    },
+    {
+      "id": "weapon_091",
+      "title": "M79榴弹发射器",
+      "kind": "上下文补全",
+      "summary": "基础射程裁为20码；保留3D10伤害、2码基础爆炸半径及每三轮一次的表列间隔。",
+      "patch": {
+        "range_unit": "yard"
+      },
+      "reason": "与信号枪同表，固定射程只漏单位，按该表火器距离补为码。伤害栏的“2码”是爆炸半径，不能拿它替代基础射程20码。",
+      "boundary": "采用游戏表中的基础有效射程，不拿现实武器的最大射程替换。此项仅补单位；直接命中/区域爆炸如何关联攻击检定仍须执行器另行明确，不能用射程补全顺带假定所有目标都吃穿刺增伤。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "M79榴弹发射器",
+      "current_pending": [
+        "range_unit"
+      ],
+      "base_record_sha256": "9a495f392a11ce3374260d34dc13c33c797d4459a39d372b7a2de473a41f4f43",
+      "changes": [
+        {
+          "field": "range_unit",
+          "before": null,
+          "proposed": "yard"
+        }
+      ]
+    },
+    {
+      "id": "weapon_093",
+      "title": "雷管",
+      "kind": "分类标记适用裁定",
+      "summary": "可穿刺裁为是，但须符合该次攻击条件；基础2D10及1码爆炸半径保持。",
+      "patch": {
+        "impaling": true
+      },
+      "reason": "本稿将手册“Explosives, Heavy Weapons, Misc. (i)”分类标题的(i)作为类别属性，并按官方图例把它解释为“可穿刺”。这是类别适用的裁定，不声称已找到官方对本装置逐项单列的说明。",
+      "boundary": "可穿刺属性只表示：若该次伤害确实关联规则允许的主动攻击检定，并达到适用的极难/大成功门槛，才按穿刺规则处理。布设、维修、起爆的检定不自动视为攻击检定；仅发生触发爆炸时，按普通伤害及半径衰减，不额外虚构一次极难命中。此处不代表现实穿甲能力。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "雷管",
+      "current_pending": [
+        "impaling"
+      ],
+      "base_record_sha256": "c69d9cafe2007a0e729f25dec69337bc8a851df07b8351354cfd718be1610409",
+      "changes": [
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "id": "weapon_094",
+      "title": "管状炸弹",
+      "kind": "分类标记适用裁定",
+      "summary": "可穿刺裁为是，但须符合该次攻击条件；基础1D10及3码爆炸半径保持。",
+      "patch": {
+        "impaling": true
+      },
+      "reason": "本稿将手册“Explosives, Heavy Weapons, Misc. (i)”分类标题的(i)作为类别属性，并按官方图例把它解释为“可穿刺”。这是类别适用的裁定，不声称已找到官方对本装置逐项单列的说明。",
+      "boundary": "可穿刺属性只表示：若该次伤害确实关联规则允许的主动攻击检定，并达到适用的极难/大成功门槛，才按穿刺规则处理。布设、维修、起爆的检定不自动视为攻击检定；仅发生触发爆炸时，按普通伤害及半径衰减，不额外虚构一次极难命中。此处不代表现实穿甲能力。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "管状炸弹",
+      "current_pending": [
+        "impaling"
+      ],
+      "base_record_sha256": "229b88b6f48f875bcb0d8be959abaf856a41c0e3524c05deeb890e442686d95c",
+      "changes": [
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "id": "weapon_095",
+      "title": "塑胶炸弹（C4）100克",
+      "kind": "分类标记适用裁定",
+      "summary": "可穿刺裁为是，但须符合该次攻击条件；基础6D10及3码爆炸半径保持。",
+      "patch": {
+        "impaling": true
+      },
+      "reason": "本稿将手册“Explosives, Heavy Weapons, Misc. (i)”分类标题的(i)作为类别属性，并按官方图例把它解释为“可穿刺”。这是类别适用的裁定，不声称已找到官方对本装置逐项单列的说明。",
+      "boundary": "可穿刺属性只表示：若该次伤害确实关联规则允许的主动攻击检定，并达到适用的极难/大成功门槛，才按穿刺规则处理。布设、维修、起爆的检定不自动视为攻击检定；仅发生触发爆炸时，按普通伤害及半径衰减，不额外虚构一次极难命中。此处不代表现实穿甲能力。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "塑胶炸弹(C4)100克",
+      "current_pending": [
+        "impaling"
+      ],
+      "base_record_sha256": "86029ff490f9e29e5b46cf2f665c8a6a35a356d6294f0faec623f1f46ad41883",
+      "changes": [
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "id": "weapon_101",
+      "title": "反步兵地雷",
+      "kind": "分类标记适用裁定",
+      "summary": "可穿刺裁为是，但须符合该次攻击条件；基础4D10及5码爆炸半径保持。",
+      "patch": {
+        "impaling": true
+      },
+      "reason": "本稿将手册“Explosives, Heavy Weapons, Misc. (i)”分类标题的(i)作为类别属性，并按官方图例把它解释为“可穿刺”。这是类别适用的裁定，不声称已找到官方对本装置逐项单列的说明。",
+      "boundary": "可穿刺属性只表示：若该次伤害确实关联规则允许的主动攻击检定，并达到适用的极难/大成功门槛，才按穿刺规则处理。布设、维修、起爆的检定不自动视为攻击检定；仅发生触发爆炸时，按普通伤害及半径衰减，不额外虚构一次极难命中。此处不代表现实穿甲能力。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "反步兵地雷",
+      "current_pending": [
+        "impaling"
+      ],
+      "base_record_sha256": "8eada4f7ce430dedfecb7f0f53ee46479dba14a7e9c617ea4ce9412d9ca1f8de",
+      "changes": [
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    },
+    {
+      "id": "weapon_102",
+      "title": "阔剑地雷",
+      "kind": "分类标记适用裁定",
+      "summary": "可穿刺裁为是，但须符合该次攻击条件；基础6D6及20码爆炸半径保持。",
+      "patch": {
+        "impaling": true
+      },
+      "reason": "本稿将手册“Explosives, Heavy Weapons, Misc. (i)”分类标题的(i)作为类别属性，并按官方图例把它解释为“可穿刺”。这是类别适用的裁定，不声称已找到官方对本装置逐项单列的说明。",
+      "boundary": "可穿刺属性只表示：若该次伤害确实关联规则允许的主动攻击检定，并达到适用的极难/大成功门槛，才按穿刺规则处理。布设、维修、起爆的检定不自动视为攻击检定；仅发生触发爆炸时，按普通伤害及半径衰减，不额外虚构一次极难命中。此处不代表现实穿甲能力。",
+      "sources": [
+        "handbook254",
+        "official_weapons"
+      ],
+      "current_name": "阔剑地雷",
+      "current_pending": [
+        "impaling"
+      ],
+      "base_record_sha256": "30a956acff3eaef2e9bd2729879b3f2b0f3a9341f12b1050edced7549b90b38e",
+      "changes": [
+        {
+          "field": "impaling",
+          "before": null,
+          "proposed": true
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "official_weapons": {
+      "title": "Chaosium官方公开武器表",
+      "url": "https://cthulhuwiki.chaosium.com/equipment/weapons.html",
+      "scope": "手里剑、.22栓动式步枪及穿刺图例。对应旧ID是本稿判断，不是官方替原数据库认证。"
+    },
+    "official_throw": {
+      "title": "Chaosium官方技能说明：Throw",
+      "url": "https://cthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html#throw",
+      "scope": "投掷基础射程STR÷5码，明确列举回旋镖；本稿据此替换旧STR码。"
+    },
+    "handbook250": {
+      "title": "七版调查员手册p250网页文字",
+      "url": "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/250/",
+      "scope": "Shuriken原始属性对照；未作原PDF逐页视觉核验。"
+    },
+    "handbook252": {
+      "title": "七版调查员手册p252网页文字",
+      "url": "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/252/",
+      "scope": ".22 Bolt-Action的伤害、容量、价格和故障对照。"
+    },
+    "handbook254": {
+      "title": "七版调查员手册p254网页文字",
+      "url": "https://fliphtml5.com/agdrw/rkna/Call_Of_Cthulhu_-_Investigator_Handbook_-_A_Core_Game_Book_for_Players/254/",
+      "scope": "信号枪10、M79 20缺单位；爆炸物/重武器/杂项分类标题带(i)。分类标记怎样适用五种装置，属于本稿规则解释。"
+    },
+    "official_masks": {
+      "title": "Chaosium官方Masks参考册，印刷p60",
+      "url": "https://www.chaosium.com/content/FreePDFs/CoC/CHA23153%20-%20Masks%20of%20Nyarlathop/CHA23153%20-%20Masks%20of%20Nyarlathotep%20-%20Keeper%20Reference%20Booklet.pdf#page=60",
+      "scope": "NPC战斗回旋镖伤害与其DB的实例支持半DB；不是通用武器条目的逐字替代。"
+    }
+  },
+  "notes": [
+    "所有候选均未写入当前JSON/SQL资料或运行配置。",
+    "接受裁定只意味着选定Demo采用值，不等于每个值都变成官方逐字原文。",
+    "未来应用还须同步来源、模式、规则标签、名称匹配和资料指纹；patch不是完整安装记录。",
+    "当前0.3.0仍不支持这些全部武器执行，裁定稿不增加运行能力。",
+    "重剑的新旧穿刺差异、其他预留字段不在本稿10条范围内。"
+  ]
+}
